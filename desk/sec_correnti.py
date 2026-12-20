@@ -35,7 +35,9 @@ _ACCESSO = re.compile(r"AccNo:\s*(?:</b>)?\s*([\d-]{18,20})", re.I)
 _VOCE = re.compile(r"Item\s+(\d+\.\d+)", re.I)
 
 
-UA_PREDEFINITO = "ai-desk/0.1 (github.com/Sbirrondi/desk-calcolo; uso personale non commerciale)"
+# La SEC rifiuta (403) uno User-Agent senza un contatto in forma di email. Nel repo pubblico i log sono pubblici:
+# niente email personali, solo l'indirizzo noreply di GitHub del proprietario del repo, già pubblico nei commit.
+UA_PREDEFINITO = "desk-calcolo github.com/Sbirrondi/desk-calcolo 268245213+Sbirrondi@users.noreply.github.com"
 
 
 def http_sec(url: str, limite: int = 20_000_000) -> bytes:  # pragma: no cover - rete
