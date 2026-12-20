@@ -1,0 +1,178 @@
+import json
+from datetime import date
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from desk import backtest as bt
+from desk import paper
+from desk.config import carica_config
+
+BLOCCO_SPY = """```backtest
+ticker: SPY
+regola: incrocio_medie
+prove: {veloce: [5, 10], lenta: [30]}
+direzione: long
+costi_bps: 10
+```"""
+BLOCCO_MULTI = """```backtest
+universo: [AAA, BBB]
+regola: tendenza
+parametri: {finestra: 40, vol_finestra: 20, ribilancio: 1}
+direzione: long
+costi_bps: 10
+```"""
+
+
+def _strategia(radice, nome, stato, blocco, verdetto="PROMOSSA"):
+    f = radice / "idee" / "strategie" / f"{nome}.md"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(f"# {nome}\nFamiglia: strategia · Stato: {stato}\n\n{blocco}\n\n## Backtest (2026-12-01)\n\n"
+                 f"**Verdetto: {verdetto}** · ok.\n", encoding="utf-8")
+    return f
+
+
+@pytest.fixture
+def desk(tmp_path, monkeypatch):
+    monkeypatch.setenv("DESK_RADICE", str(tmp_path))
+    rng = np.random.default_rng(3)
+    idx = pd.bdate_range("2025-01-01", "2026-12-11")
+    csv = tmp_path / "csv"
+    csv.mkdir()
+    for t in ("SPY", "AAA", "BBB"):
+        close = 100 * np.exp(np.cumsum(rng.normal(0.0005, 0.01, len(idx))))
+        pd.DataFrame({"Date": idx, "Open": close * 0.999, "Close": close}).to_csv(csv / f"{t}.csv", index=False)
+    _strategia(tmp_path, "spy", "promossa → paper trading", BLOCCO_SPY)
+    _strategia(tmp_path, "multi", "promossa → paper trading", BLOCCO_MULTI)
+    _strategia(tmp_path, "solo-motore", "da rivedere (promossa dal motore, non dal quant)", BLOCCO_SPY)
+    _strategia(tmp_path, "bocciata", "paper trading", BLOCCO_SPY, verdetto="BOCCIATA")
+    _strategia(tmp_path, "oraria", "da rivedere", BLOCCO_SPY.replace("ticker: SPY", "ticker: SPY\nbarre: ora"))
+    trade = tmp_path / "idee" / "trade"
+    trade.mkdir(parents=True)
+    (trade / "kss.md").write_text("# KSS\nFamiglia: trade · Stato: nuova\n\n```paper\nticker: AAA\nlato: long\n"
+                                  "stop: 1\nobiettivo: 100000\nscadenza: 2027-06-30\n```\n", encoding="utf-8")
+    (trade / "vecchio.md").write_text("# V\nStato: scartata\n\n```paper\nticker: AAA\n```\n", encoding="utf-8")
+    (tmp_path / "dati" / "backtest").mkdir(parents=True)
+    (tmp_path / "dati" / "backtest" / "spy.json").write_text(json.dumps(
+        {"scelte_walk_forward": [{"parametri": {"veloce": 5, "lenta": 30}},
+                                 {"parametri": {"veloce": 10, "lenta": 30}}]}), encoding="utf-8")
+    return tmp_path, csv
+
+
+def test_leghe_promosse_da_rivedere_e_trade(desk):
+    radice, _ = desk
+    c = paper.candidate(radice)
+    assert {k: v[0] for k, v in c.items()} == {"multi": "promosse", "spy": "promosse", "solo-motore": "da_rivedere",
+                                               "kss": "trade"}
+
+
+def test_parametri_fissati_al_primo_giorno_e_risultato_senza_look_ahead(desk):
+    radice, csv = desk
+    config = carica_config()
+    e0 = paper.esegui(config, date(2026, 11, 2), csv)
+    spy0 = next(x for x in e0["strategie"] if x["nome"] == "spy")
+    assert spy0["parametri"] == {"veloce": 10, "lenta": 30} and spy0["dal"] == "2026-11-02"
+    assert spy0["giorni"] == 0 and spy0["valore"] == 1000
+    e1 = paper.esegui(config, date(2026, 12, 11), csv)
+    spy = next(x for x in e1["strategie"] if x["nome"] == "spy")
+    assert spy["dal"] == "2026-11-02" and spy["giorni"] > 20
+    # stesso numero dal motore del backtest sullo stesso tratto
+    c = bt.storico_csv(csv / "SPY.csv")
+    s = bt.leggi_strategia(BLOCCO_SPY)
+    r, _ = bt.rendimenti(c, s, {"veloce": 10, "lenta": 30})
+    atteso = 1000 * float((1 + r[r.index > pd.Timestamp("2026-11-02")]).prod())
+    assert spy["valore"] == pytest.approx(atteso, abs=0.01)
+    multi = next(x for x in e1["strategie"] if x["nome"] == "multi")
+    assert "errore" not in multi and multi["giorni"] > 20
+    md = (radice / "dati" / "paper" / "ultimo.md").read_text(encoding="utf-8")
+    assert md.startswith("## Campionato di paper trading") and "### Trade del desk" in md
+    assert spy["sharpe"] is not None and "contro_compra_e_tieni" in spy
+    assert [x["lega"] for x in e1["strategie"]] == sorted([x["lega"] for x in e1["strategie"]],
+                                                         key=list(paper.LEGHE).index)
+
+
+def test_sospesa_quando_perde_la_promozione_e_risultato_congelato(desk):
+    radice, csv = desk
+    config = carica_config()
+    paper.esegui(config, date(2026, 11, 2), csv)
+    _strategia(radice, "spy", "scartata", BLOCCO_SPY, verdetto="BOCCIATA")
+    paper.esegui(config, date(2026, 11, 20), csv)
+    e = paper.esegui(config, date(2026, 12, 11), csv)
+    spy = next(x for x in e["strategie"] if x["nome"] == "spy")
+    assert spy["stato"] == "sospesa" and spy["sospesa_il"] == "2026-11-20"
+    assert spy["ultimo_prezzo_del"] == "2026-11-20"
+
+
+def test_sezione_della_pagella_sostituita(desk, tmp_path):
+    radice, csv = desk
+    esito = paper.esegui(carica_config(), date(2026, 12, 11), csv)
+    pagella = tmp_path / "pagella.md"
+    pagella.write_text("# Pagella\n\n| Tesi | 1 | 2 | 3 |\n", encoding="utf-8")
+    paper.in_pagella(pagella, esito)
+    paper.in_pagella(pagella, esito)
+    t = pagella.read_text(encoding="utf-8")
+    assert t.count("## Campionato di paper trading") == 1 and t.startswith("# Pagella")
+    assert t.count("|") == 5  # nessuna tabella nuova nella pagella
+
+
+def test_cli(desk, capsys):
+    from desk.cli import main
+
+    _, csv = desk
+    assert main(["paper", "--csv", str(csv), "--oggi", "2026-12-11"]) == 0
+    assert "Campionato" in capsys.readouterr().out
+
+
+def _px(valori, inizio="2026-11-02"):
+    return pd.Series(valori, index=pd.bdate_range(inizio, periods=len(valori)), dtype=float)
+
+
+def test_trade_limite_stop_obiettivo_e_decadenza():
+    voce = {"dal": "2026-11-01"}
+    t = paper.leggi_trade("```paper\nticker: X\nentrata: 9\nstop: 8\nobiettivo: 12\nvalida_giorni: 3\n```")
+    # entra al limite 9 quando la chiusura scende a 8,9; esce all'obiettivo a 12
+    e = paper.simula_trade(voce, t, _px([10, 8.9, 10, 12, 13]), date(2026, 12, 1))
+    assert e["stato_trade"] == "chiuso" and e["motivo_uscita"] == "obiettivo" and e["entrata"] == 9
+    atteso = 1000 * (8.9 / 9 - 0.001) * (10 / 8.9) * (12 / 10 - 0.001)
+    assert e["valore"] == pytest.approx(atteso, abs=0.01)
+    stop = paper.simula_trade(voce, t, _px([10, 8.9, 8.5, 7.9, 7]), date(2026, 12, 1))
+    assert stop["motivo_uscita"] == "stop" and stop["valore"] < 1000
+    mai = paper.simula_trade(voce, t, _px([10, 10, 10, 10]), date(2026, 12, 1))
+    assert mai["stato_trade"] == "decaduto" and mai["valore"] == 1000
+    corto = paper.leggi_trade("```paper\nticker: X\nlato: short\ncosti_bps: 0\n```")
+    e = paper.simula_trade(voce, corto, _px([10, 9, 8]), date(2026, 12, 1))
+    assert e["rendimento"] == pytest.approx((1 + 0.1) * (1 + 1 / 9) - 1)
+    with pytest.raises(ValueError):
+        paper.leggi_trade("```paper\nticker: X\nleva: 3\n```")
+
+
+def test_cambio_di_lega_tiene_la_storia(desk):
+    radice, csv = desk
+    config = carica_config()
+    paper.esegui(config, date(2026, 11, 2), csv)
+    _strategia(radice, "solo-motore", "promossa → paper trading", BLOCCO_SPY)
+    paper.esegui(config, date(2026, 11, 20), csv)
+    reg = json.loads((radice / "dati" / "paper" / "registro.json").read_text(encoding="utf-8"))
+    assert reg["solo-motore"]["lega"] == "promosse" and reg["solo-motore"]["dal"] == "2026-11-02"
+
+
+def test_portafoglio_di_strategie_in_gara(desk):
+    radice, csv = desk
+    blocco = ("```backtest\ncomponenti: [spy.md, multi.md]\nregola: rischio_pari\n"
+              "parametri: {vol_finestra: 20, ribilancio: 5}\ncosti_bps: 5\n```")
+    _strategia(radice, "combo", "promossa → paper trading", blocco)
+    assert paper.candidate(radice)["combo"][0] == "promosse"
+    config = carica_config()
+    paper.esegui(config, date(2026, 11, 2), csv)
+    e = paper.esegui(config, date(2026, 12, 11), csv)
+    combo = next(x for x in e["strategie"] if x["nome"] == "combo")
+    assert "errore" not in combo, combo.get("errore")
+    assert combo["parametri"]["componenti"]["spy"] == {"veloce": 10, "lenta": 30}
+    assert combo["parametri"]["pesi"] == {"vol_finestra": 20, "ribilancio": 5}
+    assert combo["giorni"] > 20 and combo["regola"] == "portafoglio rischio_pari"
+    assert "spy" in combo["posizione_attuale"] and "%" in combo["posizione_attuale"]
+
+
+def test_descrizione_tiene_i_punti_dei_ticker():
+    assert paper._descrivi(pd.Series({"EXV1.DE": 1 / 3, "SPY": -0.5})) == "lungo EXV1.DE 33%, corto SPY 50%"

@@ -1,0 +1,45 @@
+# Collar sistematico sotto la media a 200 giorni (indice CBOE CLL)
+Famiglia: strategia · 13/12/2026 · Claude (team quant) · Stato: da rivedere (promossa dal motore ma senza margine: Sharpe 0,83 contro 0,88, drawdown -22% contro -24%)
+
+## In una riga
+S&P 500 pieno quando è sopra la sua media a 200 giorni; sotto la media si passa al collar (indice CBOE CLL: indice più
+put 5% fuori dal denaro a 3 mesi, finanziata con la call 10% fuori a un mese).
+
+## Cosa si dice online
+Il collar riduce molto il drawdown al prezzo di parte del rialzo (Szado e Schneeweis 2010 sui collar su QQQ e
+indici); applicarlo solo nelle fasi di tendenza negativa lascia correre i rialzi.
+
+## L'idea
+Universo [SPY, ^CLL], con cboeidx:CLL (storico completo dal CSV pubblico CBOE; Yahoo non lo ha) negoziabile come proxy (senza costi delle opzioni: dichiarato). Regola
+`regime_macro` con la sola media di prezzo. Costi 5 pb.
+
+```backtest
+universo: [SPY, "cboeidx:CLL"]
+negoziabili: ["cboeidx:CLL"]
+regola: regime_macro
+parametri: {rischio: SPY, rifugio: "cboeidx:CLL", soglia: 1.0}
+prove:
+  media: [150, 200]
+direzione: long
+costi_bps: 5
+```
+
+## Cosa la smentirebbe
+Sharpe non vicino al confronto o drawdown non migliore.
+
+## Backtest (2026-12-13, `desk backtest`)
+
+**Verdetto: PROMOSSA** · supera tutte le soglie.
+
+| | Strategia (fuori campione) | Pesi uguali |
+|---|---:|---:|
+| Rendimento annuo | 10,8% | 11,7% |
+| Volatilità annua | 13,5% | 13,5% |
+| Sharpe | 0,83 | 0,88 |
+| Max drawdown | -22,0% | -24,4% |
+| Trade | 102 | 1 |
+| Esposizione | 100,0% | 100,0% |
+
+Periodo fuori campione 2012-04-23 → 2026-12-11 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 1,00 su 2 tentativi. Costi 5 bps per cambio, tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 18,3 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+
+Universo SPY, cboeidx:CLL (i simboli con ^ sono solo segnali); storia comune dal 2008-08-26. Esposizione lorda media 1,00, rotazione annua 13,82 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Indici usati come investibili (proxy di ricerca, non comprabili così): cboeidx:CLL.

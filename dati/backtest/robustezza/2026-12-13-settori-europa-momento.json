@@ -1,0 +1,117 @@
+{
+ "data": "2026-12-20",
+ "parametri": {
+  "salto": 21,
+  "primi": 3,
+  "ribilancio": 21,
+  "finestra": 252
+ },
+ "sharpe_scelta": 0.6000826021652181,
+ "vicini": [
+  {
+   "parametri": {
+    "salto": 16,
+    "primi": 3,
+    "ribilancio": 21,
+    "finestra": 252
+   },
+   "sharpe": 0.5626665921236514
+  },
+  {
+   "parametri": {
+    "salto": 26,
+    "primi": 3,
+    "ribilancio": 21,
+    "finestra": 252
+   },
+   "sharpe": 0.5702909535047783
+  },
+  {
+   "parametri": {
+    "salto": 21,
+    "primi": 2,
+    "ribilancio": 21,
+    "finestra": 252
+   },
+   "sharpe": 0.49833310339692644
+  },
+  {
+   "parametri": {
+    "salto": 21,
+    "primi": 4,
+    "ribilancio": 21,
+    "finestra": 252
+   },
+   "sharpe": 0.5310795515947249
+  },
+  {
+   "parametri": {
+    "salto": 21,
+    "primi": 3,
+    "ribilancio": 16,
+    "finestra": 252
+   },
+   "sharpe": 0.565473925571927
+  },
+  {
+   "parametri": {
+    "salto": 21,
+    "primi": 3,
+    "ribilancio": 26,
+    "finestra": 252
+   },
+   "sharpe": 0.5744248593498436
+  },
+  {
+   "parametri": {
+    "salto": 21,
+    "primi": 3,
+    "ribilancio": 21,
+    "finestra": 189
+   },
+   "sharpe": 0.5176857067910182
+  },
+  {
+   "parametri": {
+    "salto": 21,
+    "primi": 3,
+    "ribilancio": 21,
+    "finestra": 315
+   },
+   "sharpe": 0.5530359653120005
+  }
+ ],
+ "vicini_tengono": true,
+ "sottoperiodi": [
+  {
+   "dal": "2008-12-30",
+   "al": "2014-12-22",
+   "sharpe": 0.7691482551784847,
+   "confronto": 0.7342196741357337
+  },
+  {
+   "dal": "2014-12-23",
+   "al": "2020-12-29",
+   "sharpe": 0.2842068401241383,
+   "confronto": 0.4019817096471913
+  },
+  {
+   "dal": "2020-12-30",
+   "al": "2026-12-17",
+   "sharpe": 0.7416880978985141,
+   "confronto": 0.8440516157209929
+  }
+ ],
+ "sharpe_fuori_campione": 0.6674134727586524,
+ "sharpe_costi_doppi": 0.6143694460478584,
+ "tentativi_desk": 226,
+ "sharpe_deflazionato_desk": 0.9870633737123877,
+ "costi_bps": 15.0,
+ "costo_di_pareggio": {
+  "caso": "pareggio",
+  "bps": 178.76634768091458
+ },
+ "tasso_privo_di_rischio": "zero",
+ "esito": "solida",
+ "motivi": []
+}

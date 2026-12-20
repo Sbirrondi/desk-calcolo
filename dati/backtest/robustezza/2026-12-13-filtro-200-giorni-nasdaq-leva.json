@@ -1,0 +1,54 @@
+{
+ "data": "2026-12-20",
+ "parametri": {
+  "finestra": 200
+ },
+ "sharpe_scelta": 0.7725616199716083,
+ "vicini": [
+  {
+   "parametri": {
+    "finestra": 150
+   },
+   "sharpe": 0.7147882688888575
+  },
+  {
+   "parametri": {
+    "finestra": 250
+   },
+   "sharpe": 0.710150478069201
+  }
+ ],
+ "vicini_tengono": true,
+ "sottoperiodi": [
+  {
+   "dal": "2010-12-13",
+   "al": "2016-04-14",
+   "sharpe": 0.6147744838030634,
+   "confronto": 0.9017554369340122
+  },
+  {
+   "dal": "2016-04-15",
+   "al": "2021-08-13",
+   "sharpe": 1.068866797444407,
+   "confronto": 1.1314867505714867
+  },
+  {
+   "dal": "2021-08-16",
+   "al": "2026-12-18",
+   "sharpe": 0.5935391029116451,
+   "confronto": 0.483390213808087
+  }
+ ],
+ "sharpe_fuori_campione": 0.8780682892366737,
+ "sharpe_costi_doppi": 0.8668922771813599,
+ "tentativi_desk": 226,
+ "sharpe_deflazionato_desk": 0.9974703876431728,
+ "costi_bps": 10.0,
+ "costo_di_pareggio": {
+  "caso": "pareggio",
+  "bps": 576.8546791519805
+ },
+ "tasso_privo_di_rischio": "zero",
+ "esito": "solida",
+ "motivi": []
+}

@@ -1,0 +1,60 @@
+# Vendita sistematica di put sullo S&P 500 solo in contango
+Famiglia: strategia · 13/12/2026 · Claude (team quant) · Stato: da rivedere (retrocessa il 13/12 dalla lega delle promosse: fragile al controllo di robustezza, secondo terzo della storia 2013-2020 con Sharpe 0,11, sensibile alla soglia d'uscita; resta in gara nella lega di prova con la stessa storia)
+
+## In una riga
+Vendere ogni mese put at-the-money sullo S&P 500 (indice CBOE PutWrite, ^PUT), ma solo quando la curva del VIX è in
+contango (VIX sotto VIX a 3 mesi); in backwardation stare in liquidità.
+
+## Cosa si dice online
+- La vendita sistematica di put incassa il premio per il rischio di volatilità: l'indice PUT dal 1986 ha reso quasi
+  come lo S&P 500 con volatilità più bassa (studi CBOE e Wilshire). Ricerca recente (es. [arXiv 2508.16598](https://arxiv.org/html/2508.16598v1),
+  agosto 2025) studia la taglia con Kelly e con il VIX.
+- Il rischio sono i crolli rapidi (2008, febbraio 2018, marzo 2020): il filtro della struttura a termine dovrebbe
+  togliere l'esposizione quando lo stress è già iniziato, non prima.
+
+## L'idea
+^PUT come proxy di ricerca (non si compra: per il PM sarebbe vendere put SPY o XSP mensili, con 1.000 € solo su XSP,
+il mini-S&P di Cboe, o con un put spread). Entra con VIX/VIX3M sotto 0,90 o 0,95, esce sopra 1. Confronto: ^PUT
+sempre investito.
+
+```backtest
+universo: ["^PUT", "^VIX", "^VIX3M"]
+negoziabili: ["^PUT"]
+regola: struttura_vix
+parametri: {uscita: 1.0}
+prove:
+  soglia: [0.90, 0.95]
+direzione: long
+costi_bps: 10
+dal: 2007-01-01
+```
+
+## Cosa la smentirebbe
+Drawdown non migliore di ^PUT sempre investito, o Sharpe più basso di oltre 0,1.
+
+## Robustezza (2026-12-13, `desk robustezza`)
+
+**Esito: FRAGILE** · un parametro vicino scende a Sharpe -0,79 (scelta 0,55)
+
+- Parametri della scelta finale: `{"uscita": 1.0, "soglia": 0.95}`, Sharpe su tutta la storia 0,55.
+- Parametri vicini (±25% gli interi, ±10% i decimali, 4 prove): Sharpe da -0,79 a 0,81.
+- Sottoperiodi (strategia / confronto): 2007-2013 0,41 / 0,38; 2013-2020 0,11 / 0,26; 2020-2026 1,04 / 1,18.
+- Costi doppi: Sharpe fuori campione 0,47 (con i costi normali 0,59).
+- Sharpe deflazionato contando i 174 tentativi di tutto il desk: 0,00 (informativo: il verdetto usa i tentativi del file).
+
+## Backtest (2026-12-13, `desk backtest`)
+
+**Verdetto: PROMOSSA** · supera tutte le soglie.
+
+| | Strategia (fuori campione) | Pesi uguali |
+|---|---:|---:|
+| Rendimento annuo | 4,1% | 7,9% |
+| Volatilità annua | 7,2% | 16,3% |
+| Sharpe | 0,59 | 0,55 |
+| Max drawdown | -17,3% | -30,0% |
+| Trade | 71 | 1 |
+| Esposizione | 87,7% | 100,0% |
+
+Periodo fuori campione 2010-12-28 → 2026-12-11 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,99 su 2 tentativi. Costi 10 bps per cambio, tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 19,9 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+
+Universo ^PUT, ^VIX, ^VIX3M (i simboli con ^ sono solo segnali); storia comune dal 2007-01-03. Esposizione lorda media 0,88, rotazione annua 8,85 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Indici usati come investibili (proxy di ricerca, non comprabili così): ^PUT.

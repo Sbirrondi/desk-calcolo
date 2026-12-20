@@ -1,0 +1,43 @@
+name: Test
+
+# 20/12: i minuti gratuiti di Actions sono finiti e Test ne usava circa due terzi (832 run a dicembre): partiva due
+# volte per ogni push su un branch con PR (push + pull_request) e anche sui push di soli contenuti su main.
+# Ora: una volta per PR (e a ogni nuovo commit della PR, cancellando la run superata) e sui push a main che toccano
+# codice o configurazione.
+on:
+  push:
+    branches: [main]
+    paths-ignore: &contenuti
+      - "dati/**"
+      - "idee/**"
+      - "brief/**"
+      - "analisi/**"
+      - "docs/**"
+      - "tesi/**"
+      - "fonti/**"
+      - "ledger/**"
+      - "backlog/**"
+      - "portafogli_simulati/**"
+      - "**.md"
+  pull_request:
+    paths-ignore: *contenuti
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: pytest -q

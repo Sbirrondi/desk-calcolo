@@ -1,0 +1,299 @@
+{
+ "file": {
+  "2026-12-13-aaii-contrarian": {
+   "combinazioni": 4,
+   "vicini": 0
+  },
+  "2026-12-13-carry-valute": {
+   "combinazioni": 2,
+   "vicini": 0
+  },
+  "2026-12-13-carry-valute-emergenti": {
+   "combinazioni": 2,
+   "vicini": 0
+  },
+  "2026-12-13-carry-valute-tendenza": {
+   "combinazioni": 2,
+   "vicini": 0
+  },
+  "2026-12-13-collar-tendenza": {
+   "combinazioni": 2,
+   "vicini": 0
+  },
+  "2026-12-13-coppia-australia-canada": {
+   "combinazioni": 4,
+   "vicini": 0
+  },
+  "2026-12-13-coppia-coca-pepsi": {
+   "combinazioni": 4,
+   "vicini": 0
+  },
+  "2026-12-13-covered-call-vix": {
+   "combinazioni": 2,
+   "vicini": 0
+  },
+  "2026-12-13-deriva-utili-grandi-usa": {
+   "combinazioni": 2,
+   "vicini": 0
+  },
+  "2026-12-13-deriva-utili-medie-usa": {
+   "combinazioni": 2,
+   "vicini": 0
+  },
+  "2026-12-13-eth-sopra-media": {
+   "combinazioni": 3,
+   "vicini": 0
+  },
+  "2026-12-13-filtro-200-giorni-nasdaq-leva": {
+   "combinazioni": 3,
+   "vicini": 2
+  },
+  "2026-12-13-fine-anno-piccole": {
+   "combinazioni": 2,
+   "vicini": 0
+  },
+  "2026-12-13-gap-apertura-qqq": {
+   "combinazioni": 3,
+   "vicini": 0
+  },
+  "2026-12-13-gap-apertura-spy": {
+   "combinazioni": 3,
+   "vicini": 0
+  },
+  "2026-12-13-inizio-mese-sp500": {
+   "combinazioni": 2,
+   "vicini": 0
+  },
+  "2026-12-13-insider-grappolo": {
+   "combinazioni": 4,
+   "vicini": 0
+  },
+  "2026-12-13-insider-mercato-piccole": {
+   "combinazioni": 4,
+   "vicini": 0
+  },
+  "2026-12-13-momento-asset-class": {
+   "combinazioni": 4,
+   "vicini": 0
+  },
+  "2026-12-13-momento-asset-class-vol": {
+   "combinazioni": 4,
+   "vicini": 0
+  },
+  "2026-12-13-momento-doppio": {
+   "combinazioni": 2,
+   "vicini": 0
+  },
+  "2026-12-13-paniere-rsi2": {
+   "combinazioni": 1,
+   "vicini": 0
+  },
+  "2026-12-13-piccole-sopra-media": {
+   "combinazioni": 2,
+   "vicini": 0
+  },
+  "2026-12-13-premio-volatilita-azioni": {
+   "combinazioni": 4,
+   "vicini": 0
+  },
+  "2026-12-13-premio-volatilita-svxy": {
+   "combinazioni": 4,
+   "vicini": 0
+  },
+  "2026-12-13-protezione-put-vix-basso": {
+   "combinazioni": 2,
+   "vicini": 0
+  },
+  "2026-12-13-put-call-contrarian": {
+   "combinazioni": 4,
+   "vicini": 0
+  },
+  "2026-12-13-regime-macro-azioni": {
+   "combinazioni": 8,
+   "vicini": 4
+  },
+  "2026-12-13-rotazione-paesi-europa": {
+   "combinazioni": 2,
+   "vicini": 0
+  },
+  "2026-12-13-rotazione-settori": {
+   "combinazioni": 2,
+   "vicini": 0
+  },
+  "2026-12-13-rottura-oraria-qqq": {
+   "combinazioni": 2,
+   "vicini": 0
+  },
+  "2026-12-13-rottura-oro": {
+   "combinazioni": 4,
+   "vicini": 0
+  },
+  "2026-12-13-rsi2-controllo-dia": {
+   "combinazioni": 1,
+   "vicini": 0
+  },
+  "2026-12-13-rsi2-controllo-efa": {
+   "combinazioni": 1,
+   "vicini": 0
+  },
+  "2026-12-13-rsi2-controllo-italia": {
+   "combinazioni": 1,
+   "vicini": 0
+  },
+  "2026-12-13-rsi2-controllo-iwm": {
+   "combinazioni": 1,
+   "vicini": 0
+  },
+  "2026-12-13-rsi2-controllo-qqq": {
+   "combinazioni": 1,
+   "vicini": 0
+  },
+  "2026-12-13-rsi2-orario-spy": {
+   "combinazioni": 4,
+   "vicini": 0
+  },
+  "2026-12-13-rsi2-sp500": {
+   "combinazioni": 4,
+   "vicini": 6
+  },
+  "2026-12-13-rsi2-sp500-apertura": {
+   "combinazioni": 1,
+   "vicini": 6
+  },
+  "2026-12-13-semestre-invernale": {
+   "combinazioni": 2,
+   "vicini": 0
+  },
+  "2026-12-13-settori-europa-momento": {
+   "combinazioni": 2,
+   "vicini": 8
+  },
+  "2026-12-13-soxl-sopra-media": {
+   "combinazioni": 3,
+   "vicini": 0
+  },
+  "2026-12-13-tendenza-cripto": {
+   "combinazioni": 3,
+   "vicini": 0
+  },
+  "2026-12-13-tendenza-cripto-cinque": {
+   "combinazioni": 3,
+   "vicini": 6
+  },
+  "2026-12-13-tendenza-diversificata": {
+   "combinazioni": 3,
+   "vicini": 0
+  },
+  "2026-12-13-tendenza-metalli": {
+   "combinazioni": 2,
+   "vicini": 0
+  },
+  "2026-12-13-tendenza-valute": {
+   "combinazioni": 3,
+   "vicini": 0
+  },
+  "2026-12-13-tendenza-valute-emergenti": {
+   "combinazioni": 2,
+   "vicini": 0
+  },
+  "2026-12-13-vendita-put-filtro-vix": {
+   "combinazioni": 2,
+   "vicini": 4
+  },
+  "2026-12-13-volatilita-corta-vix": {
+   "combinazioni": 2,
+   "vicini": 0
+  },
+  "2026-12-13-volatilita-corta-vix-lisciata": {
+   "combinazioni": 4,
+   "vicini": 0
+  },
+  "2026-12-13-watchlist-momento": {
+   "combinazioni": 2,
+   "vicini": 0
+  },
+  "2026-12-13-watchlist-ritorno-breve": {
+   "combinazioni": 2,
+   "vicini": 0
+  },
+  "2026-12-14-deriva-sorpresa-prezzo-medie-usa": {
+   "combinazioni": 2,
+   "vicini": 0
+  },
+  "2026-12-14-giorno-bce": {
+   "combinazioni": 4,
+   "vicini": 0
+  },
+  "2026-12-14-giorno-fomc": {
+   "combinazioni": 4,
+   "vicini": 0
+  },
+  "2026-12-14-insider-opportunisti": {
+   "combinazioni": 4,
+   "vicini": 0
+  },
+  "2026-12-14-momento-azioni-eurozona": {
+   "combinazioni": 4,
+   "vicini": 0
+  },
+  "2026-12-14-prefestivi-indici": {
+   "combinazioni": 2,
+   "vicini": 0
+  },
+  "2026-12-14-santa-claus-rally": {
+   "combinazioni": 2,
+   "vicini": 0
+  },
+  "2026-12-16-emergenti-filtro-dollaro": {
+   "combinazioni": 4,
+   "vicini": 0
+  },
+  "2026-12-16-emergenti-sopra-media-controllo": {
+   "combinazioni": 1,
+   "vicini": 0
+  },
+  "2026-12-16-rsi2-sp500-stop-tempo": {
+   "combinazioni": 4,
+   "vicini": 0
+  },
+  "2026-12-20-carry-emergenti-freno-vix": {
+   "combinazioni": 4,
+   "vicini": 0
+  },
+  "2026-12-20-cripto-momento-settimanale": {
+   "combinazioni": 2,
+   "vicini": 0
+  },
+  "2026-12-20-deriva-doppia-sorpresa-medie-usa": {
+   "combinazioni": 2,
+   "vicini": 0
+  },
+  "2026-12-20-overnight-spy": {
+   "combinazioni": 1,
+   "vicini": 0
+  },
+  "2026-12-20-settori-momento-doppio": {
+   "combinazioni": 2,
+   "vicini": 0
+  },
+  "2026-12-20-tlt-fine-mese": {
+   "combinazioni": 2,
+   "vicini": 0
+  },
+  "2026-12-20-vix-corta-mezza-leva": {
+   "combinazioni": 2,
+   "vicini": 0
+  }
+ },
+ "storia": [
+  {
+   "data": "2026-12-13",
+   "totale": 174
+  },
+  {
+   "data": "2026-12-20",
+   "totale": 226
+  }
+ ],
+ "totale": 226
+}

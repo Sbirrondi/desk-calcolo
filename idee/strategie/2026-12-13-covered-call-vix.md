@@ -1,0 +1,47 @@
+# Covered call sistematica sullo S&P 500 quando il VIX è alto (indice CBOE BXM)
+Famiglia: strategia · 13/12/2026 · Claude (team quant) · Stato: da rivedere (promossa dal motore ma senza margine: Sharpe 0,57 contro 0,56, drawdown -47% contro -48%)
+
+## In una riga
+Quando la volatilità implicita è cara (VIX sopra 20) si tiene la covered call mensile sull'S&P 500 (indice CBOE
+BXM: compra l'indice e vende la call at-the-money a un mese); quando è a buon mercato si tiene l'S&P 500 pieno.
+
+## Cosa si dice online
+Il BXM ha avuto rendimenti vicini all'S&P 500 con circa due terzi della volatilità (Whaley 2002; Israelov e Nielsen
+2015, «Covered calls uncovered»: il vantaggio viene dal premio di volatilità, il costo dal rialzo ceduto). Vendere la
+call quando il premio è più ricco è la variante naturale.
+
+## L'idea
+Universo [SPY, ^BXM, ^VIX], con cboeidx:BXM (storico completo dal CSV pubblico CBOE; Yahoo non lo ha) negoziabile come proxy (indice CBOE senza costi di esecuzione delle opzioni:
+dichiarato; su IBKR si replica con SPY o XSP e la vendita della call mensile). Regola `scambio_livello`, costi 5 pb sui
+cambi. Confronto: metà SPY e metà BXM.
+
+```backtest
+universo: [SPY, "cboeidx:BXM", ^VIX]
+negoziabili: ["cboeidx:BXM"]
+regola: scambio_livello
+parametri: {segnale: ^VIX, sopra: "cboeidx:BXM", sotto: SPY, media: 5}
+prove:
+  soglia: [18, 22]
+direzione: long
+costi_bps: 5
+```
+
+## Cosa la smentirebbe
+Sharpe non vicino al confronto o drawdown non migliore.
+
+## Backtest (2026-12-13, `desk backtest`)
+
+**Verdetto: PROMOSSA** · supera tutte le soglie.
+
+| | Strategia (fuori campione) | Pesi uguali |
+|---|---:|---:|
+| Rendimento annuo | 8,3% | 8,3% |
+| Volatilità annua | 16,5% | 16,6% |
+| Sharpe | 0,57 | 0,56 |
+| Max drawdown | -46,6% | -47,5% |
+| Trade | 106 | 1 |
+| Esposizione | 100,0% | 100,0% |
+
+Periodo fuori campione 2007-03-05 → 2026-12-11 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,99 su 2 tentativi. Costi 5 bps per cambio, tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 24,7 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+
+Universo SPY, cboeidx:BXM, ^VIX (i simboli con ^ sono solo segnali); storia comune dal 2002-03-22. Esposizione lorda media 1,00, rotazione annua 10,63 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Indici usati come investibili (proxy di ricerca, non comprabili così): cboeidx:BXM.

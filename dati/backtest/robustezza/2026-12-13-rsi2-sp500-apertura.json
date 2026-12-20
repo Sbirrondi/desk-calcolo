@@ -1,0 +1,99 @@
+{
+ "data": "2026-12-20",
+ "parametri": {
+  "periodo": 2,
+  "filtro": 200,
+  "entrata": 10,
+  "uscita": 70
+ },
+ "sharpe_scelta": 0.6913188457790466,
+ "vicini": [
+  {
+   "parametri": {
+    "periodo": 2,
+    "filtro": 150,
+    "entrata": 10,
+    "uscita": 70
+   },
+   "sharpe": 0.5963456371515083
+  },
+  {
+   "parametri": {
+    "periodo": 2,
+    "filtro": 250,
+    "entrata": 10,
+    "uscita": 70
+   },
+   "sharpe": 0.589051775488097
+  },
+  {
+   "parametri": {
+    "periodo": 2,
+    "filtro": 200,
+    "entrata": 8,
+    "uscita": 70
+   },
+   "sharpe": 0.7625970148906324
+  },
+  {
+   "parametri": {
+    "periodo": 2,
+    "filtro": 200,
+    "entrata": 12,
+    "uscita": 70
+   },
+   "sharpe": 0.7185372441883479
+  },
+  {
+   "parametri": {
+    "periodo": 2,
+    "filtro": 200,
+    "entrata": 10,
+    "uscita": 52
+   },
+   "sharpe": 0.5420199100754385
+  },
+  {
+   "parametri": {
+    "periodo": 2,
+    "filtro": 200,
+    "entrata": 10,
+    "uscita": 88
+   },
+   "sharpe": 0.512393251349282
+  }
+ ],
+ "vicini_tengono": true,
+ "sottoperiodi": [
+  {
+   "dal": "1995-10-17",
+   "al": "2006-03-07",
+   "sharpe": 1.0103999777704507,
+   "confronto": 0.5756522194283422
+  },
+  {
+   "dal": "2006-03-08",
+   "al": "2016-07-26",
+   "sharpe": 0.5731649651372571,
+   "confronto": 0.45080139987879236
+  },
+  {
+   "dal": "2016-07-27",
+   "al": "2026-12-18",
+   "sharpe": 0.461814979503293,
+   "confronto": 0.828712479023878
+  }
+ ],
+ "sharpe_fuori_campione": 0.5160254267010796,
+ "sharpe_costi_doppi": 0.4064362658381339,
+ "tentativi_desk": 226,
+ "sharpe_deflazionato_desk": 0.8936660829919361,
+ "costi_bps": 5.0,
+ "costo_di_pareggio": {
+  "caso": "pareggio",
+  "bps": 27.076534045744218
+ },
+ "tasso_privo_di_rischio": "zero",
+ "esito": "solida",
+ "motivi": []
+}

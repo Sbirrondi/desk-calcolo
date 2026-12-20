@@ -1,0 +1,53 @@
+# RSI a 2 giorni sullo S&P 500, eseguita all'apertura dopo il segnale
+Famiglia: strategia · 13/12/2026 · Claude (team quant) · Stato: promossa (Sharpe 0,52 contro 0,55, drawdown -16% contro -55%; debole nel blocco 2014-2020, Sharpe 0,18) → paper trading insieme alla versione in chiusura
+
+## In una riga
+La stessa regola promossa sullo S&P 500, ma con l'ordine eseguito all'apertura della seduta dopo il segnale invece che
+alla chiusura: è come la farebbe il PM senza un ordine «a fine seduta» (MOC).
+
+## Cosa si dice online
+Il thread di ricerca del desk l'ha provata su VOO dal 2011 con prezzi Fiscal.ai: all'apertura rende 1,9% annuo e
+Sharpe 0,57 contro 0,73 del compra e tieni. Se il vantaggio sta tutto nella notte tra il segnale e l'apertura, la
+strategia esiste solo con ordini in chiusura (MOC o LOC, che IBKR offre).
+
+## L'idea
+Vedi [la versione in chiusura](2026-12-13-rsi2-sp500.md). Stessi parametri, un solo tentativo.
+
+```backtest
+ticker: SPY
+regola: rsi_ritorno
+parametri: {periodo: 2, filtro: 200, entrata: 10, uscita: 70}
+direzione: long
+costi_bps: 5
+esecuzione: apertura
+dal: 1995-01-01
+```
+
+## Cosa la smentirebbe
+Sharpe fuori campione sotto 0,3: allora la RSI2 si fa solo con ordini in chiusura.
+
+## Backtest (2026-12-13, `desk backtest`)
+
+**Verdetto: PROMOSSA** · supera tutte le soglie.
+
+| | Strategia (fuori campione) | Compra e tieni |
+|---|---:|---:|
+| Rendimento annuo | 3,3% | 8,9% |
+| Volatilità annua | 6,6% | 19,0% |
+| Sharpe | 0,52 | 0,55 |
+| Max drawdown | -15,6% | -55,2% |
+| Trade | 185 | 1 |
+| Esposizione | 13,4% | 100,0% |
+
+Periodo fuori campione 2001-05-16 → 2026-12-11 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,99 su 1 tentativi. Costi 5 bps per cambio, tasso privo di rischio zero. Esecuzione all'apertura della seduta dopo il segnale. Storia 31,9 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+
+## Robustezza (2026-12-20, `desk robustezza`)
+
+**Esito: SOLIDA** · parametri vicini, sottoperiodi e costi doppi reggono.
+
+- Parametri della scelta finale: `{"periodo": 2, "filtro": 200, "entrata": 10, "uscita": 70}`, Sharpe su tutta la storia 0,69.
+- Parametri vicini (±25% gli interi, ±10% i decimali, 6 prove): Sharpe da 0,51 a 0,76.
+- Sottoperiodi (strategia / confronto): 1995-2006 1,01 / 0,58; 2006-2016 0,57 / 0,45; 2016-2026 0,46 / 0,83.
+- Costi doppi: Sharpe fuori campione 0,41 (con i costi normali 0,52).
+- Costo di pareggio: il rendimento composto fuori campione si azzera a 27,08 pb per unità scambiata (la scheda ne usa 5 pb, margine 5,4 volte); parametri scelti fissi, tasso zero, costi nella valuta del titolo (il cambio EUR non è incluso).
+- Sharpe deflazionato contando i 226 tentativi di tutto il desk: 0,89 (informativo: il verdetto usa i tentativi del file).

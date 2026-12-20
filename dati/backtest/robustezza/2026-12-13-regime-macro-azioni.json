@@ -1,0 +1,80 @@
+{
+ "data": "2026-12-13",
+ "parametri": {
+  "rischio": "SPY",
+  "rifugio": "IEF",
+  "finestra": 252,
+  "media": 0,
+  "soglia": 1.0
+ },
+ "sharpe_scelta": 0.9567582537635466,
+ "vicini": [
+  {
+   "parametri": {
+    "rischio": "SPY",
+    "rifugio": "IEF",
+    "finestra": 189,
+    "media": 0,
+    "soglia": 1.0
+   },
+   "sharpe": 0.9533256598261347
+  },
+  {
+   "parametri": {
+    "rischio": "SPY",
+    "rifugio": "IEF",
+    "finestra": 315,
+    "media": 0,
+    "soglia": 1.0
+   },
+   "sharpe": 0.9001430803147789
+  },
+  {
+   "parametri": {
+    "rischio": "SPY",
+    "rifugio": "IEF",
+    "finestra": 252,
+    "media": 0,
+    "soglia": 0.9
+   },
+   "sharpe": 0.9567582537635466
+  },
+  {
+   "parametri": {
+    "rischio": "SPY",
+    "rifugio": "IEF",
+    "finestra": 252,
+    "media": 0,
+    "soglia": 1.1
+   },
+   "sharpe": 0.5036516396694891
+  }
+ ],
+ "vicini_tengono": true,
+ "sottoperiodi": [
+  {
+   "dal": "2003-01-22",
+   "al": "2011-01-06",
+   "sharpe": 1.1714392093500503,
+   "confronto": 0.708457296976625
+  },
+  {
+   "dal": "2011-01-07",
+   "al": "2018-12-25",
+   "sharpe": 0.9277802376687622,
+   "confronto": 1.0863057748505833
+  },
+  {
+   "dal": "2018-12-26",
+   "al": "2026-12-11",
+   "sharpe": 0.7605006872229894,
+   "confronto": 0.9020657220623747
+  }
+ ],
+ "sharpe_fuori_campione": 0.9085114561712268,
+ "sharpe_costi_doppi": 0.9101140914154899,
+ "tentativi_desk": 174,
+ "sharpe_deflazionato_desk": 0.9499160177678652,
+ "esito": "solida",
+ "motivi": []
+}

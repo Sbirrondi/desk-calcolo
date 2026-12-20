@@ -1,0 +1,249 @@
+"""Registro delle tesi: un file YAML per tesi nella cartella tesi/."""
+
+from __future__ import annotations
+
+import re
+from datetime import date, timedelta
+from enum import Enum
+from pathlib import Path
+from typing import Iterable
+
+import yaml
+from pydantic import BaseModel, Field, field_validator
+
+
+class Direzione(str, Enum):
+    long = "long"
+    short = "short"
+    neutrale = "neutrale"
+
+
+class Stato(str, Enum):
+    bozza = "bozza"            # proposta dall'analista, non ancora approvata da te
+    attiva = "attiva"          # tesi su cui stai lavorando o sei posizionato
+    in_revisione = "in_revisione"
+    chiusa = "chiusa"          # chiusa per scelta (obiettivo raggiunto, cambio idea...)
+    invalidata = "invalidata"  # è scattata una condizione di invalidazione
+
+
+STATI_APERTI = {Stato.bozza, Stato.attiva, Stato.in_revisione}
+
+
+class Catalizzatore(BaseModel):
+    descrizione: str
+    data: date | None = None
+
+
+class Livelli(BaseModel):
+    obiettivo: float | None = None
+    stop_tesi: float | None = None
+
+    @field_validator("obiettivo", "stop_tesi", mode="before")
+    @classmethod
+    def _zero_e_vuoto(cls, v):
+        # 0 o stringa vuota = "non stimato"
+        if v in (None, "", 0, 0.0):
+            return None
+        return v
+
+
+class VoceDiario(BaseModel):
+    data: date
+    nota: str
+    prezzo: float | None = None
+
+
+class Tesi(BaseModel):
+    id: str
+    ticker: str
+    titolo: str
+    direzione: Direzione = Direzione.long
+    stato: Stato = Stato.bozza
+    convinzione: int = Field(3, ge=1, le=5)
+    orizzonte_mesi: int = 12
+    aperta_il: date = Field(default_factory=date.today)
+    prezzo_riferimento: float | None = None
+    prezzo_medio_carico: float | None = None  # facoltativo: il tuo prezzo medio se hai una posizione
+    valuta: str = "USD"
+    tesi: str = ""
+    perche_il_mercato_sbaglia: str = ""
+    catalizzatori: list[Catalizzatore] = Field(default_factory=list)
+    rischi: list[str] = Field(default_factory=list)
+    invalidazione: list[str] = Field(default_factory=list)
+    livelli: Livelli = Field(default_factory=Livelli)
+    revisione_ogni_giorni: int = 30
+    prossima_revisione: date | None = None
+    fonte: str = "manuale"
+    diario: list[VoceDiario] = Field(default_factory=list)
+    probabilita: float | None = Field(default=None, ge=0, le=1, strict=True)
+    # B-041b: probabilità di toccare prima l'obiettivo calcolata da `desk livelli` sul blocco ```paper``` della nota
+    # (volatilità con i gap, spinta zero); sta accanto a `probabilita` dell'analista e non la sostituisce
+    probabilita_codice: float | None = Field(default=None, ge=0, le=1)
+    data_verifica: date | None = None
+    autore: str | None = None
+    condizione_successo: str | None = None
+    asset_class: str | None = None
+    # facoltativi, per la scheda «Società» del cruscotto
+    caso_toro: list[str] = Field(default_factory=list)   # 2-4 frasi brevi, ciascuna con un numero o un fatto
+    caso_orso: list[str] = Field(default_factory=list)   # il miglior caso contrario
+    dossier: str | None = None                           # percorso dell'analisi lunga, es. analisi/claude/....md
+
+    @field_validator("ticker")
+    @classmethod
+    def _maiuscolo(cls, v: str) -> str:
+        return v.strip().upper()
+
+    @field_validator("prezzo_riferimento", "prezzo_medio_carico", mode="before")
+    @classmethod
+    def _zero_e_vuoto(cls, v):
+        if v in (None, "", 0, 0.0):
+            return None
+        return v
+
+    def model_post_init(self, __context) -> None:
+        if self.prossima_revisione is None:
+            self.prossima_revisione = self.aperta_il + timedelta(days=self.revisione_ogni_giorni)
+
+    @property
+    def aperta(self) -> bool:
+        return self.stato in STATI_APERTI
+
+
+def crea_id(ticker: str, direzione: str, giorno: date | None = None) -> str:
+    giorno = giorno or date.today()
+    pulito = re.sub(r"[^a-z0-9]+", "-", ticker.lower()).strip("-")
+    return f"{giorno.isoformat()}-{pulito}-{direzione}"
+
+
+class Registro:
+    """Legge e scrive le tesi come file YAML leggibili e modificabili a mano."""
+
+    def __init__(self, cartella: Path):
+        self.cartella = Path(cartella)
+
+    def _percorso(self, id_tesi: str) -> Path:
+        return self.cartella / f"{id_tesi}.yaml"
+
+    def tutte(self) -> list[Tesi]:
+        if not self.cartella.exists():
+            return []
+        tesi = []
+        for f in sorted(self.cartella.glob("*.yaml")):
+            if f.name.startswith("_"):
+                continue  # modelli e file di servizio
+            dati = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
+            tesi.append(Tesi.model_validate(dati))
+        return tesi
+
+    def aperte(self) -> list[Tesi]:
+        return [t for t in self.tutte() if t.aperta]
+
+    def per_ticker(self, ticker: str) -> list[Tesi]:
+        ticker = ticker.upper()
+        return [t for t in self.tutte() if t.ticker == ticker]
+
+    def carica(self, id_tesi: str) -> Tesi:
+        percorso = self._percorso(id_tesi)
+        if not percorso.exists():
+            raise FileNotFoundError(f"Nessuna tesi con id '{id_tesi}' in {self.cartella}")
+        return Tesi.model_validate(yaml.safe_load(percorso.read_text(encoding="utf-8")))
+
+    def esiste(self, id_tesi: str) -> bool:
+        return self._percorso(id_tesi).exists()
+
+    def crea(self, tesi: Tesi) -> Path:
+        """Salva una tesi nuova; rifiuta un id già presente, per non perdere stato e diario."""
+        if self.esiste(tesi.id):
+            raise FileExistsError(
+                f"La tesi '{tesi.id}' esiste già: aggiungi una nota al diario invece di ricrearla")
+        return self.salva(tesi)
+
+    def salva(self, tesi: Tesi) -> Path:
+        self.cartella.mkdir(parents=True, exist_ok=True)
+        percorso = self._percorso(tesi.id)
+        if percorso.exists():
+            prima = self.carica(tesi.id)
+            if prima.probabilita is not None and prima.stato != Stato.bozza:
+                campi = ("ticker", "aperta_il", "probabilita", "data_verifica",
+                         "autore", "asset_class", "condizione_successo", "invalidazione")
+                if tesi.stato == Stato.bozza or any(getattr(prima, k) != getattr(tesi, k) for k in campi):
+                    raise ValueError("Previsione già dichiarata: crea una nuova tesi")
+        dati = tesi.model_dump(mode="json")
+        percorso.write_text(
+            yaml.safe_dump(dati, allow_unicode=True, sort_keys=False, width=100),
+            encoding="utf-8",
+        )
+        return percorso
+
+    def aggiungi_nota(self, id_tesi: str, nota: str, prezzo: float | None = None,
+                      giorno: date | None = None) -> Tesi:
+        tesi = self.carica(id_tesi)
+        giorno = giorno or date.today()
+        tesi.diario.append(VoceDiario(data=giorno, nota=nota, prezzo=prezzo))
+        tesi.prossima_revisione = giorno + timedelta(days=tesi.revisione_ogni_giorni)
+        self.salva(tesi)
+        return tesi
+
+    def cambia_stato(self, id_tesi: str, stato: Stato, motivo: str = "",
+                     giorno: date | None = None) -> Tesi:
+        tesi = self.carica(id_tesi)
+        giorno = giorno or date.today()
+        vecchio = tesi.stato.value
+        tesi.stato = stato
+        tesi.diario.append(VoceDiario(
+            data=giorno, nota=f"Stato: {vecchio} -> {stato.value}. {motivo}".strip()))
+        self.salva(tesi)
+        return tesi
+
+
+# ---------------------------------------------------------------------------
+# Controlli automatici (usati dal brief e da `desk tesi controlla`)
+# ---------------------------------------------------------------------------
+
+class Allarme(BaseModel):
+    id_tesi: str
+    ticker: str
+    tipo: str      # obiettivo | stop | revisione | catalizzatore
+    messaggio: str
+
+
+def controlla(tesi: Iterable[Tesi], prezzi: dict[str, float | None],
+              oggi: date | None = None, giorni_catalizzatori: int = 7) -> list[Allarme]:
+    oggi = oggi or date.today()
+    allarmi: list[Allarme] = []
+    for t in tesi:
+        if not t.aperta:
+            continue
+        p = prezzi.get(t.ticker)
+        ob, stop = t.livelli.obiettivo, t.livelli.stop_tesi
+        if p is not None and t.direzione != Direzione.neutrale:
+            rialzo = t.direzione == Direzione.long
+            if ob is not None and ((rialzo and p >= ob) or (not rialzo and p <= ob)):
+                allarmi.append(Allarme(id_tesi=t.id, ticker=t.ticker, tipo="obiettivo",
+                    messaggio=f"{t.ticker} a {p:.2f} ha raggiunto l'obiettivo {ob:.2f}: rivedi la tesi"))
+            if stop is not None and ((rialzo and p <= stop) or (not rialzo and p >= stop)):
+                allarmi.append(Allarme(id_tesi=t.id, ticker=t.ticker, tipo="stop",
+                    messaggio=f"{t.ticker} a {p:.2f} ha superato il livello di stop tesi {stop:.2f}"))
+        if t.prossima_revisione and t.prossima_revisione <= oggi:
+            allarmi.append(Allarme(id_tesi=t.id, ticker=t.ticker, tipo="revisione",
+                messaggio=f"Revisione della tesi {t.ticker} scaduta il {t.prossima_revisione.isoformat()}"))
+        for c in t.catalizzatori:
+            if c.data and oggi <= c.data <= oggi + timedelta(days=giorni_catalizzatori):
+                allarmi.append(Allarme(id_tesi=t.id, ticker=t.ticker, tipo="catalizzatore",
+                    messaggio=f"{t.ticker}: {c.descrizione} il {c.data.isoformat()}"))
+    return allarmi
+
+
+def da_proposta(proposta: dict, fonte: str = "analista_azionario",
+                giorno: date | None = None) -> Tesi:
+    """Trasforma il blocco YAML `proposta_tesi` dell'analista in una tesi in bozza."""
+    giorno = giorno or date.today()
+    dati = dict(proposta)
+    direzione = str(dati.get("direzione", "long")).lower()
+    dati.setdefault("id", crea_id(str(dati.get("ticker", "x")), direzione, giorno))
+    dati["direzione"] = direzione
+    dati["stato"] = Stato.bozza.value
+    dati["aperta_il"] = giorno
+    dati["fonte"] = fonte
+    dati.setdefault("diario", [{"data": giorno, "nota": "Proposta dall'analista azionario."}])
+    return Tesi.model_validate(dati)

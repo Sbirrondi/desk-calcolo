@@ -1,0 +1,36 @@
+name: Robustezza delle promosse
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "15 7 * * 0"  # domenica, prima del ciclo del PM
+
+permissions:
+  contents: write
+
+concurrency:
+  group: backtest
+  cancel-in-progress: false
+
+jobs:
+  robustezza:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Parametri vicini, sottoperiodi, costi doppi
+        env:
+          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
+        run: desk robustezza
+      - name: Salva
+        run: |
+          git config user.name "ai-desk-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add idee/strategie/ dati/backtest/ 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Niente da salvare."; exit 0; fi
+          git commit -m "Robustezza delle promosse $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do git pull --rebase && git push && break || sleep 5; done

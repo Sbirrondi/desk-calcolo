@@ -1,0 +1,56 @@
+name: Backtest delle strategie
+
+# B-004: ogni strategia nuova o cambiata in idee/strategie/ (con un blocco ```backtest```) passa l'esame:
+# storico gratuito di Yahoo, walk-forward, costi, Sharpe deflazionato. Il verdetto si scrive nel file dell'idea.
+on:
+  push:
+    branches: [main]
+    paths: ["idee/strategie/**.md"]
+  workflow_dispatch:
+    inputs:
+      tutte:
+        description: "Riesamina tutte le strategie"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: backtest
+  cancel-in-progress: false
+
+jobs:
+  esame:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Esame
+        env:
+          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}  # dati XBRL della SEC per le regole sugli utili
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.tutte }}" = "true" ]; then
+            FILES=$(grep -l '```backtest' idee/strategie/*.md 2>/dev/null || true)
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            FILES=$(for f in idee/strategie/*.md; do grep -q '```backtest' "$f" && ! grep -q '^## Backtest' "$f" && echo "$f"; done 2>/dev/null || true)
+          else
+            PRIMA="${{ github.event.before }}"
+            git cat-file -e "$PRIMA" 2>/dev/null || PRIMA=HEAD~1
+            FILES=$(git diff --name-only --diff-filter=AM "$PRIMA" HEAD -- 'idee/strategie/*.md' | xargs -r grep -l '```backtest' || true)
+          fi
+          for f in $FILES; do desk backtest "$f" || echo "Errore su $f"; done
+      - name: Salva i verdetti
+        run: |
+          git config user.name "ai-desk-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add idee/strategie/ dati/backtest/ 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Niente da salvare."; exit 0; fi
+          git commit -m "Verdetti del backtest $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do git pull --rebase && git push && break || sleep 5; done

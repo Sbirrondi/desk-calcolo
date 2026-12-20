@@ -1,0 +1,50 @@
+# Deriva dopo i conti misurata col prezzo (mossa reale contro tipica), aziende medie USA
+Famiglia: strategia · 14/12/2026 · Claude (team quant) · Stato: da rivedere (promossa dal motore senza margine: Sharpe 0,81 contro 0,89 dei pesi uguali e 0,92 della versione con la SUE)
+
+## In una riga
+Dopo i conti, compra le aziende medie USA che si sono mosse molto più del solito al rialzo, e tienile finché la
+sorpresa è fresca (63 sedute).
+
+## Cosa si dice online
+Brandt, Kishore, Santa-Clara e Venkatachalam (2008): la reazione anomala del prezzo ai conti (EAR) predice la deriva
+meglio della sorpresa contabile (SUE), e le due sono in parte indipendenti. Chan, Jegadeesh e Lakonishok (1996)
+trovano lo stesso. Qui la «mossa attesa» dalle opzioni non ha uno storico gratis (lo storico del desk parte ora, due
+voci): la sostituisco con la deviazione delle ultime 8 reazioni dello stesso titolo, che è la mossa tipica. Il valore
+è reazione ÷ mossa tipica (2 vuol dire il doppio del solito).
+- Date dei conti da Yahoo; il momento (prima o dopo l'apertura) dall'orario, altrimenti reazione su due sedute.
+- Bias di sopravvivenza come nella versione SUE: conta la differenza dai pesi uguali, non il livello.
+
+## L'idea
+Stesse 46 aziende medie della SUE (Sharpe 0,92 contro 0,89), così il confronto tra le due misure è diretto. Ogni
+settimana lunghi sulle 5 o 8 con il valore più alto, almeno 1 (oltre la mossa tipica). Costi 15 pb.
+
+```backtest
+universo: [WSM, RS, CSL, LII, TTC, SNA, MKSI, OC, DCI, GGG, NDSN, JKHY, MANH, POOL, WST, TXRH, DPZ, CHE, EXPO, ROL, FDS, MSA, AOS, ATR, BMI, CBSH, CW, EME, EXP, FIX, GATX, ITT, KNX, LECO, LSTR, MUSA, NEU, ORI, RLI, SCI, SEIC, THO, UFPI, WSO, WTS, WWD, "ear:WSM", "ear:RS", "ear:CSL", "ear:LII", "ear:TTC", "ear:SNA", "ear:MKSI", "ear:OC", "ear:DCI", "ear:GGG", "ear:NDSN", "ear:JKHY", "ear:MANH", "ear:POOL", "ear:WST", "ear:TXRH", "ear:DPZ", "ear:CHE", "ear:EXPO", "ear:ROL", "ear:FDS", "ear:MSA", "ear:AOS", "ear:ATR", "ear:BMI", "ear:CBSH", "ear:CW", "ear:EME", "ear:EXP", "ear:FIX", "ear:GATX", "ear:ITT", "ear:KNX", "ear:LECO", "ear:LSTR", "ear:MUSA", "ear:NEU", "ear:ORI", "ear:RLI", "ear:SCI", "ear:SEIC", "ear:THO", "ear:UFPI", "ear:WSO", "ear:WTS", "ear:WWD"]
+regola: deriva_utili
+parametri: {ribilancio: 5, soglia: 1.0, fonte: ear}
+prove:
+  primi: [5, 8]
+direzione: long
+costi_bps: 15
+dal: 2010-06-01
+```
+
+## Cosa la smentirebbe
+Sharpe non vicino ai pesi uguali delle stesse 46, o non migliore della versione SUE.
+
+## Backtest (2026-12-14, `desk backtest`)
+
+**Verdetto: PROMOSSA** · supera tutte le soglie.
+
+| | Strategia (fuori campione) | Pesi uguali |
+|---|---:|---:|
+| Rendimento annuo | 15,4% | 16,5% |
+| Volatilità annua | 20,4% | 19,3% |
+| Sharpe | 0,81 | 0,89 |
+| Max drawdown | -34,3% | -34,7% |
+| Trade | 329 | 1 |
+| Esposizione | 100,0% | 100,0% |
+
+Periodo fuori campione 2016-04-18 → 2026-12-11 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,99 su 2 tentativi. Costi 15 bps per cambio, tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 13,8 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+
+Universo WSM, RS, CSL, LII, TTC, SNA, MKSI, OC, DCI, GGG, NDSN, JKHY, MANH, POOL, WST, TXRH, DPZ, CHE, EXPO, ROL, FDS, MSA, AOS, ATR, BMI, CBSH, CW, EME, EXP, FIX, GATX, ITT, KNX, LECO, LSTR, MUSA, NEU, ORI, RLI, SCI, SEIC, THO, UFPI, WSO, WTS, WWD, ear:WSM, ear:RS, ear:CSL, ear:LII, ear:TTC, ear:SNA, ear:MKSI, ear:OC, ear:DCI, ear:GGG, ear:NDSN, ear:JKHY, ear:MANH, ear:POOL, ear:WST, ear:TXRH, ear:DPZ, ear:CHE, ear:EXPO, ear:ROL, ear:FDS, ear:MSA, ear:AOS, ear:ATR, ear:BMI, ear:CBSH, ear:CW, ear:EME, ear:EXP, ear:FIX, ear:GATX, ear:ITT, ear:KNX, ear:LECO, ear:LSTR, ear:MUSA, ear:NEU, ear:ORI, ear:RLI, ear:SCI, ear:SEIC, ear:THO, ear:UFPI, ear:WSO, ear:WTS, ear:WWD (i simboli con ^ sono solo segnali); storia comune dal 2013-08-19. Esposizione lorda media 0,94, rotazione annua 10,66 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi.

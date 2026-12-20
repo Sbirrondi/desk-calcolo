@@ -1,0 +1,69 @@
+# Titoli di Stato lunghi negli ultimi giorni del mese
+Famiglia: strategia · 20/12/2026 · Claude (team quant, 14° giro) · Stato: promossa → paper trading (Sharpe 0,56 contro 0,16 di TLT tenuto, drawdown -12,8% contro -48,4%, favorevole in tutti e tre i regimi; esposta il 15% dei giorni)
+
+## In una riga
+TLT (Treasury oltre 20 anni) solo negli ultimi 3 o 5 giorni di borsa di ogni mese; il resto del tempo liquidità al T-bill.
+Orizzonte di giorni, mercato obbligazionario: una gamba nuova e poco correlata alle promosse.
+
+## Cosa si dice online
+- Hartley e Schwarz, «Predictable End-of-Month Treasury Returns» (Wharton, Rodney White Center,
+  [working paper](https://rodneywhitecenter.wharton.upenn.edu/wp-content/uploads/2019/12/17-19.Schwarz.pdf)): i
+  Treasury rendono in media di più negli ultimi giorni del mese. Spiegazione: a fine mese gli indici obbligazionari
+  allungano la duration (titoli nuovi entrano) e i fondi che li replicano devono comprare titoli lunghi, in anticipo e
+  in modo prevedibile.
+- La New York Fed descrive la stessa pressione dal lato della liquidità ([Liberty Street Economics, 9/2024](https://libertystreeteconomics.newyorkfed.org/2024/09/end-of-month-liquidity-in-the-treasury-market/));
+  CXO Advisory ne ha una verifica indipendente ([term premium end-of-month](https://www.cxoadvisory.com/bonds/term-premium-end-of-month-effect/)).
+- Rischio dichiarato: un effetto pubblicato e facile da sfruttare tende a ridursi dopo la pubblicazione (McLean e
+  Pontiff 2016). Il fuori campione del motore parte dal 2009 circa e copre l'epoca dopo lo studio solo in parte.
+
+## Regole
+- Regola `svolta_mese`: lungo TLT dalla chiusura che precede gli ultimi `prima` giorni del mese fino all'ultima seduta del
+  mese; fuori dal primo giorno del mese (`dopo` 0). Il calendario è noto in anticipo.
+- Varianti: `prima` 3 e 5. Costi 5 punti base per cambio (TLT è liquidissimo), liquidità al T-bill `fred:DTB3`.
+- Taglia per il PM: 1.000 € di TLT, stop scritto −5% sul singolo mese (50 €).
+
+```backtest
+universo: [TLT]
+regola: svolta_mese
+parametri: {dopo: 0}
+prove:
+  prima: [3, 5]
+direzione: long
+costi_bps: 5
+liquidita: fred:DTB3
+dal: 2003-01-01
+```
+
+## Cosa la smentirebbe
+- Verdetto diverso da PROMOSSA; oppure Sharpe dell'ultimo blocco (2023-26) sotto zero: l'effetto c'era ma è sparito.
+
+## Backtest (2026-12-20, `desk backtest`)
+
+**Verdetto: PROMOSSA** · supera tutte le soglie.
+
+| | Strategia (fuori campione) | Pesi uguali |
+|---|---:|---:|
+| Rendimento annuo | 4,4% | 2,7% |
+| Volatilità annua | 5,3% | 15,2% |
+| Sharpe | 0,56 | 0,16 |
+| Max drawdown | -12,8% | -48,4% |
+| Trade | 232 | 1 |
+| Esposizione | 14,5% | 100,0% |
+
+Periodo fuori campione 2007-10-17 → 2026-12-18 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,99 su 2 tentativi. Costi 5 bps per cambio. Liquidità remunerata al tasso dei T-bill USA a 3 mesi (fred:DTB3). Sharpe e Sharpe deflazionato sull'eccesso rispetto a DTB3. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 23,9 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+
+Pesi uguali a pari esposizione (14,5% investito, resto in liquidità a tasso fred:DTB3). Rendimento annuo 1,8%, Sharpe 0,16, max drawdown -6,7%. Il drawdown della strategia è peggiore. Il confronto è diagnostico e non cambia il verdetto.
+
+Universo TLT (i simboli con ^ sono solo segnali); storia comune dal 2003-01-02. Esposizione lorda media 0,14, rotazione annua 24,19 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
+
+### Regime del cockpit fuori campione
+
+| | Rialzo | Neutro | Stress |
+|---|---:|---:|---:|
+| Sedute | 2258 | 1292 | 1274 |
+| Media netta per seduta (pb) | 1,60 | 1,74 | 2,03 |
+| Sharpe strategia | 0,57 | 0,55 | 0,58 |
+| Sharpe confronto | 0,22 | 0,03 | 0,18 |
+| Esito sullo Sharpe | favorevole | favorevole | favorevole |
+
+Storico settimanale ricostruito al 2026-12-18, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.

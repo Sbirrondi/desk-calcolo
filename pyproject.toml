@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "desk-calcolo"
+version = "0.1.0"
+description = "Motore di calcolo pubblico del desk: backtest, robustezza e banco di prova su dati pubblici"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "pydantic>=2.6",
+  "pyyaml>=6",
+  "python-dotenv>=1.0",
+  "yfinance>=0.2.50",
+  "markdown>=3.5",
+  "xlrd>=2.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "scipy>=1.11"]
+
+[project.scripts]
+desk = "desk.cli:main"
+
+[tool.setuptools]
+packages = ["desk"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

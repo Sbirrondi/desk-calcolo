@@ -1,0 +1,906 @@
+"""Riga di comando del desk: `desk --help`.
+
+Il motore Python fa solo lavoro meccanico e gratuito (dati, controlli, registro).
+L'analisi la scrive l'analista dentro Claude, seguendo le procedure in agenti/.
+"""
+
+from __future__ import annotations
+
+import argparse
+import logging
+import sys
+from datetime import date
+from pathlib import Path
+
+from .config import carica_config
+from .tesi import Direzione, Registro, Stato, Tesi, controlla, crea_id
+
+
+def _cmd_hub(args, config) -> int:
+    if args.comando == "cot":
+        from .cot import esegui
+    else:
+        from .ottimizzatore import esegui
+    esegui(config, oggi=date.fromisoformat(args.oggi) if args.oggi else date.today())
+    print(f"Dati aggiornati in dati/{args.comando}/")
+    return 0
+
+
+def _cmd_ampiezza(args, config) -> int:
+    from .ampiezza import in_markdown, raccogli
+
+    print(in_markdown(raccogli(config, scrivi=not args.prova)))
+    return 0
+
+
+def _cmd_sintesi_sensori(args, config) -> int:
+    from .sintesi_sensori import in_markdown, raccogli, scrivi
+
+    if args.prova:
+        print(in_markdown(raccogli(config)))
+    else:
+        print(f"Sintesi dei sensori in {scrivi(config)}")
+    return 0
+
+
+def _cmd_trimestrali(args, config) -> int:
+    from .trimestrali import in_markdown, raccogli
+
+    print(in_markdown(raccogli(config, scrivi=not args.prova)))
+    return 0
+
+
+def _cmd_dati(args, config) -> int:
+    from .pacchetto import genera, salva
+
+    p = genera(config)
+    percorso = salva(p, config)
+    mancanti = [t for t, q in p.quotazioni.items() if q.prezzo is None]
+    print(f"Pacchetto dati salvato in {percorso} ({len(p.allarmi)} allarmi sulle tesi)")
+    if mancanti:
+        print(f"Quotazioni non disponibili: {', '.join(mancanti)}")
+    return 0
+
+
+def _cmd_cruscotto(args, config) -> int:
+    from .cruscotto import genera
+
+    print(f"Cruscotto salvato in {genera(config, cockpit=args.cockpit)}")
+    return 0
+
+
+def _cmd_portafoglio(args, config) -> int:
+    from .portafoglio import testo, ultimo
+
+    print(testo(ultimo(config), dettagli=True))
+    return 0
+
+
+def _cmd_hub_portafogli(args, config) -> int:
+    from .hub_portafogli import genera
+
+    print(f"Portafogli dell'Hub scritti in {genera(config)}")
+    return 0
+
+
+def _cmd_hub_storia(args, config) -> int:
+    from .hub_storia import esegui
+
+    e = esegui(config)
+    print(f"Storia per l'Hub: {e['tickers']} titoli, {e['scritti']} file aggiornati, {len(e['errori'])} senza dati")
+    for t, err in sorted(e["errori"].items()):
+        print(f"  {t}: {err}")
+    return 0
+
+
+def _cmd_ombra(args, config) -> int:
+    from .ombra import gemello, testo
+
+    print(testo(gemello(config)))
+    return 0
+
+
+def _cmd_eseguiti(args, config) -> int:
+    import json
+
+    from .eseguiti import registra
+
+    record = json.loads(Path(args.json).read_text(encoding="utf-8"))
+    fatti, scarti = registra(config, record if isinstance(record, list) else [record])
+    print(f"Registrati {len(fatti)}: " + ", ".join(f"{f['lato']} {f['ticker']} {f['quantita']:g} a {f['prezzo']:g}"
+                                                  for f in fatti))
+    print(f"Scartati {len(scarti)}" + "".join(f"\n- {m}" for m in scarti))
+    return 0
+
+
+def _cmd_veglia(args, config) -> int:
+    from .veglia import soglie, sorvegliati, veglia
+
+    if args.soglie:
+        for t, s in soglie(config, sorvegliati(config)[2]).items():
+            def n(x):
+                return f"{x:.2f}".replace(".", ",")
+            sigma = f"sigma {n(s['sigma_pct'])}% a {s['sedute']} sedute" if s["sigma_pct"] else "senza storia"
+            print(f"{t}: soglia {n(s['soglia_pct'])}% ({sigma})")
+        return 0
+    nuove, elenco = veglia(config, args.momento)
+    print(f"Veglia ({args.momento}): {len(elenco)} titoli sorvegliati, {len(nuove)} allerte nuove.")
+    for e in nuove:
+        print(f"- [{e['tipo']}] {e['messaggio']}")
+    return 0
+
+
+def _cmd_sveglie(args, config) -> int:
+    from .sveglie import riga, sveglie
+
+    nuove, errori = sveglie(config, args.momento)
+    print(f"Sveglie dei sensori ({args.momento}): {len(nuove)} allerte nuove.")
+    for e in nuove:
+        print(riga(e))
+    for fonte, testo in errori.items():
+        print(f"Fonte non disponibile: {fonte}: {testo}")
+    return 0
+
+
+def _cmd_storico_sensori(args, config) -> int:
+    if args.vendite:
+        from .vendite_insider import esegui as vendite
+
+        print(vendite(config))
+        return 0
+    from .storico_sensori import esegui
+
+    print(esegui(config))
+    return 0
+
+
+def _cmd_paracadute(args, config) -> int:  # pragma: no cover - scarica da Yahoo, gira nelle Actions
+    from .paracadute import esegui
+
+    print(esegui(config, soglia=args.soglia / 100), end="")
+    return 0
+
+
+def _cmd_istantanea(args, config) -> int:
+    from .istantanea import da_calendario, dopo, pre
+
+    oggi = date.today()
+    if args.fase == "dopo":
+        for c in dopo(config, oggi):
+            print(f"Reazione misurata in {c / 'dopo.md'}")
+        return 0
+    tickers = [t.strip().upper() for t in (args.ticker or "").split(",") if t.strip()] or \
+        (da_calendario(config, oggi) if args.auto else [])
+    if not tickers:
+        print("Nessun conto di book o tesi oggi.")
+    for t in tickers:
+        print(f"Istantanea in {pre(config, t, oggi) / 'pre.md'}")
+    return 0
+
+
+def _cmd_banche_centrali(args, config) -> int:
+    from .banche_centrali import in_markdown, raccogli
+
+    print(in_markdown(raccogli(config, scrivi=not args.prova)))
+    return 0
+
+
+def _cmd_alternativi(args, config) -> int:
+    from .alternativi import raccogli
+
+    sensori = [x.strip() for x in args.solo.split(",")] if args.solo else ["insider", "opzioni", "polymarket"]
+    esito = raccogli(config, sensori=sensori, scrivi=not args.prova)
+    print(f"Sensori alternativi: {len(esito['universo_usa'])} titoli USA, {len(esito['insider'])} transazioni "
+          f"insider, {len(esito['opzioni'])} catene di opzioni, {len(esito['polymarket'])} mercati Polymarket, "
+          f"{len(esito['segnali'])} segnali.")
+    for s in esito["segnali"]:
+        fonte = f" [{s['emittente']}: {', '.join(s['depositi'][:2])}]" if s.get("depositi") else ""
+        print(f"- {s['messaggio']}{fonte}")
+    for fonte, errore in esito["errori"].items():
+        print(f"! {fonte}: {errore}")
+    return 0
+
+
+def _cmd_sentiment(args, config) -> int:
+    from .sentiment import raccogli
+
+    sensori = [x.strip() for x in args.solo.split(",")] if args.solo else ["notizie", "reddit", "stocktwits"]
+    e = raccogli(config, sensori=sensori, scrivi=not args.prova)
+    print(f"Notizie e sentiment: {len(e['notizie'])} titoli con notizie, {len(e['reddit'])} su Reddit, "
+          f"{len(e['stocktwits'])} su StockTwits, {len(e['segnali'])} segnali.")
+    for s in e["segnali"]:
+        print(f"- {s['messaggio']}")
+    for fonte, errore in e["errori"].items():
+        print(f"! {fonte}: {errore}")
+    return 0
+
+
+def _cmd_voci(args, config) -> int:
+    from .voci import FONTI, aggiorna_pagella, giro_md, raccogli
+
+    if args.pagella:
+        print(aggiorna_pagella(config).read_text(encoding="utf-8"))
+        return 0
+    fonti = [x.strip() for x in args.solo.split(",")] if args.solo else list(FONTI)
+    print(giro_md(raccogli(config, fonti=fonti, scrivi=not args.prova)))
+    return 0
+
+
+def _cmd_calendario(args, config) -> int:
+    from .sentiment import calendario, calendario_md
+
+    print(calendario_md(calendario(config, scrivi=not args.prova)))
+    return 0
+
+
+def _cmd_pagella_sensori(args, config) -> int:
+    from .pagella_sensori import aggiorna
+
+    percorso = aggiorna(config)
+    print(percorso.read_text(encoding="utf-8"))
+    return 0
+
+
+def _cmd_apertura_macro(args, config) -> int:
+    from .agente_macro import in_markdown, raccogli
+
+    print(in_markdown(raccogli(config, scrivi=not args.prova)), end="")
+    return 0
+
+
+def _cmd_fx(args, config) -> int:
+    from .agente_fx import in_markdown, raccogli
+
+    print(in_markdown(raccogli(config, scrivi=not args.prova)), end="")
+    return 0
+
+
+def _cmd_macro(args, config) -> int:
+    from .macro_sensori import in_markdown, raccogli
+
+    print(in_markdown(raccogli(config, scrivi=not args.prova)))
+    return 0
+
+
+def _cmd_diluizione(args, config) -> int:
+    from .diluizione import in_markdown, raccogli
+
+    print(in_markdown(raccogli(config, scrivi=not args.prova)), end="")
+    return 0
+
+
+def _cmd_cassa(args, config) -> int:
+    from .cassa import esegui
+
+    print(esegui(config, args.ticker, scarica=args.scarica), end="")
+    return 0
+
+
+def _cmd_livelli(args, config) -> int:
+    import json
+    from datetime import date as _date
+
+    from . import backtest as bt
+    from .livelli import esamina, in_markdown
+
+    if args.csv:
+        c, fonte = bt.storico_csv(Path(args.csv)), f"CSV {Path(args.csv).name}"
+    else:  # pragma: no cover - rete
+        c, fonte = bt.storico_yahoo(args.ticker), "Yahoo Finance, chiusure giornaliere rettificate"
+    e = esamina(c, args.ticker, stop=args.stop, obiettivo=args.obiettivo, scadenza=_date.fromisoformat(args.scadenza),
+                prezzo=args.prezzo, spinta=args.spinta, costi_bps=args.costi_bps, percorsi=args.percorsi, fonte=fonte)
+    print(json.dumps(e, ensure_ascii=False, indent=2) if args.json else in_markdown(e))
+    return 0
+
+
+def _cmd_warrant(args, config) -> int:
+    from datetime import date as _date
+
+    from .warrant import carica, in_markdown, tecnica_recente
+
+    titoli = carica(config.radice / "config" / "warrant.yaml")
+    if args.titoli:
+        titoli = {k: v for k, v in titoli.items() if k in args.titoli}
+    tecnica = tecnica_recente(config.cartella_dati)
+    testo = in_markdown(titoli, tecnica, _date.today()) + "\n"
+    if not args.prova:
+        uscita = config.cartella_dati / "warrant"
+        uscita.mkdir(parents=True, exist_ok=True)
+        (uscita / "ultimo.md").write_text(testo, encoding="utf-8")
+    print(testo, end="")
+    return 0
+
+
+def _cmd_tecnica(args, config) -> int:
+    from .tecnica import esegui, in_markdown
+
+    print(in_markdown(esegui(config, scrivi=not args.prova, titoli=args.titoli or None)), end="")
+    return 0
+
+
+def _cmd_lente_semis(args, config) -> int:
+    from .lente_semis import esegui
+    print(esegui(config, scrivi=not args.prova), end="")
+    return 0
+
+
+def _cmd_lente_salute(args, config) -> int:
+    from .lente_salute import esegui
+
+    print(esegui(config, scrivi=not args.prova), end="")
+    return 0
+
+
+def _cmd_scout(args, config) -> int:
+    from .scout import esegui, in_markdown, leggi_prezzi
+
+    candidati = {}
+    for f in args.prezzi or []:
+        candidati.update(leggi_prezzi(Path(f)))
+    print(in_markdown(esegui(config, candidati, scrivi=not args.prova)), end="")
+    return 0
+
+
+def _cmd_utili(args, config) -> int:
+    from .utili import aggiorna, in_markdown
+
+    print(in_markdown(aggiorna(config, scrivi=not args.prova)), end="")
+    return 0
+
+
+def _cmd_crypto(args, config) -> int:
+    from .crypto_sensori import in_markdown, raccogli
+
+    print(in_markdown(raccogli(config, scrivi=not args.prova)))
+    return 0
+
+
+def _cmd_backtest(args, config) -> int:
+    import json
+
+    from . import backtest as bt
+
+    percorso = Path(args.file)
+    s = bt.leggi_strategia(percorso.read_text(encoding="utf-8"))
+    regimi = bt.carica_regimi(config.cartella_dati, scarica=not args.csv)
+    if hasattr(s, "componenti"):  # portafoglio di strategie (desk/combinata.py)
+        from . import combinata
+
+        esito = combinata.esamina_file(percorso, s, args.csv, regimi=regimi)
+    elif hasattr(s, "universo"):  # portafoglio di più simboli (B-006, desk/portafogli.py)
+        from . import portafogli as pf
+
+        esito = pf.esamina_multi(pf.carica(s, args.csv), s, regimi=regimi)
+    else:
+        storico = bt.storico_csv(Path(args.csv)) if args.csv else bt.storico_yahoo(s.ticker, barre=s.barre)
+        if s.esecuzione == "apertura":
+            s.aperture = (bt.storico_csv(Path(args.csv), nomi=("open", "apertura")) if args.csv
+                          else bt.storico_yahoo(s.ticker, "Open"))
+        bt.carica_segnale(s, Path(args.csv).parent if args.csv else None)
+        esito = bt.esamina(storico, s, regimi=regimi)
+    oggi = date.today()
+    bt.scrivi_nel_file(percorso, esito, oggi)
+    uscita = config.cartella_dati / "backtest"
+    uscita.mkdir(parents=True, exist_ok=True)
+    (uscita / f"{percorso.stem}.json").write_text(
+        json.dumps({"data": oggi.isoformat(), "file": str(percorso), **esito}, ensure_ascii=False, indent=1,
+                   default=str), encoding="utf-8")
+    print(f"{percorso.name}: Verdetto {esito['verdetto']} ({esito['motivo']})")
+    return 0
+
+
+def _cmd_rischio(args, config) -> int:
+    import json
+
+    from . import portafoglio, rischio
+
+    impostazioni = config.dati.get("rischio", {}) or {}
+    book = portafoglio.ultimo(config)
+    oggi = date.fromisoformat(book["data"]) if book.get("data") else date.today()
+    if args.scarica:  # solo in Actions: il container di Claude non raggiunge Yahoo
+        from .dati import YahooFinance
+
+        from .veglia import sorvegliati, sottostanti
+
+        nomi = rischio.simboli(book, impostazioni) + list((impostazioni.get("sostituti") or {}).values())
+        nomi += sorvegliati(config)[2]  # B-020: anche i titoli con tesi, per la soglia della veglia in volatilità
+        nomi += list(sottostanti(config).values())  # B-045: la banda del rapporto ETP/sottostante
+        nomi += list((config.dati.get("scout", {}) or {}).get("candidati", []) or [])  # candidati dello scout
+        for errore in rischio.aggiorna_storici(config, list(dict.fromkeys(nomi)), YahooFinance().chiusure, oggi,
+                                               int(impostazioni.get("giorni_storico", 400))):
+            print(f"Storico non disponibile: {errore}", file=sys.stderr)
+        lunghi = rischio.simboli_lunghi(impostazioni)  # finestre di stress: fattore e cambio dal 2007
+        if lunghi:
+            for errore in rischio.aggiorna_storici(config, lunghi, YahooFinance().chiusure, oggi,
+                                                   (oggi - date(2007, 1, 1)).days, rischio.LUNGHI):
+                print(f"Storico lungo non disponibile: {errore}", file=sys.stderr)
+    m = rischio.calcola(book, rischio.carica_storici(config), impostazioni,
+                        rischio.carica_storici(config, rischio.LUNGHI))
+    ultimo = config.cartella_dati / "ultimo.json"
+    regime = json.loads(ultimo.read_text(encoding="utf-8")).get("regime") if ultimo.exists() else None
+    m["esposizione"] = rischio.esposizione(book, regime, impostazioni.get("capitale_eur"))
+    m["freno"] = rischio.freno(m, impostazioni.get("budget", {}) or {})
+    rischio.salva(config, m)
+    if m["freno"]:  # nelle allerte: il brief le mette in testa
+        from . import veglia
+
+        veglia.salva(config, m["freno"], oggi, "rischio")
+    print(rischio.testo(m), end="")
+    return 0
+
+
+def _cmd_societa(args, config) -> int:
+    from . import societa
+
+    errori = societa.scarica(config, date.fromisoformat(args.oggi) if args.oggi else date.today())
+    for ticker, errore in errori.items():
+        print(f"{ticker}: {errore}", file=sys.stderr)
+    print(f"Società aggiornate: {len(societa.universo(config)) - len(errori)}, errori: {len(errori)}")
+    return 0
+
+
+def _cmd_contributi(args, config) -> int:
+    from . import contributi
+
+    print(contributi.testo(contributi.calcola(config, date.fromisoformat(args.oggi) if args.oggi else date.today())),
+          end="")
+    return 0
+
+
+def _cmd_misure(args, config) -> int:
+    from . import misure
+
+    m = misure.calcola(config, date.fromisoformat(args.oggi) if args.oggi else date.today())
+    misure.salva(config, m)
+    print(misure.testo(m), end="")
+    return 0
+
+
+def _cmd_salute(args, config) -> int:
+    from .salute import controlli, testo
+
+    oggi = date.fromisoformat(args.oggi) if args.oggi else date.today()
+    esiti = controlli(config, oggi)
+    print(testo(esiti, oggi), end="")
+    return 0
+
+
+def _cmd_pacchetto_fatto(args, config) -> int:
+    from .salute import pacchetto_di_oggi
+
+    oggi = date.fromisoformat(args.oggi) if args.oggi else date.today()
+    print("fatto=si" if pacchetto_di_oggi(config, oggi) else "fatto=no")
+    return 0
+
+
+def _cmd_paper(args, config) -> int:
+    from . import paper
+
+    esito = paper.esegui(config, date.fromisoformat(args.oggi) if args.oggi else None, args.csv)
+    if args.pagella:
+        paper.in_pagella(Path(args.pagella), esito)
+    print(paper.testo(esito))
+    return 0
+
+
+def _cmd_simulati(args, config) -> int:
+    from . import simulati
+
+    if args.valida:
+        for f, g in simulati.tutti(config):
+            print(f"{f.name}: ok ({len(g['operazioni'])} operazioni)")
+        return 0
+    if args.scarica:  # solo in Actions: barre del giorno per stop e gap
+        titoli = [t for t in simulati.simboli(config) if not t.endswith("=X")]
+        for errore in simulati.aggiorna_barre(config, titoli, simulati.barre_yahoo):
+            print(f"Barre non disponibili: {errore}", file=sys.stderr)
+    esito = simulati.esegui(config, date.fromisoformat(args.oggi) if args.oggi else None)
+    print(simulati.testo(esito))
+    return 0
+
+
+def _cmd_selezione(args, config) -> int:
+    from . import selezione as sel
+
+    ret, conf = sel.carica_curve(config.cartella_dati / "backtest")
+    wf, scelte = sel.selezione_walk_forward(ret, conf, dal=args.dal)
+    nomi = [n for n in ret.columns if any(n.endswith(x) for x in args.strategie)]
+    poi = sel.col_senno_di_poi(ret, nomi)
+    da = args.da or str(wf.index.min().date())
+    print(f"Dal {da}. Scelta anno per anno: {sel.riassunto(wf[da:])}")
+    print(f"Col senno di poi ({', '.join(nomi)}): {sel.riassunto(poi[da:])}")
+    for anno, s in scelte.items():
+        print(anno, len(s), ", ".join(x[11:] for x in s))
+    return 0
+
+
+def _cmd_robustezza(args, config) -> int:
+    import json
+
+    from . import backtest as bt
+    from . import paper, robustezza
+
+    oggi = date.today()
+    cartella = config.radice / "idee" / "strategie"
+    file = [Path(f) for f in args.file] or robustezza.promosse(cartella)
+    reg = robustezza.aggiorna_registro(config.cartella_dati, cartella, oggi)
+    uscita = config.cartella_dati / "backtest" / "robustezza"
+    uscita.mkdir(parents=True, exist_ok=True)
+    provati = {}
+    for f in file:
+        try:
+            s = bt.leggi_strategia(f.read_text(encoding="utf-8"))
+            base = paper._parametri(config.cartella_dati, f, s)
+            e = robustezza.esamina(paper._storici(s, args.csv), s, base, reg["totale"])
+        except Exception as ex:  # una strategia rotta non ferma le altre
+            print(f"{f.name}: errore {type(ex).__name__}: {ex}")
+            continue
+        provati[f.stem] = len(e["vicini"])
+        robustezza.scrivi_nel_file(f, e, oggi)
+        (uscita / f"{f.stem}.json").write_text(json.dumps({"data": oggi.isoformat(), **e}, ensure_ascii=False,
+                                                          indent=1, default=str), encoding="utf-8")
+        print(f"{f.name}: {e['esito']}" + (f" ({'; '.join(e['motivi'])})" if e["motivi"] else ""))
+    reg = robustezza.aggiorna_registro(config.cartella_dati, cartella, oggi, provati)
+    print(f"Varianti provate da tutto il desk: {reg['totale']}")
+    return 0
+
+
+def _cmd_storici(args, config) -> int:  # pragma: no cover - rete, gira solo in Actions
+    import os
+    import time
+    from urllib.request import Request, urlopen
+
+    from . import storici_insider
+    from .fonti_quant import UA_PREDEFINITO
+
+    def scarica(url: str) -> bytes:
+        ua = os.environ.get("SEC_USER_AGENT") or UA_PREDEFINITO
+        with urlopen(Request(url, headers={"User-Agent": ua, "Accept-Encoding": "identity"}), timeout=180) as r:
+            dati = r.read()
+        time.sleep(0.5)
+        return dati
+
+    fatti = storici_insider.aggiorna(config.cartella_dati / "storici", scarica)
+    print(f"Archivio insider fino a {fatti.get('fino_al')}; trimestri: {len(fatti['fatti'])}; "
+          f"mancanti: {', '.join(fatti['mancanti']) or 'nessuno'}")
+    return 0
+
+
+def _cmd_brief_email(args, config) -> int:
+    from .posta import brief_html
+    sorgente = Path(args.file)
+    html = brief_html(sorgente.read_text(encoding="utf-8"), config, titolo=sorgente.stem)
+    Path(args.uscita).write_text(html, encoding="utf-8")
+    print(f"Email del brief salvata in {args.uscita}")
+    return 0
+
+
+def _cmd_dibattito(args, config) -> int:
+    from . import dibattito
+
+    if args.pagella:
+        print(dibattito.pagella(config))
+        return 0
+    if not args.file:
+        print("Serve la nota del dossier (oppure --pagella).")
+        return 2
+    testo = Path(args.file).read_text(encoding="utf-8")
+    problemi = dibattito.controlla(testo)
+    if problemi:
+        print("Dibattito toro/orso incompleto:\n" + "\n".join(f"- {p}" for p in problemi))
+        return 1
+    e = dibattito.esito(testo)
+    num = lambda x: f"{x:.2f}".replace(".", ",")
+    print(f"Dibattito completo: probabilità {num(e['prima'])} → {num(e['dopo'])} "
+          f"({e['variazione_punti']:+g} punti)".replace(".", ","))
+    return 0
+
+
+def _cmd_html(args, config) -> int:
+    from .pacchetto import in_html
+
+    sorgente = Path(args.file)
+    html = in_html(sorgente.read_text(encoding="utf-8"), titolo=sorgente.stem)
+    if args.uscita:
+        Path(args.uscita).write_text(html, encoding="utf-8")
+        print(f"HTML salvato in {args.uscita}")
+    else:
+        sys.stdout.write(html)
+    return 0
+
+
+def _cmd_tesi(args, config) -> int:
+    reg = Registro(config.cartella_tesi)
+    if args.azione == "lista":
+        elenco = reg.tutte() if args.tutte else reg.aperte()
+        if not elenco:
+            print("Nessuna tesi nel registro." if args.tutte else "Nessuna tesi aperta.")
+        for t in elenco:
+            print(f"{t.id:40} {t.stato.value:13} {t.direzione.value:8} conv {t.convinzione}/5  {t.titolo}")
+    elif args.azione == "mostra":
+        print(reg._percorso(args.id).read_text(encoding="utf-8"))
+    elif args.azione == "nuova":
+        direzione = Direzione(args.direzione)
+        t = Tesi(id=crea_id(args.ticker, direzione.value), ticker=args.ticker, titolo=args.titolo,
+                 direzione=direzione)
+        print(f"Bozza creata: {reg.crea(t)} (aprila e compila i campi)")
+    elif args.azione == "da-nota":
+        from . import backtest as bt
+        from .analisi import importa
+
+        if args.senza_livelli:
+            storico = None
+        elif args.csv:
+            storico = lambda _t: bt.storico_csv(Path(args.csv))  # noqa: E731
+        else:  # pragma: no cover - rete
+            storico = bt.storico_yahoo
+        t, percorso = importa(Path(args.file), reg, fonte=args.fonte, storico=storico)
+        print(f"Tesi in bozza {t.id} salvata in {percorso}")
+        if t.probabilita_codice is not None:
+            print(t.diario[-1].nota)
+    elif args.azione == "nota":
+        reg.aggiungi_nota(args.id, args.testo, args.prezzo)
+        print("Nota aggiunta al diario.")
+    elif args.azione == "stato":
+        t = reg.cambia_stato(args.id, Stato(args.stato), args.motivo or "")
+        print(f"{t.id}: ora {t.stato.value}")
+    elif args.azione == "valida":
+        tutte = reg.tutte()  # solleva un errore leggibile se un file è malformato
+        print(f"Registro valido: {len(tutte)} tesi, {len([t for t in tutte if t.aperta])} aperte.")
+    elif args.azione == "punteggi":
+        from .punteggi import aggiorna
+
+        print(f"Pagella salvata in {aggiorna(config)}")
+    elif args.azione == "controlla":
+        from .dati import fonte_predefinita
+
+        aperte = reg.aperte()
+        quot = fonte_predefinita().quotazioni([t.ticker for t in aperte]) if aperte else {}
+        allarmi = controlla(aperte, {k: v.prezzo for k, v in quot.items()}, date.today(),
+                            int(config.brief.get("giorni_catalizzatori", 7)))
+        print("\n".join(f"[{a.tipo}] {a.messaggio}" for a in allarmi) or "Nessun allarme.")
+    return 0
+
+
+def costruisci_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="desk", description="AI Desk: motore dati e registro delle tesi")
+    p.add_argument("-v", "--verboso", action="store_true")
+    sub = p.add_subparsers(dest="comando", required=True)
+
+    d = sub.add_parser("dati", help="scarica quotazioni, controlla le tesi, salva il pacchetto in dati/")
+    d.set_defaults(func=_cmd_dati)
+
+    c = sub.add_parser("cruscotto", help="crea dati/cruscotto/index.html dai dati locali")
+    c.add_argument("--cockpit", action="store_true",
+                   help="scarica prima il payload pubblico del cockpit del regime (unica chiamata di rete)")
+    c.set_defaults(func=_cmd_cruscotto)
+
+    hp = sub.add_parser("hub-portafogli", help="portafogli del desk per l'Hub (modello in quantità finte, simulati, watchlist)")
+    hp.set_defaults(func=_cmd_hub_portafogli)
+
+    hs = sub.add_parser("hub-storia", help="storia giornaliera dei prezzi per l'Hub (dati/hub/storia/)")
+    hs.set_defaults(func=_cmd_hub_storia)
+
+    for nome, descrizione in (
+        ("ottimizzatore", "confronta minima varianza, parità di rischio e pesi uguali fuori campione"),
+        ("cot", "posizionamento CFTC e percentili degli ultimi tre anni"),
+    ):
+        comando = sub.add_parser(nome, help=descrizione)
+        comando.add_argument("--oggi", help="data di riferimento AAAA-MM-GG")
+        comando.set_defaults(func=_cmd_hub)
+    book = sub.add_parser("portafoglio", help="valuta le posizioni dichiarate con l'ultimo pacchetto locale")
+    book.set_defaults(func=_cmd_portafoglio)
+    om = sub.add_parser("ombra", help="gemello ombra: quanto renderebbero le proposte del desk, seguite o no")
+    om.set_defaults(func=_cmd_ombra)
+    es = sub.add_parser("eseguiti", help="registra gli eseguiti di Biro (JSON) e aggiorna il book")
+    es.add_argument("--json", required=True)
+    es.set_defaults(func=_cmd_eseguiti)
+
+    vg = sub.add_parser("veglia", help="controllo breve di book e tesi; scrive dati/allerte/ solo se serve")
+    vg.add_argument("--momento", default="manuale", choices=["apertura", "sera", "manuale"])
+    vg.add_argument("--soglie", action="store_true", help="stampa la soglia per titolo (B-020) senza controllare")
+    vg.set_defaults(func=_cmd_veglia)
+    sv = sub.add_parser("sveglie", help="eventi dei sensori tra un brief e l'altro (insider del book, Polymarket, semafori)")
+    sv.add_argument("--momento", default="manuale", choices=["apertura", "sera", "manuale"])
+    sv.set_defaults(func=_cmd_sveglie)
+    ist = sub.add_parser("istantanea", help="opzioni, notizie e StockTwits prima dei conti; reazione il giorno dopo")
+    ist.add_argument("--fase", choices=["pre", "dopo"], default="pre")
+    ist.add_argument("--ticker", help="titoli che riportano, separati da virgola (altrimenti --auto)")
+    ist.add_argument("--auto", action="store_true", help="i conti di oggi di book e tesi da dati/calendario/")
+    ist.set_defaults(func=_cmd_istantanea)
+    bcx = sub.add_parser("banche-centrali", help="BCE: probabilità Polymarket e reazione storica di banche europee ed euro")
+    bcx.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/banche_centrali/")
+    bcx.set_defaults(func=_cmd_banche_centrali)
+    ss = sub.add_parser("storico-sensori", help="prova all'indietro di insider e ampiezza (dati/pagella/sensori_storico.md)")
+    ss.add_argument("--vendite", action="store_true",
+                    help="prova lunga delle vendite a grappolo sugli archivi trimestrali SEC (dati/pagella/vendite_insider.md)")
+    ss.set_defaults(func=_cmd_storico_sensori)
+    pa = sub.add_parser("paracadute", help="cali del Nasdaq ed euro/dollaro: il dollaro attutisce? (dati/pagella/paracadute_storico.md)")
+    pa.add_argument("--soglia", type=float, default=10.0, help="calo minimo dal massimo, in %% (10)")
+    pa.set_defaults(func=_cmd_paracadute)
+
+    al = sub.add_parser("alternativi", help="sensori alternativi: insider SEC, flussi opzioni, quote Polymarket")
+    al.add_argument("--solo", help="elenco separato da virgole: insider,opzioni,polymarket")
+    al.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/")
+    al.set_defaults(func=_cmd_alternativi)
+    se = sub.add_parser("sentiment", help="notizie e sentiment online: Yahoo, Google News, Reddit, StockTwits")
+    se.add_argument("--solo", help="elenco separato da virgole: notizie,reddit,stocktwits")
+    se.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/")
+    se.set_defaults(func=_cmd_sentiment)
+    di = sub.add_parser("diluizione", help="small cap di book e tesi: azioni in circolazione, ATM e prospetti SEC (B-032)")
+    di.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/")
+    di.set_defaults(func=_cmd_diluizione)
+    ca = sub.add_parser("cassa", help="cassa netta, impegni SEC, ATM e autonomia delle società censite (B-050)")
+    ca.add_argument("ticker", nargs="?", help="stampa un solo titolo senza sovrascrivere il report completo")
+    ca.add_argument("--scarica", action="store_true", help="aggiorna fondamentali e flussi trimestrali da Yahoo nelle Actions")
+    ca.set_defaults(func=_cmd_cassa)
+    lv = sub.add_parser("livelli", help="probabilità di toccare prima obiettivo o stop sulle chiusure (B-041)")
+    lv.add_argument("ticker")
+    lv.add_argument("--stop", type=float, required=True)
+    lv.add_argument("--obiettivo", type=float, required=True)
+    lv.add_argument("--scadenza", required=True, help="AAAA-MM-GG")
+    lv.add_argument("--prezzo", type=float, help="riferimento d'ingresso (predefinito: ultima chiusura)")
+    lv.add_argument("--spinta", type=float, default=0.0, help="deriva annua del log-prezzo, da dichiarare (0,10 = 10%%)")
+    lv.add_argument("--costi-bps", type=float, default=10.0, help="costi per lato in punti base")
+    lv.add_argument("--percorsi", type=int, default=20_000)
+    lv.add_argument("--csv", help="chiusure da CSV (Date, Close) invece che da Yahoo")
+    lv.add_argument("--json", action="store_true")
+    lv.set_defaults(func=_cmd_livelli)
+    wa = sub.add_parser("warrant", help="muro dei warrant: azioni potenziali, fascia densa, allerte (B-042)")
+    wa.add_argument("titoli", nargs="*", help="solo questi titoli (predefinito: tutti quelli del registro)")
+    wa.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/")
+    wa.set_defaults(func=_cmd_warrant)
+    te = sub.add_parser("tecnica", help="medie, RSI, ATR di tesi, book e watchlist; stop e obiettivi delle tesi fuori misura in ATR")
+    te.add_argument("titoli", nargs="*", help="solo questi titoli (predefinito: tutti quelli con tesi aperta)")
+    te.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/")
+    te.set_defaults(func=_cmd_tecnica)
+
+    lente = sub.add_parser("lente-salute", help="forza relativa in euro di ETF della salute e farmaceutiche europee")
+    lente.add_argument("--prova", action="store_true", help="stampa senza scrivere dati/settori/salute.md")
+    lente.set_defaults(func=_cmd_lente_salute)
+    semis = sub.add_parser("lente-semis", help="semiconduttori: forza relativa, memoria contro logica, ricavi TSMC")
+    semis.add_argument("--prova", action="store_true", help="stampa senza scrivere dati/settori/semis.md")
+    semis.set_defaults(func=_cmd_lente_semis)
+    sc = sub.add_parser("scout", help="scout fuori dall'AI: quota AI del book, settori della settimana, distanza dei candidati")
+    sc.add_argument("--prezzi", nargs="*", help="JSON di chiusure dei candidati ({nome: {data: chiusura}} o {data: chiusura})")
+    sc.add_argument("--prova", action="store_true", help="non scrive dati/scout/")
+    sc.set_defaults(func=_cmd_scout)
+    ut = sub.add_parser("utili", help="reazione agli utili: mossa attesa dalle opzioni contro mossa reale (B-023)")
+    ut.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/")
+    ut.set_defaults(func=_cmd_utili)
+
+    ca = sub.add_parser("calendario", help="trimestrali di book, tesi e watchlist e dati macro della settimana")
+    ca.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/")
+    ca.set_defaults(func=_cmd_calendario)
+    vo = sub.add_parser("voci", help="voci del web: registro delle chiamate di autori esterni e loro pagella (B-036)")
+    vo.add_argument("--solo", help="elenco separato da virgole: stocktwits,seekingalpha,broker,manuali")
+    vo.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/")
+    vo.add_argument("--pagella", action="store_true", help="misura le chiamate a 5, 20 e 60 sedute (dati/pagella/voci.md)")
+    vo.set_defaults(func=_cmd_voci)
+    ps = sub.add_parser("pagella-sensori", help="quanto hanno indovinato i segnali dei sensori a 5 e 20 sedute")
+    ps.set_defaults(func=_cmd_pagella_sensori)
+    mc = sub.add_parser("macro", help="sensori macro da FRED: curva, credito, condizioni finanziarie, sorprese")
+    mc.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/")
+    mc.set_defaults(func=_cmd_macro)
+    tr = sub.add_parser("trimestrali", help="stime e revisioni, conti vicini, reazione storica; flussi e rotazione ETF")
+    tr.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/")
+    tr.set_defaults(func=_cmd_trimestrali)
+    am = sub.add_parser("ampiezza", help="ampiezza dell'S&P 500, correlazioni tra asset e dispersione (semaforo)")
+    am.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/ampiezza/")
+    am.set_defaults(func=_cmd_ampiezza)
+    ap = sub.add_parser("apertura-macro", help="agente macro: tassi, curve, cambi, banche centrali in apertura del brief")
+    ap.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/macro/")
+    ap.set_defaults(func=_cmd_apertura_macro)
+    fx = sub.add_parser("fx", help="agente FX: cambi contro euro, carry, posizionamento CFTC, idee e scenari")
+    fx.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/fx/")
+    fx.set_defaults(func=_cmd_fx)
+    si = sub.add_parser("sintesi-sensori", help="un solo file per il brief: semafori e segnali di tutti i sensori")
+    si.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/sensori/")
+    si.set_defaults(func=_cmd_sintesi_sensori)
+    cr = sub.add_parser("crypto", help="sensori crypto: funding e OI dei perpetui, hashprice dei miner, Fear & Greed")
+    cr.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/")
+    cr.set_defaults(func=_cmd_crypto)
+    bk = sub.add_parser("backtest", help="esame di una strategia di idee/strategie/ (walk-forward, costi, DSR)")
+    bk.add_argument("file"); bk.add_argument("--csv", help="storico locale (Date, Close) invece di Yahoo; per un universo, una cartella di <simbolo>.csv")
+    bk.set_defaults(func=_cmd_backtest)
+
+    rb = sub.add_parser("robustezza", help="parametri vicini, sottoperiodi e costi doppi delle promosse; registro varianti")
+    rb.add_argument("file", nargs="*", help="file di idee/strategie/ (vuoto = tutte le promosse in paper trading)")
+    rb.add_argument("--csv", help="cartella di <simbolo>.csv invece di Yahoo")
+    rb.set_defaults(func=_cmd_robustezza)
+
+    se = sub.add_parser("selezione", help="bias di selezione: strategie scelte anno per anno contro quelle scelte oggi")
+    se.add_argument("strategie", nargs="+", help="nomi (fine del nome del file) delle strategie scelte oggi")
+    se.add_argument("--dal", type=int, default=2008, help="primo anno della scelta")
+    se.add_argument("--da", help="data da cui misurare (es. 2020-03-13)")
+    se.set_defaults(func=_cmd_selezione)
+
+    st = sub.add_parser("storici", help="archivi storici per il backtest (insider SEC dal 2006) in dati/storici/")
+    st.add_argument("quale", choices=["insider"])
+    st.set_defaults(func=_cmd_storici)
+
+    pp = sub.add_parser("paper", help="paper trading delle strategie promosse (dati/paper/), mai ordini veri")
+    pp.add_argument("--csv", help="cartella di <simbolo>.csv invece di Yahoo")
+    pp.add_argument("--pagella", help="aggiunge la sezione alla pagella indicata")
+    pp.add_argument("--oggi", help="data AAAA-MM-GG (prove)")
+    pp.set_defaults(func=_cmd_paper)
+
+    sm = sub.add_parser("simulati", help="portafogli simulati da 100k gestiti dal desk (dati/portafogli_simulati/)")
+    sm.add_argument("--valida", action="store_true", help="controlla solo i file di portafogli_simulati/")
+    sm.add_argument("--oggi", help="data AAAA-MM-GG (prove)")
+    sm.add_argument("--scarica", action="store_true", help="scarica le barre del giorno (apertura, massimo, minimo)")
+    sm.set_defaults(func=_cmd_simulati)
+
+    ri = sub.add_parser("rischio", help="VaR, Expected Shortfall, beta e scenari del book (dati/rischio/)")
+    ri.add_argument("--scarica", action="store_true", help="scarica prima le chiusure (solo in Actions)")
+    ri.set_defaults(func=_cmd_rischio)
+    so = sub.add_parser("societa", help="fondamentali e prezzi di un anno delle società con tesi (solo in Actions)")
+    so.add_argument("--oggi")
+    so.set_defaults(func=_cmd_societa)
+    co = sub.add_parser("contributi", help="chi ha fatto guadagnare o perdere il book nell'ultima settimana")
+    co.add_argument("--oggi")
+    co.set_defaults(func=_cmd_contributi)
+    mi = sub.add_parser("misure", help="a che punto è il desk sugli obiettivi del trimestre (dati/misure.json)")
+    mi.add_argument("--oggi")
+    mi.set_defaults(func=_cmd_misure)
+    sa = sub.add_parser("salute", help="controlla che le automazioni abbiano prodotto i loro risultati")
+    sa.add_argument("--oggi", help="data AAAA-MM-GG (per le prove)")
+    sa.set_defaults(func=_cmd_salute)
+    pf = sub.add_parser("pacchetto-fatto", help="fatto=si se il pacchetto dati di oggi c'è già (guardia del workflow)")
+    pf.add_argument("--oggi", help="data AAAA-MM-GG (per le prove)")
+    pf.set_defaults(func=_cmd_pacchetto_fatto)
+
+    be = sub.add_parser("brief-email", help="brief in HTML per l'email con la plancia del cruscotto")
+    be.add_argument("file", help="brief/AAAA-MM-GG.md")
+    be.add_argument("-o", "--uscita", required=True, help="file HTML da scrivere")
+    be.set_defaults(func=_cmd_brief_email)
+
+    db = sub.add_parser("dibattito", help="controlla il dibattito toro/orso di un dossier (B-019)")
+    db.add_argument("file", nargs="?", help="nota del dossier in analisi/claude/")
+    db.add_argument("--pagella", action="store_true", help="riga della pagella: Brier prima e dopo (B-021)")
+    db.set_defaults(func=_cmd_dibattito)
+
+    h = sub.add_parser("html", help="converte un brief o una nota Markdown in HTML per l'email")
+    h.add_argument("file"); h.add_argument("-o", "--uscita")
+    h.set_defaults(func=_cmd_html)
+
+    t = sub.add_parser("tesi", help="registro delle tesi")
+    ts = t.add_subparsers(dest="azione", required=True)
+    tl = ts.add_parser("lista"); tl.add_argument("--tutte", action="store_true")
+    tm = ts.add_parser("mostra"); tm.add_argument("id")
+    tn = ts.add_parser("nuova"); tn.add_argument("ticker"); tn.add_argument("titolo")
+    tn.add_argument("--direzione", default="long", choices=[d.value for d in Direzione])
+    tf = ts.add_parser("da-nota", help="crea una tesi in bozza dal blocco proposta_tesi di una nota")
+    tf.add_argument("file")
+    tf.add_argument("--fonte", default="analista_azionario", help="es. scout per le idee dello scout fuori dall'AI")
+    tf.add_argument("--csv", help="chiusure da CSV per la probabilità dei livelli (B-041b), invece di Yahoo")
+    tf.add_argument("--senza-livelli", action="store_true", help="non calcolare la probabilità dei livelli")
+    to = ts.add_parser("nota"); to.add_argument("id"); to.add_argument("testo")
+    to.add_argument("--prezzo", type=float)
+    tt = ts.add_parser("stato"); tt.add_argument("id")
+    tt.add_argument("stato", choices=[s.value for s in Stato]); tt.add_argument("--motivo")
+    ts.add_parser("valida", help="controlla che tutti i file del registro siano validi")
+    ts.add_parser("punteggi", help="chiude le previsioni verificabili e aggiorna la pagella")
+    ts.add_parser("controlla", help="confronta le tesi con i prezzi di oggi (serve la rete)")
+    t.set_defaults(func=_cmd_tesi)
+    return p
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = costruisci_parser().parse_args(argv)
+    logging.basicConfig(level=logging.INFO if args.verboso else logging.WARNING,
+                        format="%(levelname)s %(name)s: %(message)s")
+    config = carica_config()
+    try:
+        return args.func(args, config)
+    except Exception as e:  # messaggi leggibili, senza traceback, per l'uso quotidiano
+        if args.verboso:
+            raise
+        dove = getattr(e, "url", None) or getattr(e, "filename", None)  # HTTPError: quale indirizzo ha risposto male
+        print(f"Errore: {e}" + (f" ({dove})" if isinstance(dove, str) and dove.startswith("http") else ""),
+              file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

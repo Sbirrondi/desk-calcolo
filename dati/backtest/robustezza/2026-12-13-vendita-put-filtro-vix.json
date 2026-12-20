@@ -1,0 +1,67 @@
+{
+ "data": "2026-12-13",
+ "parametri": {
+  "uscita": 1.0,
+  "soglia": 0.95
+ },
+ "sharpe_scelta": 0.5470099154050705,
+ "vicini": [
+  {
+   "parametri": {
+    "uscita": 0.9,
+    "soglia": 0.95
+   },
+   "sharpe": -0.7941121689608122
+  },
+  {
+   "parametri": {
+    "uscita": 1.1,
+    "soglia": 0.95
+   },
+   "sharpe": 0.8074222848648166
+  },
+  {
+   "parametri": {
+    "uscita": 1.0,
+    "soglia": 0.855
+   },
+   "sharpe": 0.4927874470517781
+  },
+  {
+   "parametri": {
+    "uscita": 1.0,
+    "soglia": 1.045
+   },
+   "sharpe": 0.4492067830957115
+  }
+ ],
+ "vicini_tengono": false,
+ "sottoperiodi": [
+  {
+   "dal": "2007-01-04",
+   "al": "2013-08-26",
+   "sharpe": 0.406249984700785,
+   "confronto": 0.3837283432903424
+  },
+  {
+   "dal": "2013-08-27",
+   "al": "2020-04-20",
+   "sharpe": 0.1149108110548696,
+   "confronto": 0.25924506097533
+  },
+  {
+   "dal": "2020-04-21",
+   "al": "2026-12-11",
+   "sharpe": 1.042459687553138,
+   "confronto": 1.183046790607725
+  }
+ ],
+ "sharpe_fuori_campione": 0.5898677278213508,
+ "sharpe_costi_doppi": 0.4663869721455256,
+ "tentativi_desk": 174,
+ "sharpe_deflazionato_desk": 7.648816763294874e-06,
+ "esito": "fragile",
+ "motivi": [
+  "un parametro vicino scende a Sharpe -0,79 (scelta 0,55)"
+ ]
+}

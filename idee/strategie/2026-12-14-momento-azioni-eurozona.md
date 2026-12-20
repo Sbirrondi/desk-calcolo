@@ -1,0 +1,47 @@
+# Momento sulle grandi azioni dell'Eurozona (Euro Stoxx 50)
+Famiglia: strategia · 14/12/2026 · Claude (team quant) · Stato: da rivedere (promossa dal motore senza margine: Sharpe 0,75 contro 0,83 dei pesi uguali, rendimento uguale, drawdown -36,6% contro -40,1%)
+
+## In una riga
+Ogni mese, lunghi sulle 5 o 10 grandi azioni dell'Eurozona salite di più negli ultimi 6 o 12 mesi (escluso l'ultimo
+mese). Il passo dopo i settori europei (promossi): dai settori ai singoli titoli.
+
+## Cosa si dice online
+Rouwenhorst (JF 1998) trova il momento in 12 paesi europei; Fama e French (2012) e Asness, Moskowitz e Pedersen (2013)
+lo confermano sull'Europa, più forte che negli USA. Crash noti: 2009 e i rimbalzi violenti dopo i ribassi.
+**Bias di sopravvivenza dichiarato:** l'universo sono 40 grandi aziende di oggi con storia lunga su Yahoo; quelle uscite
+dall'indice mancano. Conta la differenza dai pesi uguali degli stessi titoli.
+
+## L'idea
+Regola `momento_relativo` come nei settori, ribilancio mensile, costi 15 pb (azioni grandi, spread stretti, più le
+imposte sulle transazioni francese e italiana, non modellate).
+
+```backtest
+universo: [ASML.AS, SAP.DE, MC.PA, SIE.DE, TTE.PA, ALV.DE, SAN.PA, OR.PA, AIR.PA, SU.PA, DTE.DE, IBE.MC, BNP.PA, ENEL.MI, ISP.MI, SAN.MC, BBVA.MC, AI.PA, CS.PA, MUV2.DE, ITX.MC, EL.PA, RMS.PA, DG.PA, SAF.PA, BAS.DE, BAYN.DE, BMW.DE, MBG.DE, VOW3.DE, ADS.DE, DB1.DE, IFX.DE, ENI.MI, UCG.MI, INGA.AS, AD.AS, KER.PA, RI.PA, BN.PA]
+regola: momento_relativo
+parametri: {salto: 21, ribilancio: 21}
+prove:
+  finestra: [126, 252]
+  primi: [5, 10]
+direzione: long
+costi_bps: 15
+```
+
+## Cosa la smentirebbe
+Sharpe non vicino ai pesi uguali degli stessi 40 titoli o drawdown non migliore.
+
+## Backtest (2026-12-14, `desk backtest`)
+
+**Verdetto: PROMOSSA** · supera tutte le soglie.
+
+| | Strategia (fuori campione) | Pesi uguali |
+|---|---:|---:|
+| Rendimento annuo | 14,5% | 14,6% |
+| Volatilità annua | 20,9% | 18,4% |
+| Sharpe | 0,75 | 0,83 |
+| Max drawdown | -36,6% | -40,1% |
+| Trade | 371 | 1 |
+| Esposizione | 100,0% | 100,0% |
+
+Periodo fuori campione 2012-06-11 → 2026-12-11 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 1,00 su 4 tentativi. Costi 15 bps per cambio, tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 18,4 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+
+Universo ASML.AS, SAP.DE, MC.PA, SIE.DE, TTE.PA, ALV.DE, SAN.PA, OR.PA, AIR.PA, SU.PA, DTE.DE, IBE.MC, BNP.PA, ENEL.MI, ISP.MI, SAN.MC, BBVA.MC, AI.PA, CS.PA, MUV2.DE, ITX.MC, EL.PA, RMS.PA, DG.PA, SAF.PA, BAS.DE, BAYN.DE, BMW.DE, MBG.DE, VOW3.DE, ADS.DE, DB1.DE, IFX.DE, ENI.MI, UCG.MI, INGA.AS, AD.AS, KER.PA, RI.PA, BN.PA (i simboli con ^ sono solo segnali); storia comune dal 2008-10-24. Esposizione lorda media 1,00, rotazione annua 7,79 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi.
