@@ -1,4 +1,4 @@
-name: Prova degli accessi SEC
+name: Prova degli accessi SEC e FINRA
 
 # Diagnostica a mano (B-101): codice HTTP di ogni accesso della SEC dalle Actions, con lo stesso User-Agent.
 on:
@@ -18,7 +18,11 @@ jobs:
             "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=8-K&count=10&output=atom" \
             "https://efts.sec.gov/LATEST/search-index?forms=8-K&startdt=2026-12-18&enddt=2026-12-18" \
             "https://data.sec.gov/submissions/CIK0000320193.json" \
-            "https://www.sec.gov/files/company_tickers.json"; do
+            "https://www.sec.gov/files/company_tickers.json" \
+            "https://cdn.finra.org/equity/regsho/daily/CNMSshvol20261218.txt" \
+            "https://api.finra.org/data/group/otcMarket/name/consolidatedShortInterest?limit=5" \
+            "https://api.finra.org/data/group/otcMarket/name/EquityShortInterest?limit=5"; do
             code=$(curl -s -o /tmp/r -w '%{http_code}' -H "User-Agent: $UA" -H "Accept-Encoding: identity" "$u")
             echo "$code $(wc -c < /tmp/r) $u"
+            case "$u" in *finra*) head -c 400 /tmp/r; echo;; esac
           done
