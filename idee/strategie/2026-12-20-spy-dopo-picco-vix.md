@@ -1,6 +1,6 @@
 # S&P 500 dopo un picco del VIX
 
-Famiglia: strategia · 20/12/2026 · Claude (team quant, 21° giro) · Stato: in esame
+Famiglia: strategia · 20/12/2026 · Claude (team quant, 21° giro) · Stato: scartata (BOCCIATA: Sharpe 0,30 contro 0,63 del possesso; a pari esposizione rende un po' di più, 3,1% contro 2,1%, ma con drawdown -33% contro -12%: i picchi arrivano a grappoli nei mercati orso)
 
 ## In una riga
 Comprare SPY per 5 sedute quando il VIX chiude molto sopra la sua media del mese (paura improvvisa), liquidi il
