@@ -142,6 +142,20 @@ def _cmd_sec_correnti(args, config) -> int:
     return 0
 
 
+def _cmd_pagella_macro(args, config) -> int:
+    from .pagella_macro import esegui, in_markdown
+
+    print(in_markdown(esegui(config, scrivi=not args.prova)), end="")
+    return 0
+
+
+def _cmd_tassi_scomposti(args, config) -> int:
+    from .tassi_scomposti import esegui, in_markdown
+
+    print(in_markdown(esegui(config, scrivi=not args.prova)["scomposizione"]), end="")
+    return 0
+
+
 def _cmd_cftc_mercati(args, config) -> int:
     from .cftc_mercati import aggiorna_pubblico, http_cftc, in_markdown, raccogli
 
@@ -161,6 +175,13 @@ def _cmd_mappa_mercati(args, config) -> int:
 
 def _cmd_mosse_macro(args, config) -> int:
     from .mosse_macro import esegui, in_markdown
+
+    print(in_markdown(esegui(config, scrivi=not args.prova)), end="")
+    return 0
+
+
+def _cmd_reazione_eventi(args, config) -> int:
+    from .reazione_eventi import esegui, in_markdown
 
     print(in_markdown(esegui(config, scrivi=not args.prova)), end="")
     return 0
@@ -349,6 +370,13 @@ def _cmd_diluizione(args, config) -> int:
 
 def _cmd_ftd(args, config) -> int:
     from .ftd import in_markdown, raccogli
+
+    print(in_markdown(raccogli(config, scrivi=not args.prova)), end="")
+    return 0
+
+
+def _cmd_tredici_f(args, config) -> int:
+    from .tredici_f import in_markdown, raccogli
 
     print(in_markdown(raccogli(config, scrivi=not args.prova)), end="")
     return 0
@@ -621,10 +649,20 @@ def _cmd_pacchetto_fatto(args, config) -> int:
 def _cmd_paper(args, config) -> int:
     from . import paper
 
-    esito = paper.esegui(config, date.fromisoformat(args.oggi) if args.oggi else None, args.csv)
+    esito = paper.esegui(config, date.fromisoformat(args.oggi) if args.oggi else None, args.csv,
+                         leghe=("trade",) if args.solo_trade else None)
     if args.pagella:
         paper.in_pagella(Path(args.pagella), esito)
     print(paper.testo(esito))
+    return 0
+
+
+def _cmd_chiusure_csv(args, config) -> int:
+    from . import mercato_pubblico as mp
+
+    dati = mp.FontePubblica().dati
+    scritti = mp.in_csv(dati, Path(args.cartella))
+    print(f"{len(scritti)} simboli in {args.cartella} (chiusure pubbliche del {dati.get('generato')})")
     return 0
 
 
@@ -866,6 +904,12 @@ def costruisci_parser() -> argparse.ArgumentParser:
     rn.set_defaults(func=_cmd_revisore_numeri)
     sc = sub.add_parser("sec-correnti", help="8-K e 6-K di tutta la borsa dal feed EDGAR, per il repo pubblico (B-101)")
     sc.set_defaults(func=_cmd_sec_correnti)
+    pm = sub.add_parser("pagella-macro", help="pagella delle idee macro di scenario, FX e materie, in R multipli (B-123)")
+    pm.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/")
+    pm.set_defaults(func=_cmd_pagella_macro)
+    ts = sub.add_parser("tassi-scomposti", help="10 anni USA in reale e inflazione attesa, forma della curva 2-10 (B-121)")
+    ts.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/")
+    ts.set_defaults(func=_cmd_tassi_scomposti)
     cm = sub.add_parser("cftc-mercati", help="posizionamento CFTC su indici, VIX, Treasury, dollaro e bitcoin (B-120)")
     cm.add_argument("--pubblica", action="store_true", help="nel repo pubblico: scarica dalla CFTC e salva il calcolo")
     cm.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/")
@@ -876,6 +920,9 @@ def costruisci_parser() -> argparse.ArgumentParser:
     mm = sub.add_parser("mosse-macro", help="perché si è mosso il mercato: mosse in sigma ed eventi macro della data (B-118)")
     mm.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/")
     mm.set_defaults(func=_cmd_mosse_macro)
+    re_ = sub.add_parser("reazione-eventi", help="reazione storica a CPI, lavoro USA, Fed e BCE in sigma e mossa attesa (B-122)")
+    re_.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/")
+    re_.set_defaults(func=_cmd_reazione_eventi)
     si = sub.add_parser("short-interest", help="short interest FINRA su book, tesi e watchlist USA (B-103)")
     si.add_argument("--pubblica", action="store_true",
                     help="nel repo pubblico: scarica il file FINRA intero in dati/finra/short_interest/")
@@ -914,6 +961,9 @@ def costruisci_parser() -> argparse.ArgumentParser:
     ft = sub.add_parser("ftd", help="fail-to-deliver SEC su book, tesi e short del desk: picchi contro la media (B-105)")
     ft.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/")
     ft.set_defaults(func=_cmd_ftd)
+    tf = sub.add_parser("tredici-f", help="13F dei fondi grandi: entrate, uscite e variazioni su book e tesi (B-104)")
+    tf.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/")
+    tf.set_defaults(func=_cmd_tredici_f)
     ca = sub.add_parser("cassa", help="cassa netta, impegni SEC, ATM e autonomia delle società censite (B-050)")
     ca.add_argument("ticker", nargs="?", help="stampa un solo titolo senza sovrascrivere il report completo")
     ca.add_argument("--scarica", action="store_true", help="aggiorna fondamentali e flussi trimestrali da Yahoo nelle Actions")
@@ -1034,7 +1084,12 @@ def costruisci_parser() -> argparse.ArgumentParser:
     pp.add_argument("--csv", help="cartella di <simbolo>.csv invece di Yahoo")
     pp.add_argument("--pagella", help="aggiunge la sezione alla pagella indicata")
     pp.add_argument("--oggi", help="data AAAA-MM-GG (prove)")
+    pp.add_argument("--solo-trade", action="store_true",
+                    help="solo la lega «trade del desk», in dati/paper/trade.* (ponte senza Actions, B-124)")
     pp.set_defaults(func=_cmd_paper)
+    cc = sub.add_parser("chiusure-csv", help="chiusure del repo pubblico come <simbolo>.csv per desk paper --csv (B-124)")
+    cc.add_argument("cartella")
+    cc.set_defaults(func=_cmd_chiusure_csv)
 
     sm = sub.add_parser("simulati", help="portafogli simulati da 100k gestiti dal desk (dati/portafogli_simulati/)")
     sm.add_argument("--valida", action="store_true", help="controlla solo i file di portafogli_simulati/")

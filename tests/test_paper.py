@@ -193,3 +193,26 @@ def test_coppia_in_gara_come_trade_sullo_spread(desk):
     assert x["ultimo_prezzo"] == pytest.approx(float(s.iloc[-1]))
     with pytest.raises(ValueError):
         paper.leggi_trade("```paper\nticker: AAA\ncoppia: BBB\n```")
+
+
+def test_solo_trade_non_tocca_ultimo_e_scrive_trade(desk):
+    """B-124: dal container si rifà solo la lega «trade del desk», senza sovrascrivere il campionato pubblico."""
+    radice, csv = desk
+    config = carica_config()
+    cartella = radice / "dati" / "paper"
+    cartella.mkdir(parents=True, exist_ok=True)
+    (cartella / "ultimo.md").write_text("campionato dal repo pubblico\n", encoding="utf-8")
+    e = paper.esegui(config, date(2026, 12, 11), csv, leghe=("trade",))
+    assert [x["lega"] for x in e["strategie"]] == ["trade"] and e["strategie"][0]["nome"] == "kss"
+    assert (cartella / "ultimo.md").read_text(encoding="utf-8") == "campionato dal repo pubblico\n"
+    md = (cartella / "trade.md").read_text(encoding="utf-8")
+    assert "### Trade del desk" in md and "kss" in md
+    assert json.loads((cartella / "trade.json").read_text(encoding="utf-8"))["data"] == "2026-12-11"
+
+
+def test_cli_solo_trade(desk, capsys):
+    from desk.cli import main
+
+    radice, csv = desk
+    assert main(["paper", "--csv", str(csv), "--oggi", "2026-12-11", "--solo-trade"]) == 0
+    assert "kss" in capsys.readouterr().out and not (radice / "dati" / "paper" / "ultimo.md").exists()

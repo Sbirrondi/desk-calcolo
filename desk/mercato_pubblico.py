@@ -117,6 +117,22 @@ def scrivi(dati: dict, percorso: Path) -> Path:
 
 # ------------------------------------------------------------------ lato privato: la fonte
 
+def in_csv(dati: dict, cartella: Path) -> list[str]:
+    """Ogni simbolo con chiusure in `<cartella>/<simbolo>.csv` (Date, Close), il formato di `backtest.storico_csv`:
+    `desk paper --csv` gira così anche dal container, dove Yahoo non risponde (B-124)."""
+    cartella = Path(cartella)
+    cartella.mkdir(parents=True, exist_ok=True)
+    scritti = []
+    for simbolo, s in sorted((dati.get("simboli") or {}).items()):
+        righe = [(g, v) for g, v in sorted((s.get("chiusure") or {}).items()) if v is not None]
+        if not righe or "/" in simbolo:
+            continue
+        (cartella / f"{simbolo}.csv").write_text("Date,Close\n" + "".join(f"{g},{v}\n" for g, v in righe),
+                                                 encoding="utf-8")
+        scritti.append(simbolo)
+    return scritti
+
+
 def _leggi_url(url: str) -> dict:  # pragma: no cover - rete
     with urllib.request.urlopen(urllib.request.Request(url, headers={"Cache-Control": "no-cache"}),
                                 timeout=60) as r:

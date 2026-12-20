@@ -327,11 +327,15 @@ def _favorevole_solo_in(cartella_dati: Path, nome: str, oggi: date) -> str | Non
     return None
 
 
-def esegui(config: Config, oggi: date | None = None, csv_dir=None) -> dict:
+def esegui(config: Config, oggi: date | None = None, csv_dir=None, leghe: tuple[str, ...] | None = None) -> dict:
+    """Tutte le leghe in `dati/paper/ultimo.*`. Con `leghe` solo quelle, in `dati/paper/<lega>.*` (B-124: dal
+    container si rifà la lega «trade» senza toccare il campionato copiato dal repo pubblico)."""
     oggi = oggi or date.today()
     registro = aggiorna_registro(config, oggi)
     concorrenti = []
     for nome, voce in sorted(registro.items()):
+        if leghe and voce.get("lega", "promosse") not in leghe:
+            continue
         inizio = time.monotonic()
         riga = {"nome": nome, "lega": voce.get("lega", "promosse"),
                 **{k: voce.get(k) for k in ("file", "dal", "parametri", "stato", "sospesa_il")}}
@@ -368,9 +372,11 @@ def esegui(config: Config, oggi: date | None = None, csv_dir=None) -> dict:
              "nota": "Soldi virtuali, nessun ordine. Rendimenti nella valuta dello strumento, cambio escluso.",
              "strategie": concorrenti}
     cartella = config.cartella_dati / "paper"
-    (cartella / "ultimo.json").write_text(json.dumps(esito, ensure_ascii=False, indent=1, default=str),
-                                          encoding="utf-8")
-    (cartella / "ultimo.md").write_text(testo(esito), encoding="utf-8")
+    cartella.mkdir(parents=True, exist_ok=True)
+    nome_file = "_".join(leghe) if leghe else "ultimo"
+    (cartella / f"{nome_file}.json").write_text(json.dumps(esito, ensure_ascii=False, indent=1, default=str),
+                                                encoding="utf-8")
+    (cartella / f"{nome_file}.md").write_text(testo(esito), encoding="utf-8")
     return esito
 
 
