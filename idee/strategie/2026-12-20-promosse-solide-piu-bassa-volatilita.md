@@ -1,5 +1,5 @@
 # Le promosse solide più la bassa volatilità, a rischio pari
-Famiglia: strategia · 20/12/2026 · Claude (team quant, 20° giro) · Stato: in esame
+Famiglia: strategia · 20/12/2026 · Claude (team quant, 20° giro) · Stato: da rivedere (promossa dal motore, ma il guadagno è nel rumore: Sharpe 1,33 contro 1,30 delle 5 promosse solide e 1,29 delle componenti a pesi uguali, drawdown -10,4% contro -10,9%; in gara nella lega da rivedere accanto al portafoglio delle 5, che resta quello di riferimento)
 
 ## In una riga
 Il portafoglio delle 5 promosse solide (in gara dal 14/12) con dentro anche i settori USA e i settori europei a
