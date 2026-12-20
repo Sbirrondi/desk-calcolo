@@ -21,24 +21,24 @@
  "verdetto": "BOCCIATA",
  "motivo": "Sharpe fuori campione 0,21 sotto 0,50; Sharpe deflazionato 0,67 sotto 0,95 (può essere fortuna); Sharpe 0,21 sotto quello del confronto (0,71) meno 0,10",
  "fuori_campione": {
-  "rendimento_annuo": 0.01604518043503833,
-  "volatilita_annua": 0.09635221715487297,
-  "sharpe": 0.21354552465602283,
-  "max_drawdown": -0.27736760674357996,
+  "rendimento_annuo": 0.016045248762151187,
+  "volatilita_annua": 0.09635228780739025,
+  "sharpe": 0.21354613830035588,
+  "max_drawdown": -0.2773674412588103,
   "trade": 520,
   "esposizione": 0.2395871728713601,
   "giorni": 5426,
   "dal": "2005-05-26",
   "al": "2026-12-18",
   "esposizione_lorda_media": 0.2395871728713601,
-  "rotazione_annua": 24.200072928321315
+  "rotazione_annua": 24.20007319723085
  },
- "sharpe_deflazionato": 0.6668975646689255,
+ "sharpe_deflazionato": 0.6668991653023746,
  "compra_e_tieni_stesso_periodo": {
-  "rendimento_annuo": 0.13073875105915223,
-  "volatilita_annua": 0.2005282799392516,
-  "sharpe": 0.713197322926918,
-  "max_drawdown": -0.5366134832691173,
+  "rendimento_annuo": 0.13073874514236294,
+  "volatilita_annua": 0.20052830638528346,
+  "sharpe": 0.7131972278736913,
+  "max_drawdown": -0.5366133003980884,
   "trade": 1,
   "esposizione": 1.0,
   "giorni": 5426,
@@ -49,10 +49,10 @@
  "note": "Universo SPY, QQQ (i simboli con ^ sono solo segnali); storia comune dal 2000-01-03. Esposizione lorda media 0,24, rotazione annua 24,20 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.",
  "esposizione_media": 0.2395871728713601,
  "compra_e_tieni_pari_esposizione": {
-  "rendimento_annuo": 0.03366301764632129,
-  "volatilita_annua": 0.04804400367140196,
-  "sharpe": 0.7131973229269181,
-  "max_drawdown": -0.1536795266691806,
+  "rendimento_annuo": 0.03366301728667542,
+  "volatilita_annua": 0.04804401000753197,
+  "sharpe": 0.7131972278736914,
+  "max_drawdown": -0.1536794178764641,
   "trade": 1,
   "esposizione": 1.0,
   "giorni": 5426,
@@ -67,7 +67,7 @@
    "parametri": {
     "sedute": 5
    },
-   "sharpe_blocco": 0.32563647215696234
+   "sharpe_blocco": 0.32563648444134924
   },
   {
    "blocco": 2,
@@ -75,7 +75,7 @@
    "parametri": {
     "sedute": 5
    },
-   "sharpe_blocco": 0.3534557151369786
+   "sharpe_blocco": 0.35345535033014336
   },
   {
    "blocco": 3,
@@ -83,7 +83,7 @@
    "parametri": {
     "sedute": 5
    },
-   "sharpe_blocco": 0.3231456236771285
+   "sharpe_blocco": 0.32314753835623095
   },
   {
    "blocco": 4,
@@ -91,25 +91,25 @@
    "parametri": {
     "sedute": 5
    },
-   "sharpe_blocco": -0.10884646661946518
+   "sharpe_blocco": -0.1088457467435404
   }
  ],
  "sharpe_in_campione_per_combinazione": {
-  "{\"sedute\": 3}": -0.3157088529124785,
-  "{\"sedute\": 5}": 0.010954168813689446
+  "{\"sedute\": 3}": -0.3157073550944122,
+  "{\"sedute\": 5}": 0.010954723976003179
  },
  "combinazioni": [
   {
    "parametri": {
     "sedute": 3
    },
-   "sharpe": -0.3157088529124785
+   "sharpe": -0.3157073550944122
   },
   {
    "parametri": {
     "sedute": 5
    },
-   "sharpe": 0.010954168813689446
+   "sharpe": 0.010954723976003179
   }
  ],
  "per_regime": {
@@ -118,23 +118,23 @@
    "rialzo": {
     "giorni": 2590,
     "esito": "debole",
-    "media_bps": 0.4643470806596574,
-    "sharpe": 0.18360524023818509,
-    "sharpe_confronto": 0.9452699768281047
+    "media_bps": 0.4643495819306146,
+    "sharpe": 0.18360602039860308,
+    "sharpe_confronto": 0.9452700347694799
    },
    "neutro": {
     "giorni": 1462,
     "esito": "debole",
-    "media_bps": 1.9517360079678496,
-    "sharpe": 0.6356451213037173,
-    "sharpe_confronto": 0.953552873053785
+    "media_bps": 1.9517469377610592,
+    "sharpe": 0.6356477435952923,
+    "sharpe_confronto": 0.9535536001817956
    },
    "stress": {
     "giorni": 1374,
     "esito": "debole",
-    "media_bps": 0.27233309563096086,
-    "sharpe": 0.04560295169381108,
-    "sharpe_confronto": 0.4743515488501045
+    "media_bps": 0.2723283808032505,
+    "sharpe": 0.045602144552759453,
+    "sharpe_confronto": 0.47435154674342134
    }
   },
   "osservati": false,
@@ -2206,9 +2206,9 @@
    1.2951,
    1.2951,
    1.2872,
-   1.2858,
-   1.2858,
-   1.2858,
+   1.2859,
+   1.2859,
+   1.2859,
    1.313,
    1.3148,
    1.3148,
@@ -2349,10 +2349,10 @@
    1.4147,
    1.4147,
    1.4037,
-   1.3738,
-   1.3738,
-   1.3738,
-   1.3738,
+   1.3739,
+   1.3739,
+   1.3739,
+   1.3739,
    1.3888,
    1.3725,
    1.3725,
@@ -2505,7 +2505,7 @@
    1.2858,
    1.2783,
    1.302,
-   1.2819,
+   1.2818,
    1.3054,
    1.2882,
    1.2919,
@@ -2553,7 +2553,7 @@
    1.2403,
    1.2513,
    1.2813,
-   1.2622,
+   1.2621,
    1.3028,
    1.2563,
    1.2923,
@@ -2702,7 +2702,7 @@
    1.4072,
    1.4118,
    1.3851,
-   1.3477,
+   1.3476,
    1.3959,
    1.4133,
    1.4055,
@@ -2943,7 +2943,7 @@
    2.5517,
    2.5831,
    2.6656,
-   2.6749,
+   2.6748,
    2.7057,
    2.599,
    2.6973,
@@ -3045,7 +3045,7 @@
    3.4143,
    3.44,
    3.4876,
-   3.4997,
+   3.4996,
    3.5188,
    3.553,
    3.5819,
@@ -3054,7 +3054,7 @@
    3.6301,
    3.6379,
    3.6477,
-   3.6986,
+   3.6987,
    3.7062,
    3.6827,
    3.8007,
@@ -3089,7 +3089,7 @@
    4.0649,
    4.1089,
    4.1107,
-   4.117,
+   4.1169,
    4.1646,
    4.2324,
    4.1497,
@@ -3223,7 +3223,7 @@
    6.774,
    6.5171,
    6.4883,
-   6.649,
+   6.6489,
    6.5969,
    6.6865,
    6.8163,
@@ -3324,7 +3324,7 @@
    6.6891,
    6.8564,
    6.7481,
-   6.7582,
+   6.7581,
    6.5635,
    6.7162,
    6.4395,
@@ -3383,7 +3383,7 @@
    9.1975,
    9.4384,
    9.4301,
-   9.3508,
+   9.3507,
    9.259,
    8.8669,
    9.1589,
@@ -3472,7 +3472,7 @@
    12.9141,
    13.0008,
    12.8402,
-   12.8843,
+   12.8842,
    13.0561,
    12.8758,
    13.1206,
@@ -3506,7 +3506,7 @@
    14.2106,
    14.3283,
    14.9449,
-   15.0578,
+   15.0577,
    14.7732,
    14.8394,
    14.8739,
