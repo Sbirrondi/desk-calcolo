@@ -52,4 +52,4 @@ Universo BTC-USD, ETH-USD, XRP-USD, LTC-USD, ADA-USD (i simboli con ^ sono solo 
 - Sottoperiodi (strategia / confronto): 2018-2021 1,35 / 0,99; 2021-2024 0,64 / 0,36; 2024-2026 0,43 / 0,21.
 - Costi doppi: Sharpe fuori campione 0,82 (con i costi normali 0,86).
 - Costo di pareggio: il rendimento composto fuori campione si azzera a 451,56 pb per unità scambiata (la scheda ne usa 30 pb, margine 15,1 volte); parametri scelti fissi, tasso zero, costi nella valuta del titolo (il cambio EUR non è incluso).
-- Sharpe deflazionato contando i 226 tentativi di tutto il desk: 0,98 (informativo: il verdetto usa i tentativi del file).
+- Sharpe deflazionato contando i 233 tentativi di tutto il desk: 0,98 (informativo: il verdetto usa i tentativi del file).

@@ -272,8 +272,20 @@
    "combinazioni": 1,
    "vicini": 0
   },
+  "2026-12-20-settori-bassa-volatilita": {
+   "combinazioni": 2,
+   "vicini": 6
+  },
   "2026-12-20-settori-momento-doppio": {
    "combinazioni": 2,
+   "vicini": 0
+  },
+  "2026-12-20-settori-vicino-massimi": {
+   "combinazioni": 2,
+   "vicini": 0
+  },
+  "2026-12-20-spy-volatilita-gestita": {
+   "combinazioni": 1,
    "vicini": 0
   },
   "2026-12-20-tlt-fine-mese": {
@@ -292,8 +304,8 @@
   },
   {
    "data": "2026-12-20",
-   "totale": 228
+   "totale": 239
   }
  ],
- "totale": 228
+ "totale": 239
 }

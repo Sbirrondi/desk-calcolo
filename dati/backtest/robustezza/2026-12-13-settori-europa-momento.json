@@ -6,7 +6,7 @@
   "ribilancio": 21,
   "finestra": 252
  },
- "sharpe_scelta": 0.6000824030488037,
+ "sharpe_scelta": 0.6000819400606063,
  "vicini": [
   {
    "parametri": {
@@ -15,7 +15,7 @@
     "ribilancio": 21,
     "finestra": 252
    },
-   "sharpe": 0.562666799106968
+   "sharpe": 0.5626657026562149
   },
   {
    "parametri": {
@@ -24,7 +24,7 @@
     "ribilancio": 21,
     "finestra": 252
    },
-   "sharpe": 0.5702911381498529
+   "sharpe": 0.5702905838490173
   },
   {
    "parametri": {
@@ -33,7 +33,7 @@
     "ribilancio": 21,
     "finestra": 252
    },
-   "sharpe": 0.49833396700529176
+   "sharpe": 0.4983320647822212
   },
   {
    "parametri": {
@@ -42,7 +42,7 @@
     "ribilancio": 21,
     "finestra": 252
    },
-   "sharpe": 0.5310798782523022
+   "sharpe": 0.5310793733312938
   },
   {
    "parametri": {
@@ -51,7 +51,7 @@
     "ribilancio": 16,
     "finestra": 252
    },
-   "sharpe": 0.5654737239775485
+   "sharpe": 0.5654732594783319
   },
   {
    "parametri": {
@@ -60,7 +60,7 @@
     "ribilancio": 26,
     "finestra": 252
    },
-   "sharpe": 0.5744251223079425
+   "sharpe": 0.5744243408972933
   },
   {
    "parametri": {
@@ -69,7 +69,7 @@
     "ribilancio": 21,
     "finestra": 189
    },
-   "sharpe": 0.5176855818045923
+   "sharpe": 0.5176852999927483
   },
   {
    "parametri": {
@@ -78,7 +78,7 @@
     "ribilancio": 21,
     "finestra": 315
    },
-   "sharpe": 0.5530358063631966
+   "sharpe": 0.553036061100346
   }
  ],
  "vicini_tengono": true,
@@ -86,30 +86,30 @@
   {
    "dal": "2008-12-30",
    "al": "2014-12-22",
-   "sharpe": 0.769148521890292,
-   "confronto": 0.734219712418191
+   "sharpe": 0.7691472181410057,
+   "confronto": 0.7342196801177012
   },
   {
    "dal": "2014-12-23",
    "al": "2020-12-29",
-   "sharpe": 0.28420584685776934,
-   "confronto": 0.4019816822116934
+   "sharpe": 0.28420620451347867,
+   "confronto": 0.4019817640558579
   },
   {
    "dal": "2020-12-30",
    "al": "2026-12-17",
-   "sharpe": 0.7416881941662236,
-   "confronto": 0.8440516214103131
+   "sharpe": 0.741687981686439,
+   "confronto": 0.8440516483046949
   }
  ],
- "sharpe_fuori_campione": 0.6674129806614243,
- "sharpe_costi_doppi": 0.614368946264861,
- "tentativi_desk": 226,
- "sharpe_deflazionato_desk": 0.987063384439969,
+ "sharpe_fuori_campione": 0.6674128338868216,
+ "sharpe_costi_doppi": 0.6143688216421366,
+ "tentativi_desk": 233,
+ "sharpe_deflazionato_desk": 0.9870234804651659,
  "costi_bps": 15.0,
  "costo_di_pareggio": {
   "caso": "pareggio",
-  "bps": 178.7661970933446
+  "bps": 178.76621979642925
  },
  "tasso_privo_di_rischio": "zero",
  "esito": "solida",

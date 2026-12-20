@@ -47,12 +47,13 @@ Periodo fuori campione 2007-06-13 → 2026-12-11 (walk-forward ancorata in 5 blo
 
 Universo SPY, IEF, fred:NFCI, fred:STLFSI4 (i simboli con ^ sono solo segnali); storia comune dal 2002-07-30. Esposizione lorda media 1,00, rotazione annua 10,10 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi.
 
-## Robustezza (2026-12-13, `desk robustezza`)
+## Robustezza (2026-12-20, `desk robustezza`)
 
 **Esito: SOLIDA** · parametri vicini, sottoperiodi e costi doppi reggono.
 
-- Parametri della scelta finale: `{"rischio": "SPY", "rifugio": "IEF", "finestra": 252, "media": 0, "soglia": 1.0}`, Sharpe su tutta la storia 0,96.
-- Parametri vicini (±25% gli interi, ±10% i decimali, 4 prove): Sharpe da 0,50 a 0,96.
-- Sottoperiodi (strategia / confronto): 2003-2011 1,17 / 0,71; 2011-2018 0,93 / 1,09; 2018-2026 0,76 / 0,90.
-- Costi doppi: Sharpe fuori campione 0,91 (con i costi normali 0,91).
-- Sharpe deflazionato contando i 174 tentativi di tutto il desk: 0,95 (informativo: il verdetto usa i tentativi del file).
+- Parametri della scelta finale: `{"rischio": "SPY", "rifugio": "IEF", "finestra": 252, "media": 0, "soglia": 1.0}`, Sharpe su tutta la storia 0,95.
+- Parametri vicini (±25% gli interi, ±10% i decimali, 4 prove): Sharpe da 0,50 a 0,95.
+- Sottoperiodi (strategia / confronto): 2003-2011 1,18 / 0,71; 2011-2018 0,91 / 1,13; 2018-2026 0,75 / 0,88.
+- Costi doppi: Sharpe fuori campione 0,90 (con i costi normali 0,89).
+- Costo di pareggio: il rendimento composto fuori campione si azzera a 87,84 pb per unità scambiata (la scheda ne usa 5 pb, margine 17,6 volte); parametri scelti fissi, tasso zero, costi nella valuta del titolo (il cambio EUR non è incluso).
+- Sharpe deflazionato contando i 233 tentativi di tutto il desk: 0,93 (informativo: il verdetto usa i tentativi del file).

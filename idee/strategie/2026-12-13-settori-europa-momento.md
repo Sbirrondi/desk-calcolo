@@ -53,4 +53,4 @@ Universo EXV1.DE, EXV3.DE, EXV4.DE, EXV6.DE, EXH1.DE, EXH3.DE, EXH4.DE, EXH9.DE,
 - Sottoperiodi (strategia / confronto): 2008-2014 0,77 / 0,73; 2014-2020 0,28 / 0,40; 2020-2026 0,74 / 0,84.
 - Costi doppi: Sharpe fuori campione 0,61 (con i costi normali 0,67).
 - Costo di pareggio: il rendimento composto fuori campione si azzera a 178,77 pb per unità scambiata (la scheda ne usa 15 pb, margine 11,9 volte); parametri scelti fissi, tasso zero, costi nella valuta del titolo (il cambio EUR non è incluso).
-- Sharpe deflazionato contando i 226 tentativi di tutto il desk: 0,99 (informativo: il verdetto usa i tentativi del file).
+- Sharpe deflazionato contando i 233 tentativi di tutto il desk: 0,99 (informativo: il verdetto usa i tentativi del file).

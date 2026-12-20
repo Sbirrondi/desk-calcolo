@@ -79,8 +79,8 @@
  ],
  "sharpe_fuori_campione": 0.8627691418189464,
  "sharpe_costi_doppi": 0.8188080726093555,
- "tentativi_desk": 226,
- "sharpe_deflazionato_desk": 0.9790358539724557,
+ "tentativi_desk": 233,
+ "sharpe_deflazionato_desk": 0.9789816436440941,
  "costi_bps": 30.0,
  "costo_di_pareggio": {
   "caso": "pareggio",
