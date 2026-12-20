@@ -87,6 +87,28 @@ def momento_relativo(c: pd.DataFrame, finestra: int = 252, salto: int = 21, prim
     return _ogni(pesi.reindex(columns=c.columns, fill_value=0.0), ribilancio)
 
 
+def bassa_volatilita(c: pd.DataFrame, finestra: int = 63, primi: int = 3, ribilancio: int = 21) -> pd.DataFrame:
+    """Anomalia della bassa volatilità (Baker, Bradley e Wurgler 2011; Frazzini e Pedersen 2014): compra i `primi`
+    simboli con la volatilità dei rendimenti giornalieri più bassa sulle ultime `finestra` sedute, pesi uguali."""
+    cols = _negoziabili(c)
+    vol = c[cols].pct_change(fill_method=None).rolling(finestra, min_periods=finestra).std()
+    rango = vol.rank(axis=1, ascending=True, method="first")
+    k = max(1, min(int(primi), len(cols)))
+    pesi = ((rango <= k).astype(float) / k).where(vol.notna().all(axis=1), np.nan)
+    return _ogni(pesi.reindex(columns=c.columns, fill_value=0.0), ribilancio)
+
+
+def vicino_massimi(c: pd.DataFrame, finestra: int = 252, primi: int = 3, ribilancio: int = 21) -> pd.DataFrame:
+    """Momento dei massimi a 52 settimane (George e Hwang 2004): compra i `primi` simboli con la chiusura più vicina
+    al massimo delle ultime `finestra` sedute (rapporto prezzo / massimo), pesi uguali."""
+    cols = _negoziabili(c)
+    rapporto = c[cols] / c[cols].rolling(finestra, min_periods=finestra).max()
+    rango = rapporto.rank(axis=1, ascending=False, method="first")
+    k = max(1, min(int(primi), len(cols)))
+    pesi = ((rango <= k).astype(float) / k).where(rapporto.notna().all(axis=1), np.nan)
+    return _ogni(pesi.reindex(columns=c.columns, fill_value=0.0), ribilancio)
+
+
 def momento_doppio(c: pd.DataFrame, finestra: int = 252, salto: int = 0, primi: int = 1, rifugio: str = "",
                    ribilancio: int = 21) -> pd.DataFrame:
     """Momento doppio (Antonacci): i `primi` migliori per momento relativo, ma solo se il loro rendimento supera
@@ -454,7 +476,8 @@ REGOLE_MULTI = {"giorni_evento": giorni_evento, "prefestivi": prefestivi, "scamb
                 "momento_relativo": momento_relativo, "momento_doppio": momento_doppio, "tendenza": tendenza,
                 "coppia": coppia, "svolta_mese": svolta_mese, "struttura_vix": struttura_vix,
                 "paniere_rsi": paniere_rsi, "carry": carry, "deriva_utili": deriva_utili,
-                "pesi_uguali": pesi_uguali, "overnight": overnight}
+                "pesi_uguali": pesi_uguali, "overnight": overnight, "bassa_volatilita": bassa_volatilita,
+                "vicino_massimi": vicino_massimi}
 
 
 # ---------------------------------------------------------------- strategia
