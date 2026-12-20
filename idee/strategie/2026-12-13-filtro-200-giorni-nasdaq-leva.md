@@ -85,4 +85,4 @@ Periodo fuori campione 2013-07-08 → 2026-12-11 (walk-forward ancorata in 5 blo
 - Sottoperiodi (strategia / confronto): 2010-2016 0,61 / 0,90; 2016-2021 1,07 / 1,13; 2021-2026 0,59 / 0,48.
 - Costi doppi: Sharpe fuori campione 0,87 (con i costi normali 0,88).
 - Costo di pareggio: il rendimento composto fuori campione si azzera a 576,85 pb per unità scambiata (la scheda ne usa 10 pb, margine 57,7 volte); parametri scelti fissi, tasso zero, costi nella valuta del titolo (il cambio EUR non è incluso).
-- Sharpe deflazionato contando i 233 tentativi di tutto il desk: 1,00 (informativo: il verdetto usa i tentativi del file).
+- Sharpe deflazionato contando i 243 tentativi di tutto il desk: 1,00 (informativo: il verdetto usa i tentativi del file).
