@@ -1,0 +1,24 @@
+name: Prova degli accessi SEC
+
+# Diagnostica a mano (B-101): codice HTTP di ogni accesso della SEC dalle Actions, con lo stesso User-Agent.
+on:
+  workflow_dispatch:
+
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Codici HTTP
+        run: |
+          UA="desk-calcolo github.com/Sbirrondi/desk-calcolo 268245213+Sbirrondi@users.noreply.github.com"
+          for u in \
+            "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/" \
+            "https://www.sec.gov/Archives/edgar/daily-index/2026/QTR4/form.20261218.idx" \
+            "https://www.sec.gov/cgi-bin/browse-edgar?action=getcurrent&type=8-K&count=10&output=atom" \
+            "https://efts.sec.gov/LATEST/search-index?forms=8-K&startdt=2026-12-18&enddt=2026-12-18" \
+            "https://data.sec.gov/submissions/CIK0000320193.json" \
+            "https://www.sec.gov/files/company_tickers.json"; do
+            code=$(curl -s -o /tmp/r -w '%{http_code}' -H "User-Agent: $UA" -H "Accept-Encoding: identity" "$u")
+            echo "$code $(wc -c < /tmp/r) $u"
+          done
