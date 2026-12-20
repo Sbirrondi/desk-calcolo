@@ -125,10 +125,17 @@ def _cmd_eseguiti(args, config) -> int:
     return 0
 
 
-def _cmd_sveglia_sec(args, config) -> int:
-    from .sveglia_sec import in_markdown, sveglia
+def _cmd_sec_correnti(args, config) -> int:
+    from .sec_correnti import aggiorna, http_sec
 
-    nuove = sveglia(config)
+    print(f"Depositi nuovi: {aggiorna(config.radice, http_sec)}")
+    return 0
+
+
+def _cmd_sveglia_sec(args, config) -> int:
+    from .sveglia_sec import dal_pubblico, in_markdown, sveglia
+
+    nuove = dal_pubblico(config) if args.dal_pubblico else sveglia(config)
     print(in_markdown(nuove), end="")
     return 0
 
@@ -767,7 +774,11 @@ def costruisci_parser() -> argparse.ArgumentParser:
     vg.add_argument("--soglie", action="store_true", help="stampa la soglia per titolo (B-020) senza controllare")
     vg.set_defaults(func=_cmd_veglia)
     ss = sub.add_parser("sveglia-sec", help="8-K (1.01, 2.02, 5.02, 8.01) e 6-K nuovi di book e tesi (B-076)")
+    ss.add_argument("--dal-pubblico", action="store_true",
+                    help="legge i depositi raccolti dal repo pubblico desk-calcolo invece di chiedere alla SEC (B-101)")
     ss.set_defaults(func=_cmd_sveglia_sec)
+    sc = sub.add_parser("sec-correnti", help="8-K e 6-K di tutta la borsa dal feed EDGAR, per il repo pubblico (B-101)")
+    sc.set_defaults(func=_cmd_sec_correnti)
     sv = sub.add_parser("sveglie", help="eventi dei sensori tra un brief e l'altro (insider del book, Polymarket, semafori)")
     sv.add_argument("--momento", default="manuale", choices=["apertura", "sera", "manuale"])
     sv.set_defaults(func=_cmd_sveglie)
