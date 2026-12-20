@@ -32,7 +32,6 @@ dal: 2007-01-01
 ## Cosa la smentirebbe
 Drawdown non migliore di ^PUT sempre investito, o Sharpe più basso di oltre 0,1.
 
-
 ## Robustezza (2026-12-13, `desk robustezza`)
 
 **Esito: FRAGILE** · un parametro vicino scende a Sharpe -0,79 (scelta 0,55)

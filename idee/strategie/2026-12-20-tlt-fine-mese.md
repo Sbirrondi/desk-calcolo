@@ -1,5 +1,5 @@
 # Titoli di Stato lunghi negli ultimi giorni del mese
-Famiglia: strategia · 20/12/2026 · Claude (team quant, 14° giro) · Stato: promossa → paper trading (Sharpe 0,56 contro 0,16 di TLT tenuto, drawdown -12,8% contro -48,4%, favorevole in tutti e tre i regimi; esposta il 15% dei giorni)
+Famiglia: strategia · 20/12/2026 · Claude (team quant, 14° giro) · Stato: da rivedere (promossa dal motore: Sharpe 0,56 contro 0,16, drawdown -12,8% contro -48,4%; retrocessa il 20/12 perché fragile alla robustezza: con i costi doppi lo Sharpe fuori campione scende a 0,33, e con 1.000 € le commissioni vere sono più dei 5 punti base simulati)
 
 ## In una riga
 TLT (Treasury oltre 20 anni) solo negli ultimi 3 o 5 giorni di borsa di ogni mese; il resto del tempo liquidità al T-bill.
