@@ -443,6 +443,26 @@ def _cmd_backtest(args, config) -> int:
     return 0
 
 
+def _cmd_scenario_macro(args, config) -> int:
+    from . import scenario_macro as sc
+
+    p = sc.parametri(config)
+    cambi = sc.cambi_eur(config.cartella_dati)
+    if args.azione == "dimensiona":
+        print(sc.testo_dimensiona(sc.dimensiona(args.ticker, args.ingresso, args.stop, p, cambi), p))
+        return 0
+    if args.azione == "valida":
+        esito = 0
+        for f in args.file:
+            problemi = sc.valida(Path(f).read_text(encoding="utf-8"), p, cambi, date.today())
+            print(f"{f}: " + ("va bene" if not problemi else "; ".join(problemi)))
+            esito = esito or (1 if problemi else 0)
+        return esito
+    for x in sc.elenco(config.radice, config.cartella_dati):
+        print(f"{x['data']} {x['ticker']} {x['lato']} stop {x['stop']} obiettivo {x['obiettivo']} · {x['titolo']}")
+    return 0
+
+
 def _cmd_rischio(args, config) -> int:
     import json
 
@@ -884,6 +904,13 @@ def costruisci_parser() -> argparse.ArgumentParser:
     fx = sub.add_parser("fx", help="agente FX: cambi contro euro, carry, posizionamento CFTC, idee e scenari")
     fx.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/fx/")
     fx.set_defaults(func=_cmd_fx)
+    sm = sub.add_parser("scenario-macro", help="attrezzi dell'analista di scenario macro: dimensiona, valida, elenco")
+    sms = sm.add_subparsers(dest="azione", required=True)
+    smd = sms.add_parser("dimensiona", help="unità sotto la perdita massima per idea, al cambio del giorno")
+    smd.add_argument("ticker"); smd.add_argument("ingresso", type=float); smd.add_argument("stop", type=float)
+    smv = sms.add_parser("valida", help="controlla uno o più file d'idea macro"); smv.add_argument("file", nargs="+")
+    sms.add_parser("elenco", help="idee macro aperte con il loro esito nel campionato paper")
+    sm.set_defaults(func=_cmd_scenario_macro)
     mt = sub.add_parser("materie", help="analista materie prime e tassi: oro, petrolio, rame, gas, curve, CFTC, idee")
     mt.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/materie/")
     mt.set_defaults(func=_cmd_materie)
