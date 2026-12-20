@@ -32,22 +32,6 @@ dal: 2007-01-01
 ## Cosa la smentirebbe
 Drawdown non migliore di ^PUT sempre investito, o Sharpe più basso di oltre 0,1.
 
-## Backtest (2026-12-13, `desk backtest`)
-
-**Verdetto: PROMOSSA** · supera tutte le soglie.
-
-| | Strategia (fuori campione) | Pesi uguali |
-|---|---:|---:|
-| Rendimento annuo | 4,1% | 7,9% |
-| Volatilità annua | 7,2% | 16,3% |
-| Sharpe | 0,59 | 0,55 |
-| Max drawdown | -17,3% | -30,0% |
-| Trade | 71 | 1 |
-| Esposizione | 87,7% | 100,0% |
-
-Periodo fuori campione 2010-12-28 → 2026-12-11 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,99 su 2 tentativi. Costi 10 bps per cambio, tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 19,9 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
-
-Universo ^PUT, ^VIX, ^VIX3M (i simboli con ^ sono solo segnali); storia comune dal 2007-01-03. Esposizione lorda media 0,88, rotazione annua 8,85 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Indici usati come investibili (proxy di ricerca, non comprabili così): ^PUT.
 
 ## Robustezza (2026-12-13, `desk robustezza`)
 
@@ -58,3 +42,36 @@ Universo ^PUT, ^VIX, ^VIX3M (i simboli con ^ sono solo segnali); storia comune d
 - Sottoperiodi (strategia / confronto): 2007-2013 0,41 / 0,38; 2013-2020 0,11 / 0,26; 2020-2026 1,04 / 1,18.
 - Costi doppi: Sharpe fuori campione 0,47 (con i costi normali 0,59).
 - Sharpe deflazionato contando i 174 tentativi di tutto il desk: 0,00 (informativo: il verdetto usa i tentativi del file).
+
+## Backtest (2026-12-20, `desk backtest`)
+
+**Verdetto: PROMOSSA** · supera tutte le soglie.
+
+| | Strategia (fuori campione) | Pesi uguali |
+|---|---:|---:|
+| Rendimento annuo | 4,1% | 8,0% |
+| Volatilità annua | 7,2% | 16,3% |
+| Sharpe | 0,59 | 0,55 |
+| Max drawdown | -17,3% | -30,0% |
+| Trade | 72 | 1 |
+| Esposizione | 87,6% | 100,0% |
+
+Periodo fuori campione 2010-12-29 → 2026-12-18 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,99 su 2 tentativi. Costi 10 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 19,9 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+
+Pesi uguali a pari esposizione (87,6% investito, resto in liquidità a tasso zero). Rendimento annuo 7,1%, Sharpe 0,55, max drawdown -26,4%. Il drawdown della strategia è migliore. Il confronto è diagnostico e non cambia il verdetto.
+
+Universo ^PUT, ^VIX, ^VIX3M (i simboli con ^ sono solo segnali); storia comune dal 2007-01-03. Esposizione lorda media 0,88, rotazione annua 8,90 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Indici usati come investibili (proxy di ricerca, non comprabili così): ^PUT. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
+
+### Regime del cockpit fuori campione
+
+| | Rialzo | Neutro | Stress |
+|---|---:|---:|---:|
+| Sedute | 1948 | 1191 | 882 |
+| Media netta per seduta (pb) | 1,85 | 1,74 | 1,26 |
+| Sharpe strategia | 0,75 | 0,58 | 0,37 |
+| Sharpe confronto | 0,83 | 0,99 | 0,42 |
+| Esito sullo Sharpe | favorevole | debole | debole |
+
+**Sharpe favorevole solo in rialzo.**
+
+Storico settimanale ricostruito al 2026-12-18, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.
