@@ -32,16 +32,6 @@ dal: 2007-01-01
 ## Cosa la smentirebbe
 Drawdown non migliore di ^PUT sempre investito, o Sharpe più basso di oltre 0,1.
 
-## Robustezza (2026-12-13, `desk robustezza`)
-
-**Esito: FRAGILE** · un parametro vicino scende a Sharpe -0,79 (scelta 0,55)
-
-- Parametri della scelta finale: `{"uscita": 1.0, "soglia": 0.95}`, Sharpe su tutta la storia 0,55.
-- Parametri vicini (±25% gli interi, ±10% i decimali, 4 prove): Sharpe da -0,79 a 0,81.
-- Sottoperiodi (strategia / confronto): 2007-2013 0,41 / 0,38; 2013-2020 0,11 / 0,26; 2020-2026 1,04 / 1,18.
-- Costi doppi: Sharpe fuori campione 0,47 (con i costi normali 0,59).
-- Sharpe deflazionato contando i 174 tentativi di tutto il desk: 0,00 (informativo: il verdetto usa i tentativi del file).
-
 ## Backtest (2026-12-13, `desk backtest`)
 
 **Verdetto: PROMOSSA** · supera tutte le soglie.
@@ -58,3 +48,13 @@ Drawdown non migliore di ^PUT sempre investito, o Sharpe più basso di oltre 0,1
 Periodo fuori campione 2010-12-28 → 2026-12-11 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,99 su 2 tentativi. Costi 10 bps per cambio, tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 19,9 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
 
 Universo ^PUT, ^VIX, ^VIX3M (i simboli con ^ sono solo segnali); storia comune dal 2007-01-03. Esposizione lorda media 0,88, rotazione annua 8,85 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Indici usati come investibili (proxy di ricerca, non comprabili così): ^PUT.
+
+## Robustezza (2026-12-13, `desk robustezza`)
+
+**Esito: FRAGILE** · un parametro vicino scende a Sharpe -0,79 (scelta 0,55)
+
+- Parametri della scelta finale: `{"uscita": 1.0, "soglia": 0.95}`, Sharpe su tutta la storia 0,55.
+- Parametri vicini (±25% gli interi, ±10% i decimali, 4 prove): Sharpe da -0,79 a 0,81.
+- Sottoperiodi (strategia / confronto): 2007-2013 0,41 / 0,38; 2013-2020 0,11 / 0,26; 2020-2026 1,04 / 1,18.
+- Costi doppi: Sharpe fuori campione 0,47 (con i costi normali 0,59).
+- Sharpe deflazionato contando i 174 tentativi di tutto il desk: 0,00 (informativo: il verdetto usa i tentativi del file).

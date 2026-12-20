@@ -109,6 +109,35 @@ def storico_fred(serie: str, ritardo_giorni: int | None = None) -> pd.Series:  #
     return serie_fred_da_csv(_csv_fred(serie), ritardo_giorni)
 
 
+# Ricambi senza FRED: DTB3 (T-bill a 3 mesi, sconto) ≈ rendimento a 3 mesi della curva del Tesoro (DGS3MO); la
+# differenza è di pochi punti base, trascurabile per la liquidità remunerata dei backtest.
+RICAMBI_TESORO = {"DTB3": ("daily_treasury_yield_curve", "3 mo", 1990), "DGS3MO": ("daily_treasury_yield_curve", "3 mo", 1990)}
+
+
+def csv_da_tesoro(serie: str, http=None, oggi: date | None = None) -> str:
+    """CSV in formato FRED (data, valore) dalla curva giornaliera del Tesoro USA, un file per anno."""
+    import csv as _csv
+    from datetime import datetime
+
+    tipo, colonna, primo = RICAMBI_TESORO[serie]
+    http = http or (lambda u: _scarica(u).decode("utf-8"))
+    valori: dict = {}
+    for anno in range(primo, (oggi or date.today()).year + 1):
+        righe = _csv.reader(io.StringIO(http(TESORO_CSV.format(anno=anno, tipo=tipo)).lstrip("\ufeff")))
+        teste = [h.strip().lower() for h in next(righe, [])]
+        for r in righe:
+            riga = dict(zip(teste, r))
+            try:
+                valori[datetime.strptime(riga["date"].strip()[:10], "%m/%d/%Y").date()] = float(riga[colonna])
+            except (KeyError, ValueError):
+                continue
+    if not valori:
+        raise ValueError(f"Tesoro USA: nessun dato per {serie}")
+    return "observation_date," + serie + "\n" + "".join(f"{g.isoformat()},{v}\n" for g, v in sorted(valori.items()))
+
+
+TESORO_CSV = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/"
+              "{anno}/all?type={tipo}&field_tdr_date_value={anno}&page&_format=csv")
 CARTELLA_FRED = Path(__file__).resolve().parents[1] / "dati" / "backtest" / "fred"
 
 
@@ -122,6 +151,9 @@ def csv_fred(serie: str, scarica=None, cartella: Path | None = None) -> str:
         testo = (scarica or (lambda: _scarica(FRED_CSV.format(id=serie)).decode("utf-8")))()
     except (HTTPError, URLError):
         if not file.exists():
+            if serie in RICAMBI_TESORO:
+                log.warning("FRED non risponde per %s: uso il Tesoro USA (%s)", serie, RICAMBI_TESORO[serie][1])
+                return csv_da_tesoro(serie)
             raise
         log.warning("FRED non risponde per %s: uso la copia del %s", serie,
                     date.fromtimestamp(file.stat().st_mtime).isoformat())

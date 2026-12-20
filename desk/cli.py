@@ -248,6 +248,13 @@ def _cmd_apertura_macro(args, config) -> int:
     return 0
 
 
+def _cmd_materie(args, config) -> int:
+    from .agente_materie import in_markdown, raccogli
+
+    print(in_markdown(raccogli(config, scrivi=not args.prova)), end="")
+    return 0
+
+
 def _cmd_fx(args, config) -> int:
     from .agente_fx import in_markdown, raccogli
 
@@ -315,6 +322,20 @@ def _cmd_tecnica(args, config) -> int:
     from .tecnica import esegui, in_markdown
 
     print(in_markdown(esegui(config, scrivi=not args.prova, titoli=args.titoli or None)), end="")
+    return 0
+
+
+def _cmd_materie_prime(args, config) -> int:
+    from .materie_prime import esegui
+    print(esegui(config, scrivi=not args.prova), end="")
+    return 0
+
+
+def _cmd_coppie(args, config) -> int:
+    from pathlib import Path
+
+    from .coppie import esegui
+    print(esegui(config, scrivi=not args.prova, csv_dir=Path(args.csv_dir) if args.csv_dir else None), end="")
     return 0
 
 
@@ -761,6 +782,13 @@ def costruisci_parser() -> argparse.ArgumentParser:
     semis = sub.add_parser("lente-semis", help="semiconduttori: forza relativa, memoria contro logica, ricavi TSMC")
     semis.add_argument("--prova", action="store_true", help="stampa senza scrivere dati/settori/semis.md")
     semis.set_defaults(func=_cmd_lente_semis)
+    mp = sub.add_parser("materie-prime", help="petrolio, gas, rame, oro, uranio: curve, scorte EIA, COT")
+    mp.add_argument("--prova", action="store_true", help="stampa senza scrivere dati/materie_prime/ultimo.md")
+    mp.set_defaults(func=_cmd_materie_prime)
+    cp = sub.add_parser("coppie", help="B-084: coppie nello stesso settore, cointegrazione walk-forward")
+    cp.add_argument("--prova", action="store_true", help="stampa senza scrivere dati/coppie/ultimo.md")
+    cp.add_argument("--csv-dir", help="cartella con un CSV Date,Close per ticker (al posto di Yahoo)")
+    cp.set_defaults(func=_cmd_coppie)
     sc = sub.add_parser("scout", help="scout fuori dall'AI: quota AI del book, settori della settimana, distanza dei candidati")
     sc.add_argument("--prezzi", nargs="*", help="JSON di chiusure dei candidati ({nome: {data: chiusura}} o {data: chiusura})")
     sc.add_argument("--prova", action="store_true", help="non scrive dati/scout/")
@@ -794,6 +822,9 @@ def costruisci_parser() -> argparse.ArgumentParser:
     fx = sub.add_parser("fx", help="agente FX: cambi contro euro, carry, posizionamento CFTC, idee e scenari")
     fx.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/fx/")
     fx.set_defaults(func=_cmd_fx)
+    mt = sub.add_parser("materie", help="analista materie prime e tassi: oro, petrolio, rame, gas, curve, CFTC, idee")
+    mt.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/materie/")
+    mt.set_defaults(func=_cmd_materie)
     si = sub.add_parser("sintesi-sensori", help="un solo file per il brief: semafori e segnali di tutti i sensori")
     si.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/sensori/")
     si.set_defaults(func=_cmd_sintesi_sensori)

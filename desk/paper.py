@@ -74,7 +74,8 @@ def leggi_trade(testo: str) -> dict:
     if not m:
         raise ValueError("Manca il blocco ```paper```")
     d = yaml.safe_load(m.group(1)) or {}
-    ammessi = {"ticker", "lato", "entrata", "valida_giorni", "stop", "obiettivo", "scadenza", "costi_bps"}
+    ammessi = {"ticker", "lato", "entrata", "valida_giorni", "stop", "obiettivo", "scadenza", "costi_bps",
+               "coppia", "beta"}
     extra = set(d) - ammessi
     if extra:
         raise ValueError(f"Campi non ammessi nel blocco paper: {', '.join(sorted(extra))}")
@@ -83,7 +84,18 @@ def leggi_trade(testo: str) -> dict:
     d.setdefault("lato", "long")
     d.setdefault("valida_giorni", 10)
     d.setdefault("costi_bps", 10)
+    if d.get("coppia") and d.get("beta") is None:
+        raise ValueError("Una coppia vuole anche beta")
     return d
+
+
+def serie_coppia(a: pd.Series, b: pd.Series, beta: float, dal) -> pd.Series:
+    """B-084. Indice dello spread A meno beta·B a lordo 1, uguale a 100 alla chiusura di `dal`: stop e obiettivo
+    di una coppia si scrivono su questo indice, così il trade si simula come un titolo solo."""
+    px = pd.concat([a.rename("a"), b.rename("b")], axis=1).dropna().astype(float)
+    px = px[px.index >= pd.Timestamp(dal)]
+    r = (px["a"].pct_change() - beta * px["b"].pct_change()) / (1 + abs(beta))
+    return 100 * (1 + r.fillna(0.0)).cumprod()
 
 
 def _parametri(cartella_dati: Path, f: Path, s) -> dict:
@@ -326,8 +338,15 @@ def esegui(config: Config, oggi: date | None = None, csv_dir=None) -> dict:
             contenuto = (config.radice / voce["file"]).read_text(encoding="utf-8")
             if riga["lega"] == "trade":
                 t = leggi_trade(contenuto)
-                riga.update(ticker=t["ticker"], regola=f"trade {t['lato']}", esecuzione="chiusura", piano=t)
-                riga.update(simula_trade(voce, t, _chiusure(t["ticker"], csv_dir), oggi))
+                if t.get("coppia"):
+                    c = serie_coppia(_chiusure(t["ticker"], csv_dir), _chiusure(t["coppia"], csv_dir), float(t["beta"]),
+                                     voce["dal"])
+                    riga.update(ticker=f"{t['ticker']}/{t['coppia']}", regola=f"coppia {t['lato']}",
+                                esecuzione="chiusura", piano=t)
+                else:
+                    c = _chiusure(t["ticker"], csv_dir)
+                    riga.update(ticker=t["ticker"], regola=f"trade {t['lato']}", esecuzione="chiusura", piano=t)
+                riga.update(simula_trade(voce, t, c, oggi))
             elif isinstance(s := bt.leggi_strategia(contenuto), StrategiaCombinata):
                 riga.update(ticker=s.ticker, regola=f"portafoglio {s.regola}", esecuzione="chiusura")
                 riga.update(simula_combinata(voce, s, (config.radice / voce["file"]).parent, oggi, csv_dir))

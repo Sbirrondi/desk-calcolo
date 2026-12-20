@@ -176,3 +176,20 @@ def test_portafoglio_di_strategie_in_gara(desk):
 
 def test_descrizione_tiene_i_punti_dei_ticker():
     assert paper._descrivi(pd.Series({"EXV1.DE": 1 / 3, "SPY": -0.5})) == "lungo EXV1.DE 33%, corto SPY 50%"
+
+
+def test_coppia_in_gara_come_trade_sullo_spread(desk):
+    radice, csv = desk
+    (radice / "idee" / "trade" / "coppia.md").write_text(
+        "# Coppia\nFamiglia: trade · Stato: nuova\n\n```paper\nticker: AAA\ncoppia: BBB\nbeta: 0.8\nlato: long\n"
+        "stop: 50\nobiettivo: 1000\nscadenza: 2027-06-30\ncosti_bps: 20\n```\n", encoding="utf-8")
+    config = carica_config()
+    paper.esegui(config, date(2026, 11, 2), csv)
+    e = paper.esegui(config, date(2026, 12, 11), csv)
+    x = next(s for s in e["strategie"] if s["nome"] == "coppia")
+    assert "errore" not in x and x["ticker"] == "AAA/BBB" and x["regola"] == "coppia long"
+    a, b = bt.storico_csv(csv / "AAA.csv"), bt.storico_csv(csv / "BBB.csv")
+    s = paper.serie_coppia(a, b, 0.8, "2026-11-02")
+    assert x["ultimo_prezzo"] == pytest.approx(float(s.iloc[-1]))
+    with pytest.raises(ValueError):
+        paper.leggi_trade("```paper\nticker: AAA\ncoppia: BBB\n```")

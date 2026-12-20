@@ -79,6 +79,8 @@ class Tesi(BaseModel):
     # B-041b: probabilità di toccare prima l'obiettivo calcolata da `desk livelli` sul blocco ```paper``` della nota
     # (volatilità con i gap, spinta zero); sta accanto a `probabilita` dell'analista e non la sostituisce
     probabilita_codice: float | None = Field(default=None, ge=0, le=1)
+    # B-058/B-081: la stessa probabilità con GJR-GARCH (volatilità di oggi e code vere), per la calibrazione
+    probabilita_gjr: float | None = Field(default=None, ge=0, le=1)
     data_verifica: date | None = None
     autore: str | None = None
     condizione_successo: str | None = None
