@@ -149,6 +149,25 @@ def _cmd_pagella_macro(args, config) -> int:
     return 0
 
 
+def _cmd_decisioni(args, config) -> int:
+    from datetime import date
+
+    from .decisioni import carica, in_markdown, pagella
+    from .punteggi import _storico
+
+    oggi = date.today()
+    dec = carica(config.radice / "decisioni")
+    simboli = {str(d.get("ticker")).upper() for d in dec if d.get("ticker")}
+    prezzi, _ = _storico(config.cartella_dati, oggi, simboli) if simboli else ({}, {})
+    testo = in_markdown(pagella(dec, prezzi, oggi))
+    if not args.prova:
+        uscita = config.cartella_dati / "pagella" / "decisioni.md"
+        uscita.parent.mkdir(parents=True, exist_ok=True)
+        uscita.write_text(testo, encoding="utf-8")
+    print(testo, end="")
+    return 0
+
+
 def _cmd_tassi_scomposti(args, config) -> int:
     from .tassi_scomposti import esegui, in_markdown
 
@@ -920,6 +939,9 @@ def costruisci_parser() -> argparse.ArgumentParser:
     pm = sub.add_parser("pagella-macro", help="pagella delle idee macro di scenario, FX e materie, in R multipli (B-123)")
     pm.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/")
     pm.set_defaults(func=_cmd_pagella_macro)
+    dd = sub.add_parser("decisioni", help="diario delle decisioni di Biro riletto alla data, per la pagella (B-117)")
+    dd.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/")
+    dd.set_defaults(func=_cmd_decisioni)
     ts = sub.add_parser("tassi-scomposti", help="10 anni USA in reale e inflazione attesa, forma della curva 2-10 (B-121)")
     ts.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/")
     ts.set_defaults(func=_cmd_tassi_scomposti)

@@ -307,6 +307,29 @@ def overnight(c: pd.DataFrame) -> pd.DataFrame:
     return pesi_uguali(c).mul(c.index.time == time(15, 30), axis=0)
 
 
+def settimana_scadenza(c: pd.DataFrame, sedute: int = 5) -> pd.DataFrame:
+    """Settimana delle scadenze mensili delle opzioni (Stivers e Sun 2013): tutti i negoziabili a pesi uguali nelle
+    ultime `sedute` sedute che finiscono con il terzo venerdì del mese (compreso); fuori il resto del mese. Il
+    calendario è noto in anticipo: nessun look-ahead. Se il terzo venerdì è festivo conta la seduta precedente."""
+    cols = _negoziabili(c)
+    idx = pd.DatetimeIndex(c.index)
+    dentro = np.zeros(len(idx), dtype=bool)
+    mesi = pd.Series(idx.to_period("M"), index=idx)
+    for mese, giorni in mesi.groupby(mesi).groups.items():
+        primo = mese.to_timestamp()
+        terzo_venerdi = primo + pd.offsets.Week(weekday=4) * 3 if primo.weekday() != 4 else \
+            primo + pd.offsets.Week(weekday=4) * 2
+        sedute_mese = pd.DatetimeIndex(giorni)
+        fino = sedute_mese[sedute_mese.normalize() <= terzo_venerdi.normalize()]
+        if len(fino) == 0:
+            continue
+        scelti = fino[-int(sedute):]
+        dentro |= idx.isin(scelti)
+    pesi = pd.DataFrame(0.0, index=c.index, columns=c.columns)
+    pesi[cols] = np.outer(dentro.astype(float), np.ones(len(cols))) / len(cols)
+    return pesi
+
+
 def calendario(c: pd.DataFrame, inizio: str = "12-15", fine: str = "01-31") -> pd.DataFrame:
     """Stagionalità di calendario: tutti i simboli negoziabili a pesi uguali tra il giorno `inizio` e il giorno
     `fine` (formato MM-GG; la finestra può scavalcare l'anno, es. 12-15 → 01-31 per l'effetto di fine anno), fuori
@@ -477,7 +500,7 @@ REGOLE_MULTI = {"giorni_evento": giorni_evento, "prefestivi": prefestivi, "scamb
                 "coppia": coppia, "svolta_mese": svolta_mese, "struttura_vix": struttura_vix,
                 "paniere_rsi": paniere_rsi, "carry": carry, "deriva_utili": deriva_utili,
                 "pesi_uguali": pesi_uguali, "overnight": overnight, "bassa_volatilita": bassa_volatilita,
-                "vicino_massimi": vicino_massimi}
+                "vicino_massimi": vicino_massimi, "settimana_scadenza": settimana_scadenza}
 
 
 # ---------------------------------------------------------------- strategia
