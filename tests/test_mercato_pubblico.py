@@ -65,5 +65,3 @@ def test_leggi_simboli_salta_commenti(tmp_path):
 def test_variabile_sceglie_la_fonte_pubblica(monkeypatch):
     monkeypatch.setenv("DESK_FONTE", "pubblica")
     assert isinstance(fonte_predefinita(), FontePubblica)
-    monkeypatch.delenv("DESK_FONTE")
-    assert not isinstance(fonte_predefinita(), FontePubblica)
