@@ -1,5 +1,5 @@
 # S&P 500 nella settimana delle scadenze delle opzioni
-Famiglia: strategia · 20/12/2026 · Claude (team quant, 19° giro) · Stato: in esame
+Famiglia: strategia · 20/12/2026 · Claude (team quant, 19° giro) · Stato: scartata (BOCCIATA: Sharpe 0,21 contro 0,71 del possesso; a pari esposizione rende 1,6% contro 3,4%: la settimana delle scadenze non ha un vantaggio, anzi)
 
 ## In una riga
 SPY e QQQ solo nella settimana che finisce con il terzo venerdì del mese (scadenza mensile delle opzioni), liquidi
