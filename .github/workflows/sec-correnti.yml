@@ -2,10 +2,10 @@ name: Depositi SEC correnti
 
 # B-101: tutti gli 8-K e 6-K della borsa dal feed EDGAR «latest filings», senza nessun elenco di titoli, in
 # dati/sec/correnti/AAAA-MM-GG.json. Il desk privato li legge da raw.githubusercontent.com e filtra per conto suo.
+# Orario spento il 20/12: dalle Actions la SEC risponde 403 al feed cgi-bin «getcurrent» (anche con User-Agent
+# dichiarato). Si riaccende ogni 30 minuti ("*/30 12-22 * * 1-5") quando la fonte risponde.
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "*/30 12-22 * * 1-5"  # ogni 30 minuti dalle 7 alle 17 di New York (inverno), lun-ven
 
 permissions:
   contents: write
