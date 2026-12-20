@@ -37,18 +37,6 @@ dal: 2003-01-01
 ## Cosa la smentirebbe
 - Verdetto diverso da PROMOSSA; oppure Sharpe dell'ultimo blocco (2023-26) sotto zero: l'effetto c'era ma è sparito.
 
-
-## Robustezza (2026-12-20, `desk robustezza`)
-
-**Esito: FRAGILE** · con i costi doppi lo Sharpe fuori campione è 0,33
-
-- Parametri della scelta finale: `{"dopo": 0, "prima": 3}`, Sharpe su tutta la storia 0,51.
-- Parametri vicini (±25% gli interi, ±10% i decimali, 2 prove): Sharpe da 0,41 a 0,54.
-- Sottoperiodi (strategia / confronto): 2003-2010 0,55 / 0,32; 2010-2018 0,77 / 0,49; 2018-2026 0,24 / -0,23.
-- Costi doppi: Sharpe fuori campione 0,33 (con i costi normali 0,56).
-- Costo di pareggio: il rendimento composto fuori campione si azzera a 22,83 pb per unità scambiata (la scheda ne usa 5 pb, margine 4,6 volte); parametri scelti fissi, tasso fred:DTB3, costi nella valuta del titolo (il cambio EUR non è incluso).
-- Sharpe deflazionato contando i 226 tentativi di tutto il desk: 0,95 (informativo: il verdetto usa i tentativi del file).
-
 ## Backtest (2026-12-20, `desk backtest`)
 
 **Verdetto: PROMOSSA** · supera tutte le soglie.
@@ -79,3 +67,14 @@ Universo TLT (i simboli con ^ sono solo segnali); storia comune dal 2003-01-02. 
 | Esito sullo Sharpe | favorevole | favorevole | favorevole |
 
 Storico settimanale ricostruito al 2026-12-18, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.
+
+## Robustezza (2026-12-20, `desk robustezza`)
+
+**Esito: FRAGILE** · con i costi doppi lo Sharpe fuori campione è 0,33
+
+- Parametri della scelta finale: `{"dopo": 0, "prima": 3}`, Sharpe su tutta la storia 0,51.
+- Parametri vicini (±25% gli interi, ±10% i decimali, 2 prove): Sharpe da 0,41 a 0,54.
+- Sottoperiodi (strategia / confronto): 2003-2010 0,55 / 0,32; 2010-2018 0,77 / 0,49; 2018-2026 0,24 / -0,23.
+- Costi doppi: Sharpe fuori campione 0,33 (con i costi normali 0,56).
+- Costo di pareggio: il rendimento composto fuori campione si azzera a 22,83 pb per unità scambiata (la scheda ne usa 5 pb, margine 4,6 volte); parametri scelti fissi, tasso fred:DTB3, costi nella valuta del titolo (il cambio EUR non è incluso).
+- Sharpe deflazionato contando i 226 tentativi di tutto il desk: 0,95 (informativo: il verdetto usa i tentativi del file).

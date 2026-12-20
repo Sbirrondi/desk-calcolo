@@ -62,6 +62,18 @@ def _cmd_dati(args, config) -> int:
     return 0
 
 
+def _cmd_chiusure_pubbliche(args, config) -> int:
+    from .mercato_pubblico import leggi_simboli, scarica, scrivi
+
+    dati = scarica(leggi_simboli(Path(args.simboli)))
+    scrivi(dati, Path(args.uscita))
+    falliti = [t for t, s in dati["simboli"].items() if not s.get("chiusure")]
+    print(f"Chiusure salvate in {args.uscita}: {dati['simboli_ok']}/{dati['simboli_totali']} simboli")
+    if falliti:
+        print(f"Senza dati: {', '.join(falliti)}")
+    return 0 if dati["simboli_ok"] else 1
+
+
 def _cmd_cruscotto(args, config) -> int:
     from .cruscotto import genera
 
@@ -336,6 +348,12 @@ def _cmd_coppie(args, config) -> int:
 
     from .coppie import esegui
     print(esegui(config, scrivi=not args.prova, csv_dir=Path(args.csv_dir) if args.csv_dir else None), end="")
+    return 0
+
+
+def _cmd_lente(args, config) -> int:
+    from .settori import esegui
+    print(esegui(config, settore=args.settore, scrivi=not args.prova), end="")
     return 0
 
 
@@ -691,6 +709,12 @@ def costruisci_parser() -> argparse.ArgumentParser:
     d = sub.add_parser("dati", help="scarica quotazioni, controlla le tesi, salva il pacchetto in dati/")
     d.set_defaults(func=_cmd_dati)
 
+    cp = sub.add_parser("chiusure-pubbliche",
+                        help="repo pubblico: scarica le chiusure dei simboli di config/simboli_mercato.txt")
+    cp.add_argument("--simboli", default="config/simboli_mercato.txt")
+    cp.add_argument("--uscita", default="dati/mercato/chiusure.json")
+    cp.set_defaults(func=_cmd_chiusure_pubbliche)
+
     c = sub.add_parser("cruscotto", help="crea dati/cruscotto/index.html dai dati locali")
     c.add_argument("--cockpit", action="store_true",
                    help="scarica prima il payload pubblico del cockpit del regime (unica chiamata di rete)")
@@ -776,6 +800,10 @@ def costruisci_parser() -> argparse.ArgumentParser:
     te.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/")
     te.set_defaults(func=_cmd_tecnica)
 
+    le = sub.add_parser("lente", help="lente sui settori (B-072): forza relativa, rotazione, ampiezza, dispersione")
+    le.add_argument("--settore", help="un solo settore di config settori.elenco (predefinito: tutti)")
+    le.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/settori/")
+    le.set_defaults(func=_cmd_lente)
     lente = sub.add_parser("lente-salute", help="forza relativa in euro di ETF della salute e farmaceutiche europee")
     lente.add_argument("--prova", action="store_true", help="stampa senza scrivere dati/settori/salute.md")
     lente.set_defaults(func=_cmd_lente_salute)

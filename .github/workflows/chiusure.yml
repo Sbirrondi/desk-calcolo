@@ -1,0 +1,38 @@
+name: Chiusure del mattino
+
+# Chiusure dei simboli di config/simboli_mercato.txt (solo simboli, niente quantità né pesi) in
+# dati/mercato/chiusure.json. Il desk privato le legge da raw.githubusercontent.com prima del brief (06:38 UTC).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * 1-6"  # dopo la chiusura USA, prima dell'apertura europea
+    - cron: "7 5 * * 1-5"   # riserva: GitHub a volte ritarda o salta le esecuzioni pianificate
+
+permissions:
+  contents: write
+
+concurrency:
+  group: chiusure
+  cancel-in-progress: false
+
+jobs:
+  chiusure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e .
+      - name: Scarica le chiusure
+        run: desk chiusure-pubbliche
+      - name: Salva
+        run: |
+          git config user.name "ai-desk-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dati/mercato/
+          if git diff --cached --quiet; then echo "Niente da salvare."; exit 0; fi
+          git commit -m "Chiusure del mattino $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do git pull --rebase && git push && break || sleep 5; done

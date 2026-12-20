@@ -1,0 +1,163 @@
+"""Chiusure del mattino pubblicate dal repo pubblico dei calcoli (desk-calcolo).
+
+Dal 20/12/2026 le Actions del repo privato sono ferme (quota finita) e il container di Claude non raggiunge
+Yahoo. Il repo pubblico scarica ogni mattina le chiusure di un elenco di simboli (watchlist, mercati, tesi,
+simulati: solo simboli, mai quantità o pesi) in `dati/mercato/chiusure.json`; il desk privato le legge da
+raw.githubusercontent.com con `FontePubblica` (variabile `DESK_FONTE=pubblica`).
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+import os
+import re
+import urllib.request
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any, Callable
+
+from .dati import Quotazione, Scheda, _pct
+
+log = logging.getLogger(__name__)
+
+URL_PREDEFINITO = "https://raw.githubusercontent.com/Sbirrondi/desk-calcolo/main/dati/mercato/chiusure.json"
+FILE_SIMBOLI = Path("config") / "simboli_mercato.txt"
+FILE_CHIUSURE = Path("dati") / "mercato" / "chiusure.json"
+GIORNI_STORIA = 400
+_ISIN = re.compile(r"[A-Z]{2}[A-Z0-9]{9}\d")
+
+
+# ------------------------------------------------------------------ lato privato: quali simboli
+
+def simboli(config) -> list[str]:
+    """Gli stessi simboli che chiede `desk dati`, in ordine alfabetico (non si capisce cosa è nel book)."""
+    from . import portafoglio, simulati
+    from .tesi import Registro
+
+    tutti = [m["ticker"] for m in config.mercato] + [w["ticker"] for w in config.watchlist]
+    tutti += [t.ticker for t in Registro(config.cartella_tesi).aperte()]
+    try:
+        tutti += simulati.simboli(config)
+    except (ValueError, OSError) as exc:
+        log.warning("Portafogli simulati non letti: %s", exc)
+    try:
+        posizioni = portafoglio.carica(config)
+        tutti += portafoglio.simboli(posizioni, portafoglio.base(config))
+        tutti += [p.sottostante for p in posizioni if getattr(p, "sottostante", None)]
+    except ValueError as exc:
+        log.warning("Book non letto: %s", exc)
+    return sorted({t.strip() for t in tutti if t and t.strip() and not _ISIN.fullmatch(t.strip())})
+
+
+# ------------------------------------------------------------------ lato pubblico: scarico e file
+
+def quotazione(ticker: str, chiusure: dict[str, float], valuta: str | None = None) -> Quotazione:
+    """Stessa regola di YahooFinance.quotazioni: ultima chiusura e variazioni a 1, 5 e 21 sedute."""
+    serie = [(g, v) for g, v in sorted(chiusure.items()) if v is not None]
+    if not serie:
+        return Quotazione(ticker=ticker, errore="nessun dato")
+    valori = [v for _, v in serie]
+    ultimo = valori[-1]
+
+    def indietro(n: int) -> float | None:
+        return valori[-1 - n] if len(valori) > n else None
+
+    return Quotazione(ticker=ticker, prezzo=round(ultimo, 4), data=serie[-1][0],
+                      var_1g_pct=_pct(ultimo, indietro(1)), var_5g_pct=_pct(ultimo, indietro(5)),
+                      var_1m_pct=_pct(ultimo, indietro(21)), valuta=valuta)
+
+
+def componi(serie: dict[str, dict[str, Any]], ora: datetime | None = None) -> dict:
+    """serie: simbolo → {"chiusure": {data: valore}, "valuta": ..., "errore": ...}."""
+    ora = ora or datetime.now(timezone.utc)
+    ok = sum(1 for s in serie.values() if s.get("chiusure"))
+    return {"generato": ora.isoformat(timespec="seconds"), "fonte": "Yahoo Finance (chiusure non rettificate)",
+            "simboli_ok": ok, "simboli_totali": len(serie), "simboli": serie}
+
+
+def _storia_yahoo(ticker: str, dal: date) -> dict[str, Any]:  # pragma: no cover - rete
+    import yfinance as yf
+
+    tk = yf.Ticker(ticker)
+    storia = tk.history(start=dal.isoformat(), auto_adjust=False)
+    chiusure = {g.date().isoformat(): round(float(v), 6) for g, v in storia["Close"].dropna().items()}
+    valuta = (getattr(tk, "history_metadata", None) or {}).get("currency")
+    return {"chiusure": chiusure, "valuta": valuta if isinstance(valuta, str) and valuta else None}
+
+
+def scarica(elenco: list[str], oggi: date | None = None, storia: Callable[[str, date], dict] | None = None,
+            giorni: int = GIORNI_STORIA) -> dict:
+    """Scarica la storia di ogni simbolo; un simbolo che fallisce non ferma gli altri."""
+    oggi = oggi or date.today()
+    storia = storia or _storia_yahoo
+    dal = oggi - timedelta(days=giorni)
+    serie: dict[str, dict[str, Any]] = {}
+    for t in dict.fromkeys(elenco):
+        try:
+            s = storia(t, dal)
+            serie[t] = s if s.get("chiusure") else {**s, "errore": "nessun dato"}
+        except Exception as exc:  # la fonte gratuita a volte fallisce
+            serie[t] = {"chiusure": {}, "errore": f"{type(exc).__name__}: {exc}"[:200]}
+    return componi(serie)
+
+
+def leggi_simboli(percorso: Path) -> list[str]:
+    righe = percorso.read_text(encoding="utf-8").splitlines()
+    return [r.strip() for r in righe if r.strip() and not r.lstrip().startswith("#")]
+
+
+def scrivi(dati: dict, percorso: Path) -> Path:
+    percorso.parent.mkdir(parents=True, exist_ok=True)
+    percorso.write_text(json.dumps(dati, ensure_ascii=False, separators=(",", ":"), sort_keys=True) + "\n",
+                        encoding="utf-8")
+    return percorso
+
+
+# ------------------------------------------------------------------ lato privato: la fonte
+
+def _leggi_url(url: str) -> dict:  # pragma: no cover - rete
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"Cache-Control": "no-cache"}),
+                                timeout=60) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+class FontePubblica:
+    """FonteDati che legge il file del repo pubblico (scaricato una volta sola)."""
+
+    def __init__(self, url: str | None = None, leggi: Callable[[str], dict] | None = None,
+                 dati: dict | None = None):
+        self.url = url or os.environ.get("DESK_URL_CHIUSURE") or URL_PREDEFINITO
+        self._leggi = leggi or _leggi_url
+        self._dati = dati
+
+    @property
+    def dati(self) -> dict:
+        if self._dati is None:
+            self._dati = self._leggi(self.url)
+            log.info("Chiusure pubbliche del %s (%s/%s simboli)", self._dati.get("generato"),
+                     self._dati.get("simboli_ok"), self._dati.get("simboli_totali"))
+        return self._dati
+
+    def _serie(self, ticker: str) -> dict:
+        return (self.dati.get("simboli") or {}).get(ticker) or {}
+
+    def quotazioni(self, tickers: list[str]) -> dict[str, Quotazione]:
+        out = {}
+        for t in dict.fromkeys(tickers):
+            s = self._serie(t)
+            if not s:
+                out[t] = Quotazione(ticker=t, errore="simbolo non presente nel file pubblico")
+            elif not s.get("chiusure"):
+                out[t] = Quotazione(ticker=t, errore=s.get("errore") or "nessun dato")
+            else:
+                out[t] = quotazione(t, s["chiusure"], s.get("valuta"))
+        return out
+
+    def chiusure(self, ticker: str, dal: date) -> dict[date, float]:
+        serie = self._serie(ticker).get("chiusure") or {}
+        return {date.fromisoformat(g): float(v) for g, v in serie.items() if date.fromisoformat(g) >= dal}
+
+    def scheda(self, ticker: str) -> Scheda:
+        return Scheda(ticker=ticker, quotazione=self.quotazioni([ticker])[ticker],
+                      errore="profilo e notizie non disponibili dalla fonte pubblica")
