@@ -124,3 +124,25 @@ def test_dtb3_dal_tesoro_quando_fred_rifiuta(tmp_path, monkeypatch):
     monkeypatch.setitem(fq.RICAMBI_TESORO, "DTB3", ("daily_treasury_yield_curve", "3 mo", date.today().year))
     monkeypatch.setattr(fq, "_scarica", lambda u, sec=False: http(u).encode())
     assert fq.csv_fred("DTB3", scarica=rifiuta, cartella=tmp_path).startswith("observation_date,DTB3\n")
+
+
+def test_tentativi_smettono_di_aspettare_su_un_sito_bloccato():
+    from urllib.error import HTTPError
+
+    from desk import fonti_quant as fq
+
+    fq._FALLITI.clear()
+    attese = []
+
+    def rotto():
+        raise HTTPError("u", 403, "Forbidden", None, None)
+
+    for _ in range(3):
+        try:
+            fq.con_tentativi(rotto, attese=(1, 2), dormi=attese.append, sito="fred.example")
+        except HTTPError:
+            pass
+    assert attese == [1, 2, 1, 2]  # i primi due indirizzi aspettano, il terzo no
+    assert fq.con_tentativi(lambda: b"ok", attese=(1,), dormi=attese.append, sito="fred.example") == b"ok"
+    assert fq._FALLITI["fred.example"] == 0
+    fq._FALLITI.clear()

@@ -142,6 +142,13 @@ def _cmd_sec_correnti(args, config) -> int:
     return 0
 
 
+def _cmd_mosse_macro(args, config) -> int:
+    from .mosse_macro import esegui, in_markdown
+
+    print(in_markdown(esegui(config, scrivi=not args.prova)), end="")
+    return 0
+
+
 def _cmd_short_interest(args, config) -> int:
     if args.pubblica:
         from .finra_pubblico import aggiorna, http_finra
@@ -842,6 +849,9 @@ def costruisci_parser() -> argparse.ArgumentParser:
     rn.set_defaults(func=_cmd_revisore_numeri)
     sc = sub.add_parser("sec-correnti", help="8-K e 6-K di tutta la borsa dal feed EDGAR, per il repo pubblico (B-101)")
     sc.set_defaults(func=_cmd_sec_correnti)
+    mm = sub.add_parser("mosse-macro", help="perché si è mosso il mercato: mosse in sigma ed eventi macro della data (B-118)")
+    mm.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/")
+    mm.set_defaults(func=_cmd_mosse_macro)
     si = sub.add_parser("short-interest", help="short interest FINRA su book, tesi e watchlist USA (B-103)")
     si.add_argument("--pubblica", action="store_true",
                     help="nel repo pubblico: scarica il file FINRA intero in dati/finra/short_interest/")

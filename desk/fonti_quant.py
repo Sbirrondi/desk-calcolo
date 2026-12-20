@@ -26,6 +26,7 @@ from datetime import date
 from functools import lru_cache
 from pathlib import Path
 from urllib.error import HTTPError, URLError
+from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
 import numpy as np
@@ -34,7 +35,7 @@ import pandas as pd
 FRED_CSV = "https://fred.stlouisfed.org/graph/fredgraph.csv?id={id}"
 SEC_TICKERS = "https://www.sec.gov/files/company_tickers.json"
 SEC_FATTI = "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json"
-UA_PREDEFINITO = "ai-desk/0.1 (github.com/Sbirrondi/ai-desk; uso personale non commerciale)"
+UA_PREDEFINITO = "desk-calcolo github.com/Sbirrondi/desk-calcolo 268245213+Sbirrondi@users.noreply.github.com"  # la SEC vuole un contatto
 RITARDO_FRED_GIORNI = 45
 RITARDO_PER_FREQUENZA = ((4, 2), (10, 7))  # (passo mediano massimo tra le date in giorni, ritardo in giorni)
 SEDUTE_SUE = 63
@@ -47,22 +48,39 @@ RIPROVABILI = {403, 429, 500, 502, 503, 504}
 ATTESE = (5, 20, 60)  # secondi tra i tentativi: FRED dal 19/12 risponde 403 a raffiche di richieste dalle Actions
 
 
-def con_tentativi(scarica, attese=ATTESE, dormi=time.sleep):
-    """Chiama `scarica()`; su 403/429/5xx o errore di rete aspetta e riprova, al massimo len(attese) volte in più."""
+FALLIMENTI_PER_SMETTERE = 2  # dopo 2 indirizzi falliti di fila sullo stesso sito, niente più attese
+_FALLITI: dict[str, int] = {}
+
+
+def con_tentativi(scarica, attese=ATTESE, dormi=time.sleep, sito: str | None = None):
+    """Chiama `scarica()`; su 403/429/5xx o errore di rete aspetta e riprova, al massimo len(attese) volte in più.
+
+    Con `sito`: se lo stesso sito ha già fallito FALLIMENTI_PER_SMETTERE volte di fila, un solo tentativo senza
+    attese (un blocco fisso non si risolve aspettando, e con decine di indirizzi il giro durava più di 40 minuti).
+    """
+    if sito and _FALLITI.get(sito, 0) >= FALLIMENTI_PER_SMETTERE:
+        attese = ()
     for attesa in (*attese, None):
         try:
-            return scarica()
+            dati = scarica()
+            if sito:
+                _FALLITI[sito] = 0
+            return dati
         except HTTPError as e:
             if e.code not in RIPROVABILI or attesa is None:
+                if sito and e.code in RIPROVABILI:
+                    _FALLITI[sito] = _FALLITI.get(sito, 0) + 1
                 raise
         except URLError:
             if attesa is None:
+                if sito:
+                    _FALLITI[sito] = _FALLITI.get(sito, 0) + 1
                 raise
         dormi(attesa)
 
 
 def _scarica(url: str, sec: bool = False) -> bytes:  # pragma: no cover - rete, gira solo in Actions
-    return con_tentativi(lambda: _scarica_una_volta(url, sec))
+    return con_tentativi(lambda: _scarica_una_volta(url, sec), sito=urlparse(url).netloc)
 
 
 def _scarica_una_volta(url: str, sec: bool = False) -> bytes:  # pragma: no cover - rete

@@ -19,6 +19,8 @@ from __future__ import annotations
 import json
 import math
 import re
+import sys
+import time
 from datetime import date
 from pathlib import Path
 
@@ -330,6 +332,7 @@ def esegui(config: Config, oggi: date | None = None, csv_dir=None) -> dict:
     registro = aggiorna_registro(config, oggi)
     concorrenti = []
     for nome, voce in sorted(registro.items()):
+        inizio = time.monotonic()
         riga = {"nome": nome, "lega": voce.get("lega", "promosse"),
                 **{k: voce.get(k) for k in ("file", "dal", "parametri", "stato", "sospesa_il")}}
         if riga["lega"] != "trade":
@@ -355,6 +358,8 @@ def esegui(config: Config, oggi: date | None = None, csv_dir=None) -> dict:
                 riga.update(simula(voce, s, _storici(s, csv_dir), oggi))
         except Exception as e:  # un concorrente rotto non ferma gli altri
             riga["errore"] = f"{type(e).__name__}: {e}"
+        print(f"{nome}: {time.monotonic() - inizio:.0f} s" + (f" ({riga['errore'][:80]})" if riga.get("errore") else ""),
+              file=sys.stderr, flush=True)  # nel log del workflow: chi rallenta il giro
         concorrenti.append(riga)
     concorrenti.sort(key=lambda x: (list(LEGHE).index(x["lega"]) if x["lega"] in LEGHE else 9,
                                     x.get("stato") != "attiva", -(x.get("rendimento") or 0)))
