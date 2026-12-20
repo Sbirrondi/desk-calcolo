@@ -34,6 +34,7 @@ def griglia(regola: str, barre: str) -> list[dict]:
         "coppia": [dict(finestra=n) for n in (30, 60)],
         "ritorno_breve": [dict(primi=1, finestra=n) for n in (3, 5)],
         "struttura_vix": [dict(soglia=x) for x in (0.9, 0.95)],
+        "picco_vix": [dict(soglia=x) for x in (1.2, 1.4)],
         "scambio_livello": [dict(soglia=x) for x in (20, 25)],
         "regime_macro": [dict(media=n) for n in (media // 2, media)],
         "premio_volatilita": [dict(soglia=x) for x in (0, 0.02)],
@@ -121,7 +122,7 @@ def configura(regola: str, mercato: str, barre: str, prezzi: dict, aperture: dic
         raise ValueError("richiede barre orarie con chiusura di seduta")
     if barre != "giorno" and regola in {
         "svolta_mese", "prefestivi", "giorni_evento", "premio_volatilita",
-        "deriva_utili", "insider_grappolo", "carry", "segnale_soglia",
+        "deriva_utili", "insider_grappolo", "carry", "segnale_soglia", "picco_vix",
     }:
         raise ValueError("regola o segnale giornaliero")
     if regola in {"deriva_utili", "insider_grappolo"} and mercato not in AZIONI:
@@ -152,6 +153,8 @@ def configura(regola: str, mercato: str, barre: str, prezzi: dict, aperture: dic
         extra, fissi = [bond, "^VIX"], {"sopra": bond, "sotto": mercato}
     elif regola == "struttura_vix":
         extra = ["^VIX", "^VIX3M"]
+    elif regola == "picco_vix":
+        extra = ["^VIX"]
     elif regola == "premio_volatilita":
         extra = ["^VIX", "^GSPC"]
     elif regola == "segnale_soglia":

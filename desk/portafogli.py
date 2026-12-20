@@ -495,7 +495,31 @@ def giorni_evento(c: pd.DataFrame, segnale: str = "riunioni:FOMC", prima: int = 
     return pesi
 
 
-REGOLE_MULTI = {"giorni_evento": giorni_evento, "prefestivi": prefestivi, "scambio_livello": scambio_livello, "ritorno_breve": ritorno_breve, "segnale_soglia": segnale_soglia, "insider_grappolo": insider_grappolo, "calendario": calendario, "premio_volatilita": premio_volatilita, "regime_macro": regime_macro,
+def picco_vix(c: pd.DataFrame, media: int = 20, soglia: float = 1.3, sedute: int = 5) -> pd.DataFrame:
+    """Acquisto dopo il panico (Whaley 2000; Connors, «VIX reversals»): universo [negoziabili, ^VIX]. Quando il VIX
+    chiude sopra `soglia` volte la sua media degli ultimi `media` giorni (picco di paura), si comprano i negoziabili
+    a pesi uguali per `sedute` sedute; un picco nuovo durante la tenuta la riallunga. Il segnale usa solo la
+    chiusura di oggi: il peso vale da domani, come in tutte le regole."""
+    cols = _negoziabili(c)
+    if "^VIX" not in c.columns or not cols:
+        raise ValueError("picco_vix: universo [negoziabili, ^VIX]")
+    vix = c["^VIX"]
+    rapporto = vix / vix.rolling(media, min_periods=media).mean()
+    resto, fuori = 0, []
+    for x in rapporto.to_numpy():
+        if not math.isfinite(x):
+            fuori.append(np.nan)
+            continue
+        if x > soglia:
+            resto = int(sedute)
+        fuori.append(1.0 if resto > 0 else 0.0)
+        resto = max(0, resto - 1)
+    pesi = pd.DataFrame(0.0, index=c.index, columns=c.columns)
+    pesi[cols] = np.outer(np.nan_to_num(fuori), np.ones(len(cols))) / len(cols)
+    return pesi.where(rapporto.notna(), np.nan)
+
+
+REGOLE_MULTI = {"picco_vix": picco_vix, "giorni_evento": giorni_evento, "prefestivi": prefestivi, "scambio_livello": scambio_livello, "ritorno_breve": ritorno_breve, "segnale_soglia": segnale_soglia, "insider_grappolo": insider_grappolo, "calendario": calendario, "premio_volatilita": premio_volatilita, "regime_macro": regime_macro,
                 "momento_relativo": momento_relativo, "momento_doppio": momento_doppio, "tendenza": tendenza,
                 "coppia": coppia, "svolta_mese": svolta_mese, "struttura_vix": struttura_vix,
                 "paniere_rsi": paniere_rsi, "carry": carry, "deriva_utili": deriva_utili,
