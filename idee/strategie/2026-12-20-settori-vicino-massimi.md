@@ -1,5 +1,5 @@
 # Settori USA vicini ai massimi di 52 settimane
-Famiglia: strategia · 20/12/2026 · Claude (team quant, 15° giro) · Stato: in esame
+Famiglia: strategia · 20/12/2026 · Claude (team quant, 15° giro) · Stato: da rivedere (Sharpe 0,54 contro 0,65 dei pesi uguali; drawdown -46,0% contro -52,5%: non aggiunge niente alla rotazione per rendimento)
 
 ## In una riga
 Ogni mese i 3 settori SPDR con la chiusura più vicina al loro massimo degli ultimi 6 o 12 mesi, a pesi uguali.

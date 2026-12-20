@@ -1,5 +1,5 @@
 # Settori USA a bassa volatilità
-Famiglia: strategia · 20/12/2026 · Claude (team quant, 15° giro) · Stato: in esame
+Famiglia: strategia · 20/12/2026 · Claude (team quant, 15° giro) · Stato: PROMOSSA → paper trading (Sharpe 0,74 contro 0,65 dei pesi uguali, drawdown -40,7% contro -52,5%; da confermare alla robustezza)
 
 ## In una riga
 Ogni mese i 3 settori SPDR con la volatilità più bassa degli ultimi 3 o 6 mesi, a pesi uguali.

@@ -1,5 +1,5 @@
 # S&P 500 a volatilità gestita
-Famiglia: strategia · 20/12/2026 · Claude (team quant, 15° giro) · Stato: in esame
+Famiglia: strategia · 20/12/2026 · Claude (team quant, 15° giro) · Stato: da rivedere (Sharpe 0,71 contro 0,63 di SPY, drawdown -28,1% contro -55,2%, ma il motore conta 1 solo trade perché resta sempre investita: la soglia dei 30 trade non è fatta per questo tipo di strategia; decide la robustezza)
 
 ## In una riga
 Sempre investiti in SPY, ma con un'esposizione che scala verso una volatilità annua del 12%: meno azioni quando il
