@@ -82,6 +82,9 @@ class Tesi(BaseModel):
     # B-058/B-081: la stessa probabilità con GJR-GARCH (volatilità di oggi e code vere), per la calibrazione
     probabilita_gjr: float | None = Field(default=None, ge=0, le=1)
     data_verifica: date | None = None
+    # Controllo del bias del 20/12: obiettivo medio degli analisti alla data di apertura, stessa valuta e stessa
+    # quotazione del prezzo di riferimento. La pagella misura chi si avvicina di più al prezzo finale.
+    obiettivo_consenso: float | None = Field(default=None, gt=0)
     autore: str | None = None
     condizione_successo: str | None = None
     asset_class: str | None = None

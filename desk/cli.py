@@ -125,10 +125,30 @@ def _cmd_eseguiti(args, config) -> int:
     return 0
 
 
+def _cmd_revisore_numeri(args, config) -> int:
+    from .revisore_numeri import controlla, in_markdown
+
+    testo = Path(args.brief).read_text(encoding="utf-8")
+    fonti = (config.dati.get("revisore_numeri", {}) or {}).get("fonti", [])
+    esito = controlla(testo, config.radice, fonti)
+    print(in_markdown(esito), end="")
+    return 1 if args.severo and esito["senza_fonte"] else 0
+
+
 def _cmd_sec_correnti(args, config) -> int:
     from .sec_correnti import aggiorna, http_sec
 
     print(f"Depositi nuovi: {aggiorna(config.radice, http_sec)}")
+    return 0
+
+
+def _cmd_short_interest(args, config) -> int:
+    if args.pubblica:
+        from .finra_pubblico import aggiorna, http_finra
+        print(f"File FINRA salvato: {aggiorna(http_finra, radice=config.radice)}")
+        return 0
+    from .short_interest import in_markdown, raccogli
+    print(in_markdown(raccogli(config, scrivi=not args.prova)), end="")
     return 0
 
 
@@ -303,6 +323,13 @@ def _cmd_diluizione(args, config) -> int:
     return 0
 
 
+def _cmd_ftd(args, config) -> int:
+    from .ftd import in_markdown, raccogli
+
+    print(in_markdown(raccogli(config, scrivi=not args.prova)), end="")
+    return 0
+
+
 def _cmd_cassa(args, config) -> int:
     from .cassa import esegui
 
@@ -355,6 +382,18 @@ def _cmd_tecnica(args, config) -> int:
 def _cmd_materie_prime(args, config) -> int:
     from .materie_prime import esegui
     print(esegui(config, scrivi=not args.prova), end="")
+    return 0
+
+
+def _cmd_coda_tesi(args, config) -> int:
+    from .coda_tesi import esegui
+    print(esegui(config, scrivi=not args.prova), end="")
+    return 0
+
+
+def _cmd_guidance(args, config) -> int:
+    from .guidance import raccogli
+    print(raccogli(config, scrivi=not args.prova), end="")
     return 0
 
 
@@ -797,8 +836,17 @@ def costruisci_parser() -> argparse.ArgumentParser:
     ss.add_argument("--dal-pubblico", action="store_true",
                     help="legge i depositi raccolti dal repo pubblico desk-calcolo invece di chiedere alla SEC (B-101)")
     ss.set_defaults(func=_cmd_sveglia_sec)
+    rn = sub.add_parser("revisore-numeri", help="numeri del brief senza fonte nel pacchetto o nei file citati (B-102)")
+    rn.add_argument("brief", help="percorso del brief, es. brief/2026-12-18.md")
+    rn.add_argument("--severo", action="store_true", help="esce con 1 se c'è almeno un numero senza fonte")
+    rn.set_defaults(func=_cmd_revisore_numeri)
     sc = sub.add_parser("sec-correnti", help="8-K e 6-K di tutta la borsa dal feed EDGAR, per il repo pubblico (B-101)")
     sc.set_defaults(func=_cmd_sec_correnti)
+    si = sub.add_parser("short-interest", help="short interest FINRA su book, tesi e watchlist USA (B-103)")
+    si.add_argument("--pubblica", action="store_true",
+                    help="nel repo pubblico: scarica il file FINRA intero in dati/finra/short_interest/")
+    si.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/")
+    si.set_defaults(func=_cmd_short_interest)
     sv = sub.add_parser("sveglie", help="eventi dei sensori tra un brief e l'altro (insider del book, Polymarket, semafori)")
     sv.add_argument("--momento", default="manuale", choices=["apertura", "sera", "manuale"])
     sv.set_defaults(func=_cmd_sveglie)
@@ -829,6 +877,9 @@ def costruisci_parser() -> argparse.ArgumentParser:
     di = sub.add_parser("diluizione", help="small cap di book e tesi: azioni in circolazione, ATM e prospetti SEC (B-032)")
     di.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/")
     di.set_defaults(func=_cmd_diluizione)
+    ft = sub.add_parser("ftd", help="fail-to-deliver SEC su book, tesi e short del desk: picchi contro la media (B-105)")
+    ft.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/")
+    ft.set_defaults(func=_cmd_ftd)
     ca = sub.add_parser("cassa", help="cassa netta, impegni SEC, ATM e autonomia delle società censite (B-050)")
     ca.add_argument("ticker", nargs="?", help="stampa un solo titolo senza sovrascrivere il report completo")
     ca.add_argument("--scarica", action="store_true", help="aggiorna fondamentali e flussi trimestrali da Yahoo nelle Actions")
@@ -871,6 +922,12 @@ def costruisci_parser() -> argparse.ArgumentParser:
     cp.add_argument("--prova", action="store_true", help="stampa senza scrivere dati/coppie/ultimo.md")
     cp.add_argument("--csv-dir", help="cartella con un CSV Date,Close per ticker (al posto di Yahoo)")
     cp.set_defaults(func=_cmd_coppie)
+    gu = sub.add_parser("guidance", help="B-108: guidance numerica dagli 8-K 2.02 del book e delle tesi (SEC)")
+    gu.add_argument("--prova", action="store_true", help="stampa senza scrivere dati/guidance/")
+    gu.set_defaults(func=_cmd_guidance)
+    ct = sub.add_parser("coda-tesi", help="B-110: tesi da rileggere dopo un 8-K 2.02 o 5.02 trovato dalla sveglia SEC")
+    ct.add_argument("--prova", action="store_true", help="stampa senza scrivere dati/allerte/coda_tesi.md")
+    ct.set_defaults(func=_cmd_coda_tesi)
     sc = sub.add_parser("scout", help="scout fuori dall'AI: quota AI del book, settori della settimana, distanza dei candidati")
     sc.add_argument("--prezzi", nargs="*", help="JSON di chiusure dei candidati ({nome: {data: chiusura}} o {data: chiusura})")
     sc.add_argument("--prova", action="store_true", help="non scrive dati/scout/")
