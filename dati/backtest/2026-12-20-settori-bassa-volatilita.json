@@ -28,24 +28,24 @@
  "verdetto": "PROMOSSA",
  "motivo": "supera tutte le soglie",
  "fuori_campione": {
-  "rendimento_annuo": 0.10257465027287926,
-  "volatilita_annua": 0.14547652412227274,
-  "sharpe": 0.7442174039185213,
-  "max_drawdown": -0.4069451664570988,
+  "rendimento_annuo": 0.10257462915901217,
+  "volatilita_annua": 0.14547651800535535,
+  "sharpe": 0.7442172965252427,
+  "max_drawdown": -0.4069447536077009,
   "trade": 64,
   "esposizione": 1.0,
   "giorni": 5426,
   "dal": "2005-05-26",
   "al": "2026-12-18",
   "esposizione_lorda_media": 1.0,
-  "rotazione_annua": 2.779104941660984
+  "rotazione_annua": 2.7791046491637488
  },
- "sharpe_deflazionato": 0.9994991508206623,
+ "sharpe_deflazionato": 0.9994991519785592,
  "compra_e_tieni_stesso_periodo": {
-  "rendimento_annuo": 0.10635799677841695,
-  "volatilita_annua": 0.18233121733067592,
-  "sharpe": 0.6458533370197026,
-  "max_drawdown": -0.5253055186858212,
+  "rendimento_annuo": 0.10635799863409678,
+  "volatilita_annua": 0.1823312211729347,
+  "sharpe": 0.6458533364400252,
+  "max_drawdown": -0.5253053636027674,
   "trade": 1,
   "esposizione": 1.0,
   "giorni": 5426,
@@ -56,10 +56,10 @@
  "note": "Universo XLK, XLF, XLE, XLV, XLI, XLY, XLP, XLU, XLB (i simboli con ^ sono solo segnali); storia comune dal 2000-01-03. Esposizione lorda media 1,00, rotazione annua 2,78 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.",
  "esposizione_media": 1.0,
  "compra_e_tieni_pari_esposizione": {
-  "rendimento_annuo": 0.10635799677841695,
-  "volatilita_annua": 0.18233121733067592,
-  "sharpe": 0.6458533370197026,
-  "max_drawdown": -0.5253055186858212,
+  "rendimento_annuo": 0.10635799863409678,
+  "volatilita_annua": 0.1823312211729347,
+  "sharpe": 0.6458533364400252,
+  "max_drawdown": -0.5253053636027674,
   "trade": 1,
   "esposizione": 1.0,
   "giorni": 5426,
@@ -76,7 +76,7 @@
     "ribilancio": 21,
     "finestra": 126
    },
-   "sharpe_blocco": 0.3202108755417156
+   "sharpe_blocco": 0.3202113135626082
   },
   {
    "blocco": 2,
@@ -86,7 +86,7 @@
     "ribilancio": 21,
     "finestra": 126
    },
-   "sharpe_blocco": 1.1430212735812526
+   "sharpe_blocco": 1.1430201774295352
   },
   {
    "blocco": 3,
@@ -96,7 +96,7 @@
     "ribilancio": 21,
     "finestra": 126
    },
-   "sharpe_blocco": 0.9189167901940007
+   "sharpe_blocco": 0.9189163422057047
   },
   {
    "blocco": 4,
@@ -106,12 +106,12 @@
     "ribilancio": 21,
     "finestra": 126
    },
-   "sharpe_blocco": 0.717315434089663
+   "sharpe_blocco": 0.7173156401236627
   }
  ],
  "sharpe_in_campione_per_combinazione": {
-  "{\"finestra\": 63, \"primi\": 3, \"ribilancio\": 21}": 0.518774154436228,
-  "{\"finestra\": 126, \"primi\": 3, \"ribilancio\": 21}": 0.5940086651647457
+  "{\"finestra\": 63, \"primi\": 3, \"ribilancio\": 21}": 0.5187745577989754,
+  "{\"finestra\": 126, \"primi\": 3, \"ribilancio\": 21}": 0.5940084828193417
  },
  "combinazioni": [
   {
@@ -120,7 +120,7 @@
     "ribilancio": 21,
     "finestra": 63
    },
-   "sharpe": 0.518774154436228
+   "sharpe": 0.5187745577989754
   },
   {
    "parametri": {
@@ -128,7 +128,7 @@
     "ribilancio": 21,
     "finestra": 126
    },
-   "sharpe": 0.5940086651647457
+   "sharpe": 0.5940084828193417
   }
  ],
  "per_regime": {
@@ -137,23 +137,23 @@
    "rialzo": {
     "giorni": 2590,
     "esito": "favorevole",
-    "media_bps": 4.034663513748883,
-    "sharpe": 1.011732635854184,
-    "sharpe_confronto": 0.8985192668675352
+    "media_bps": 4.034664219767232,
+    "sharpe": 1.0117328443803373,
+    "sharpe_confronto": 0.8985186913483775
    },
    "neutro": {
     "giorni": 1462,
     "esito": "favorevole",
-    "media_bps": 5.1949474723639,
-    "sharpe": 1.0166445713391918,
-    "sharpe_confronto": 0.8581675219241174
+    "media_bps": 5.194943391135819,
+    "sharpe": 1.0166434229455696,
+    "sharpe_confronto": 0.8581678083030916
    },
    "stress": {
     "giorni": 1374,
     "esito": "debole",
-    "media_bps": 3.8331900611686622,
-    "sharpe": 0.4458974450476702,
-    "sharpe_confronto": 0.4496939219591833
+    "media_bps": 3.833189911261044,
+    "sharpe": 0.44589751295150076,
+    "sharpe_confronto": 0.4496939877976028
    }
   },
   "osservati": false,
@@ -1371,7 +1371,7 @@
    1.1624,
    1.1674,
    1.1762,
-   1.1868,
+   1.1869,
    1.1834,
    1.1863,
    1.1824,
@@ -1611,7 +1611,7 @@
    1.4002,
    1.4002,
    1.3814,
-   1.3985,
+   1.3986,
    1.3569,
    1.2952,
    1.2852,
@@ -1670,7 +1670,7 @@
    1.5905,
    1.5829,
    1.5783,
-   1.5959,
+   1.596,
    1.597,
    1.6112,
    1.6136,
@@ -1691,7 +1691,7 @@
    1.6374,
    1.6556,
    1.677,
-   1.6954,
+   1.6955,
    1.7022,
    1.7049,
    1.7215,
@@ -1743,7 +1743,7 @@
    2.0749,
    2.0813,
    2.043,
-   2.0288,
+   2.0289,
    2.0418,
    2.1014,
    2.0998,
@@ -1824,7 +1824,7 @@
    2.4801,
    2.4496,
    2.46,
-   2.3258,
+   2.3259,
    2.3369,
    2.2686,
    2.3108,
@@ -1925,7 +1925,7 @@
    3.036,
    3.0628,
    3.0911,
-   3.0859,
+   3.0858,
    3.0697,
    3.047,
    3.0225,
@@ -1949,7 +1949,7 @@
    3.2457,
    3.2467,
    3.3091,
-   3.3748,
+   3.3747,
    3.4013,
    3.4648,
    3.3464,
@@ -1973,7 +1973,7 @@
    3.2436,
    3.3204,
    3.3414,
-   3.3456,
+   3.3455,
    3.3967,
    3.4183,
    3.4111,
@@ -2113,7 +2113,7 @@
    4.8106,
    4.7298,
    4.5867,
-   4.6606,
+   4.6605,
    4.788,
    4.7947,
    4.9344,
@@ -2255,7 +2255,7 @@
    5.6287,
    5.6249,
    5.7295,
-   5.8178,
+   5.8177,
    5.8862,
    5.8644,
    5.9929,
@@ -2341,7 +2341,7 @@
    6.9028,
    6.9908,
    6.9639,
-   6.945,
+   6.9449,
    7.065,
    6.9687,
    7.0292,
@@ -2352,7 +2352,7 @@
    7.0889,
    7.0324,
    7.053,
-   7.2719,
+   7.2718,
    7.2635,
    7.3708,
    7.374,
@@ -2360,7 +2360,7 @@
    7.2296,
    7.2012,
    7.1673,
-   7.3448,
+   7.3447,
    7.2209,
    7.2578,
    7.214,
@@ -2390,7 +2390,7 @@
    7.8204,
    7.9605,
    7.8172,
-   8.0895,
+   8.0894,
    8.2582,
    8.1866,
    8.253,
@@ -3035,7 +3035,7 @@
    2.8366,
    2.8179,
    2.8271,
-   2.7933,
+   2.7932,
    2.8128,
    2.811,
    2.7793,
