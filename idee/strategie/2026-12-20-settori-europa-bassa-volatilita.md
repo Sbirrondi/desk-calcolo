@@ -31,3 +31,34 @@ Il confronto del motore sono i 12 settori a pesi uguali.
 
 ## Cosa la smentirebbe
 - Verdetto diverso da PROMOSSA: allora la promossa USA va tenuta con più cautela (possibile caso di un solo mercato).
+
+## Backtest (2026-12-20, `desk backtest`)
+
+**Verdetto: PROMOSSA** · supera tutte le soglie.
+
+| | Strategia (fuori campione) | Pesi uguali |
+|---|---:|---:|
+| Rendimento annuo | 9,0% | 9,7% |
+| Volatilità annua | 13,5% | 16,2% |
+| Sharpe | 0,71 | 0,65 |
+| Max drawdown | -27,6% | -36,9% |
+| Trade | 72 | 1 |
+| Esposizione | 100,0% | 100,0% |
+
+Periodo fuori campione 2011-10-12 → 2026-12-17 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 1,00 su 2 tentativi. Costi 15 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 19,1 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+
+Pesi uguali a pari esposizione (100,0% investito, resto in liquidità a tasso zero). Rendimento annuo 9,7%, Sharpe 0,65, max drawdown -36,9%. Il drawdown della strategia è migliore. Il confronto è diagnostico e non cambia il verdetto.
+
+Universo EXV1.DE, EXV3.DE, EXV4.DE, EXV6.DE, EXH1.DE, EXH3.DE, EXH4.DE, EXH9.DE, EXV2.DE, EXV5.DE, EXH5.DE, EXH7.DE (i simboli con ^ sono solo segnali); storia comune dal 2008-01-02. Esposizione lorda media 1,00, rotazione annua 3,86 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
+
+### Regime del cockpit fuori campione
+
+| | Rialzo | Neutro | Stress |
+|---|---:|---:|---:|
+| Sedute | 1815 | 1192 | 846 |
+| Media netta per seduta (pb) | 2,70 | 2,99 | 7,30 |
+| Sharpe strategia | 0,65 | 0,56 | 1,00 |
+| Sharpe confronto | 0,51 | 0,64 | 0,90 |
+| Esito sullo Sharpe | favorevole | favorevole | favorevole |
+
+Storico settimanale ricostruito al 2026-12-18, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.
