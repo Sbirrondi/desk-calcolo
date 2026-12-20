@@ -1,5 +1,5 @@
 # Settori europei a bassa volatilità
-Famiglia: strategia · 20/12/2026 · Claude (team quant, 16° giro) · Stato: PROMOSSA → paper trading (Sharpe 0,71 contro 0,65 dei pesi uguali, drawdown -27,6% contro -36,9%; conferma fuori campione della bassa volatilità USA; robustezza da fare)
+Famiglia: strategia · 20/12/2026 · Claude (team quant, 16° giro) · Stato: PROMOSSA → paper trading (Sharpe 0,71 contro 0,65 dei pesi uguali, drawdown -27,6% contro -36,9%; conferma fuori campione della bassa volatilità USA; robustezza SOLIDA il 20/12, costi doppi 0,67, più debole del confronto 2020-26)
 
 ## In una riga
 La stessa regola dei settori USA a bassa volatilità (promossa e solida il 20/12), provata sui 12 settori STOXX Europe
