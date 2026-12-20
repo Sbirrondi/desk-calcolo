@@ -36,3 +36,34 @@ Il confronto del motore sono i 10 ETF a pesi uguali (un confronto debole: le mat
 ## Cosa la smentirebbe
 - Verdetto diverso da PROMOSSA; oppure Sharpe sotto 0,5 anche se batte il confronto (battere un paniere che perde non
   basta).
+
+## Backtest (2026-12-20, `desk backtest`)
+
+**Verdetto: BOCCIATA** · Sharpe fuori campione -0,08 sotto 0,50; Sharpe deflazionato 0,38 sotto 0,95 (può essere fortuna); Sharpe -0,08 sotto quello del confronto (0,20) meno 0,10; drawdown non migliore del confronto.
+
+| | Strategia (fuori campione) | Pesi uguali |
+|---|---:|---:|
+| Rendimento annuo | -4,1% | 1,8% |
+| Volatilità annua | 22,4% | 14,8% |
+| Sharpe | -0,08 | 0,20 |
+| Max drawdown | -76,9% | -51,5% |
+| Trade | 108 | 1 |
+| Esposizione | 100,0% | 100,0% |
+
+Periodo fuori campione 2014-10-07 → 2026-12-18 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,38 su 2 tentativi. Costi 15 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 15,2 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+
+Pesi uguali a pari esposizione (100,0% investito, resto in liquidità a tasso zero). Rendimento annuo 1,8%, Sharpe 0,20, max drawdown -51,5%. Il drawdown della strategia è peggiore. Il confronto è diagnostico e non cambia il verdetto.
+
+Universo USO, UNG, UGA, GLD, SLV, DBB, DBA, CORN, WEAT, SOYB (i simboli con ^ sono solo segnali); storia comune dal 2011-09-19. Esposizione lorda media 1,00, rotazione annua 8,09 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
+
+### Regime del cockpit fuori campione
+
+| | Rialzo | Neutro | Stress |
+|---|---:|---:|---:|
+| Sedute | 1233 | 1076 | 760 |
+| Media netta per seduta (pb) | 3,41 | 0,56 | -9,02 |
+| Sharpe strategia | 0,42 | 0,07 | -0,80 |
+| Sharpe confronto | 0,61 | 0,37 | -0,45 |
+| Esito sullo Sharpe | debole | debole | debole |
+
+Storico settimanale ricostruito al 2026-12-18, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.
