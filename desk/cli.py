@@ -817,6 +817,19 @@ def _cmd_tesi(args, config) -> int:
             storico = lambda _t: bt.storico_csv(Path(args.csv))  # noqa: E731
         else:  # pragma: no cover - rete
             storico = bt.storico_yahoo
+        import json as _json
+
+        from .analisi import guardia_probabilita, tesi_da_nota
+        f_storici = Path("dati") / "rischio" / "storici.json"
+        try:
+            storici = _json.loads(f_storici.read_text(encoding="utf-8")) if f_storici.is_file() else {}
+        except ValueError:
+            storici = {}
+        avviso = guardia_probabilita(tesi_da_nota(Path(args.file), fonte=args.fonte), storici)
+        if avviso:
+            print(avviso)
+            if args.rigida:
+                raise SystemExit(1)
         t, percorso = importa(Path(args.file), reg, fonte=args.fonte, storico=storico)
         print(f"Tesi in bozza {t.id} salvata in {percorso}")
         if t.probabilita_codice is not None:
@@ -1141,6 +1154,7 @@ def costruisci_parser() -> argparse.ArgumentParser:
     tf.add_argument("--fonte", default="analista_azionario", help="es. scout per le idee dello scout fuori dall'AI")
     tf.add_argument("--csv", help="chiusure da CSV per la probabilità dei livelli (B-041b), invece di Yahoo")
     tf.add_argument("--senza-livelli", action="store_true", help="non calcolare la probabilità dei livelli")
+    tf.add_argument("--rigida", action="store_true", help="non salvare se la probabilità viola la regola (f) (B-128)")
     to = ts.add_parser("nota"); to.add_argument("id"); to.add_argument("testo")
     to.add_argument("--prezzo", type=float)
     tt = ts.add_parser("stato"); tt.add_argument("id")
