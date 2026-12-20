@@ -125,6 +125,14 @@ def _cmd_eseguiti(args, config) -> int:
     return 0
 
 
+def _cmd_sveglia_sec(args, config) -> int:
+    from .sveglia_sec import in_markdown, sveglia
+
+    nuove = sveglia(config)
+    print(in_markdown(nuove), end="")
+    return 0
+
+
 def _cmd_veglia(args, config) -> int:
     from .veglia import soglie, sorvegliati, veglia
 
@@ -436,8 +444,13 @@ def _cmd_rischio(args, config) -> int:
     impostazioni = config.dati.get("rischio", {}) or {}
     book = portafoglio.ultimo(config)
     oggi = date.fromisoformat(book["data"]) if book.get("data") else date.today()
-    if args.scarica:  # solo in Actions: il container di Claude non raggiunge Yahoo
-        from .dati import YahooFinance
+    if args.scarica:  # in Actions con Yahoo; con DESK_FONTE=pubblica dalle chiusure del repo pubblico (anche da Claude)
+        import os
+
+        from .dati import YahooFinance, fonte_predefinita
+
+        if os.environ.get("DESK_FONTE", "").strip().lower() == "pubblica":
+            YahooFinance = lambda: fonte_predefinita()  # noqa: E731,N806 - stessa interfaccia chiusure(simbolo, dal)
 
         from .veglia import sorvegliati, sottostanti
 
@@ -689,6 +702,11 @@ def _cmd_tesi(args, config) -> int:
     elif args.azione == "valida":
         tutte = reg.tutte()  # solleva un errore leggibile se un file è malformato
         print(f"Registro valido: {len(tutte)} tesi, {len([t for t in tutte if t.aperta])} aperte.")
+    elif args.azione == "deriva":
+        from . import tesi_deriva
+
+        print(tesi_deriva.in_markdown(tesi_deriva.raccogli(config)), end="")
+        return 0
     elif args.azione == "punteggi":
         from .punteggi import aggiorna
 
@@ -748,6 +766,8 @@ def costruisci_parser() -> argparse.ArgumentParser:
     vg.add_argument("--momento", default="manuale", choices=["apertura", "sera", "manuale"])
     vg.add_argument("--soglie", action="store_true", help="stampa la soglia per titolo (B-020) senza controllare")
     vg.set_defaults(func=_cmd_veglia)
+    ss = sub.add_parser("sveglia-sec", help="8-K (1.01, 2.02, 5.02, 8.01) e 6-K nuovi di book e tesi (B-076)")
+    ss.set_defaults(func=_cmd_sveglia_sec)
     sv = sub.add_parser("sveglie", help="eventi dei sensori tra un brief e l'altro (insider del book, Polymarket, semafori)")
     sv.add_argument("--momento", default="manuale", choices=["apertura", "sera", "manuale"])
     sv.set_defaults(func=_cmd_sveglie)
@@ -944,6 +964,7 @@ def costruisci_parser() -> argparse.ArgumentParser:
     ts.add_parser("valida", help="controlla che tutti i file del registro siano validi")
     ts.add_parser("punteggi", help="chiude le previsioni verificabili e aggiorna la pagella")
     ts.add_parser("controlla", help="confronta le tesi con i prezzi di oggi (serve la rete)")
+    ts.add_parser("deriva", help="tesi con il prezzo lontano dal riferimento o senza nota (B-079, dati/tesi_deriva/)")
     t.set_defaults(func=_cmd_tesi)
     return p
 

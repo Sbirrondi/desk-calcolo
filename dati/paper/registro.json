@@ -1,0 +1,415 @@
+{
+ "2026-12-13-collar-tendenza": {
+  "dal": "2026-12-13",
+  "file": "idee/strategie/2026-12-13-collar-tendenza.md",
+  "lega": "da_rivedere",
+  "parametri": {
+   "media": 150,
+   "rifugio": "cboeidx:CLL",
+   "rischio": "SPY",
+   "soglia": 1.0
+  },
+  "stato": "attiva"
+ },
+ "2026-12-13-covered-call-vix": {
+  "dal": "2026-12-13",
+  "file": "idee/strategie/2026-12-13-covered-call-vix.md",
+  "lega": "da_rivedere",
+  "parametri": {
+   "media": 5,
+   "segnale": "^VIX",
+   "soglia": 22,
+   "sopra": "cboeidx:BXM",
+   "sotto": "SPY"
+  },
+  "stato": "attiva"
+ },
+ "2026-12-13-deriva-utili-medie-usa": {
+  "dal": "2026-12-13",
+  "file": "idee/strategie/2026-12-13-deriva-utili-medie-usa.md",
+  "lega": "da_rivedere",
+  "parametri": {
+   "primi": 5,
+   "ribilancio": 5,
+   "soglia": 0.5
+  },
+  "stato": "attiva"
+ },
+ "2026-12-13-eth-sopra-media": {
+  "dal": "2026-12-13",
+  "file": "idee/strategie/2026-12-13-eth-sopra-media.md",
+  "lega": "da_rivedere",
+  "parametri": {
+   "lenta": 200,
+   "veloce": 1
+  },
+  "stato": "attiva"
+ },
+ "2026-12-13-filtro-200-giorni-nasdaq-leva": {
+  "dal": "2026-12-13",
+  "file": "idee/strategie/2026-12-13-filtro-200-giorni-nasdaq-leva.md",
+  "lega": "promosse",
+  "parametri": {
+   "lenta": 200,
+   "veloce": 1
+  },
+  "stato": "attiva"
+ },
+ "2026-12-13-momento-asset-class": {
+  "dal": "2026-12-13",
+  "file": "idee/strategie/2026-12-13-momento-asset-class.md",
+  "lega": "da_rivedere",
+  "parametri": {
+   "finestra": 252,
+   "primi": 3,
+   "ribilancio": 21,
+   "salto": 21
+  },
+  "stato": "attiva"
+ },
+ "2026-12-13-momento-doppio": {
+  "dal": "2026-12-13",
+  "file": "idee/strategie/2026-12-13-momento-doppio.md",
+  "lega": "da_rivedere",
+  "parametri": {
+   "finestra": 126,
+   "primi": 1,
+   "ribilancio": 21,
+   "rifugio": "SHY",
+   "salto": 0
+  },
+  "stato": "attiva"
+ },
+ "2026-12-13-paniere-rsi2": {
+  "dal": "2026-12-13",
+  "file": "idee/strategie/2026-12-13-paniere-rsi2.md",
+  "lega": "da_rivedere",
+  "parametri": {
+   "entrata": 10,
+   "filtro": 200,
+   "periodo": 2,
+   "uscita": 70
+  },
+  "stato": "attiva"
+ },
+ "2026-12-13-portafoglio-promosse-rischio-pari": {
+  "cambio_lega": "2026-12-14",
+  "dal": "2026-12-13",
+  "file": "idee/strategie/2026-12-13-portafoglio-promosse-rischio-pari.md",
+  "lega": "da_rivedere",
+  "parametri": {
+   "componenti": {
+    "2026-12-13-filtro-200-giorni-nasdaq-leva": {
+     "lenta": 200,
+     "veloce": 1
+    },
+    "2026-12-13-rsi2-sp500": {
+     "entrata": 10,
+     "filtro": 200,
+     "periodo": 2,
+     "uscita": 70
+    },
+    "2026-12-13-tendenza-cripto-cinque": {
+     "media": 100,
+     "ribilancio": 5,
+     "vol_finestra": 60
+    },
+    "2026-12-13-vendita-put-filtro-vix": {
+     "soglia": 0.95,
+     "uscita": 1.0
+    }
+   },
+   "pesi": {
+    "ribilancio": 21,
+    "vol_finestra": 60
+   }
+  },
+  "stato": "attiva"
+ },
+ "2026-12-13-premio-volatilita-azioni": {
+  "dal": "2026-12-13",
+  "file": "idee/strategie/2026-12-13-premio-volatilita-azioni.md",
+  "lega": "da_rivedere",
+  "parametri": {
+   "finestra": 10,
+   "soglia": 0.0
+  },
+  "stato": "attiva"
+ },
+ "2026-12-13-premio-volatilita-svxy": {
+  "dal": "2026-12-13",
+  "file": "idee/strategie/2026-12-13-premio-volatilita-svxy.md",
+  "lega": "da_rivedere",
+  "parametri": {
+   "finestra": 10,
+   "soglia": 0.0
+  },
+  "stato": "attiva"
+ },
+ "2026-12-13-regime-macro-azioni": {
+  "dal": "2026-12-13",
+  "file": "idee/strategie/2026-12-13-regime-macro-azioni.md",
+  "lega": "promosse",
+  "parametri": {
+   "finestra": 252,
+   "media": 0,
+   "rifugio": "IEF",
+   "rischio": "SPY",
+   "soglia": 1.0
+  },
+  "stato": "attiva"
+ },
+ "2026-12-13-rotazione-paesi-europa": {
+  "dal": "2026-12-13",
+  "file": "idee/strategie/2026-12-13-rotazione-paesi-europa.md",
+  "lega": "da_rivedere",
+  "parametri": {
+   "finestra": 252,
+   "primi": 3,
+   "ribilancio": 21,
+   "salto": 21
+  },
+  "stato": "attiva"
+ },
+ "2026-12-13-rotazione-settori": {
+  "dal": "2026-12-13",
+  "file": "idee/strategie/2026-12-13-rotazione-settori.md",
+  "lega": "da_rivedere",
+  "parametri": {
+   "finestra": 126,
+   "primi": 3,
+   "ribilancio": 21,
+   "salto": 21
+  },
+  "stato": "attiva"
+ },
+ "2026-12-13-rsi2-sp500": {
+  "dal": "2026-12-13",
+  "file": "idee/strategie/2026-12-13-rsi2-sp500.md",
+  "lega": "promosse",
+  "parametri": {
+   "entrata": 10,
+   "filtro": 200,
+   "periodo": 2,
+   "uscita": 70
+  },
+  "stato": "attiva"
+ },
+ "2026-12-13-rsi2-sp500-apertura": {
+  "dal": "2026-12-13",
+  "file": "idee/strategie/2026-12-13-rsi2-sp500-apertura.md",
+  "lega": "promosse",
+  "parametri": {
+   "entrata": 10,
+   "filtro": 200,
+   "periodo": 2,
+   "uscita": 70
+  },
+  "stato": "attiva"
+ },
+ "2026-12-13-semestre-invernale": {
+  "dal": "2026-12-13",
+  "file": "idee/strategie/2026-12-13-semestre-invernale.md",
+  "lega": "da_rivedere",
+  "parametri": {
+   "fine": "04-30",
+   "inizio": "11-01"
+  },
+  "stato": "attiva"
+ },
+ "2026-12-13-settori-europa-momento": {
+  "dal": "2026-12-13",
+  "file": "idee/strategie/2026-12-13-settori-europa-momento.md",
+  "lega": "promosse",
+  "parametri": {
+   "finestra": 252,
+   "primi": 3,
+   "ribilancio": 21,
+   "salto": 21
+  },
+  "stato": "attiva"
+ },
+ "2026-12-13-soxl-sopra-media": {
+  "dal": "2026-12-13",
+  "file": "idee/strategie/2026-12-13-soxl-sopra-media.md",
+  "lega": "da_rivedere",
+  "parametri": {
+   "lenta": 150,
+   "veloce": 1
+  },
+  "stato": "attiva"
+ },
+ "2026-12-13-tendenza-cripto": {
+  "dal": "2026-12-13",
+  "file": "idee/strategie/2026-12-13-tendenza-cripto.md",
+  "lega": "da_rivedere",
+  "parametri": {
+   "media": 100,
+   "ribilancio": 5,
+   "vol_finestra": 60
+  },
+  "stato": "attiva"
+ },
+ "2026-12-13-tendenza-cripto-cinque": {
+  "dal": "2026-12-13",
+  "file": "idee/strategie/2026-12-13-tendenza-cripto-cinque.md",
+  "lega": "promosse",
+  "parametri": {
+   "media": 100,
+   "ribilancio": 5,
+   "vol_finestra": 60
+  },
+  "stato": "attiva"
+ },
+ "2026-12-13-vendita-put-filtro-vix": {
+  "cambio_lega": "2026-12-13",
+  "dal": "2026-12-13",
+  "file": "idee/strategie/2026-12-13-vendita-put-filtro-vix.md",
+  "lega": "da_rivedere",
+  "parametri": {
+   "soglia": 0.95,
+   "uscita": 1.0
+  },
+  "stato": "attiva"
+ },
+ "2026-12-13-volatilita-corta-vix": {
+  "dal": "2026-12-13",
+  "file": "idee/strategie/2026-12-13-volatilita-corta-vix.md",
+  "lega": "da_rivedere",
+  "parametri": {
+   "soglia": 0.95,
+   "uscita": 1.0
+  },
+  "stato": "attiva"
+ },
+ "2026-12-13-watchlist-momento": {
+  "dal": "2026-12-13",
+  "file": "idee/strategie/2026-12-13-watchlist-momento.md",
+  "lega": "da_rivedere",
+  "parametri": {
+   "finestra": 126,
+   "primi": 5,
+   "ribilancio": 21,
+   "salto": 21
+  },
+  "stato": "attiva"
+ },
+ "2026-12-14-deriva-sorpresa-prezzo-medie-usa": {
+  "dal": "2026-12-14",
+  "file": "idee/strategie/2026-12-14-deriva-sorpresa-prezzo-medie-usa.md",
+  "lega": "da_rivedere",
+  "parametri": {
+   "fonte": "ear",
+   "primi": 5,
+   "ribilancio": 5,
+   "soglia": 1.0
+  },
+  "stato": "attiva"
+ },
+ "2026-12-14-momento-azioni-eurozona": {
+  "dal": "2026-12-14",
+  "file": "idee/strategie/2026-12-14-momento-azioni-eurozona.md",
+  "lega": "da_rivedere",
+  "parametri": {
+   "finestra": 252,
+   "primi": 5,
+   "ribilancio": 21,
+   "salto": 21
+  },
+  "stato": "attiva"
+ },
+ "2026-12-14-prefestivi-indici": {
+  "dal": "2026-12-14",
+  "file": "idee/strategie/2026-12-14-prefestivi-indici.md",
+  "lega": "da_rivedere",
+  "parametri": {
+   "sedute": 2
+  },
+  "stato": "attiva"
+ },
+ "2026-12-14-promosse-solide-piu-prefestivi": {
+  "dal": "2026-12-14",
+  "file": "idee/strategie/2026-12-14-promosse-solide-piu-prefestivi.md",
+  "lega": "da_rivedere",
+  "parametri": {
+   "componenti": {
+    "2026-12-13-filtro-200-giorni-nasdaq-leva": {
+     "finestra": 200
+    },
+    "2026-12-13-regime-macro-azioni": {
+     "finestra": 252,
+     "media": 0,
+     "rifugio": "IEF",
+     "rischio": "SPY",
+     "soglia": 1.0
+    },
+    "2026-12-13-rsi2-sp500": {
+     "entrata": 10,
+     "filtro": 200,
+     "periodo": 2,
+     "uscita": 70
+    },
+    "2026-12-13-settori-europa-momento": {
+     "finestra": 252,
+     "primi": 3,
+     "ribilancio": 21,
+     "salto": 21
+    },
+    "2026-12-13-tendenza-cripto-cinque": {
+     "media": 100,
+     "ribilancio": 5,
+     "vol_finestra": 60
+    },
+    "2026-12-14-prefestivi-indici": {
+     "sedute": 2
+    }
+   },
+   "pesi": {
+    "ribilancio": 21,
+    "vol_finestra": 250
+   }
+  },
+  "stato": "attiva"
+ },
+ "2026-12-14-promosse-solide-rischio-pari": {
+  "dal": "2026-12-14",
+  "file": "idee/strategie/2026-12-14-promosse-solide-rischio-pari.md",
+  "lega": "promosse",
+  "parametri": {
+   "componenti": {
+    "2026-12-13-filtro-200-giorni-nasdaq-leva": {
+     "finestra": 200
+    },
+    "2026-12-13-regime-macro-azioni": {
+     "finestra": 252,
+     "media": 0,
+     "rifugio": "IEF",
+     "rischio": "SPY",
+     "soglia": 1.0
+    },
+    "2026-12-13-rsi2-sp500": {
+     "entrata": 10,
+     "filtro": 200,
+     "periodo": 2,
+     "uscita": 70
+    },
+    "2026-12-13-settori-europa-momento": {
+     "finestra": 252,
+     "primi": 3,
+     "ribilancio": 21,
+     "salto": 21
+    },
+    "2026-12-13-tendenza-cripto-cinque": {
+     "media": 100,
+     "ribilancio": 5,
+     "vol_finestra": 60
+    }
+   },
+   "pesi": {
+    "ribilancio": 21,
+    "vol_finestra": 250
+   }
+  },
+  "stato": "attiva"
+ }
+}

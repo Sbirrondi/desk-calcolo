@@ -44,6 +44,11 @@ def _adesso() -> datetime:
     return datetime.now(timezone.utc)
 
 
+# Sedute di storia tenute nella copia del mattino: al backtest serve solo il venerdì precedente,
+# il resto (strategia, mercati, 30 anni di storia) pesa ~200 KB al giorno nel repository.
+STORIA_ARCHIVIATA = 60
+
+
 def _archivia(payload: dict, oggi: date, ora: datetime, cartella: Path) -> None:
     """Un solo payload per mattina. Una ripetizione, anche manuale, non cambia il passato."""
     if ora.date() != oggi or not isinstance(payload.get("storia"), list):
@@ -51,7 +56,9 @@ def _archivia(payload: dict, oggi: date, ora: datetime, cartella: Path) -> None:
     ultimo = date.fromisoformat(payload["meta"]["ultimo_dato"])
     if ultimo > oggi:
         return
-    copia = json.dumps({"ricevuto_utc": ora.isoformat(), "payload": payload},
+    snello = {"meta": payload["meta"], "snapshot": payload.get("snapshot"),
+              "storia": payload["storia"][-STORIA_ARCHIVIATA:]}
+    copia = json.dumps({"ricevuto_utc": ora.isoformat(), "payload": snello},
                        ensure_ascii=False, allow_nan=False)
     cartella.mkdir(parents=True, exist_ok=True)
     try:

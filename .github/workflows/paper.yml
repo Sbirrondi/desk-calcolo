@@ -1,0 +1,39 @@
+name: Campionato di paper trading
+
+# Leghe delle strategie (promosse e da rivedere) ricalcolate ogni mattina da dati/paper/registro.json.
+# I trade del desk restano nel repo privato. Il brief privato legge dati/paper/ultimo.md da raw.githubusercontent.com.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "37 4 * * 1-6"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: backtest
+  cancel-in-progress: false
+
+jobs:
+  paper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e .
+      - name: Giornata del campionato
+        env:
+          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
+        run: desk paper
+      - name: Salva
+        run: |
+          git config user.name "ai-desk-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dati/paper/ dati/backtest/ 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Niente da salvare."; exit 0; fi
+          git commit -m "Campionato di paper trading $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do git pull --rebase && git push && break || sleep 5; done
