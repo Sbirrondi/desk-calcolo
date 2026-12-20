@@ -142,6 +142,16 @@ def _cmd_sec_correnti(args, config) -> int:
     return 0
 
 
+def _cmd_cftc_mercati(args, config) -> int:
+    from .cftc_mercati import aggiorna_pubblico, http_cftc, in_markdown, raccogli
+
+    if args.pubblica:
+        print(f"Calcolo CFTC salvato: {aggiorna_pubblico(http_cftc, config.radice)}")
+        return 0
+    print(in_markdown(raccogli(config, scrivi=not args.prova)), end="")
+    return 0
+
+
 def _cmd_mappa_mercati(args, config) -> int:
     from .mappa_mercati import esegui, in_markdown
 
@@ -856,6 +866,10 @@ def costruisci_parser() -> argparse.ArgumentParser:
     rn.set_defaults(func=_cmd_revisore_numeri)
     sc = sub.add_parser("sec-correnti", help="8-K e 6-K di tutta la borsa dal feed EDGAR, per il repo pubblico (B-101)")
     sc.set_defaults(func=_cmd_sec_correnti)
+    cm = sub.add_parser("cftc-mercati", help="posizionamento CFTC su indici, VIX, Treasury, dollaro e bitcoin (B-120)")
+    cm.add_argument("--pubblica", action="store_true", help="nel repo pubblico: scarica dalla CFTC e salva il calcolo")
+    cm.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/")
+    cm.set_defaults(func=_cmd_cftc_mercati)
     mp = sub.add_parser("mappa-mercati", help="mappa dei mercati: ~60 strumenti in sigma su 4 orizzonti (B-119)")
     mp.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/")
     mp.set_defaults(func=_cmd_mappa_mercati)
