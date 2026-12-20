@@ -280,7 +280,8 @@
    "soglia": 0.95,
    "uscita": 1.0
   },
-  "stato": "attiva"
+  "sospesa_il": "2026-12-20",
+  "stato": "sospesa"
  },
  "2026-12-13-watchlist-momento": {
   "dal": "2026-12-13",
@@ -409,6 +410,54 @@
     "ribilancio": 21,
     "vol_finestra": 250
    }
+  },
+  "stato": "attiva"
+ },
+ "2026-12-20-cripto-momento-settimanale": {
+  "dal": "2026-12-20",
+  "file": "idee/strategie/2026-12-20-cripto-momento-settimanale.md",
+  "lega": "da_rivedere",
+  "parametri": {
+   "finestra": 20,
+   "primi": 2,
+   "ribilancio": 5,
+   "rifugio": "SHY",
+   "salto": 0
+  },
+  "stato": "attiva"
+ },
+ "2026-12-20-deriva-doppia-sorpresa-medie-usa": {
+  "dal": "2026-12-20",
+  "file": "idee/strategie/2026-12-20-deriva-doppia-sorpresa-medie-usa.md",
+  "lega": "da_rivedere",
+  "parametri": {
+   "fonte": "sue+ear",
+   "primi": 8,
+   "ribilancio": 5,
+   "soglia": 0.5
+  },
+  "stato": "attiva"
+ },
+ "2026-12-20-settori-momento-doppio": {
+  "dal": "2026-12-20",
+  "file": "idee/strategie/2026-12-20-settori-momento-doppio.md",
+  "lega": "da_rivedere",
+  "parametri": {
+   "finestra": 252,
+   "primi": 3,
+   "ribilancio": 21,
+   "rifugio": "SHY",
+   "salto": 0
+  },
+  "stato": "attiva"
+ },
+ "2026-12-20-tlt-fine-mese": {
+  "dal": "2026-12-20",
+  "file": "idee/strategie/2026-12-20-tlt-fine-mese.md",
+  "lega": "da_rivedere",
+  "parametri": {
+   "dopo": 0,
+   "prima": 3
   },
   "stato": "attiva"
  }
