@@ -24,7 +24,7 @@ log = logging.getLogger(__name__)
 URL_PREDEFINITO = "https://raw.githubusercontent.com/Sbirrondi/desk-calcolo/main/dati/mercato/chiusure.json"
 FILE_SIMBOLI = Path("config") / "simboli_mercato.txt"
 FILE_CHIUSURE = Path("dati") / "mercato" / "chiusure.json"
-GIORNI_STORIA = 400
+GIORNI_STORIA = 760  # ~2 anni di sedute: il modello a fattori del book (desk rischio) li usa
 _ISIN = re.compile(r"[A-Z]{2}[A-Z0-9]{9}\d")
 
 
@@ -36,6 +36,7 @@ def simboli(config) -> list[str]:
     from .tesi import Registro
 
     tutti = [m["ticker"] for m in config.mercato] + [w["ticker"] for w in config.watchlist]
+    tutti += list((config.dati.get("chiusure_pubbliche") or {}).get("simboli_extra") or [])
     tutti += [t.ticker for t in Registro(config.cartella_tesi).aperte()]
     try:
         tutti += simulati.simboli(config)

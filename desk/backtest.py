@@ -26,7 +26,8 @@ import json
 import math
 import re
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, datetime, time, timedelta
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from statistics import NormalDist
 
@@ -450,6 +451,7 @@ def per_sharpe(r: pd.Series, tasso: pd.Series | None) -> pd.Series:
 class StoricoRegimi:
     ultimo_dato: date
     settimane: dict[date, str]
+    sedute: dict[date, str] | None = None
 
 
 def _settimane(storia: list, ultimo: date) -> dict[date, str]:
@@ -468,10 +470,39 @@ def _settimane(storia: list, ultimo: date) -> dict[date, str]:
     return {d: g for d, g in gruppi.items() if g}
 
 
+def _osservati(archivio: Path) -> StoricoRegimi | None:
+    """Ultimo venerdì chiuso, come risultava quel mattino prima delle 09:00 di Roma."""
+    sedute = {}
+    roma = ZoneInfo("Europe/Rome")
+    for file in archivio.glob("*.json"):
+        try:
+            giorno = date.fromisoformat(file.stem)
+            copia = json.loads(file.read_bytes())
+            ora = datetime.fromisoformat(copia["ricevuto_utc"])
+            if ora.tzinfo is None or ora.astimezone(roma).date() != giorno:
+                continue
+            if ora >= datetime.combine(giorno, time(9), roma):
+                continue
+            payload = copia["payload"]
+            ultimo = date.fromisoformat(payload["meta"]["ultimo_dato"])
+            if ultimo > giorno:
+                continue
+            venerdi = giorno - timedelta(days=(giorno.weekday() - 4) % 7 or 7)
+            gruppo = _settimane(payload["storia"], ultimo).get(venerdi)
+            if gruppo:
+                sedute[giorno] = gruppo
+        except (ValueError, KeyError, TypeError, OSError):
+            continue
+    return StoricoRegimi(max(sedute), {}, sedute) if sedute else None
+
+
 def carica_regimi(cartella_dati: Path, *, scarica: bool = False) -> StoricoRegimi | None:
-    """Storico ricostruito del cockpit. Con --csv si legge solo la copia di desk cruscotto --cockpit."""
+    """Con archivio attivo, mai completare i buchi con la storia rivista."""
     from . import fonti_esterne as fonti
 
+    archivio = cartella_dati / "regimi"
+    if archivio.is_dir():
+        return _osservati(archivio)
     locale = cartella_dati / "cruscotto" / "cockpit.json"
     for rete in ([True, False] if scarica else [False]):
         try:
@@ -503,7 +534,11 @@ def per_regime(r: pd.Series, confronto: pd.Series, regimi: StoricoRegimi | None,
     dati = pd.DataFrame({"strategia": r, "confronto": confronto.reindex(r.index)})
     dati = dati.replace([np.inf, -np.inf], np.nan).dropna()
     venerdi = (dati.index - pd.offsets.Week(weekday=4)).date
-    dati["regime"] = [regimi.settimane.get(d) if regimi else None for d in venerdi]
+    osservati = regimi is not None and regimi.sedute is not None
+    if osservati:
+        dati["regime"] = [regimi.sedute.get(d) for d in dati.index.date]
+    else:
+        dati["regime"] = [regimi.settimane.get(d) if regimi else None for d in venerdi]
     gruppi = {}
     for nome in REGIMI:
         campione = dati[dati["regime"] == nome]
@@ -522,6 +557,7 @@ def per_regime(r: pd.Series, confronto: pd.Series, regimi: StoricoRegimi | None,
     buoni = [k for k, v in gruppi.items() if v["esito"] == "favorevole"]
     completi = all(v["esito"] != "n.d." for v in gruppi.values())
     return {"ultimo_dato": regimi.ultimo_dato.isoformat() if regimi else None, "gruppi": gruppi,
+            "osservati": osservati,
             "non_classificati": len(r) - sum(v["giorni"] for v in gruppi.values()),
             "favorevole_solo_in": buoni[0] if completi and len(buoni) == 1 else None}
 
@@ -605,6 +641,9 @@ def sezione_regimi(p: dict) -> str:
         righe += [f"**Sharpe favorevole solo in {p['favorevole_solo_in']}.**", ""]
     fonte = (f"Storico settimanale ricostruito al {p['ultimo_dato']}, soggetto a revisioni. "
              "Per ogni seduta vale il venerdì precedente." if p["ultimo_dato"] else "Storico non disponibile.")
+    if p.get("osservati"):
+        fonte = (f"Regime osservato fino al {p['ultimo_dato']}. Venerdì precedente nella prima copia "
+                 "ricevuta prima delle 09:00 di Roma il giorno della seduta.")
     righe.append(f"{fonte} Escluse {p['non_classificati']} sedute per dati mancanti o non validi. "
                  f"Servono {SEDUTE_MINIME_REGIME} sedute e due Sharpe calcolabili. "
                  f"Esito favorevole con Sharpe ≥ {_f(SHARPE_OOS_MINIMO)} e almeno pari al confronto "

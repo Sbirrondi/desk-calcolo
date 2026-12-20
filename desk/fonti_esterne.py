@@ -8,7 +8,8 @@ import io
 import json
 import math
 import os
-from datetime import date
+from datetime import date, datetime, timezone
+from pathlib import Path
 from http.client import HTTPException
 from urllib.request import Request, urlopen
 from zipfile import BadZipFile, ZipFile
@@ -39,10 +40,32 @@ def _numero(valore) -> float:
     return float(valore)
 
 
-def regime(oggi: date, eta_massima: int) -> dict:
+def _adesso() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def _archivia(payload: dict, oggi: date, ora: datetime, cartella: Path) -> None:
+    """Un solo payload per mattina. Una ripetizione, anche manuale, non cambia il passato."""
+    if ora.date() != oggi or not isinstance(payload.get("storia"), list):
+        return
+    ultimo = date.fromisoformat(payload["meta"]["ultimo_dato"])
+    if ultimo > oggi:
+        return
+    copia = json.dumps({"ricevuto_utc": ora.isoformat(), "payload": payload},
+                       ensure_ascii=False, allow_nan=False)
+    cartella.mkdir(parents=True, exist_ok=True)
+    try:
+        with (cartella / f"{oggi}.json").open("x", encoding="utf-8") as file:
+            file.write(copia + "\n")
+    except FileExistsError:
+        pass
+
+
+def regime(oggi: date, eta_massima: int, *, archivio: Path | None = None) -> dict:
     risultato = {"disponibile": False, "fonte": COCKPIT, "data": None, "eta_giorni": None}
     try:
         payload = json.loads(_scarica(COCKPIT, 2_000_000))
+        ricevuto = _adesso()
         snapshot = payload["snapshot"]
         giorno = date.fromisoformat(snapshot["data"])
         eta = (oggi - giorno).days
@@ -58,8 +81,11 @@ def regime(oggi: date, eta_massima: int) -> dict:
         volatilita = _numero(strategia["vol_attesa_%"])
         if volatilita < 0 or esposizione < 0:
             raise ValueError("valori negativi")
+        punteggio = _numero(tattico["punteggio"])
+        if archivio is not None:
+            _archivia(payload, oggi, ricevuto, archivio)
         return {**risultato, "disponibile": True, "nome": nome,
-                "punteggio": _numero(tattico["punteggio"]),
+                "punteggio": punteggio,
                 "esposizione_pct": esposizione, "vol_attesa_pct": volatilita}
     except _ERRORI:
         return {**risultato, "motivo": "cockpit assente o non leggibile"}
@@ -127,7 +153,7 @@ def macro(oggi: date) -> dict:
         return {"disponibile": False, "motivo": "archivio assente o non leggibile"}
 
 
-def leggi(oggi: date, impostazioni: dict) -> dict:
-    risultato = regime(oggi, impostazioni.get("eta_massima_giorni", 4))
+def leggi(oggi: date, impostazioni: dict, *, archivio: Path | None = None) -> dict:
+    risultato = regime(oggi, impostazioni.get("eta_massima_giorni", 4), archivio=archivio)
     risultato["macro"] = macro(oggi)
     return risultato

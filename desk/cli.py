@@ -431,7 +431,7 @@ def _cmd_backtest(args, config) -> int:
 def _cmd_rischio(args, config) -> int:
     import json
 
-    from . import portafoglio, rischio
+    from . import fattori_book, portafoglio, rischio
 
     impostazioni = config.dati.get("rischio", {}) or {}
     book = portafoglio.ultimo(config)
@@ -445,6 +445,7 @@ def _cmd_rischio(args, config) -> int:
         nomi += sorvegliati(config)[2]  # B-020: anche i titoli con tesi, per la soglia della veglia in volatilità
         nomi += list(sottostanti(config).values())  # B-045: la banda del rapporto ETP/sottostante
         nomi += list((config.dati.get("scout", {}) or {}).get("candidati", []) or [])  # candidati dello scout
+        nomi += fattori_book.simboli(fattori_book.impostazioni(impostazioni))  # B-083: fattori del modello
         for errore in rischio.aggiorna_storici(config, list(dict.fromkeys(nomi)), YahooFinance().chiusure, oggi,
                                                int(impostazioni.get("giorni_storico", 400))):
             print(f"Storico non disponibile: {errore}", file=sys.stderr)
@@ -459,6 +460,8 @@ def _cmd_rischio(args, config) -> int:
     regime = json.loads(ultimo.read_text(encoding="utf-8")).get("regime") if ultimo.exists() else None
     m["esposizione"] = rischio.esposizione(book, regime, impostazioni.get("capitale_eur"))
     m["freno"] = rischio.freno(m, impostazioni.get("budget", {}) or {})
+    m["modello_fattori"] = fattori_book.calcola(book, rischio.carica_storici(config), impostazioni)  # B-083
+    m["modello_fattori"]["riga_brief"] = fattori_book.riga_brief(m["modello_fattori"])
     rischio.salva(config, m)
     if m["freno"]:  # nelle allerte: il brief le mette in testa
         from . import veglia
