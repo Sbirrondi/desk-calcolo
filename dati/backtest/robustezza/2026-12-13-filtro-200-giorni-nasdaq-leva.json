@@ -3,19 +3,19 @@
  "parametri": {
   "finestra": 200
  },
- "sharpe_scelta": 0.7725614092269101,
+ "sharpe_scelta": 0.7725614604644824,
  "vicini": [
   {
    "parametri": {
     "finestra": 150
    },
-   "sharpe": 0.7147884854059386
+   "sharpe": 0.7147883772171395
   },
   {
    "parametri": {
     "finestra": 250
    },
-   "sharpe": 0.7101505069191978
+   "sharpe": 0.7101505210203533
   }
  ],
  "vicini_tengono": true,
@@ -23,30 +23,30 @@
   {
    "dal": "2010-12-13",
    "al": "2016-04-14",
-   "sharpe": 0.6147740443252004,
-   "confronto": 0.9017554817855583
+   "sharpe": 0.6147738295383365,
+   "confronto": 0.9017555561904073
   },
   {
    "dal": "2016-04-15",
    "al": "2021-08-13",
-   "sharpe": 1.0688665279308036,
-   "confronto": 1.1314867194837963
+   "sharpe": 1.0688667476457945,
+   "confronto": 1.1314867680315372
   },
   {
    "dal": "2021-08-16",
    "al": "2026-12-18",
-   "sharpe": 0.5935391577098327,
-   "confronto": 0.48339026733674445
+   "sharpe": 0.5935393217890299,
+   "confronto": 0.4833902588605369
   }
  ],
- "sharpe_fuori_campione": 0.8780682744243884,
- "sharpe_costi_doppi": 0.8668922626191071,
+ "sharpe_fuori_campione": 0.8780684452138766,
+ "sharpe_costi_doppi": 0.8668924329878143,
  "tentativi_desk": 226,
- "sharpe_deflazionato_desk": 0.9974704018827665,
+ "sharpe_deflazionato_desk": 0.9974704028059604,
  "costi_bps": 10.0,
  "costo_di_pareggio": {
   "caso": "pareggio",
-  "bps": 576.8546731090273
+  "bps": 576.8548058020649
  },
  "tasso_privo_di_rischio": "zero",
  "esito": "solida",

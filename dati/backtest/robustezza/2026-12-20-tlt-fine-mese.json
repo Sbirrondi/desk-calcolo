@@ -1,0 +1,59 @@
+{
+ "data": "2026-12-20",
+ "parametri": {
+  "dopo": 0,
+  "prima": 3
+ },
+ "sharpe_scelta": 0.5135279974925592,
+ "vicini": [
+  {
+   "parametri": {
+    "dopo": 0,
+    "prima": 2
+   },
+   "sharpe": 0.5421712283750156
+  },
+  {
+   "parametri": {
+    "dopo": 0,
+    "prima": 4
+   },
+   "sharpe": 0.4066989207225964
+  }
+ ],
+ "vicini_tengono": true,
+ "sottoperiodi": [
+  {
+   "dal": "2003-01-03",
+   "al": "2010-12-23",
+   "sharpe": 0.5528940693130568,
+   "confronto": 0.3201170441853278
+  },
+  {
+   "dal": "2010-12-27",
+   "al": "2018-12-19",
+   "sharpe": 0.7665015554814228,
+   "confronto": 0.48900109831616173
+  },
+  {
+   "dal": "2018-12-20",
+   "al": "2026-12-18",
+   "sharpe": 0.23517813775513519,
+   "confronto": -0.23411910257056048
+  }
+ ],
+ "sharpe_fuori_campione": 0.5609804817960649,
+ "sharpe_costi_doppi": 0.33267869519511667,
+ "tentativi_desk": 226,
+ "sharpe_deflazionato_desk": 0.9453769810540106,
+ "costi_bps": 5.0,
+ "costo_di_pareggio": {
+  "caso": "pareggio",
+  "bps": 22.8295611083862
+ },
+ "tasso_privo_di_rischio": "fred:DTB3",
+ "esito": "fragile",
+ "motivi": [
+  "con i costi doppi lo Sharpe fuori campione è 0,33"
+ ]
+}

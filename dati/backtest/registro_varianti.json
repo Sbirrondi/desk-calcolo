@@ -278,7 +278,7 @@
   },
   "2026-12-20-tlt-fine-mese": {
    "combinazioni": 2,
-   "vicini": 0
+   "vicini": 2
   },
   "2026-12-20-vix-corta-mezza-leva": {
    "combinazioni": 2,
@@ -292,8 +292,8 @@
   },
   {
    "data": "2026-12-20",
-   "totale": 226
+   "totale": 228
   }
  ],
- "totale": 226
+ "totale": 228
 }
