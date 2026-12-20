@@ -1,5 +1,5 @@
 # Paesi sviluppati a bassa volatilità
-Famiglia: strategia · 20/12/2026 · Claude (team quant, 16° giro) · Stato: in esame
+Famiglia: strategia · 20/12/2026 · Claude (team quant, 16° giro) · Stato: da rivedere (Sharpe 0,44 contro 0,51 dei pesi uguali, sotto la soglia di 0,50; drawdown come il confronto: tra paesi l'effetto non c'è)
 
 ## In una riga
 I 3 mercati azionari nazionali (ETF iShares MSCI) meno volatili degli ultimi 3 o 6 mesi, a pesi uguali, ogni mese.
