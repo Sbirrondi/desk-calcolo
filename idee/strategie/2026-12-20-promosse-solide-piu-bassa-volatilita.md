@@ -38,3 +38,32 @@ costi_bps: 5
 ## Cosa la smentirebbe
 - Sharpe sotto quello delle 5 promosse solide (1,30) o drawdown peggiore di -10,9%: allora le due strategie non
   diversificano e restano solo come concorrenti singole.
+
+## Backtest (2026-12-20, `desk backtest`)
+
+**Verdetto: PROMOSSA** · supera tutte le soglie.
+
+| | Strategia (fuori campione) | Componenti a pesi uguali |
+|---|---:|---:|
+| Rendimento annuo | 12,4% | 19,6% |
+| Volatilità annua | 9,1% | 14,8% |
+| Sharpe | 1,33 | 1,29 |
+| Max drawdown | -10,4% | -14,2% |
+| Trade | 656 | 1 |
+| Esposizione | 100,0% | 100,0% |
+
+Periodo fuori campione 2020-03-12 → 2026-12-17 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,98 su 205 tentativi. Costi 5 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 7,2 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+
+Componenti: rsi2-sp500, tendenza-cripto-cinque, filtro-200-giorni-nasdaq-leva, settori-europa-momento, regime-macro-azioni, settori-bassa-volatilita, settori-europa-bassa-volatilita; rendimenti fuori campione delle loro walk-forward, in comune dal 2019-09-06. Pesi medi: rsi2-sp500 30,40%, tendenza-cripto-cinque 4,80%, filtro-200-giorni-nasdaq-leva 4,50%, settori-europa-momento 10,80%, regime-macro-azioni 19,60%, settori-bassa-volatilita 14,60%, settori-europa-bassa-volatilita 15,30%. Correlazione media tra le componenti 0,26. Trade = somma dei trade delle componenti nell'intero fuori campione. Lo Sharpe deflazionato conta 205 tentativi (tutte le combinazioni esaminate dal desk). Il confronto sono le stesse componenti a pesi uguali.
+
+### Regime del cockpit fuori campione
+
+| | Rialzo | Neutro | Stress |
+|---|---:|---:|---:|
+| Sedute | 807 | 538 | 332 |
+| Media netta per seduta (pb) | 5,85 | 4,37 | 2,94 |
+| Sharpe strategia | 1,77 | 1,15 | 0,73 |
+| Sharpe confronto | 1,49 | 1,16 | 0,94 |
+| Esito sullo Sharpe | favorevole | favorevole | debole |
+
+Storico settimanale ricostruito al 2026-12-18, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.
