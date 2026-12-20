@@ -37,3 +37,34 @@ Il confronto del motore è SPY sempre investito (e la versione a pari esposizion
 ## Cosa la smentirebbe
 - Verdetto diverso da PROMOSSA. Con poca esposizione lo Sharpe deve stare vicino a quello del possesso con un
   drawdown molto più basso; se a pari esposizione rende meno del possesso, il picco non porta informazione.
+
+## Backtest (2026-12-20, `desk backtest`)
+
+**Verdetto: BOCCIATA** · Sharpe fuori campione 0,30 sotto 0,50; Sharpe deflazionato 0,84 sotto 0,95 (può essere fortuna); Sharpe 0,30 sotto quello del confronto (0,63) meno 0,10.
+
+| | Strategia (fuori campione) | Pesi uguali |
+|---|---:|---:|
+| Rendimento annuo | 3,1% | 10,7% |
+| Volatilità annua | 12,7% | 19,0% |
+| Sharpe | 0,30 | 0,63 |
+| Max drawdown | -33,0% | -55,2% |
+| Trade | 106 | 1 |
+| Esposizione | 18,0% | 100,0% |
+
+Periodo fuori campione 2005-05-27 → 2026-12-18 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,84 su 2 tentativi. Costi 5 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 26,9 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+
+Pesi uguali a pari esposizione (18,0% investito, resto in liquidità a tasso zero). Rendimento annuo 2,1%, Sharpe 0,63, max drawdown -12,1%. Il drawdown della strategia è peggiore. Il confronto è diagnostico e non cambia il verdetto.
+
+Universo SPY, ^VIX (i simboli con ^ sono solo segnali); storia comune dal 2000-01-03. Esposizione lorda media 0,18, rotazione annua 9,84 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
+
+### Regime del cockpit fuori campione
+
+| | Rialzo | Neutro | Stress |
+|---|---:|---:|---:|
+| Sedute | 2592 | 1461 | 1375 |
+| Media netta per seduta (pb) | 1,38 | 1,78 | 1,49 |
+| Sharpe strategia | 0,49 | 0,45 | 0,18 |
+| Sharpe confronto | 0,91 | 0,84 | 0,41 |
+| Esito sullo Sharpe | debole | debole | debole |
+
+Storico settimanale ricostruito al 2026-12-18, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.
