@@ -5,7 +5,7 @@
   "ribilancio": 21,
   "finestra": 126
  },
- "sharpe_scelta": 0.5940087881590205,
+ "sharpe_scelta": 0.5940083303467544,
  "vicini": [
   {
    "parametri": {
@@ -13,7 +13,7 @@
     "ribilancio": 21,
     "finestra": 126
    },
-   "sharpe": 0.5245906423371782
+   "sharpe": 0.5245907990415711
   },
   {
    "parametri": {
@@ -21,7 +21,7 @@
     "ribilancio": 21,
     "finestra": 126
    },
-   "sharpe": 0.6091323330495619
+   "sharpe": 0.6091323340484434
   },
   {
    "parametri": {
@@ -29,7 +29,7 @@
     "ribilancio": 16,
     "finestra": 126
    },
-   "sharpe": 0.6085241040750637
+   "sharpe": 0.6085240535033972
   },
   {
    "parametri": {
@@ -37,7 +37,7 @@
     "ribilancio": 26,
     "finestra": 126
    },
-   "sharpe": 0.5744429000644733
+   "sharpe": 0.5744429775685385
   },
   {
    "parametri": {
@@ -45,7 +45,7 @@
     "ribilancio": 21,
     "finestra": 94
    },
-   "sharpe": 0.5854006069447876
+   "sharpe": 0.5854006170108138
   },
   {
    "parametri": {
@@ -53,7 +53,7 @@
     "ribilancio": 21,
     "finestra": 158
    },
-   "sharpe": 0.6228883038815486
+   "sharpe": 0.6228884200844793
   }
  ],
  "vicini_tengono": true,
@@ -61,30 +61,30 @@
   {
    "dal": "2000-07-05",
    "al": "2009-04-30",
-   "sharpe": -0.029307555800255652,
-   "confronto": 0.1285696500512309
+   "sharpe": -0.029308436049211267,
+   "confronto": 0.12856958227713647
   },
   {
    "dal": "2009-05-01",
    "al": "2018-02-21",
-   "sharpe": 1.2408604068203157,
-   "confronto": 1.0332876390270296
+   "sharpe": 1.240859906866979,
+   "confronto": 1.033287833737246
   },
   {
    "dal": "2018-02-22",
    "al": "2026-12-18",
-   "sharpe": 0.7643194048026516,
-   "confronto": 0.7382852484977046
+   "sharpe": 0.7643190218341109,
+   "confronto": 0.7382850803167281
   }
  ],
- "sharpe_fuori_campione": 0.744217631691515,
- "sharpe_costi_doppi": 0.7249974739441337,
+ "sharpe_fuori_campione": 0.7442173177864746,
+ "sharpe_costi_doppi": 0.7249971517912266,
  "tentativi_desk": 243,
- "sharpe_deflazionato_desk": 0.9986283780577185,
+ "sharpe_deflazionato_desk": 0.9986283733223478,
  "costi_bps": 10.0,
  "costo_di_pareggio": {
   "caso": "pareggio",
-  "bps": 358.30577467591934
+  "bps": 358.305498313606
  },
  "tasso_privo_di_rischio": "zero",
  "esito": "solida",

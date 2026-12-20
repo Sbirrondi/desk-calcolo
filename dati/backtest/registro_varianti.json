@@ -282,7 +282,7 @@
   },
   "2026-12-20-settori-europa-bassa-volatilita": {
    "combinazioni": 2,
-   "vicini": 0
+   "vicini": 6
   },
   "2026-12-20-settori-momento-doppio": {
    "combinazioni": 2,
@@ -312,8 +312,8 @@
   },
   {
    "data": "2026-12-20",
-   "totale": 243
+   "totale": 249
   }
  ],
- "totale": 243
+ "totale": 249
 }

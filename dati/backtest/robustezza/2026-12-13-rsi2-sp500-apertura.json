@@ -6,7 +6,7 @@
   "entrata": 10,
   "uscita": 70
  },
- "sharpe_scelta": 0.6913181037438693,
+ "sharpe_scelta": 0.6913158212270457,
  "vicini": [
   {
    "parametri": {
@@ -15,7 +15,7 @@
     "entrata": 10,
     "uscita": 70
    },
-   "sharpe": 0.5963446657342998
+   "sharpe": 0.5963424488900266
   },
   {
    "parametri": {
@@ -24,7 +24,7 @@
     "entrata": 10,
     "uscita": 70
    },
-   "sharpe": 0.5890518643130864
+   "sharpe": 0.5890502009569004
   },
   {
    "parametri": {
@@ -33,7 +33,7 @@
     "entrata": 8,
     "uscita": 70
    },
-   "sharpe": 0.7625976174632777
+   "sharpe": 0.7625966290042043
   },
   {
    "parametri": {
@@ -42,7 +42,7 @@
     "entrata": 12,
     "uscita": 70
    },
-   "sharpe": 0.7185360464969717
+   "sharpe": 0.7185364834030121
   },
   {
    "parametri": {
@@ -51,7 +51,7 @@
     "entrata": 10,
     "uscita": 52
    },
-   "sharpe": 0.542020316432939
+   "sharpe": 0.5420184861829069
   },
   {
    "parametri": {
@@ -60,7 +60,7 @@
     "entrata": 10,
     "uscita": 88
    },
-   "sharpe": 0.5123924087944842
+   "sharpe": 0.5123898589728814
   }
  ],
  "vicini_tengono": true,
@@ -68,30 +68,30 @@
   {
    "dal": "1995-10-17",
    "al": "2006-03-07",
-   "sharpe": 1.0104034366628154,
-   "confronto": 0.5756522032880872
+   "sharpe": 1.0104021369391156,
+   "confronto": 0.5756517125135485
   },
   {
    "dal": "2006-03-08",
    "al": "2016-07-26",
-   "sharpe": 0.5731587700633954,
-   "confronto": 0.45080134837778724
+   "sharpe": 0.5731597015987909,
+   "confronto": 0.4508013206239396
   },
   {
    "dal": "2016-07-27",
    "al": "2026-12-18",
-   "sharpe": 0.4618153340296369,
-   "confronto": 0.8287124089959526
+   "sharpe": 0.46181014676864224,
+   "confronto": 0.8287125334152949
   }
  ],
- "sharpe_fuori_campione": 0.5160239884504797,
- "sharpe_costi_doppi": 0.40643496960799835,
+ "sharpe_fuori_campione": 0.5160219010146575,
+ "sharpe_costi_doppi": 0.40643293294360894,
  "tentativi_desk": 243,
- "sharpe_deflazionato_desk": 0.8916411980904595,
+ "sharpe_deflazionato_desk": 0.8916374810331523,
  "costi_bps": 5.0,
  "costo_di_pareggio": {
   "caso": "pareggio",
-  "bps": 27.076493710986178
+  "bps": 27.076410254474723
  },
  "tasso_privo_di_rischio": "zero",
  "esito": "solida",
