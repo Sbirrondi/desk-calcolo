@@ -1,5 +1,5 @@
 # Momento relativo sulle materie prime
-Famiglia: strategia · 20/12/2026 · Claude (team quant, 18° giro) · Stato: in esame
+Famiglia: strategia · 20/12/2026 · Claude (team quant, 18° giro) · Stato: scartata (BOCCIATA: Sharpe -0,08 contro 0,20 dei pesi uguali, drawdown -77% contro -52%; dal 2014 il momento sugli ETF di materie prime finisce su gas e petrolio nei crolli)
 
 ## In una riga
 Ogni mese le 3 materie prime (ETF su petrolio, gas, benzina, oro, argento, metalli di base, agricoli) con il rendimento
