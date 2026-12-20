@@ -1,5 +1,5 @@
 # Durata dei Treasury con il momento assoluto
-Famiglia: strategia · 20/12/2026 · Claude (team quant, 17° giro) · Stato: in esame
+Famiglia: strategia · 20/12/2026 · Claude (team quant, 17° giro) · Stato: scartata (BOCCIATA: Sharpe 0,16 contro 0,34 di TLT+SHY a pesi uguali, Sharpe deflazionato 0,70; il momento sui Treasury entra tardi e rende meno del possesso)
 
 ## In una riga
 Titoli di Stato lunghi (TLT) solo quando hanno reso più di quelli brevi (SHY) negli ultimi 6 o 12 mesi; altrimenti
