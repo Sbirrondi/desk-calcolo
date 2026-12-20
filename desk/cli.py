@@ -142,6 +142,13 @@ def _cmd_sec_correnti(args, config) -> int:
     return 0
 
 
+def _cmd_mappa_mercati(args, config) -> int:
+    from .mappa_mercati import esegui, in_markdown
+
+    print(in_markdown(esegui(config, scrivi=not args.prova)), end="")
+    return 0
+
+
 def _cmd_mosse_macro(args, config) -> int:
     from .mosse_macro import esegui, in_markdown
 
@@ -849,6 +856,9 @@ def costruisci_parser() -> argparse.ArgumentParser:
     rn.set_defaults(func=_cmd_revisore_numeri)
     sc = sub.add_parser("sec-correnti", help="8-K e 6-K di tutta la borsa dal feed EDGAR, per il repo pubblico (B-101)")
     sc.set_defaults(func=_cmd_sec_correnti)
+    mp = sub.add_parser("mappa-mercati", help="mappa dei mercati: ~60 strumenti in sigma su 4 orizzonti (B-119)")
+    mp.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/")
+    mp.set_defaults(func=_cmd_mappa_mercati)
     mm = sub.add_parser("mosse-macro", help="perché si è mosso il mercato: mosse in sigma ed eventi macro della data (B-118)")
     mm.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/")
     mm.set_defaults(func=_cmd_mosse_macro)
