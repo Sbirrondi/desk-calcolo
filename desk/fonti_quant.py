@@ -410,7 +410,7 @@ def storico_riunioni(banca: str) -> pd.Series:  # pragma: no cover - legge il fi
 def storico_segnale(simbolo: str) -> pd.Series:  # pragma: no cover - rete
     """Serie per i simboli con prefisso: fred:<ID>, sue:<TICKER>, cboe:<equitypc|totalpc|indexpc>,
     cboeidx:<BXM|CLL|PUT|...> (indici CBOE), aaii:<spread|rialzisti|ribassisti>, insider:<TICKER|MERCATO>,
-    insideropp:<TICKER|MERCATO> (solo acquisti opportunistici), riunioni:<FOMC|BCE>."""
+    insideropp:<TICKER|MERCATO> (solo acquisti opportunistici), riunioni:<FOMC|BCE>, yahoo:<SIMBOLO> (prezzo usato solo come segnale)."""
     fonte, _, nome = simbolo.partition(":")
     if fonte == "fred":
         return storico_fred(nome)
@@ -430,6 +430,10 @@ def storico_segnale(simbolo: str) -> pd.Series:  # pragma: no cover - rete
         return storico_riunioni(nome)
     if fonte == "insideropp":
         return storico_insider(nome, solo_opportunisti=True)
+    if fonte == "yahoo":  # un prezzo Yahoo usato solo come segnale (es. yahoo:HG=F), non negoziato
+        from . import backtest as bt
+
+        return bt.storico_yahoo(nome)
     raise ValueError(f"Fonte sconosciuta: {fonte}")
 
 

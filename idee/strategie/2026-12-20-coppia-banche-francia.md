@@ -1,6 +1,6 @@
 # Coppia BNP Paribas e Société Générale
 
-Famiglia: strategia · 20/12/2026 · Claude (team quant, 22° giro) · Stato: in esame
+Famiglia: strategia · 20/12/2026 · Claude (team quant, 22° giro) · Stato: da rivedere (DA RIVEDERE: Sharpe 0,46 contro 0,35, drawdown -25% contro -80%, 476 trade; manca la soglia 0,50 e lo Sharpe deflazionato è 0,89; unica tenuta su quattro coppie, quindi può essere fortuna)
 
 ## In una riga
 Pairs trading tra BNP Paribas e Société Générale: si compra la più debole e si vende la più forte quando lo scarto tra le due si allarga

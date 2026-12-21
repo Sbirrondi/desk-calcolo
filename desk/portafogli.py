@@ -519,7 +519,29 @@ def picco_vix(c: pd.DataFrame, media: int = 20, soglia: float = 1.3, sedute: int
     return pesi.where(rapporto.notna(), np.nan)
 
 
-REGOLE_MULTI = {"picco_vix": picco_vix, "giorni_evento": giorni_evento, "prefestivi": prefestivi, "scambio_livello": scambio_livello, "ritorno_breve": ritorno_breve, "segnale_soglia": segnale_soglia, "insider_grappolo": insider_grappolo, "calendario": calendario, "premio_volatilita": premio_volatilita, "regime_macro": regime_macro,
+def rapporto_regime(c: pd.DataFrame, media: int = 100, ciclici: str = "") -> pd.DataFrame:
+    """Regime da un rapporto di prezzi (es. rame/oro: crescita attesa contro paura): i due segnali con `:` nell'ordine
+    dell'universo sono numeratore e denominatore (es. yahoo:HG=F, yahoo:GC=F). Se il rapporto è sopra la sua media a
+    `media` giorni si tengono a pesi uguali i negoziabili elencati in `ciclici` (separati da virgola), altrimenti
+    tutti gli altri negoziabili (difensivi). Solo chiusure di oggi: il peso vale da domani."""
+    segnali = [x for x in c.columns if ":" in str(x)]
+    cols = _negoziabili(c)
+    ciclo = [x.strip() for x in str(ciclici).split(",") if x.strip()]
+    difesa = [x for x in cols if x not in ciclo]
+    if len(segnali) != 2 or not ciclo or not difesa or any(x not in cols for x in ciclo):
+        raise ValueError("rapporto_regime: universo [negoziabili, due segnali con :] e `ciclici` tra i negoziabili")
+    rapporto = c[segnali[0]] / c[segnali[1]]
+    mm = rapporto.rolling(media, min_periods=media).mean()
+    sopra = (rapporto > mm).astype(float)
+    pesi = pd.DataFrame(0.0, index=c.index, columns=c.columns)
+    for x in ciclo:
+        pesi[x] = sopra / len(ciclo)
+    for x in difesa:
+        pesi[x] = (1 - sopra) / len(difesa)
+    return pesi.where(mm.notna(), np.nan)
+
+
+REGOLE_MULTI = {"rapporto_regime": rapporto_regime, "picco_vix": picco_vix, "giorni_evento": giorni_evento, "prefestivi": prefestivi, "scambio_livello": scambio_livello, "ritorno_breve": ritorno_breve, "segnale_soglia": segnale_soglia, "insider_grappolo": insider_grappolo, "calendario": calendario, "premio_volatilita": premio_volatilita, "regime_macro": regime_macro,
                 "momento_relativo": momento_relativo, "momento_doppio": momento_doppio, "tendenza": tendenza,
                 "coppia": coppia, "svolta_mese": svolta_mese, "struttura_vix": struttura_vix,
                 "paniere_rsi": paniere_rsi, "carry": carry, "deriva_utili": deriva_utili,

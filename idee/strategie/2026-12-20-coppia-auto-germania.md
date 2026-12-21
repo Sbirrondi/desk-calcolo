@@ -1,6 +1,6 @@
 # Coppia Volkswagen e BMW
 
-Famiglia: strategia · 20/12/2026 · Claude (team quant, 22° giro) · Stato: in esame
+Famiglia: strategia · 20/12/2026 · Claude (team quant, 22° giro) · Stato: scartata (BOCCIATA: Sharpe -0,14 contro 0,43 dei due titoli)
 
 ## In una riga
 Pairs trading tra Volkswagen e BMW: si compra la più debole e si vende la più forte quando lo scarto tra le due si allarga

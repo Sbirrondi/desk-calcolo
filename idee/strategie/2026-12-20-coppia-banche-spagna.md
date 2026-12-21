@@ -1,6 +1,6 @@
 # Coppia Santander e BBVA
 
-Famiglia: strategia · 20/12/2026 · Claude (team quant, 22° giro) · Stato: in esame
+Famiglia: strategia · 20/12/2026 · Claude (team quant, 22° giro) · Stato: scartata (BOCCIATA: Sharpe -0,18 contro 0,39)
 
 ## In una riga
 Pairs trading tra Santander e BBVA: si compra la più debole e si vende la più forte quando lo scarto tra le due si allarga
