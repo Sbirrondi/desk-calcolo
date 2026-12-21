@@ -33,6 +33,9 @@ jobs:
           for r in righe[:5]:
               print("  ", {k: r.get(k) for k in ("auction_date", "auctionDate", "security_term", "securityTerm",
                                                   "bid_to_cover_ratio", "bidToCoverRatio", "record_date") if k in r})
+          if righe and isinstance(righe[0], dict):
+              print("   chiavi:", sorted(righe[0])[:80])
+              print("   date:", sorted({str(r.get(k))[:10] for r in righe for k in r if "date" in k.lower() and "auction" in k.lower()})[-6:])
           if isinstance(d, dict) and "meta" in d:
               print("   totale:", d["meta"].get("total-count"))
           PY
