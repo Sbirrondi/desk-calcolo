@@ -1,4 +1,4 @@
-"""B-173. Sensore delle aste dei Treasury USA (TreasuryDirect, gratuito, JSON).
+"""B-173. Sensore delle aste dei Treasury USA (TreasuryDirect, gratuito, JSON; Fiscal Data di riserva).
 
 Per ogni scadenza nominale (2, 3, 5, 7, 10, 20, 30 anni) l'ultima asta si confronta con le 12 precedenti della stessa
 scadenza: rapporto domanda/offerta (bid-to-cover), quota presa dagli indiretti (di solito investitori esteri e banche
@@ -18,6 +18,7 @@ from datetime import date
 from pathlib import Path
 from typing import Callable
 
+URL_TD = "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json&type={tipo}&days={giorni}"
 URL = ("https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query"
        "?filter=auction_date:gte:{dal},security_type:eq:{tipo}&page[size]=10000&sort=auction_date")
 # I due formati dei dati del Tesoro: TreasuryDirect (camelCase) e Fiscal Data (snake_case)
@@ -28,8 +29,27 @@ ALIAS = {"securityTerm": "security_term", "originalSecurityTerm": "original_secu
          "inflationIndexSecurity": "inflation_index_security", "floatingRate": "floating_rate", "cusip": "cusip"}
 
 
+# Formato TreasuryDirect di dicembre 2026: niente auctionDate né totali per categoria, che si ricostruiscono
+RICAMBI = {"auctionDate": ("competitiveAuctionCloseDate", "noncompetitiveAuctionCloseDate"),
+           "averageMedianYield": ("medianYield",), "inflationIndexSecurity": ("inflationProtected",),
+           "totalAccepted": ("totalParAwardedInsideOfOfferingAmount",)}
+SOMME = {"indirectBidderAccepted": ("indirectBiddersCompetitiveParAwarded", "indirectBiddersNoncompetitiveParAwarded"),
+         "primaryDealerAccepted": ("primaryDealersCompetitiveParAwarded", "primaryDealersNoncompetitiveParAwarded")}
+
+
+def _vuoto(x) -> bool:
+    return x is None or str(x).strip() in ("", "null")
+
+
 def _normalizza(r: dict) -> dict:
-    return {k: r.get(k, r.get(v)) for k, v in ALIAS.items()}
+    out = {k: r.get(k, r.get(v)) for k, v in ALIAS.items()}
+    for k, alt in RICAMBI.items():
+        if _vuoto(out.get(k)):
+            out[k] = next((r[a] for a in alt if not _vuoto(r.get(a))), out.get(k))
+    for k, parti in SOMME.items():
+        if _vuoto(out.get(k)) and not _vuoto(r.get(parti[0])):
+            out[k] = sum(_num(r.get(p)) or 0.0 for p in parti)
+    return out
 TIPI = ("Note", "Bond")
 SCADENZE = ("2-Year", "3-Year", "5-Year", "7-Year", "10-Year", "20-Year", "30-Year")
 STORIA = 12
@@ -162,16 +182,36 @@ def _http(url: str) -> bytes:  # pragma: no cover - rete
         return r.read(20_000_000)
 
 
-def raccogli(config, http: Callable[[str], bytes] | None = None, oggi: date | None = None) -> dict:
-    oggi = oggi or date.today()
-    dal = oggi.replace(year=oggi.year - 3).isoformat()  # 3 anni: almeno 12 aste per ogni scadenza
+def _scarica(url: str, http: Callable[[str], bytes]) -> list[dict]:
     righe = []
     for tipo in TIPI:
-        dati = json.loads((http or _http)(URL.format(tipo=tipo, dal=dal)).decode("utf-8"))
+        dati = json.loads(http(url.format(tipo=tipo)).decode("utf-8"))
         righe += dati if isinstance(dati, list) else (dati.get("securityList") or dati.get("data") or [])
-    aste = leggi(righe)
+    return righe
+
+
+def raccogli(config, http: Callable[[str], bytes] | None = None, oggi: date | None = None) -> dict:
+    """TreasuryDirect prima (aggiornato); Fiscal Data di riserva (dal 21/10/2026 fermo, vedi la diagnosi)."""
+    oggi, http = oggi or date.today(), http or _http
+    dal = oggi.replace(year=oggi.year - 3)  # 3 anni: almeno 12 aste per ogni scadenza
+    fonti = [("TreasuryDirect", URL_TD.replace("{giorni}", str((oggi - dal).days))),
+             ("Fiscal Data", URL.replace("{dal}", dal.isoformat()))]
+    righe, aste, fonte, errori = [], [], None, {}
+    for nome, url in fonti:
+        try:
+            righe = _scarica(url, http)
+        except Exception as exc:  # noqa: BLE001 - si passa alla fonte di riserva
+            errori[nome] = str(exc)[:200]
+            continue
+        aste, fonte = leggi(righe), nome
+        if aste:
+            break
+        errori[nome] = f"{len(righe)} righe, nessuna asta valida"
+    if fonte is None:
+        raise ValueError(f"aste: nessuna fonte risponde ({errori})")
     q = valuta(aste, oggi)
-    q["controllo"] = {"righe_scaricate": len(righe), "aste_valide": len(aste),
+    q["fonte"] = f"Tesoro USA ({fonte}), aste nominali"
+    q["controllo"] = {"fonte_usata": fonte, "errori_fonti": errori, "righe_scaricate": len(righe), "aste_valide": len(aste),
                       "campi_prima_riga": sorted(righe[0])[:40] if righe else [], **diagnosi(righe, aste, oggi)}
     uv = q["controllo"]["ultima_asta_valida"]
     q["fonte_indietro"] = uv is None or (oggi - date.fromisoformat(uv)).days > GIORNI_INDIETRO

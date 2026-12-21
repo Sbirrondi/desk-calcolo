@@ -99,3 +99,43 @@ def test_fonte_aggiornata_non_e_indietro(tmp_path):
     q = at.raccogli(C, http=lambda url: json.dumps(_storia(_asta("2026-12-16")) if "Note" in url else []).encode(),
                     oggi=date(2026, 12, 18))
     assert q["fonte_indietro"] is False and q["controllo"]["scartate_recenti"] == []
+
+
+def _td(data, termine="10-Year", originale="10-Year", btc="2.64", alto="4.977", mediana="4.930"):
+    """Record del formato TreasuryDirect TA_WS di dicembre 2026 (senza auctionDate, partecipanti per categoria)."""
+    return {"securityType": "Note", "securityTerm": termine, "originalSecurityTerm": originale,
+            "competitiveAuctionCloseDate": f"{data}T00:00:00", "highYield": alto, "medianYield": mediana,
+            "averageYield": "", "bidToCoverRatio": btc, "indirectBiddersCompetitiveParAwarded": "28470252400",
+            "indirectBiddersNoncompetitiveParAwarded": "72587500", "primaryDealersCompetitiveParAwarded": "1552000000",
+            "primaryDealersNoncompetitiveParAwarded": "0", "totalParAwardedInsideOfOfferingAmount": "39000052500",
+            "inflationProtected": "No", "floatingRate": "No", "cusip": "Y"}
+
+
+def test_formato_treasurydirect_nuovo():
+    a = at.leggi([_td("2026-12-08", termine="9-Year 11-Month"), {**_td("2026-12-09"), "inflationProtected": "Yes"}])
+    assert len(a) == 1
+    a = a[0]
+    assert a["termine"] == "10-Year" and a["data"] == "2026-12-08"
+    assert a["quota_dealer"] == pytest.approx(1552000000 / 39000052500)
+    assert a["quota_indiretti"] == pytest.approx((28470252400 + 72587500) / 39000052500)
+    assert a["dispersione_pb"] == pytest.approx(4.7)
+
+
+def test_raccogli_usa_treasurydirect_e_fiscal_data_di_riserva(tmp_path):
+    class C:
+        cartella_dati = tmp_path
+    td = [_td(f"2026-{m:02d}-08") for m in range(1, 13)]
+
+    def http_td(url):
+        if "treasurydirect" in url:
+            return json.dumps(td if "Note" in url else []).encode()
+        raise AssertionError("Fiscal Data non serve se TreasuryDirect risponde")
+    q = at.raccogli(C, http=http_td, oggi=date(2026, 12, 21))
+    assert q["controllo"]["fonte_usata"] == "TreasuryDirect" and q["scadenze"]["10-Year"]["data"] == "2026-12-08"
+
+    def http_fd(url):
+        if "treasurydirect" in url:
+            raise OSError("500")
+        return json.dumps(_storia(_asta("2026-12-16")) if "Note" in url else []).encode()
+    q = at.raccogli(C, http=http_fd, oggi=date(2026, 12, 18))
+    assert q["controllo"]["fonte_usata"] == "Fiscal Data" and q["scadenze"]["10-Year"]["data"] == "2026-12-16"
