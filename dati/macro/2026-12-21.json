@@ -1,14 +1,14 @@
 {
  "data": "2026-12-21",
- "creato": "2026-12-21T14:50Z",
+ "creato": "2026-12-21T15:05Z",
  "quadro": {
   "DGS3MO": {
    "nome": "Treasury 3 mesi (%)",
-   "data": "2026-12-18",
-   "valore": 4.42,
-   "var_5g": 0.05,
-   "var_20g": 0.1,
-   "fonte": "Tesoro USA"
+   "data": "2026-12-17",
+   "valore": 4.4,
+   "var_5g": 0.04,
+   "var_20g": 0.06,
+   "fonte": "FRED"
   },
   "DGS2": {
    "nome": "Treasury 2 anni (%)",
@@ -20,19 +20,19 @@
   },
   "DGS10": {
    "nome": "Treasury 10 anni (%)",
-   "data": "2026-12-18",
-   "valore": 4.98,
-   "var_5g": 0.1,
-   "var_20g": 0.06,
-   "fonte": "Tesoro USA"
+   "data": "2026-12-17",
+   "valore": 4.99,
+   "var_5g": 0.06,
+   "var_20g": -0.05,
+   "fonte": "FRED"
   },
   "DGS30": {
    "nome": "Treasury 30 anni (%)",
-   "data": "2026-12-18",
-   "valore": 5.37,
-   "var_5g": 0.11,
-   "var_20g": 0.06,
-   "fonte": "Tesoro USA"
+   "data": "2026-12-17",
+   "valore": 5.38,
+   "var_5g": 0.08,
+   "var_20g": -0.02,
+   "fonte": "FRED"
   },
   "T10Y2Y": {
    "nome": "Inclinazione 10-2 anni (pp)",
@@ -64,7 +64,7 @@
    "valore": 2.14,
    "var_5g": 0.05,
    "var_20g": -0.01,
-   "fonte": "Tesoro USA"
+   "fonte": "FRED"
   },
   "DFII10": {
    "nome": "Rendimento reale 10 anni (%)",
@@ -73,6 +73,14 @@
    "var_5g": 0.05,
    "var_20g": 0.07,
    "fonte": "Tesoro USA"
+  },
+  "DTWEXBGS": {
+   "nome": "Dollaro ampio pesato (indice)",
+   "data": "2026-12-21",
+   "valore": 103.891,
+   "var_5g": 0.207,
+   "var_20g": 1.487,
+   "fonte": "stima del desk da cambi BCE e pesi Fed H.10"
   }
  },
  "semaforo": {
@@ -87,26 +95,21 @@
   "n": 0
  },
  "fonti_ricambio": {
-  "DGS2": "Tesoro USA",
   "T10Y3M": "Tesoro USA",
-  "T10Y2Y": "Tesoro USA",
-  "DGS10": "Tesoro USA",
-  "DGS3MO": "Tesoro USA",
+  "DGS2": "Tesoro USA",
   "T5YIE": "Tesoro USA",
-  "T10YIE": "Tesoro USA",
-  "DGS30": "Tesoro USA",
-  "DFII10": "Tesoro USA"
+  "T10Y2Y": "Tesoro USA",
+  "DFII10": "Tesoro USA",
+  "DTWEXBGS": "stima del desk da cambi BCE e pesi Fed H.10"
  },
  "errori": {
   "BAMLH0A0HYM2": "HTTPError: HTTP Error 403: Forbidden",
   "BAMLC0A0CM": "HTTPError: HTTP Error 403: Forbidden",
   "NFCI": "ricambio fermo al 2026-04-24 (Fed di Chicago)",
   "STLFSI4": "HTTPError: HTTP Error 403: Forbidden",
-  "DTWEXBGS": "HTTPError: HTTP Error 403: Forbidden",
   "INDPRO": "HTTPError: HTTP Error 403: Forbidden",
   "PCEPILFE": "HTTPError: HTTP Error 403: Forbidden",
   "RSAFS": "HTTPError: HTTP Error 403: Forbidden",
-  "RSFSXMV": "HTTPError: HTTP Error 403: Forbidden",
-  "dollaro ampio stimato (cambi BCE)": "TimeoutError: The read operation timed out"
+  "RSFSXMV": "HTTPError: HTTP Error 403: Forbidden"
  }
 }

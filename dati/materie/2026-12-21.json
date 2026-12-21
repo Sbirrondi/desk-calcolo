@@ -1,19 +1,19 @@
 {
  "data": "2026-12-21",
- "creato": "2026-12-21T14:52Z",
+ "creato": "2026-12-21T15:08Z",
  "materie": {
   "GC=F": {
    "ticker": "GC=F",
    "nome": "oro",
    "unita": "$/oncia",
    "data": "2026-12-21",
-   "valore": 3645.5,
-   "var_20g": 3.7,
-   "var_60g": -15.64,
+   "valore": 3642.3999,
+   "var_20g": 3.61,
+   "var_60g": -15.71,
    "min_1a": 3515.3999,
    "max_1a": 5318.3999,
    "pos_range_pct": 7,
-   "vol_3m": 26.07,
+   "vol_3m": 26.08,
    "storia": [
     [
      "2025-12-22",
@@ -217,7 +217,7 @@
     ],
     [
      "2026-12-21",
-     3645.5
+     3642.3999
     ]
    ],
    "sopra_media_200": false,
@@ -655,13 +655,13 @@
    "nome": "argento",
    "unita": "$/oncia",
    "data": "2026-12-21",
-   "valore": 42.37,
-   "var_20g": 3.25,
-   "var_60g": -34.05,
+   "valore": 42.27,
+   "var_20g": 3.01,
+   "var_60g": -34.2,
    "min_1a": 40.052,
    "max_1a": 115.08,
    "pos_range_pct": 3,
-   "vol_3m": 46.81,
+   "vol_3m": 46.82,
    "storia": [
     [
      "2025-12-22",
@@ -865,7 +865,7 @@
     ],
     [
      "2026-12-21",
-     42.37
+     42.27
     ]
    ],
    "sopra_media_200": false,
@@ -1951,9 +1951,9 @@
    "nome": "petrolio Brent",
    "unita": "$/barile",
    "data": "2026-12-21",
-   "valore": 88.6,
-   "var_20g": -4.29,
-   "var_60g": -15.07,
+   "valore": 88.62,
+   "var_20g": -4.27,
+   "var_60g": -15.05,
    "min_1a": 59.96,
    "max_1a": 118.35,
    "pos_range_pct": 49,
@@ -2161,7 +2161,7 @@
     ],
     [
      "2026-12-21",
-     88.6
+     88.62
     ]
    ],
    "sopra_media_200": false,
@@ -2173,13 +2173,13 @@
    "nome": "gas naturale USA",
    "unita": "$/MMBtu",
    "data": "2026-12-21",
-   "valore": 3.487,
-   "var_20g": 2.23,
-   "var_60g": 9.11,
+   "valore": 3.493,
+   "var_20g": 2.4,
+   "var_60g": 9.29,
    "min_1a": 2.523,
    "max_1a": 7.46,
    "pos_range_pct": 20,
-   "vol_3m": 57.23,
+   "vol_3m": 57.2,
    "storia": [
     [
      "2025-12-22",
@@ -2383,7 +2383,7 @@
     ],
     [
      "2026-12-21",
-     3.487
+     3.493
     ]
    ],
    "sopra_media_200": true,
@@ -2821,13 +2821,13 @@
    "nome": "rame",
    "unita": "$/libbra",
    "data": "2026-12-21",
-   "valore": 5.4865,
-   "var_20g": 0.17,
-   "var_60g": -18.06,
+   "valore": 5.4805,
+   "var_20g": 0.06,
+   "var_60g": -18.15,
    "min_1a": 5.2225,
    "max_1a": 6.8035,
-   "pos_range_pct": 17,
-   "vol_3m": 26.87,
+   "pos_range_pct": 16,
+   "vol_3m": 26.84,
    "storia": [
     [
      "2025-12-22",
@@ -3031,7 +3031,7 @@
     ],
     [
      "2026-12-21",
-     5.4865
+     5.4805
     ]
    ],
    "sopra_media_200": false,
@@ -3468,10 +3468,10 @@
  "rapporti": {
   "ORO_ARGENTO": {
    "data": "2026-12-21",
-   "valore": 86.0397,
-   "percentile": 64,
+   "valore": 86.1699,
+   "percentile": 65,
    "anni": 5,
-   "var_60g": 27.9,
+   "var_60g": 28.1,
    "storia": [
     [
      "2021-10-26",
@@ -4511,7 +4511,7 @@
     ],
     [
      "2026-12-21",
-     86.0397
+     86.1699
     ]
    ]
   },
@@ -6049,24 +6049,24 @@
   },
   "DFII10": {
    "nome": "Tasso reale 10 anni",
-   "data": "2026-12-17",
-   "valore": 2.86,
-   "var_20g": -0.02,
-   "fonte": "FRED"
+   "data": "2026-12-18",
+   "valore": 2.84,
+   "var_20g": 0.07,
+   "fonte": "Tesoro USA"
   },
   "T10YIE": {
    "nome": "Inflazione attesa 10 anni",
    "data": "2026-12-18",
    "valore": 2.14,
    "var_20g": -0.01,
-   "fonte": "Tesoro USA"
+   "fonte": "FRED"
   }
  },
  "legami": {
   "oro_tasso_reale": {
    "sedute": 60,
    "correlazione": 0.02,
-   "beta_pct_per_10pb": 0.06
+   "beta_pct_per_10pb": 0.08
   },
   "petrolio_inflazione_attesa": {
    "sedute": 60,
@@ -6083,9 +6083,9 @@
    "tipo": "tendenza",
    "lato": "short",
    "unita": "%",
-   "ingresso": 3645.5,
-   "stop": 4057.08,
-   "obiettivo": 2822.35,
+   "ingresso": 3642.4,
+   "stop": 4053.63,
+   "obiettivo": 2819.95,
    "stop_pct": 11.29,
    "stop_pp": null,
    "scadenza": "2027-02-19",
@@ -6095,7 +6095,7 @@
     "prezzo sotto la media a 200 sedute",
     "managed money al 49° percentile (non affollato da questa parte)"
    ],
-   "invalidazione": "chiusura sopra 4057,08 o scadenza senza obiettivo"
+   "invalidazione": "chiusura sopra 4053,63 o scadenza senza obiettivo"
   },
   {
    "id": "2026-12-21-materie-si-long",
@@ -6105,18 +6105,18 @@
    "tipo": "inversione",
    "lato": "long",
    "unita": "%",
-   "ingresso": 42.37,
-   "stop": 33.78,
-   "obiettivo": 59.55,
+   "ingresso": 42.27,
+   "stop": 33.7,
+   "obiettivo": 59.41,
    "stop_pct": 20.27,
    "stop_pp": null,
    "scadenza": "2027-02-19",
    "nozionale_eur": 2500.0,
    "motivi": [
     "managed money corto al 3° percentile su 156 settimane",
-    "argento +3,2% nelle ultime 20 sedute, contro la tendenza"
+    "argento +3,0% nelle ultime 20 sedute, contro la tendenza"
    ],
-   "invalidazione": "chiusura sotto 33,78 o scadenza senza obiettivo"
+   "invalidazione": "chiusura sotto 33,70 o scadenza senza obiettivo"
   }
  ],
  "parametri": {
