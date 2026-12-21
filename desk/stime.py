@@ -107,7 +107,7 @@ def riga(ticker: str, foto: dict, archivio: dict[str, dict], chiusure: dict[str,
     utili = {str(g): variazione(eps.get("oggi"), eps.get(str(g)), p["base_minima_eps"]) for g in GIORNI}
     ricavi = {str(g): _var_ricavi(v, _foto_di(archivio, ticker, oggi - timedelta(days=g), p["tolleranza_archivio"])
                                   .get(PERIODO) or {}, p) for g in GIORNI}
-    return {"ticker": ticker, "eps": eps.get("oggi"), "in_perdita": (eps.get("oggi") or 0) < 0, "utili": utili,
+    return {"ticker": ticker, "eps": eps.get("oggi"), "eps_30g": eps.get("30"), "in_perdita": (eps.get("oggi") or 0) < 0, "utili": utili,
             "alzate": v.get("alzate", 0), "tagliate": v.get("tagliate", 0), "ricavi_attesi": v.get("ricavi"),
             "valuta": v.get("valuta"), "ricavi": ricavi,
             "prezzo_30g": mossa_prezzo(chiusure, oggi, 30, p["prezzo_vecchio_giorni"]),
@@ -124,8 +124,8 @@ def segnali(righe: list[dict], p: dict | None = None) -> list[dict]:
         if var is None or r["da_verificare"]:
             continue
         concordi = su > giu if var > 0 else giu > su
-        conta = f"{su} analisti alzano, {giu} tagliano"
-        stima = f"utili attesi del prossimo esercizio {var:+.1f}% in 30 giorni ({conta})"
+        stima = (f"utile atteso del prossimo esercizio da {r['eps_30g']:.2f} a {r['eps']:.2f} per azione "
+                 f"({var:+.1f}% in 30 giorni; stime alzate {su}, tagliate {giu})")
         if prezzo is not None and concordi and abs(var) >= p["divergenza_stime_pct"] and \
                 abs(prezzo) >= p["divergenza_prezzo_pct"] and (prezzo > 0) != (var > 0):
             tipo = "prezzo_su_stime_giu" if prezzo > 0 else "prezzo_giu_stime_su"
@@ -250,7 +250,7 @@ def _pct(v: float | None) -> str:
 def in_markdown(e: dict) -> str:
     out = [f"# Revisioni delle stime del {e['data']}", "",
            f"Fonte: {e['fonte']}. Prossimo esercizio; variazioni a 7, 30 e 90 giorni. I ricavi si confrontano con "
-           f"l'archivio del desk ({e['giorni_archivio']} giorni salvati), quindi si riempiono col tempo.", ""]
+           f"l'archivio del desk (giorni salvati: {e['giorni_archivio']}), quindi si riempiono col tempo.", ""]
     if e.get("righe_brief"):
         out += ["## Per il brief", ""] + [f"- {r}" for r in e["righe_brief"]] + [""]
     out += ["## Segnali", ""]
