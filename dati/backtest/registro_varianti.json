@@ -336,6 +336,14 @@
    "combinazioni": 2,
    "vicini": 0
   },
+  "2026-12-21-credito-guida-azioni": {
+   "combinazioni": 2,
+   "vicini": 0
+  },
+  "2026-12-21-credito-guida-settori": {
+   "combinazioni": 2,
+   "vicini": 0
+  },
   "2026-12-21-dia-volume-short-finra": {
    "combinazioni": 4,
    "vicini": 0
@@ -346,6 +354,10 @@
   },
   "2026-12-21-materie-pressione-copertura": {
    "combinazioni": 4,
+   "vicini": 0
+  },
+  "2026-12-21-paniere-rsi2-asia-emergenti": {
+   "combinazioni": 1,
    "vicini": 0
   },
   "2026-12-21-paniere-rsi2-europa": {
@@ -388,8 +400,8 @@
   },
   {
    "data": "2026-12-21",
-   "totale": 360
+   "totale": 365
   }
  ],
- "totale": 360
+ "totale": 365
 }
