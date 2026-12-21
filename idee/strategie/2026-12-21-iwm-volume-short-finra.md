@@ -47,3 +47,35 @@ Il confronto del motore è IWM comprato e tenuto.
 - Verdetto diverso da PROMOSSA: se uscire nei giorni di volume short alto non migliora lo Sharpe del tenere IWM, il
   dato su un ETF di indice è solo rumore dei market maker.
 
+## Backtest (2026-12-21, `desk backtest`)
+
+**Verdetto: BOCCIATA** · Sharpe fuori campione 0,47 sotto 0,50; Sharpe deflazionato 0,90 sotto 0,95 (può essere fortuna); drawdown non migliore del confronto.
+
+| | Strategia (fuori campione) | Pesi uguali |
+|---|---:|---:|
+| Rendimento annuo | 7,7% | 9,2% |
+| Volatilità annua | 20,0% | 21,1% |
+| Sharpe | 0,47 | 0,52 |
+| Max drawdown | -43,0% | -41,1% |
+| Trade | 69 | 1 |
+| Esposizione | 89,0% | 100,0% |
+
+Periodo fuori campione 2013-01-28 → 2026-12-18 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,90 su 4 tentativi. Costi 5 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 18 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+
+Pesi uguali a pari esposizione (89,0% investito, resto in liquidità a tasso zero). Rendimento annuo 8,4%, Sharpe 0,52, max drawdown -37,3%. Il drawdown della strategia è peggiore. Il confronto è diagnostico e non cambia il verdetto.
+
+Universo IWM, finra:IWM (i simboli con ^ sono solo segnali); storia comune dal 2009-08-04. Esposizione lorda media 0,89, rotazione annua 9,45 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
+
+### Regime del cockpit fuori campione
+
+| | Rialzo | Neutro | Stress |
+|---|---:|---:|---:|
+| Sedute | 1700 | 1135 | 790 |
+| Media netta per seduta (pb) | 3,05 | 3,91 | 5,02 |
+| Sharpe strategia | 0,47 | 0,54 | 0,45 |
+| Sharpe confronto | 0,45 | 0,41 | 0,77 |
+| Esito sullo Sharpe | debole | favorevole | debole |
+
+**Sharpe favorevole solo in neutro.**
+
+Storico settimanale ricostruito al 2026-12-18, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.
