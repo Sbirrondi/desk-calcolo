@@ -76,3 +76,26 @@ def test_formato_fiscal_data():
          "total_accepted": "100000000000", "inflation_index_security": "No", "floating_rate": "No"}
     a = at.leggi([r, {**r, "inflation_index_security": "Yes"}, {**r, "high_yield": "null"}])
     assert len(a) == 1 and a[0]["quota_dealer"] == pytest.approx(0.20) and a[0]["dispersione_pb"] == pytest.approx(5)
+
+
+def test_controllo_dice_se_la_fonte_e_indietro_o_se_scartiamo_righe_recenti(tmp_path):
+    class C:
+        cartella_dati = tmp_path
+    righe = [r for r in _storia(_asta("2026-10-08")) if r["auctionDate"] < "2026-10-09"]
+    rotta = {**_asta("2026-12-10"), "primaryDealerAccepted": "null"}
+    q = at.raccogli(C, http=lambda url: json.dumps(righe + [rotta] if "Note" in url else []).encode(),
+                    oggi=date(2026, 12, 21))
+    c = q["controllo"]
+    assert c["ultima_data_scaricata"] == "2026-12-10"
+    assert c["ultima_asta_valida"] == "2026-10-08"
+    assert c["scartate_recenti"] == [{"data": "2026-12-10", "termine": "10-Year", "manca": ["primaryDealerAccepted"]}]
+    assert q["fonte_indietro"] is True
+    assert "indietro" in at.in_markdown(q)
+
+
+def test_fonte_aggiornata_non_e_indietro(tmp_path):
+    class C:
+        cartella_dati = tmp_path
+    q = at.raccogli(C, http=lambda url: json.dumps(_storia(_asta("2026-12-16")) if "Note" in url else []).encode(),
+                    oggi=date(2026, 12, 18))
+    assert q["fonte_indietro"] is False and q["controllo"]["scartate_recenti"] == []
