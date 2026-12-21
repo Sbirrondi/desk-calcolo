@@ -1,6 +1,6 @@
 {
  "data": "2026-12-21",
- "creato": "2026-12-21T11:58Z",
+ "creato": "2026-12-21T12:04Z",
  "data_fred": "2026-12-21",
  "tassi": {
   "FED_BASSO": {
@@ -19,24 +19,6 @@
    "valore": 4.25,
    "var_5g": 0.0,
    "var_20g": 0.25,
-   "unita": "pp"
-  },
-  "BCE_DFR": {
-   "nome": "BCE, tasso sui depositi (%)",
-   "fonte": "BCE",
-   "data": "2026-12-21",
-   "valore": 2.5,
-   "var_5g": 0.0,
-   "var_20g": 0.0,
-   "unita": "pp"
-  },
-  "ESTR": {
-   "nome": "€STR (%)",
-   "fonte": "BCE",
-   "data": "2026-12-18",
-   "valore": 2.447,
-   "var_5g": 0.005,
-   "var_20g": 0.003,
    "unita": "pp"
   },
   "USA_2A": {
@@ -66,15 +48,6 @@
    "var_20g": 0.06,
    "unita": "pp"
   },
-  "EUR_2A": {
-   "nome": "Curva euro AAA 2 anni (%)",
-   "fonte": "BCE",
-   "data": "2026-12-18",
-   "valore": 2.9694,
-   "var_5g": 0.047,
-   "var_20g": -0.061,
-   "unita": "pp"
-  },
   "EUR_10A": {
    "nome": "Curva euro AAA 10 anni (%)",
    "fonte": "BCE",
@@ -84,15 +57,6 @@
    "var_20g": -0.125,
    "unita": "pp"
   },
-  "EUR_30A": {
-   "nome": "Curva euro AAA 30 anni (%)",
-   "fonte": "BCE",
-   "data": "2026-12-18",
-   "valore": 3.6172,
-   "var_5g": 0.047,
-   "var_20g": -0.038,
-   "unita": "pp"
-  },
   "USA_10_2": {
    "nome": "Inclinazione 10-2 anni (pp)",
    "fonte": "Tesoro USA",
@@ -100,15 +64,6 @@
    "valore": 0.17,
    "var_5g": 0.03,
    "var_20g": -0.12,
-   "unita": "pp"
-  },
-  "EUR_10_2": {
-   "nome": "Inclinazione euro 10-2 anni (pp)",
-   "fonte": "BCE",
-   "data": "2026-12-18",
-   "valore": 0.266,
-   "var_5g": 0.022,
-   "var_20g": -0.064,
    "unita": "pp"
   },
   "DIFF_10A": {
@@ -132,29 +87,9 @@
    "var_20g": -0.12,
    "unita": "pp",
    "lettura": "positiva, ferma"
-  },
-  {
-   "area": "area euro",
-   "nome": "Inclinazione euro 10-2 anni (pp)",
-   "fonte": "BCE",
-   "data": "2026-12-18",
-   "valore": 0.266,
-   "var_5g": 0.022,
-   "var_20g": -0.064,
-   "unita": "pp",
-   "lettura": "positiva, ferma"
   }
  ],
  "cambi": {
-  "EURUSD": {
-   "nome": "Euro/dollaro",
-   "fonte": "BCE",
-   "data": "2026-12-18",
-   "valore": 1.0704,
-   "var_5g": -1.07,
-   "var_20g": -2.6,
-   "unita": "%"
-  },
   "EURCHF": {
    "nome": "Euro/franco",
    "fonte": "BCE",
@@ -171,6 +106,15 @@
    "valore": 172.87,
    "var_5g": -0.89,
    "var_20g": -0.85,
+   "unita": "%"
+  },
+  "EURGBP": {
+   "nome": "Euro/sterlina",
+   "fonte": "BCE",
+   "data": "2026-12-18",
+   "valore": 0.8365,
+   "var_5g": 0.17,
+   "var_20g": -0.1,
    "unita": "%"
   },
   "DOLLARO": {
@@ -202,7 +146,7 @@
   {
    "tema": "dollaro",
    "direzione": "più forte",
-   "motivo": "dollaro ampio +2,0% in 20 giorni; euro/dollaro -2,6%"
+   "motivo": "dollaro ampio +2,0% in 20 giorni"
   }
  ],
  "riunioni": [
@@ -261,7 +205,7 @@
     {
      "esito": "taglio 50+ pb",
      "prob": 0.004,
-     "var_1g": null,
+     "var_1g": -0.0005,
      "domanda": "Will the ECB decrease the deposit facility rate by 50+ bps at the February meeting?",
      "volume_24h": 303
     },
@@ -306,6 +250,10 @@
  ],
  "giorni_riunioni": 14,
  "errori": {
-  "EURGBP": "TimeoutError: The read operation timed out"
+  "EUR_2A": "TimeoutError: The read operation timed out",
+  "EUR_30A": "TimeoutError: The read operation timed out",
+  "BCE_DFR": "TimeoutError: The read operation timed out",
+  "ESTR": "TimeoutError: The read operation timed out",
+  "EURUSD": "TimeoutError: The read operation timed out"
  }
 }

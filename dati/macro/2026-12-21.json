@@ -1,6 +1,6 @@
 {
  "data": "2026-12-21",
- "creato": "2026-12-21T11:57Z",
+ "creato": "2026-12-21T12:03Z",
  "quadro": {
   "DGS3MO": {
    "nome": "Treasury 3 mesi (%)",
@@ -95,15 +95,15 @@
   "n": 0
  },
  "fonti_ricambio": {
-  "T5YIE": "Tesoro USA",
-  "T10Y3M": "Tesoro USA",
-  "T10YIE": "Tesoro USA",
   "DFII10": "Tesoro USA",
-  "DGS30": "Tesoro USA",
-  "T10Y2Y": "Tesoro USA",
-  "DGS10": "Tesoro USA",
-  "DGS2": "Tesoro USA",
+  "T10Y3M": "Tesoro USA",
+  "T5YIE": "Tesoro USA",
   "DGS3MO": "Tesoro USA",
+  "DGS10": "Tesoro USA",
+  "T10Y2Y": "Tesoro USA",
+  "T10YIE": "Tesoro USA",
+  "DGS30": "Tesoro USA",
+  "DGS2": "Tesoro USA",
   "DTWEXBGS": "stima del desk da cambi BCE e pesi Fed H.10"
  },
  "errori": {
