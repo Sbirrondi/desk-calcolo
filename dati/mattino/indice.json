@@ -20,5 +20,7 @@
   "dati/aste/ultimo.md",
   "dati/aste/2026-12-21.json"
  ],
- "errori": {}
+ "errori": {
+  "aste treasury": "HTTPError: HTTP Error 500: "
+ }
 }

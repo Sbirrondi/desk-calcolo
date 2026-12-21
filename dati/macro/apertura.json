@@ -1,6 +1,6 @@
 {
  "data": "2026-12-21",
- "creato": "2026-12-21T11:54Z",
+ "creato": "2026-12-21T11:58Z",
  "data_fred": "2026-12-21",
  "tassi": {
   "FED_BASSO": {
@@ -19,6 +19,15 @@
    "valore": 4.25,
    "var_5g": 0.0,
    "var_20g": 0.25,
+   "unita": "pp"
+  },
+  "BCE_DFR": {
+   "nome": "BCE, tasso sui depositi (%)",
+   "fonte": "BCE",
+   "data": "2026-12-21",
+   "valore": 2.5,
+   "var_5g": 0.0,
+   "var_20g": 0.0,
    "unita": "pp"
   },
   "ESTR": {
@@ -164,15 +173,6 @@
    "var_20g": -0.85,
    "unita": "%"
   },
-  "EURGBP": {
-   "nome": "Euro/sterlina",
-   "fonte": "BCE",
-   "data": "2026-12-18",
-   "valore": 0.8365,
-   "var_5g": 0.17,
-   "var_20g": -0.1,
-   "unita": "%"
-  },
   "DOLLARO": {
    "nome": "Dollaro ampio pesato (indice)",
    "fonte": "stima del desk da cambi BCE e pesi Fed H.10",
@@ -306,6 +306,6 @@
  ],
  "giorni_riunioni": 14,
  "errori": {
-  "BCE_DFR": "TimeoutError: The read operation timed out"
+  "EURGBP": "TimeoutError: The read operation timed out"
  }
 }

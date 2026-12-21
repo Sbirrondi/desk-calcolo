@@ -1,6 +1,6 @@
 {
  "data": "2026-12-21",
- "creato": "2026-12-21T11:53Z",
+ "creato": "2026-12-21T11:57Z",
  "prossima_bce": "2027-02-04",
  "errori": {},
  "polymarket": [
@@ -76,8 +76,8 @@
    "domanda": "Will the ECB decrease the deposit facility rate by 25 bps at the April meeting?",
    "slug": "will-the-ecb-decrease-the-deposit-facility-rate-by-25-bps-at-the-april-2027-meeting",
    "prob_si": 0.057,
-   "var_1g": 0.0005,
-   "var_1s": -0.0045,
+   "var_1g": null,
+   "var_1s": -0.005,
    "volume_24h": 0,
    "scadenza": "2027-04-29"
   },
@@ -119,9 +119,9 @@
    "evento": "ECB Interest Rates: March 2027",
    "domanda": "Will the ECB decrease the deposit facility rate by 50+ bps at the March meeting?",
    "slug": "will-the-ecb-decrease-the-deposit-facility-rate-by-50-bps-at-the-march-2027-meeting",
-   "prob_si": 0.015,
+   "prob_si": 0.013,
    "var_1g": null,
-   "var_1s": -0.0115,
+   "var_1s": -0.013,
    "volume_24h": 145,
    "scadenza": "2027-03-18"
   },
@@ -131,8 +131,8 @@
    "domanda": "Will the ECB decrease the deposit facility rate by 25 bps at the March meeting?",
    "slug": "will-the-ecb-decrease-the-deposit-facility-rate-by-25-bps-at-the-march-2027-meeting",
    "prob_si": 0.017,
-   "var_1g": -0.001,
-   "var_1s": -0.0385,
+   "var_1g": -0.0005,
+   "var_1s": -0.038,
    "volume_24h": 46,
    "scadenza": "2027-03-18"
   },
@@ -172,14 +172,7 @@
  ],
  "reazione": {
   "EXV1.DE": {
-   "casi": 40,
-   "mediana_assoluta_giorno": 0.9,
-   "mediana_assoluta_altri": 0.77,
-   "moltiplicatore": 1.16,
-   "su_pct": 62,
-   "peggiore": -3.3,
-   "migliore": 2.24,
-   "mediana_assoluta_dopo": 0.77
+   "casi": 0
   },
   "EURUSD=X": {
    "casi": 40,
