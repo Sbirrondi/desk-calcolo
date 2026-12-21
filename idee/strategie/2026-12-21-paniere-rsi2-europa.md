@@ -27,3 +27,34 @@ dal: 2001-01-01
 
 ## Cosa la smentirebbe
 - Verdetto diverso da PROMOSSA. Se rende come sugli indici USA (Sharpe 0,56) il vantaggio non è un caso dell'S&P 500.
+
+## Backtest (2026-12-21, `desk backtest`)
+
+**Verdetto: PROMOSSA** · supera tutte le soglie.
+
+| | Strategia (fuori campione) | Pesi uguali |
+|---|---:|---:|
+| Rendimento annuo | 2,8% | 5,8% |
+| Volatilità annua | 5,6% | 23,2% |
+| Sharpe | 0,53 | 0,36 |
+| Max drawdown | -8,8% | -62,1% |
+| Trade | 921 | 1 |
+| Esposizione | 31,5% | 100,0% |
+
+Periodo fuori campione 2006-03-16 → 2026-12-21 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,99 su 1 tentativi. Costi 10 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 25,9 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+
+Pesi uguali a pari esposizione (12,4% investito, resto in liquidità a tasso zero). Rendimento annuo 1,0%, Sharpe 0,36, max drawdown -10,1%. Il drawdown della strategia è migliore. Il confronto è diagnostico e non cambia il verdetto.
+
+Universo EWG, EWQ, EWI, EWP, EWU, EWL, EWN (i simboli con ^ sono solo segnali); storia comune dal 2001-01-02. Esposizione lorda media 0,12, rotazione annua 12,86 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
+
+### Regime del cockpit fuori campione
+
+| | Rialzo | Neutro | Stress |
+|---|---:|---:|---:|
+| Sedute | 2457 | 1393 | 1375 |
+| Media netta per seduta (pb) | 1,37 | 1,43 | 0,57 |
+| Sharpe strategia | 0,54 | 0,72 | 0,31 |
+| Sharpe confronto | 0,35 | 0,65 | 0,23 |
+| Esito sullo Sharpe | favorevole | favorevole | debole |
+
+Storico settimanale ricostruito al 2026-12-21, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.
