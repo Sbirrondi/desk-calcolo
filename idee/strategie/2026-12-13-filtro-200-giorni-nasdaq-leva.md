@@ -76,7 +76,7 @@ quasi l'80%).
 
 Periodo fuori campione 2013-07-08 → 2026-12-11 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 1,00 su 3 tentativi. Costi 10 bps per cambio, tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 16,8 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
 
-## Robustezza (2026-12-20, `desk robustezza`)
+## Robustezza (2026-12-21, `desk robustezza`)
 
 **Esito: SOLIDA** · parametri vicini, sottoperiodi e costi doppi reggono.
 
@@ -84,5 +84,5 @@ Periodo fuori campione 2013-07-08 → 2026-12-11 (walk-forward ancorata in 5 blo
 - Parametri vicini (±25% gli interi, ±10% i decimali, 2 prove): Sharpe da 0,71 a 0,71.
 - Sottoperiodi (strategia / confronto): 2010-2016 0,61 / 0,90; 2016-2021 1,07 / 1,13; 2021-2026 0,59 / 0,48.
 - Costi doppi: Sharpe fuori campione 0,87 (con i costi normali 0,88).
-- Costo di pareggio: il rendimento composto fuori campione si azzera a 576,85 pb per unità scambiata (la scheda ne usa 10 pb, margine 57,7 volte); parametri scelti fissi, tasso zero, costi nella valuta del titolo (il cambio EUR non è incluso).
-- Sharpe deflazionato contando i 243 tentativi di tutto il desk: 1,00 (informativo: il verdetto usa i tentativi del file).
+- Costo di pareggio: il rendimento composto fuori campione si azzera a 576,86 pb per unità scambiata (la scheda ne usa 10 pb, margine 57,7 volte); parametri scelti fissi, tasso zero, costi nella valuta del titolo (il cambio EUR non è incluso).
+- Sharpe deflazionato contando i 287 tentativi di tutto il desk: 1,00 (informativo: il verdetto usa i tentativi del file).

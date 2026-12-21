@@ -260,6 +260,22 @@
    "combinazioni": 4,
    "vicini": 0
   },
+  "2026-12-20-coppia-auto-germania": {
+   "combinazioni": 4,
+   "vicini": 0
+  },
+  "2026-12-20-coppia-banche-francia": {
+   "combinazioni": 4,
+   "vicini": 0
+  },
+  "2026-12-20-coppia-banche-spagna": {
+   "combinazioni": 4,
+   "vicini": 0
+  },
+  "2026-12-20-coppia-elettriche-europa": {
+   "combinazioni": 4,
+   "vicini": 0
+  },
   "2026-12-20-cripto-momento-settimanale": {
    "combinazioni": 2,
    "vicini": 0
@@ -268,11 +284,23 @@
    "combinazioni": 2,
    "vicini": 0
   },
+  "2026-12-20-durata-momento-assoluto": {
+   "combinazioni": 2,
+   "vicini": 0
+  },
+  "2026-12-20-materie-momento-relativo": {
+   "combinazioni": 2,
+   "vicini": 0
+  },
   "2026-12-20-overnight-spy": {
    "combinazioni": 1,
    "vicini": 0
   },
   "2026-12-20-paesi-bassa-volatilita": {
+   "combinazioni": 2,
+   "vicini": 0
+  },
+  "2026-12-20-settimana-scadenze-opzioni": {
    "combinazioni": 2,
    "vicini": 0
   },
@@ -292,6 +320,10 @@
    "combinazioni": 2,
    "vicini": 0
   },
+  "2026-12-20-spy-dopo-picco-vix": {
+   "combinazioni": 2,
+   "vicini": 0
+  },
   "2026-12-20-spy-volatilita-gestita": {
    "combinazioni": 1,
    "vicini": 0
@@ -303,6 +335,22 @@
   "2026-12-20-vix-corta-mezza-leva": {
    "combinazioni": 2,
    "vicini": 0
+  },
+  "2026-12-21-materie-pressione-copertura": {
+   "combinazioni": 4,
+   "vicini": 0
+  },
+  "2026-12-21-qqq-volume-short-finra": {
+   "combinazioni": 4,
+   "vicini": 0
+  },
+  "2026-12-21-rame-oro-ciclici-difensivi": {
+   "combinazioni": 2,
+   "vicini": 0
+  },
+  "2026-12-21-spy-volume-short-finra": {
+   "combinazioni": 4,
+   "vicini": 0
   }
  },
  "storia": [
@@ -313,7 +361,11 @@
   {
    "data": "2026-12-20",
    "totale": 249
+  },
+  {
+   "data": "2026-12-21",
+   "totale": 287
   }
  ],
- "totale": 249
+ "totale": 287
 }

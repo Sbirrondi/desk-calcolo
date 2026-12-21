@@ -41,7 +41,7 @@ Sharpe fuori campione sotto 0,3: allora la RSI2 si fa solo con ordini in chiusur
 
 Periodo fuori campione 2001-05-16 → 2026-12-11 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,99 su 1 tentativi. Costi 5 bps per cambio, tasso privo di rischio zero. Esecuzione all'apertura della seduta dopo il segnale. Storia 31,9 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
 
-## Robustezza (2026-12-20, `desk robustezza`)
+## Robustezza (2026-12-21, `desk robustezza`)
 
 **Esito: SOLIDA** · parametri vicini, sottoperiodi e costi doppi reggono.
 
@@ -50,4 +50,4 @@ Periodo fuori campione 2001-05-16 → 2026-12-11 (walk-forward ancorata in 5 blo
 - Sottoperiodi (strategia / confronto): 1995-2006 1,01 / 0,58; 2006-2016 0,57 / 0,45; 2016-2026 0,46 / 0,83.
 - Costi doppi: Sharpe fuori campione 0,41 (con i costi normali 0,52).
 - Costo di pareggio: il rendimento composto fuori campione si azzera a 27,08 pb per unità scambiata (la scheda ne usa 5 pb, margine 5,4 volte); parametri scelti fissi, tasso zero, costi nella valuta del titolo (il cambio EUR non è incluso).
-- Sharpe deflazionato contando i 243 tentativi di tutto il desk: 0,89 (informativo: il verdetto usa i tentativi del file).
+- Sharpe deflazionato contando i 287 tentativi di tutto il desk: 0,89 (informativo: il verdetto usa i tentativi del file).

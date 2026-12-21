@@ -43,13 +43,13 @@ Periodo fuori campione 2019-09-05 → 2026-12-11 (walk-forward ancorata in 5 blo
 
 Universo BTC-USD, ETH-USD, XRP-USD, LTC-USD, ADA-USD (i simboli con ^ sono solo segnali); storia comune dal 2017-11-10. Esposizione lorda media 0,47, rotazione annua 5,02 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi.
 
-## Robustezza (2026-12-20, `desk robustezza`)
+## Robustezza (2026-12-21, `desk robustezza`)
 
 **Esito: SOLIDA** · parametri vicini, sottoperiodi e costi doppi reggono.
 
 - Parametri della scelta finale: `{"vol_finestra": 60, "ribilancio": 5, "media": 100}`, Sharpe su tutta la storia 0,85.
 - Parametri vicini (±25% gli interi, ±10% i decimali, 6 prove): Sharpe da 0,75 a 0,84.
-- Sottoperiodi (strategia / confronto): 2018-2021 1,35 / 0,99; 2021-2024 0,64 / 0,36; 2024-2026 0,43 / 0,21.
+- Sottoperiodi (strategia / confronto): 2018-2021 1,37 / 1,00; 2021-2024 0,61 / 0,34; 2024-2026 0,44 / 0,21.
 - Costi doppi: Sharpe fuori campione 0,82 (con i costi normali 0,86).
 - Costo di pareggio: il rendimento composto fuori campione si azzera a 451,56 pb per unità scambiata (la scheda ne usa 30 pb, margine 15,1 volte); parametri scelti fissi, tasso zero, costi nella valuta del titolo (il cambio EUR non è incluso).
-- Sharpe deflazionato contando i 243 tentativi di tutto il desk: 0,98 (informativo: il verdetto usa i tentativi del file).
+- Sharpe deflazionato contando i 287 tentativi di tutto il desk: 0,98 (informativo: il verdetto usa i tentativi del file).

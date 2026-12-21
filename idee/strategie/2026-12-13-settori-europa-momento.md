@@ -44,13 +44,13 @@ Periodo fuori campione 2011-10-11 → 2026-12-11 (walk-forward ancorata in 5 blo
 
 Universo EXV1.DE, EXV3.DE, EXV4.DE, EXV6.DE, EXH1.DE, EXH3.DE, EXH4.DE, EXH9.DE, EXV2.DE, EXV5.DE, EXH5.DE, EXH7.DE (i simboli con ^ sono solo segnali); storia comune dal 2008-01-02. Esposizione lorda media 1,00, rotazione annua 4,93 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi.
 
-## Robustezza (2026-12-20, `desk robustezza`)
+## Robustezza (2026-12-21, `desk robustezza`)
 
 **Esito: SOLIDA** · parametri vicini, sottoperiodi e costi doppi reggono.
 
 - Parametri della scelta finale: `{"salto": 21, "primi": 3, "ribilancio": 21, "finestra": 252}`, Sharpe su tutta la storia 0,60.
-- Parametri vicini (±25% gli interi, ±10% i decimali, 8 prove): Sharpe da 0,50 a 0,57.
-- Sottoperiodi (strategia / confronto): 2008-2014 0,77 / 0,73; 2014-2020 0,28 / 0,40; 2020-2026 0,74 / 0,84.
-- Costi doppi: Sharpe fuori campione 0,61 (con i costi normali 0,67).
-- Costo di pareggio: il rendimento composto fuori campione si azzera a 178,77 pb per unità scambiata (la scheda ne usa 15 pb, margine 11,9 volte); parametri scelti fissi, tasso zero, costi nella valuta del titolo (il cambio EUR non è incluso).
-- Sharpe deflazionato contando i 243 tentativi di tutto il desk: 0,99 (informativo: il verdetto usa i tentativi del file).
+- Parametri vicini (±25% gli interi, ±10% i decimali, 8 prove): Sharpe da 0,50 a 0,58.
+- Sottoperiodi (strategia / confronto): 2008-2014 0,77 / 0,73; 2014-2020 0,28 / 0,40; 2020-2026 0,76 / 0,86.
+- Costi doppi: Sharpe fuori campione 0,62 (con i costi normali 0,67).
+- Costo di pareggio: il rendimento composto fuori campione si azzera a 180,40 pb per unità scambiata (la scheda ne usa 15 pb, margine 12,0 volte); parametri scelti fissi, tasso zero, costi nella valuta del titolo (il cambio EUR non è incluso).
+- Sharpe deflazionato contando i 287 tentativi di tutto il desk: 0,99 (informativo: il verdetto usa i tentativi del file).
