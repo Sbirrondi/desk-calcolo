@@ -4,7 +4,7 @@ Le Actions di questo repo sono ferme dal 20/12 (minuti privati finiti). I sensor
 pubblici girano nel repo pubblico, ogni mattina prima del brief, e il desk privato li riporta qui:
 
 - `giro(config)` (repo pubblico, `desk mattino-pubblico`): sensori macro FRED, banche centrali, apertura macro,
-  agente FX, materie prime, analista materie e calendario dei conti a 90 giorni sui simboli di
+  agente FX, materie prime, analista materie, revisioni delle stime (B-077) e calendario dei conti a 90 giorni sui simboli di
   `config/simboli_mercato.txt` (lo stesso elenco alfabetico delle chiusure: niente quantità né pesi). Scrive le
   solite cartelle di `dati/` e l'indice `dati/mattino/indice.json` con i file da riportare.
 - `importa(config)` (repo privato, `desk mattino-importa`): scarica dal raw di GitHub i file dell'indice nelle stesse
@@ -26,7 +26,7 @@ from .config import Config
 
 URL_BASE = "https://raw.githubusercontent.com/Sbirrondi/desk-calcolo/main/"
 INDICE = "dati/mattino/indice.json"
-CARTELLE = ("macro", "banche_centrali", "fx", "materie_prime", "materie", "calendario", "aste")
+CARTELLE = ("macro", "banche_centrali", "fx", "materie_prime", "materie", "calendario", "aste", "stime")
 GIORNI_CONTI = 90
 DATATO = re.compile(r"^\d{4}-\d{2}-\d{2}\.json$")
 
@@ -61,8 +61,12 @@ def _passi() -> list[tuple[str, Callable[[Config], object]]]:
         from .aste_treasury import raccogli
         return raccogli(c)
 
+    def stime(c):
+        from .stime import raccogli
+        return raccogli(c)
+
     return [("macro", macro), ("banche centrali", banche), ("apertura macro", apertura), ("fx", fx),
-            ("materie prime", materie_prime), ("materie", materie), ("aste treasury", aste)]
+            ("materie prime", materie_prime), ("materie", materie), ("aste treasury", aste), ("stime", stime)]
 
 
 def calendario(config: Config, simboli: list[str], oggi: date | None = None, giorni: int = GIORNI_CONTI,
@@ -179,6 +183,12 @@ def rifinisci(config: Config) -> list[str]:
         cal[-1].write_text(json.dumps(esito, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
         (d / "calendario" / "ultimo.md").write_text(se.calendario_md(esito), encoding="utf-8")
         fatti.append("etichette del calendario")
+    if (d / "stime" / "ultimo.json").is_file():
+        from . import stime
+        from .alternativi import universo
+
+        stime.etichetta(config, universo(config))
+        fatti.append("etichette delle stime")
     return fatti
 
 

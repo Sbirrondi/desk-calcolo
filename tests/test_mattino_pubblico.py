@@ -58,3 +58,15 @@ def test_rifinisci_rimette_le_etichette_del_calendario(tmp_path, monkeypatch):
     assert mp.rifinisci(cfg) == ["etichette del calendario"]
     r = json.loads((d / "2026-12-21.json").read_text())["trimestrali"][0]
     assert r["nel_book"] is True and (d / "ultimo.md").is_file()
+
+
+def test_rifinisci_mette_le_etichette_alle_stime(tmp_path, monkeypatch):
+    from desk import stime
+    import desk.alternativi as alt
+    cfg = _cfg(tmp_path)
+    foto = {"+1y": {"eps": {"oggi": 12.0, "7": 11.0, "30": 10.0, "90": 10.0}, "alzate": 5, "tagliate": 0}}
+    stime.raccogli(cfg, date(2026, 12, 22), ["AAA"], lambda t: foto)
+    monkeypatch.setattr(alt, "universo", lambda c: {"book": ["AAA"], "tesi": []})
+    assert "etichette delle stime" in mp.rifinisci(cfg)
+    e = json.loads((tmp_path / "dati/stime/ultimo.json").read_text())
+    assert e["righe_brief"] and e["righe_brief"][0].startswith("AAA") and mp._sicuro("dati/stime/ultimo.json")
