@@ -22,7 +22,8 @@ import pandas as pd
 URL = "https://cdn.finra.org/equity/regsho/daily/{sede}shvol{giorno}.txt"
 SEDI = ("FNSQ", "FNQC", "FNYX", "FNRA", "FORF")
 CARTELLA = Path("dati") / "finra" / "volume_short"
-SIMBOLI = frozenset({"SPY", "QQQ", "IWM", "DIA"})
+SIMBOLI = frozenset({"SPY", "QQQ", "IWM", "DIA",
+                     "XLK", "XLF", "XLE", "XLV", "XLI", "XLY", "XLP", "XLU", "XLB"})  # B-171: i 9 settori storici
 ALIAS = {"QQQQ": "QQQ"}  # il Nasdaq 100 si chiamava QQQQ fino al 23/3/2011
 INTESTAZIONE = "data,simbolo,short,totale,fonte"
 GREZZO = "https://raw.githubusercontent.com/Sbirrondi/desk-calcolo/main/dati/finra/volume_short/{anno}.csv"
@@ -76,10 +77,16 @@ def giorno(http: Callable[[str], bytes], g: date, simboli) -> tuple[str, Giorno]
     return ("+".join(usate), somma) if somma else None
 
 
-def _giorni_presenti(f: Path) -> set[str]:
+def _giorni_presenti(f: Path) -> dict[str, set[str]]:
+    """Per ogni giorno in archivio i simboli che ci sono."""
     if not f.exists():
-        return set()
-    return {r.split(",", 1)[0] for r in f.read_text(encoding="utf-8").splitlines()[1:] if r}
+        return {}
+    out: dict[str, set[str]] = {}
+    for r in f.read_text(encoding="utf-8").splitlines()[1:]:
+        if r:
+            giorno, simbolo = r.split(",", 2)[:2]
+            out.setdefault(giorno, set()).add(simbolo)
+    return out
 
 
 def aggiorna(http: Callable[[str], bytes], dal: date, al: date, radice: Path = Path("."),
@@ -95,8 +102,8 @@ def aggiorna(http: Callable[[str], bytes], dal: date, al: date, radice: Path = P
         if g.weekday() < 5:
             if g.year not in presenti:
                 presenti[g.year] = _giorni_presenti(cartella / f"{g.year}.csv")
-            if g.isoformat() not in presenti[g.year]:
-                da_cercare.append(g)
+            if not set(simboli) <= presenti[g.year].get(g.isoformat(), set()):
+                da_cercare.append(g)  # giorno nuovo o simbolo aggiunto all'elenco dopo
         g += timedelta(days=1)
     if paralleli > 1:
         from concurrent.futures import ThreadPoolExecutor
@@ -115,7 +122,9 @@ def aggiorna(http: Callable[[str], bytes], dal: date, al: date, radice: Path = P
     for anno, righe in nuove.items():
         f = cartella / f"{anno}.csv"
         vecchie = f.read_text(encoding="utf-8").splitlines()[1:] if f.exists() else []
-        f.write_text("\n".join([INTESTAZIONE, *sorted(set(vecchie) | set(righe))]) + "\n", encoding="utf-8")
+        per_chiave = {tuple(r.split(",", 2)[:2]): r for r in vecchie}
+        per_chiave.update({tuple(r.split(",", 2)[:2]): r for r in righe})  # il dato nuovo vince
+        f.write_text("\n".join([INTESTAZIONE, *sorted(per_chiave.values())]) + "\n", encoding="utf-8")
     return scritti
 
 

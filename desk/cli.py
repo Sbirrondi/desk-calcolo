@@ -707,6 +707,21 @@ def _cmd_pacchetto_fatto(args, config) -> int:
     return 0
 
 
+def _cmd_idee_segnali(args, config) -> int:
+    import json as _json
+    import tempfile
+
+    from . import idee_segnali
+    from .mercato_pubblico import FontePubblica
+    dati = _json.loads((config.cartella_dati / "paper" / "ultimo.json").read_text(encoding="utf-8"))
+    chiusure = {t: s.get("chiusure") or {} for t, s in (FontePubblica().dati.get("simboli") or {}).items()}
+    oggi = date.today()
+    radice = config.radice if args.scrivi else Path(tempfile.mkdtemp())
+    scritti = idee_segnali.scrivi(dati, chiusure, oggi, radice)
+    print("\n".join(str(f.relative_to(radice)) for f in scritti) or "Nessun ingresso nuovo delle strategie promosse.")
+    return 0
+
+
 def _cmd_paper(args, config) -> int:
     from . import paper
 
@@ -1168,6 +1183,9 @@ def costruisci_parser() -> argparse.ArgumentParser:
     st.add_argument("quale", choices=["insider"])
     st.set_defaults(func=_cmd_storici)
 
+    isg = sub.add_parser("idee-segnali", help="ingressi nuovi delle strategie promosse come idee di trade (B-172)")
+    isg.add_argument("--scrivi", action="store_true", help="scrive i file in idee/trade/ (senza: solo l'elenco)")
+    isg.set_defaults(func=_cmd_idee_segnali)
     pp = sub.add_parser("paper", help="paper trading delle strategie promosse (dati/paper/), mai ordini veri")
     pp.add_argument("--csv", help="cartella di <simbolo>.csv invece di Yahoo")
     pp.add_argument("--pagella", help="aggiunge la sezione alla pagella indicata")

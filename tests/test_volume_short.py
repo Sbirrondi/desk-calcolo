@@ -54,3 +54,11 @@ def test_la_quota_vale_dalla_seduta_dopo():
     assert pd.Timestamp("2026-01-05") not in s.index  # il file esce la sera: si usa dal giorno dopo
     assert s[pd.Timestamp("2026-01-06")] == pytest.approx(0.6)
     assert s[pd.Timestamp("2026-01-07")] == pytest.approx(0.5)
+
+
+def test_un_simbolo_nuovo_riscarica_i_giorni_senza_doppioni(tmp_path):
+    http = _http({"CNMSshvol20260105": CNMS})
+    vs.aggiorna(http, date(2026, 1, 5), date(2026, 1, 6), tmp_path, simboli={"SPY"})
+    assert vs.aggiorna(http, date(2026, 1, 5), date(2026, 1, 6), tmp_path, simboli={"SPY", "QQQ"}) == 1
+    righe = (tmp_path / vs.CARTELLA / "2026.csv").read_text().splitlines()
+    assert righe[1:] == ["2026-01-05,QQQ,300,1000,CNMS", "2026-01-05,SPY,600,1000,CNMS"]

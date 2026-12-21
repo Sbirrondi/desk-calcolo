@@ -566,7 +566,28 @@ def pressione_copertura(c: pd.DataFrame, quanti: int = 3, finestra: int = 756, c
     return pesi.where(z.notna().all(axis=1), np.nan, axis=0)
 
 
-REGOLE_MULTI = {"pressione_copertura": pressione_copertura, "rapporto_regime": rapporto_regime, "picco_vix": picco_vix, "giorni_evento": giorni_evento, "prefestivi": prefestivi, "scambio_livello": scambio_livello, "ritorno_breve": ritorno_breve, "segnale_soglia": segnale_soglia, "insider_grappolo": insider_grappolo, "calendario": calendario, "premio_volatilita": premio_volatilita, "regime_macro": regime_macro,
+def quota_short_settori(c: pd.DataFrame, esclusi: int = 3, media: int = 5, finestra: int = 252,
+                        ribilancio: int = 5) -> pd.DataFrame:
+    """B-171. Volume short FINRA sui settori (Diether, Lee e Werner 2009): negoziabili e serie `finra:<SIMBOLO>`
+    nello stesso ordine. La quota short lisciata su `media` sedute si misura contro la sua storia di `finestra`
+    sedute (z); si tolgono gli `esclusi` settori con la z più alta e gli altri si tengono a pesi uguali. La serie
+    finra: entra già dalla seduta dopo la pubblicazione."""
+    cols = _negoziabili(c)
+    segnali = [x for x in c.columns if str(x).startswith("finra:")]
+    if not cols or len(cols) != len(segnali):
+        raise ValueError("quota_short_settori: universo [negoziabili, poi una serie finra: per ciascuno, stesso ordine]")
+    if not 0 < int(esclusi) < len(cols):
+        raise ValueError("quota_short_settori: `esclusi` tra 1 e il numero dei settori meno uno")
+    x = c[segnali].rolling(media, min_periods=media).mean()
+    z = (x - x.rolling(finestra, min_periods=finestra // 2).mean()) / x.rolling(finestra, min_periods=finestra // 2).std()
+    z.columns = cols
+    rango = z.rank(axis=1, ascending=False, method="first")
+    tenuti = (rango > int(esclusi)).astype(float) / (len(cols) - int(esclusi))
+    pesi = tenuti.where(z.notna().all(axis=1), np.nan)
+    return _ogni(pesi.reindex(columns=c.columns, fill_value=0.0), ribilancio)
+
+
+REGOLE_MULTI = {"quota_short_settori": quota_short_settori, "pressione_copertura": pressione_copertura, "rapporto_regime": rapporto_regime, "picco_vix": picco_vix, "giorni_evento": giorni_evento, "prefestivi": prefestivi, "scambio_livello": scambio_livello, "ritorno_breve": ritorno_breve, "segnale_soglia": segnale_soglia, "insider_grappolo": insider_grappolo, "calendario": calendario, "premio_volatilita": premio_volatilita, "regime_macro": regime_macro,
                 "momento_relativo": momento_relativo, "momento_doppio": momento_doppio, "tendenza": tendenza,
                 "coppia": coppia, "svolta_mese": svolta_mese, "struttura_vix": struttura_vix,
                 "paniere_rsi": paniere_rsi, "carry": carry, "deriva_utili": deriva_utili,
