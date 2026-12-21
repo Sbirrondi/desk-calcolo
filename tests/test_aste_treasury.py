@@ -1,0 +1,57 @@
+"""B-173. Sensore delle aste dei Treasury, dati finti senza rete."""
+
+import json
+from datetime import date
+
+import pytest
+
+from desk import aste_treasury as at
+
+
+def _asta(data, termine="10-Year", btc=2.5, alto=4.20, mediana=4.15, indiretti=65e9, diretti=15e9, dealer=20e9,
+          tips="No", tipo="Note"):
+    return {"cusip": "X", "securityType": tipo, "securityTerm": termine, "auctionDate": f"{data}T00:00:00",
+            "highYield": f"{alto:.6f}", "averageMedianYield": f"{mediana:.6f}", "bidToCoverRatio": f"{btc:.6f}",
+            "indirectBidderAccepted": str(int(indiretti)), "directBidderAccepted": str(int(diretti)),
+            "primaryDealerAccepted": str(int(dealer)), "totalAccepted": str(int(indiretti + diretti + dealer)),
+            "inflationIndexSecurity": tips}
+
+
+def _storia(ultima):
+    aste = [_asta(f"2026-{m:02d}-10", btc=2.5 + (0.05 if m % 2 else -0.05), alto=4.16 + (0.01 if m % 2 else 0),
+                  dealer=20e9 + (1e9 if m % 2 else -1e9))
+            for m in range(1, 12)]
+    return aste + [ultima]
+
+
+def test_legge_e_scarta_i_tips_e_le_righe_rotte():
+    aste = at.leggi([_asta("2026-12-10"), _asta("2026-12-11", tips="Yes"), {"securityTerm": "10-Year"}])
+    assert len(aste) == 1
+    a = aste[0]
+    assert a["termine"] == "10-Year" and a["data"] == "2026-12-10"
+    assert a["dispersione_pb"] == pytest.approx(5.0)
+    assert a["quota_dealer"] == pytest.approx(0.20)
+    assert a["quota_indiretti"] == pytest.approx(0.65)
+
+
+def test_asta_debole_segnalata_rispetto_alla_storia_della_stessa_scadenza():
+    debole = _asta("2026-12-16", btc=2.1, dealer=32e9, indiretti=53e9)
+    q = at.valuta(at.leggi(_storia(debole)), date(2026, 12, 18))
+    v = q["scadenze"]["10-Year"]
+    assert v["data"] == "2026-12-16" and v["giudizio"] == "debole"
+    assert v["z_bid_to_cover"] < -1.5 and v["z_quota_dealer"] > 1.5
+    assert q["per_il_brief"] and "10-Year" in q["per_il_brief"][0]
+
+
+def test_asta_normale_e_asta_vecchia_non_vanno_nel_brief():
+    q = at.valuta(at.leggi(_storia(_asta("2026-12-16"))), date(2026, 12, 18))
+    assert q["scadenze"]["10-Year"]["giudizio"] == "normale" and q["per_il_brief"] == []
+    q = at.valuta(at.leggi(_storia(_asta("2026-12-01", btc=2.0, dealer=35e9))), date(2026, 12, 18))
+    assert q["per_il_brief"] == []  # più di 7 giorni fa
+
+
+def test_scrive_json_e_markdown(tmp_path):
+    q = at.valuta(at.leggi(_storia(_asta("2026-12-16", btc=2.1, dealer=32e9))), date(2026, 12, 18))
+    at.scrivi(q, tmp_path)
+    assert json.loads((tmp_path / "ultimo.json").read_text())["data"] == "2026-12-18"
+    assert "10-Year" in (tmp_path / "ultimo.md").read_text()

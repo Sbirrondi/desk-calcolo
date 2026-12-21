@@ -26,7 +26,7 @@ from .config import Config
 
 URL_BASE = "https://raw.githubusercontent.com/Sbirrondi/desk-calcolo/main/"
 INDICE = "dati/mattino/indice.json"
-CARTELLE = ("macro", "banche_centrali", "fx", "materie_prime", "materie", "calendario")
+CARTELLE = ("macro", "banche_centrali", "fx", "materie_prime", "materie", "calendario", "aste")
 GIORNI_CONTI = 90
 DATATO = re.compile(r"^\d{4}-\d{2}-\d{2}\.json$")
 
@@ -57,8 +57,12 @@ def _passi() -> list[tuple[str, Callable[[Config], object]]]:
         from .agente_materie import raccogli
         return raccogli(c)
 
+    def aste(c):
+        from .aste_treasury import raccogli
+        return raccogli(c)
+
     return [("macro", macro), ("banche centrali", banche), ("apertura macro", apertura), ("fx", fx),
-            ("materie prime", materie_prime), ("materie", materie)]
+            ("materie prime", materie_prime), ("materie", materie), ("aste treasury", aste)]
 
 
 def calendario(config: Config, simboli: list[str], oggi: date | None = None, giorni: int = GIORNI_CONTI,
