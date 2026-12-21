@@ -1,6 +1,6 @@
 {
  "data": "2026-12-21",
- "creato": "2026-12-21T06:38Z",
+ "creato": "2026-12-21T11:50Z",
  "coppie": {
   "USD": {
    "coppia": "EURUSD",
@@ -221,8 +221,8 @@
     ]
    ],
    "tasso_eur": {
-    "data": "2026-12-17",
-    "valore": 2.443,
+    "data": "2026-12-18",
+    "valore": 2.447,
     "vecchio": false,
     "fonte": "BCE"
    },
@@ -232,8 +232,8 @@
     "vecchio": false,
     "fonte": "Fed di New York"
    },
-   "carry_pp": -1.73,
-   "carry_su_vol": -0.33,
+   "carry_pp": -1.72,
+   "carry_su_vol": -0.32,
    "posizionamento": {
     "giorno": "2026-12-16",
     "leva_pct_oi": -9.4,
@@ -884,8 +884,8 @@
     ]
    ],
    "tasso_eur": {
-    "data": "2026-12-17",
-    "valore": 2.443,
+    "data": "2026-12-18",
+    "valore": 2.447,
     "vecchio": false,
     "fonte": "BCE"
    },
@@ -895,7 +895,7 @@
     "vecchio": false,
     "fonte": "BRI"
    },
-   "carry_pp": 1.19,
+   "carry_pp": 1.2,
    "carry_su_vol": 0.2,
    "posizionamento": {
     "giorno": "2026-12-16",
@@ -1547,8 +1547,8 @@
     ]
    ],
    "tasso_eur": {
-    "data": "2026-12-17",
-    "valore": 2.443,
+    "data": "2026-12-18",
+    "valore": 2.447,
     "vecchio": false,
     "fonte": "BCE"
    },
@@ -1558,7 +1558,7 @@
     "vecchio": false,
     "fonte": "BRI"
    },
-   "carry_pp": -1.56,
+   "carry_pp": -1.55,
    "carry_su_vol": -0.55,
    "posizionamento": {
     "giorno": "2026-12-16",
@@ -2210,8 +2210,8 @@
     ]
    ],
    "tasso_eur": {
-    "data": "2026-12-17",
-    "valore": 2.443,
+    "data": "2026-12-18",
+    "valore": 2.447,
     "vecchio": false,
     "fonte": "BCE"
    },
@@ -2221,7 +2221,7 @@
     "vecchio": false,
     "fonte": "BRI"
    },
-   "carry_pp": 2.44,
+   "carry_pp": 2.45,
    "carry_su_vol": 0.41,
    "posizionamento": {
     "giorno": "2026-12-16",
@@ -2873,8 +2873,8 @@
     ]
    ],
    "tasso_eur": {
-    "data": "2026-12-17",
-    "valore": 2.443,
+    "data": "2026-12-18",
+    "valore": 2.447,
     "vecchio": false,
     "fonte": "BCE"
    },
@@ -2884,7 +2884,7 @@
     "vecchio": false,
     "fonte": "BRI"
    },
-   "carry_pp": -2.41,
+   "carry_pp": -2.4,
    "carry_su_vol": -0.35,
    "posizionamento": {
     "giorno": "2026-12-16",
@@ -3536,8 +3536,8 @@
     ]
    ],
    "tasso_eur": {
-    "data": "2026-12-17",
-    "valore": 2.443,
+    "data": "2026-12-18",
+    "valore": 2.447,
     "vecchio": false,
     "fonte": "BCE"
    },
@@ -3547,8 +3547,8 @@
     "vecchio": false,
     "fonte": "BRI"
    },
-   "carry_pp": -0.31,
-   "carry_su_vol": -0.07,
+   "carry_pp": -0.3,
+   "carry_su_vol": -0.06,
    "posizionamento": {
     "giorno": "2026-12-16",
     "leva_pct_oi": -19.1,
@@ -3984,10 +3984,10 @@
  "differenziale_2a": {
   "nome": "Differenziale 2 anni USA meno euro",
   "fonte": "Tesoro USA e BCE",
-  "data": "2026-12-17",
+  "data": "2026-12-18",
   "valore": 1.841,
-  "var_5g": 0.075,
-  "var_20g": 0.336,
+  "var_5g": 0.023,
+  "var_20g": 0.241,
   "unita": "pp"
  },
  "cftc": {
@@ -6578,7 +6578,7 @@
    "nozionale_eur": 40700.0,
    "motivi": [
     "euro/sterlina -2,8% in 60 sedute",
-    "carry -1,56 pp annui a favore (carry/vol -0,55)",
+    "carry -1,55 pp annui a favore (carry/vol -0,55)",
     "fondi a leva corto sterlina al 7° percentile su 156 settimane (dall'altra parte)"
    ],
    "invalidazione": "chiusura sopra 0,8468 o scadenza senza obiettivo"

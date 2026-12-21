@@ -1,16 +1,18 @@
 # Calendario della settimana (dal 2026-12-21)
 
 ## Trimestrali (book, tesi, watchlist)
-- 2027-01-12: UNH, EPS atteso 2.3931
+- 2027-01-12: UNH, EPS atteso 2.39308
 - 2027-01-13: DAL, EPS atteso 1.4009
 - 2027-01-14: TSM, EPS atteso 5.1641
 - 2027-01-26: MC.PA
+- 2027-01-27: ASML, EPS atteso 15.38838
 - 2027-01-27: ASML.AS, EPS atteso 15.38838
 - 2027-01-27: META, EPS atteso 8.71875
 - 2027-01-27: MSFT, EPS atteso 4.85089
 - 2027-01-27: TER, EPS atteso 2.12654
 - 2027-01-27: WM, EPS atteso 2.07889
 - 2027-01-28: SNY, EPS atteso 0.86131
+- 2027-01-28: STM, EPS atteso 0.55856
 - 2027-01-28: STMMI.MI
 - 2027-01-28: TMUS, EPS atteso 2.585
 - 2027-02-02: AMD, EPS atteso 2.93236
