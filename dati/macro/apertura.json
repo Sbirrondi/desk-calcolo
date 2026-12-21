@@ -1,6 +1,6 @@
 {
  "data": "2026-12-21",
- "creato": "2026-12-21T11:49Z",
+ "creato": "2026-12-21T11:54Z",
  "data_fred": "2026-12-21",
  "tassi": {
   "FED_BASSO": {
@@ -19,15 +19,6 @@
    "valore": 4.25,
    "var_5g": 0.0,
    "var_20g": 0.25,
-   "unita": "pp"
-  },
-  "BCE_DFR": {
-   "nome": "BCE, tasso sui depositi (%)",
-   "fonte": "BCE",
-   "data": "2026-12-21",
-   "valore": 2.5,
-   "var_5g": 0.0,
-   "var_20g": 0.0,
    "unita": "pp"
   },
   "ESTR": {
@@ -314,5 +305,7 @@
   }
  ],
  "giorni_riunioni": 14,
- "errori": {}
+ "errori": {
+  "BCE_DFR": "TimeoutError: The read operation timed out"
+ }
 }
