@@ -16,6 +16,7 @@ from __future__ import annotations
 import itertools
 import json
 import math
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 from statistics import NormalDist
@@ -114,6 +115,22 @@ def pesi_bassa_vol(c: pd.DataFrame, finestra: int, primi: int, ribilancio: int) 
     return pesi
 
 
+def pesi_momento(c: pd.DataFrame, finestra: int, salto: int, primi: int, ribilancio: int) -> pd.DataFrame:
+    """Momento relativo: ogni `ribilancio` sedute pesi 1/primi sui migliori per c(t−salto)/c(t−finestra) − 1."""
+    mom = c.shift(salto) / c.shift(finestra) - 1
+    pronti = mom.notna().all(axis=1).to_numpy()
+    pesi = pd.DataFrame(np.nan, index=c.index, columns=c.columns)
+    primo = int(np.argmax(pronti)) if pronti.any() else len(c)
+    attuali = None
+    for i in range(primo, len(c)):
+        if (i - primo) % ribilancio == 0:
+            scelti = mom.iloc[i].sort_values(ascending=False, kind="stable").index[:primi]
+            attuali = pd.Series(0.0, index=c.columns)
+            attuali[scelti] = 1.0 / primi
+        pesi.iloc[i] = attuali.to_numpy()
+    return pesi
+
+
 def pesi(spec: Spec, c: pd.DataFrame, par: dict) -> pd.DataFrame:
     if spec.regola == "rsi":
         s = posizione_rsi(c.iloc[:, 0], par["periodo"], par["filtro"], par["entrata"], par["uscita"])
@@ -122,6 +139,8 @@ def pesi(spec: Spec, c: pd.DataFrame, par: dict) -> pd.DataFrame:
         return posizione_sopra_media(c.iloc[:, 0], par["finestra"]).to_frame(c.columns[0])
     if spec.regola == "bassa_vol":
         return pesi_bassa_vol(c, par["finestra"], par["primi"], par["ribilancio"])
+    if spec.regola == "momento":
+        return pesi_momento(c, par["finestra"], par["salto"], par["primi"], par["ribilancio"])
     raise ValueError(spec.regola)
 
 
@@ -135,6 +154,67 @@ def rendimenti(spec: Spec, c: pd.DataFrame, par: dict) -> pd.Series:
     giro = w.diff().abs().sum(axis=1)
     giro.iloc[0] = w.iloc[0].abs().sum()
     return lordi - giro * spec.costi_bps / 10_000
+
+
+def rendimenti_apertura(spec: Spec, c: pd.DataFrame, o: pd.DataFrame, par: dict) -> pd.Series:
+    """Come `rendimenti`, ma il segnale della chiusura di t si esegue all'apertura di t+1: la notte resta con i pesi
+    vecchi, la seduta con i nuovi; costi sul cambio dei pesi, come alla chiusura."""
+    w = pesi(spec, c, par)
+    nuovi = w.shift(1)          # decisi alla chiusura di t-1, eseguiti all'apertura di t
+    vecchi = w.shift(2)         # tenuti nella notte tra t-1 e t
+    valide = nuovi.notna().all(axis=1)
+    nuovi, vecchi = nuovi[valide], vecchi[valide].fillna(0.0)
+    o = o.reindex(nuovi.index)
+    cc = c.reindex(nuovi.index)
+    notte = (o / c.shift(1).reindex(nuovi.index) - 1).fillna(0.0)
+    giorno = (cc / o - 1).fillna(0.0)
+    lordi = (vecchi * notte).sum(axis=1) + (nuovi * giorno).sum(axis=1)
+    giro = nuovi.diff().abs().sum(axis=1)
+    giro.iloc[0] = nuovi.iloc[0].abs().sum()
+    return lordi - giro * spec.costi_bps / 10_000
+
+
+def riassunto(r: pd.Series) -> dict:
+    r = r.dropna()
+    v = (1 + r).cumprod()
+    anni = len(r) / ANNO
+    return {"sharpe": sharpe(r), "rendimento_annuo": float(v.iloc[-1] ** (1 / anni) - 1) if anni > 0 else None,
+            "max_drawdown": float((v / v.cummax() - 1).min()), "sedute": len(r)}
+
+
+def confronta_entrata(spec: Spec, c: pd.DataFrame, o: pd.DataFrame, par: dict) -> dict:
+    """Stessi parametri fissi su tutta la storia: entrata alla chiusura del segnale contro l'apertura dopo."""
+    if spec.dal:
+        c, o = c[c.index >= pd.Timestamp(spec.dal)], o[o.index >= pd.Timestamp(spec.dal)]
+    ok = c.notna().all(axis=1) & o.notna().all(axis=1)
+    c, o = c[ok], o[ok]
+    chiusura = riassunto(rendimenti(spec, c, par))
+    apertura = riassunto(rendimenti_apertura(spec, c, o, par))
+    return {"scheda": spec.scheda, "parametri": par, "dal": str(c.index[0].date()), "chiusura": chiusura,
+            "apertura": apertura, "scarto_sharpe": apertura["sharpe"] - chiusura["sharpe"]}
+
+
+def buchi_recenti(c: pd.DataFrame, sedute: int = 10) -> dict:
+    """Date delle ultime `sedute` in cui qualche simbolo non ha la chiusura mentre gli altri sì."""
+    coda = c.iloc[-sedute:]
+    return {str(d.date()): [s for s in c.columns if pd.isna(riga[s])] for d, riga in coda.iterrows()
+            if riga.isna().any() and riga.notna().any()}
+
+
+ENTRATA = [
+    (STRATEGIE[0], {"periodo": 2, "filtro": 200, "entrata": 10, "uscita": 70}),
+    (STRATEGIE[1], {"finestra": 200}),
+    (STRATEGIE[2], {"finestra": 126, "primi": 3, "ribilancio": 21}),
+    (Spec("2026-12-13-settori-europa-momento", "momento",
+          ["EXV1.DE", "EXV3.DE", "EXV4.DE", "EXV6.DE", "EXH1.DE", "EXH3.DE", "EXH4.DE", "EXH9.DE", "EXV2.DE",
+           "EXV5.DE", "EXH5.DE", "EXH7.DE"], {}, {}, 15),
+     {"finestra": 252, "salto": 21, "primi": 3, "ribilancio": 21}),
+    (Spec("2026-12-20-settori-europa-bassa-volatilita", "bassa_vol",
+          ["EXV1.DE", "EXV3.DE", "EXV4.DE", "EXV6.DE", "EXH1.DE", "EXH3.DE", "EXH4.DE", "EXH9.DE", "EXV2.DE",
+           "EXV5.DE", "EXH5.DE", "EXH7.DE"], {}, {}, 15),
+     {"finestra": 126, "primi": 3, "ribilancio": 21}),
+]
+FILE_ENTRATA = Path("dati/backtest/entrata_apertura.json")
 
 
 # --- statistiche ------------------------------------------------------------------------------------------------
@@ -227,13 +307,13 @@ def tentativi_del_desk(cartella: Path = Path("dati/backtest")) -> int | None:
     return int(totale) if totale else None
 
 
-def scarica(simboli: list[str]) -> pd.DataFrame:  # pragma: no cover - rete, solo nelle Actions
+def scarica(simboli: list[str], colonna: str = "Close") -> pd.DataFrame:  # pragma: no cover - rete, Actions
     import yfinance as yf
 
     colonne = {}
     for s in simboli:
         df = yf.download(s, period="max", auto_adjust=True, progress=False)
-        c = df["Close"]
+        c = df[colonna]
         if isinstance(c, pd.DataFrame):
             c = c.iloc[:, 0]
         c.index = pd.to_datetime(c.index).tz_localize(None)
@@ -256,7 +336,23 @@ def esegui(cartella: Path = Path(".")) -> dict:  # pragma: no cover - rete
     return out
 
 
+def esegui_entrata(cartella: Path = Path(".")) -> dict:  # pragma: no cover - rete
+    righe, buchi = [], {}
+    for spec, par in ENTRATA:
+        c, o = scarica(spec.simboli), scarica(spec.simboli, "Open")
+        righe.append(confronta_entrata(spec, c, o, par))
+        buchi[spec.scheda] = buchi_recenti(c)
+    out = {"generato": pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d %H:%M UTC"), "confronti": righe,
+           "buchi_recenti": buchi}
+    (cartella / FILE_ENTRATA).write_text(json.dumps(out, indent=1, ensure_ascii=False, default=float))
+    return out
+
+
 if __name__ == "__main__":  # pragma: no cover
+    if "--entrata" in sys.argv:
+        for x in esegui_entrata()["confronti"]:
+            print(x["scheda"], round(x["chiusura"]["sharpe"], 2), "→", round(x["apertura"]["sharpe"], 2))
+        sys.exit(0)
     r = esegui()
     for c in r["confronti"]:
         v = c["voci"]

@@ -2,6 +2,11 @@ name: Controllo indipendente del Laboratorio
 
 on:
   workflow_dispatch:
+    inputs:
+      modo:
+        description: "ricalcolo, entrata o tutti"
+        required: false
+        default: "tutti"
 
 permissions:
   contents: write
@@ -21,12 +26,16 @@ jobs:
           python-version: "3.12"
       - run: pip install -e .
       - name: Ricalcolo da zero di tre promosse (B-167)
+        if: inputs.modo != 'entrata'
         run: python -m desk.controllo_indipendente
+      - name: Entrata all'apertura contro la chiusura e buchi recenti
+        if: inputs.modo != 'ricalcolo'
+        run: python -m desk.controllo_indipendente --entrata
       - name: Salva
         run: |
           git config user.name "ai-desk-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dati/backtest/controllo_indipendente.json
+          git add dati/backtest/controllo_indipendente.json dati/backtest/entrata_apertura.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "Niente da salvare."; exit 0; fi
           git commit -m "Controllo indipendente $(date -u +%Y-%m-%d)"
           for i in 1 2 3; do git pull --rebase && git push && break || sleep 5; done

@@ -71,3 +71,31 @@ def test_tentativi_del_desk(tmp_path):
     (tmp_path / "registro_varianti.json").write_text(json.dumps({"totale": 360}))
     assert ci.tentativi_del_desk(tmp_path) == 360
     assert ci.tentativi_del_desk(tmp_path / "no") is None
+
+
+def test_apertura_uguale_a_chiusura_se_apre_alla_chiusura_di_ieri():
+    c = _prezzi(400).to_frame("SPY")
+    o = c.shift(1).bfill()  # apertura = chiusura di ieri: nessun salto notturno
+    spec = ci.Spec("x", "sopra_media", ["SPY"], {}, {}, 10)
+    a = ci.rendimenti(spec, c, {"finestra": 50})
+    b = ci.rendimenti_apertura(spec, c, o, {"finestra": 50})
+    assert abs(a.sum() - b.sum()) < 1e-9
+
+
+def test_apertura_perde_il_salto_della_notte():
+    idx = pd.bdate_range("2020-01-01", periods=6)
+    c = pd.DataFrame({"A": [1, 1, 1, 2, 3, 3.0]}, index=idx)
+    o = c.copy()  # il rialzo del giorno 4 avviene tutto nella notte
+    spec = ci.Spec("x", "sopra_media", ["A"], {}, {}, 0)
+    # segnale alla chiusura del giorno 3: alla chiusura si prende il +50% del giorno 4, all'apertura no
+    assert abs(ci.rendimenti(spec, c, {"finestra": 2}).sum() - 0.5) < 1e-12
+    assert ci.rendimenti_apertura(spec, c, o, {"finestra": 2}).sum() == 0
+
+
+def test_momento_e_buchi():
+    idx = pd.bdate_range("2020-01-01", periods=60)
+    c = pd.DataFrame({"A": np.linspace(1, 2, 60), "B": np.linspace(2, 1, 60), "C": np.ones(60)}, index=idx)
+    w = ci.pesi_momento(c, 20, 5, 1, 10)
+    assert w.iloc[-1]["A"] == 1.0
+    c.iloc[-2, 1] = np.nan
+    assert ci.buchi_recenti(c) == {str(idx[-2].date()): ["B"]}
