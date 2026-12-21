@@ -602,7 +602,11 @@ def _cmd_backtest(args, config) -> int:
     (uscita / f"{percorso.stem}.json").write_text(
         json.dumps({"data": oggi.isoformat(), "file": str(percorso), **esito}, ensure_ascii=False, indent=1,
                    default=str), encoding="utf-8")
-    print(f"{percorso.name}: Verdetto {esito['verdetto']} ({esito['motivo']})")
+    # ogni backtest aggiorna il conteggio dei tentativi del desk (prima lo faceva solo la robustezza della domenica)
+    from . import robustezza
+
+    reg = robustezza.aggiorna_registro(config.cartella_dati, percorso.parent, oggi)
+    print(f"{percorso.name}: Verdetto {esito['verdetto']} ({esito['motivo']}) · tentativi del desk {reg['totale']}")
     return 0
 
 

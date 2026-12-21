@@ -111,6 +111,28 @@ def test_cli_con_csv(tmp_path, monkeypatch, capsys):
     assert (tmp_path / "dati" / "backtest" / "strategia.json").is_file()
 
 
+def test_cli_aggiorna_il_registro_dei_tentativi(tmp_path, monkeypatch):
+    """Ogni backtest conta le combinazioni delle schede nel registro, senza aspettare la robustezza."""
+    import json
+
+    from desk.cli import main
+
+    c = _passeggiata(5)
+    csv = tmp_path / "p.csv"
+    pd.DataFrame({"Date": c.index, "Close": c.to_numpy()}).to_csv(csv, index=False)
+    f = tmp_path / "strategia.md"
+    f.write_text("# Prova\n```backtest\nticker: XYZ\nregola: momento\nprove:\n  finestra: [126, 252]\n```\n",
+                 encoding="utf-8")
+    reg = tmp_path / "dati" / "backtest" / "registro_varianti.json"
+    reg.parent.mkdir(parents=True)
+    reg.write_text(json.dumps({"file": {"vecchia": {"combinazioni": 3, "vicini": 4}}, "storia": [], "totale": 7}))
+    monkeypatch.setenv("DESK_RADICE", str(tmp_path))
+    assert main(["backtest", str(f), "--csv", str(csv)]) == 0
+    d = json.loads(reg.read_text())
+    assert d["file"]["strategia"]["combinazioni"] == 2
+    assert d["totale"] == 9 and d["storia"][-1]["totale"] == 9
+
+
 def test_tendenze_persistenti_promuovono_la_rottura():
     rng = np.random.default_rng(0)
     n = 252 * 12
