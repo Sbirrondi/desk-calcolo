@@ -2,13 +2,11 @@
  "flusso": "backtest.yml",
  "nome": "Backtest delle strategie",
  "data": "2026-12-21",
- "quando_utc": "2026-12-21T17:19:05Z",
+ "quando_utc": "2026-12-21T22:25:53Z",
  "esito": "success",
  "file": [
-  "dati/backtest/2026-12-21-paniere-rsi2-asia-emergenti.json",
-  "dati/backtest/2026-12-21-paniere-rsi2-europa.json",
-  "dati/backtest/2026-12-21-paniere-rsi2-obbligazioni-oro.json",
-  "dati/backtest/2026-12-21-paniere-rsi2-valute.json"
+  "dati/backtest/2026-12-21-credito-guida-azioni.json",
+  "dati/backtest/2026-12-21-credito-guida-settori.json"
  ],
  "ultimo_successo": "2026-12-21"
 }
