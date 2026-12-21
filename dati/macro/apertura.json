@@ -1,6 +1,6 @@
 {
  "data": "2026-12-21",
- "creato": "2026-12-21T15:06Z",
+ "creato": "2026-12-21T15:17Z",
  "data_fred": "2026-12-21",
  "tassi": {
   "FED_BASSO": {
@@ -14,8 +14,8 @@
   },
   "FED_ALTO": {
    "nome": "Fed funds, limite alto (%)",
-   "fonte": "FRED",
-   "data": "2026-12-21",
+   "fonte": "Fed di New York",
+   "data": "2026-12-18",
    "valore": 4.25,
    "var_5g": 0.0,
    "var_20g": 0.25,
@@ -59,11 +59,11 @@
   },
   "USA_30A": {
    "nome": "Treasury 30 anni (%)",
-   "fonte": "FRED",
-   "data": "2026-12-17",
-   "valore": 5.38,
-   "var_5g": 0.08,
-   "var_20g": -0.02,
+   "fonte": "Tesoro USA",
+   "data": "2026-12-18",
+   "valore": 5.37,
+   "var_5g": 0.11,
+   "var_20g": 0.06,
    "unita": "pp"
   },
   "EUR_2A": {
@@ -73,15 +73,6 @@
    "valore": 2.9694,
    "var_5g": 0.047,
    "var_20g": -0.061,
-   "unita": "pp"
-  },
-  "EUR_10A": {
-   "nome": "Curva euro AAA 10 anni (%)",
-   "fonte": "BCE",
-   "data": "2026-12-18",
-   "valore": 3.2354,
-   "var_5g": 0.069,
-   "var_20g": -0.125,
    "unita": "pp"
   },
   "EUR_30A": {
@@ -101,24 +92,6 @@
    "var_5g": 0.03,
    "var_20g": -0.12,
    "unita": "pp"
-  },
-  "EUR_10_2": {
-   "nome": "Inclinazione euro 10-2 anni (pp)",
-   "fonte": "BCE",
-   "data": "2026-12-18",
-   "valore": 0.266,
-   "var_5g": 0.022,
-   "var_20g": -0.064,
-   "unita": "pp"
-  },
-  "DIFF_10A": {
-   "nome": "Differenziale 10 anni USA meno euro (pp)",
-   "fonte": "FRED e BCE",
-   "data": "2026-12-17",
-   "valore": 1.755,
-   "var_5g": -0.009,
-   "var_20g": 0.075,
-   "unita": "pp"
   }
  },
  "curve": [
@@ -130,17 +103,6 @@
    "valore": 0.17,
    "var_5g": 0.03,
    "var_20g": -0.12,
-   "unita": "pp",
-   "lettura": "positiva, ferma"
-  },
-  {
-   "area": "area euro",
-   "nome": "Inclinazione euro 10-2 anni (pp)",
-   "fonte": "BCE",
-   "data": "2026-12-18",
-   "valore": 0.266,
-   "var_5g": 0.022,
-   "var_20g": -0.064,
    "unita": "pp",
    "lettura": "positiva, ferma"
   }
@@ -155,13 +117,13 @@
    "var_20g": 0.99,
    "unita": "%"
   },
-  "EURJPY": {
-   "nome": "Euro/yen",
+  "EURGBP": {
+   "nome": "Euro/sterlina",
    "fonte": "BCE",
    "data": "2026-12-21",
-   "valore": 173.05,
-   "var_5g": -0.59,
-   "var_20g": -0.55,
+   "valore": 0.8374,
+   "var_5g": 0.25,
+   "var_20g": 0.08,
    "unita": "%"
   },
   "DOLLARO": {
@@ -244,8 +206,8 @@
     },
     {
      "esito": "rialzo 25 pb",
-     "prob": 0.09,
-     "var_1g": 0.006,
+     "prob": 0.089,
+     "var_1g": 0.0055,
      "domanda": "Will the ECB increase the deposit facility rate by 25 bps at the February meeting?",
      "volume_24h": 464
     },
@@ -297,7 +259,8 @@
  ],
  "giorni_riunioni": 14,
  "errori": {
+  "EUR_10A": "TimeoutError: The read operation timed out",
   "EURUSD": "TimeoutError: The read operation timed out",
-  "EURGBP": "TimeoutError: The read operation timed out"
+  "EURJPY": "TimeoutError: The read operation timed out"
  }
 }

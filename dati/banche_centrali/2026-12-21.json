@@ -1,9 +1,64 @@
 {
  "data": "2026-12-21",
- "creato": "2026-12-21T15:05Z",
+ "creato": "2026-12-21T15:16Z",
  "prossima_bce": "2027-02-04",
  "errori": {},
  "polymarket": [
+  {
+   "tag": "bce",
+   "evento": "ECB Interest Rates: April 2027",
+   "domanda": "Will the ECB decrease the deposit facility rate by 50+ bps at the April meeting?",
+   "slug": "will-the-ecb-decrease-the-deposit-facility-rate-by-50-bps-at-the-april-2027-meeting",
+   "prob_si": 0.035,
+   "var_1g": -0.0125,
+   "var_1s": -0.025,
+   "volume_24h": 0,
+   "scadenza": "2027-04-29"
+  },
+  {
+   "tag": "bce",
+   "evento": "ECB Interest Rates: April 2027",
+   "domanda": "Will the ECB decrease the deposit facility rate by 25 bps at the April meeting?",
+   "slug": "will-the-ecb-decrease-the-deposit-facility-rate-by-25-bps-at-the-april-2027-meeting",
+   "prob_si": 0.057,
+   "var_1g": null,
+   "var_1s": 0.0055,
+   "volume_24h": 0,
+   "scadenza": "2027-04-29"
+  },
+  {
+   "tag": "bce",
+   "evento": "ECB Interest Rates: April 2027",
+   "domanda": "Will the ECB make no change to the deposit facility rate at the April meeting?",
+   "slug": "will-the-ecb-make-no-change-to-the-deposit-facility-rate-at-the-april-2027-meeting",
+   "prob_si": 0.695,
+   "var_1g": 0.07,
+   "var_1s": -0.02,
+   "volume_24h": 3210,
+   "scadenza": "2027-04-29"
+  },
+  {
+   "tag": "bce",
+   "evento": "ECB Interest Rates: April 2027",
+   "domanda": "Will the ECB increase the deposit facility rate by 25 bps at the April meeting?",
+   "slug": "will-the-ecb-increase-the-deposit-facility-rate-by-25-bps-at-the-april-2027-meeting",
+   "prob_si": 0.185,
+   "var_1g": null,
+   "var_1s": 0.01,
+   "volume_24h": 0,
+   "scadenza": "2027-04-29"
+  },
+  {
+   "tag": "bce",
+   "evento": "ECB Interest Rates: April 2027",
+   "domanda": "Will the ECB increase the deposit facility rate by 50+ bps at the April meeting?",
+   "slug": "will-the-ecb-increase-the-deposit-facility-rate-by-50-bps-at-the-april-2027-meeting",
+   "prob_si": 0.021,
+   "var_1g": null,
+   "var_1s": null,
+   "volume_24h": 0,
+   "scadenza": "2027-04-29"
+  },
   {
    "tag": "bce",
    "evento": "ECB Interest Rates: February 2027",
@@ -42,9 +97,9 @@
    "evento": "ECB Interest Rates: February 2027",
    "domanda": "Will the ECB increase the deposit facility rate by 25 bps at the February meeting?",
    "slug": "will-the-ecb-increase-the-deposit-facility-rate-by-25-bps-at-the-february-2027-meeting",
-   "prob_si": 0.09,
-   "var_1g": 0.006,
-   "var_1s": 0.045,
+   "prob_si": 0.089,
+   "var_1g": 0.0055,
+   "var_1s": 0.0425,
    "volume_24h": 464,
    "scadenza": "2027-02-04"
   },
@@ -61,67 +116,12 @@
   },
   {
    "tag": "bce",
-   "evento": "ECB Interest Rates: April 2027",
-   "domanda": "Will the ECB decrease the deposit facility rate by 50+ bps at the April meeting?",
-   "slug": "will-the-ecb-decrease-the-deposit-facility-rate-by-50-bps-at-the-april-2027-meeting",
-   "prob_si": 0.037,
-   "var_1g": -0.0125,
-   "var_1s": -0.023,
-   "volume_24h": 0,
-   "scadenza": "2027-04-29"
-  },
-  {
-   "tag": "bce",
-   "evento": "ECB Interest Rates: April 2027",
-   "domanda": "Will the ECB decrease the deposit facility rate by 25 bps at the April meeting?",
-   "slug": "will-the-ecb-decrease-the-deposit-facility-rate-by-25-bps-at-the-april-2027-meeting",
-   "prob_si": 0.057,
-   "var_1g": 0.0005,
-   "var_1s": 0.0015,
-   "volume_24h": 0,
-   "scadenza": "2027-04-29"
-  },
-  {
-   "tag": "bce",
-   "evento": "ECB Interest Rates: April 2027",
-   "domanda": "Will the ECB make no change to the deposit facility rate at the April meeting?",
-   "slug": "will-the-ecb-make-no-change-to-the-deposit-facility-rate-at-the-april-2027-meeting",
-   "prob_si": 0.69,
-   "var_1g": 0.07,
-   "var_1s": -0.02,
-   "volume_24h": 3210,
-   "scadenza": "2027-04-29"
-  },
-  {
-   "tag": "bce",
-   "evento": "ECB Interest Rates: April 2027",
-   "domanda": "Will the ECB increase the deposit facility rate by 25 bps at the April meeting?",
-   "slug": "will-the-ecb-increase-the-deposit-facility-rate-by-25-bps-at-the-april-2027-meeting",
-   "prob_si": 0.185,
-   "var_1g": null,
-   "var_1s": 0.01,
-   "volume_24h": 0,
-   "scadenza": "2027-04-29"
-  },
-  {
-   "tag": "bce",
-   "evento": "ECB Interest Rates: April 2027",
-   "domanda": "Will the ECB increase the deposit facility rate by 50+ bps at the April meeting?",
-   "slug": "will-the-ecb-increase-the-deposit-facility-rate-by-50-bps-at-the-april-2027-meeting",
-   "prob_si": 0.021,
-   "var_1g": null,
-   "var_1s": -0.0005,
-   "volume_24h": 0,
-   "scadenza": "2027-04-29"
-  },
-  {
-   "tag": "bce",
    "evento": "ECB Interest Rates: March 2027",
    "domanda": "Will the ECB decrease the deposit facility rate by 50+ bps at the March meeting?",
    "slug": "will-the-ecb-decrease-the-deposit-facility-rate-by-50-bps-at-the-march-2027-meeting",
-   "prob_si": 0.018,
+   "prob_si": 0.015,
    "var_1g": null,
-   "var_1s": -0.009,
+   "var_1s": -0.005,
    "volume_24h": 182,
    "scadenza": "2027-03-18"
   },
@@ -132,7 +132,7 @@
    "slug": "will-the-ecb-decrease-the-deposit-facility-rate-by-25-bps-at-the-march-2027-meeting",
    "prob_si": 0.017,
    "var_1g": -0.0005,
-   "var_1s": -0.041,
+   "var_1s": -0.004,
    "volume_24h": 76,
    "scadenza": "2027-03-18"
   },
@@ -141,10 +141,10 @@
    "evento": "ECB Interest Rates: March 2027",
    "domanda": "Will the ECB make no change to the deposit facility rate at the March meeting?",
    "slug": "will-the-ecb-make-no-change-to-the-deposit-facility-rate-at-the-march-2027-meeting",
-   "prob_si": 0.525,
-   "var_1g": 0.05,
-   "var_1s": 0.055,
-   "volume_24h": 1435,
+   "prob_si": 0.505,
+   "var_1g": 0.03,
+   "var_1s": 0.035,
+   "volume_24h": 1448,
    "scadenza": "2027-03-18"
   },
   {
@@ -154,7 +154,7 @@
    "slug": "will-the-ecb-increase-the-deposit-facility-rate-by-25-bps-at-the-march-2027-meeting",
    "prob_si": 0.45,
    "var_1g": -0.02,
-   "var_1s": 0.06,
+   "var_1s": 0.025,
    "volume_24h": 449,
    "scadenza": "2027-03-18"
   },
@@ -165,14 +165,21 @@
    "slug": "will-the-ecb-increase-the-deposit-facility-rate-by-50-bps-at-the-march-2027-meeting",
    "prob_si": 0.016,
    "var_1g": null,
-   "var_1s": null,
+   "var_1s": -0.0045,
    "volume_24h": 30,
    "scadenza": "2027-03-18"
   }
  ],
  "reazione": {
   "EXV1.DE": {
-   "casi": 0
+   "casi": 40,
+   "mediana_assoluta_giorno": 0.9,
+   "mediana_assoluta_altri": 0.77,
+   "moltiplicatore": 1.16,
+   "su_pct": 62,
+   "peggiore": -3.3,
+   "migliore": 2.24,
+   "mediana_assoluta_dopo": 0.77
   },
   "EURUSD=X": {
    "casi": 40,

@@ -1,6 +1,6 @@
 {
  "data": "2026-12-21",
- "fonte": "Tesoro USA (TreasuryDirect), aste nominali",
+ "fonte": "Tesoro USA (TreasuryDirect + Fiscal Data), aste nominali",
  "scadenze": {
   "2-Year": {
    "termine": "2-Year",
@@ -11,12 +11,12 @@
    "quota_indiretti": 0.5137562860500775,
    "quota_dealer": 0.10243929004538936,
    "dispersione_pb": 4.999999999999982,
-   "z_bid_to_cover": null,
-   "z_quota_indiretti": null,
-   "z_quota_dealer": null,
-   "z_dispersione_pb": null,
-   "giudizio": "storia corta",
-   "aste_in_storia": 1
+   "z_bid_to_cover": 0.66,
+   "z_quota_indiretti": 0.37,
+   "z_quota_dealer": -0.27,
+   "z_dispersione_pb": -0.55,
+   "giudizio": "normale",
+   "aste_in_storia": 12
   },
   "3-Year": {
    "termine": "3-Year",
@@ -27,12 +27,12 @@
    "quota_indiretti": 0.697765019566862,
    "quota_dealer": 0.07815958590684972,
    "dispersione_pb": 3.89999999999997,
-   "z_bid_to_cover": null,
-   "z_quota_indiretti": null,
-   "z_quota_dealer": null,
-   "z_dispersione_pb": null,
-   "giudizio": "storia corta",
-   "aste_in_storia": 1
+   "z_bid_to_cover": 1.84,
+   "z_quota_indiretti": 1.56,
+   "z_quota_dealer": -1.0,
+   "z_dispersione_pb": -3.06,
+   "giudizio": "normale",
+   "aste_in_storia": 12
   },
   "5-Year": {
    "termine": "5-Year",
@@ -43,12 +43,12 @@
    "quota_indiretti": 0.5398212125547097,
    "quota_dealer": 0.0894020226406105,
    "dispersione_pb": 6.899999999999995,
-   "z_bid_to_cover": null,
-   "z_quota_indiretti": null,
-   "z_quota_dealer": null,
-   "z_dispersione_pb": null,
-   "giudizio": "storia corta",
-   "aste_in_storia": 1
+   "z_bid_to_cover": 0.11,
+   "z_quota_indiretti": -0.51,
+   "z_quota_dealer": -0.85,
+   "z_dispersione_pb": 1.08,
+   "giudizio": "normale",
+   "aste_in_storia": 12
   },
   "7-Year": {
    "termine": "7-Year",
@@ -59,12 +59,12 @@
    "quota_indiretti": 0.5769327196544858,
    "quota_dealer": 0.0851817002826012,
    "dispersione_pb": 6.8000000000000504,
-   "z_bid_to_cover": null,
-   "z_quota_indiretti": null,
-   "z_quota_dealer": null,
-   "z_dispersione_pb": null,
-   "giudizio": "storia corta",
-   "aste_in_storia": 1
+   "z_bid_to_cover": -1.46,
+   "z_quota_indiretti": 0.28,
+   "z_quota_dealer": -1.67,
+   "z_dispersione_pb": 1.45,
+   "giudizio": "normale",
+   "aste_in_storia": 12
   },
   "10-Year": {
    "termine": "10-Year",
@@ -75,12 +75,12 @@
    "quota_indiretti": 0.7318667045384105,
    "quota_dealer": 0.039794818224924186,
    "dispersione_pb": 4.70000000000006,
-   "z_bid_to_cover": null,
-   "z_quota_indiretti": null,
-   "z_quota_dealer": null,
-   "z_dispersione_pb": null,
-   "giudizio": "storia corta",
-   "aste_in_storia": 1
+   "z_bid_to_cover": 0.9,
+   "z_quota_indiretti": 0.69,
+   "z_quota_dealer": -1.33,
+   "z_dispersione_pb": -1.29,
+   "giudizio": "normale",
+   "aste_in_storia": 12
   },
   "20-Year": {
    "termine": "20-Year",
@@ -91,12 +91,12 @@
    "quota_indiretti": 0.6037958701586873,
    "quota_dealer": 0.12943746278672946,
    "dispersione_pb": 4.499999999999993,
-   "z_bid_to_cover": null,
-   "z_quota_indiretti": null,
-   "z_quota_dealer": null,
-   "z_dispersione_pb": null,
-   "giudizio": "storia corta",
-   "aste_in_storia": 1
+   "z_bid_to_cover": 0.03,
+   "z_quota_indiretti": 0.23,
+   "z_quota_dealer": 0.66,
+   "z_dispersione_pb": -0.87,
+   "giudizio": "normale",
+   "aste_in_storia": 12
   },
   "30-Year": {
    "termine": "30-Year",
@@ -107,21 +107,21 @@
    "quota_indiretti": 0.7078390549662607,
    "quota_dealer": 0.08117996199301779,
    "dispersione_pb": 6.49999999999995,
-   "z_bid_to_cover": null,
-   "z_quota_indiretti": null,
-   "z_quota_dealer": null,
-   "z_dispersione_pb": null,
-   "giudizio": "storia corta",
-   "aste_in_storia": 1
+   "z_bid_to_cover": 1.19,
+   "z_quota_indiretti": 0.99,
+   "z_quota_dealer": -0.24,
+   "z_dispersione_pb": 1.13,
+   "giudizio": "normale",
+   "aste_in_storia": 12
   }
  },
  "per_il_brief": [],
  "nota": "Coda contro il when-issued non disponibile gratis: si usa la dispersione tra rendimento massimo e mediano.",
  "controllo": {
-  "fonte_usata": "TreasuryDirect",
+  "fonte_usata": "TreasuryDirect + Fiscal Data",
   "errori_fonti": {},
-  "righe_scaricate": 239,
-  "aste_valide": 14,
+  "righe_scaricate": 546,
+  "aste_valide": 251,
   "campi_prima_riga": [
    "accruedInterest",
    "accruedInterestPerAmount",
