@@ -34,7 +34,7 @@ Il confronto del motore sono i nove settori a pesi uguali sempre investiti.
 
 ## Avvisi sui dati
 - Archivio FINRA del repo pubblico: somma delle sedi Nasdaq e NYSE fino al 2018, consolidato CNMS dopo; i salti tra
-  fonti sono comuni a tutti i settori, quindi pesano meno in una classifica.
+  fonti sono comuni a tutti i settori, quindi pesano meno in una classifica. Archivio dei 9 settori riempito il 21/12.
 
 ## Cosa la smentirebbe
 - Verdetto diverso da PROMOSSA: togliere i settori più venduti allo scoperto non batte il tenerli tutti.
