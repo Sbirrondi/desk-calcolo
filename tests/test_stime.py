@@ -79,6 +79,8 @@ def test_segnali_revisione_e_divergenza():
     piatto = stime.riga("PIA", _foto([10.1, 10, 10, 10, 10]), {}, prezzi(101.0), OGGI)
     pochi = stime.riga("POC", _foto([12.0, 10, 10, 10, 10], su=1, giu=0), {}, prezzi(101.0), OGGI)
     s = {(x["ticker"], x["tipo"]) for x in stime.segnali([giu, su, piatto, pochi])}
+    # con utili di pochi centesimi la sola percentuale inganna: nel messaggio ci sono i valori
+    assert "da 10.00 a 9.00 per azione" in stime.segnali([giu])[0]["messaggio"]
     assert s == {("GIU", "revisione_giu"), ("GIU", "prezzo_su_stime_giu"),
                  ("SUU", "revisione_su"), ("SUU", "prezzo_giu_stime_su")}
 

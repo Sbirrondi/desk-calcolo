@@ -744,6 +744,24 @@ def _cmd_paper(args, config) -> int:
     return 0
 
 
+def _cmd_copertura(args, config) -> int:
+    import os
+
+    from . import copertura
+    from .mercato_pubblico import URL_BARRE, URL_PREDEFINITO, _leggi_url
+
+    try:
+        testo = copertura.esegui(config, args.gamba, args.candidati,
+                                 chiusure=_leggi_url(os.environ.get("DESK_URL_CHIUSURE") or URL_PREDEFINITO),
+                                 barre=_leggi_url(os.environ.get("DESK_URL_BARRE") or URL_BARRE),
+                                 scrivi=not args.solo_stampa)
+    except (ValueError, OSError) as e:
+        print(f"Copertura non calcolata: {e}", file=sys.stderr)
+        return 1
+    print(testo)
+    return 0
+
+
 def _cmd_chiusure_csv(args, config) -> int:
     from . import mercato_pubblico as mp
 
@@ -1211,6 +1229,12 @@ def costruisci_parser() -> argparse.ArgumentParser:
     pp.add_argument("--solo-trade", action="store_true",
                     help="solo la lega «trade del desk», in dati/paper/trade.* (ponte senza Actions, B-124)")
     pp.set_defaults(func=_cmd_paper)
+    cop = sub.add_parser("copertura", help="quanto un candidato protegge una gamba del book, in euro e fuori campione")
+    cop.add_argument("gamba", help="nome in config (copertura.gambe) o ticker del book separati da virgole")
+    cop.add_argument("candidati", nargs="*", help="simboli da provare; senza, quelli della gamba in config")
+    cop.add_argument("--solo-stampa", action="store_true", help="non scrive in dati/rischio/copertura/")
+    cop.set_defaults(func=_cmd_copertura)
+
     cc = sub.add_parser("chiusure-csv", help="chiusure del repo pubblico come <simbolo>.csv per desk paper --csv (B-124)")
     cc.add_argument("cartella")
     cc.set_defaults(func=_cmd_chiusure_csv)
