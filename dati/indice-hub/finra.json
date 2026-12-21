@@ -1,0 +1,9 @@
+{
+ "flusso": "finra.yml",
+ "nome": "Short interest FINRA",
+ "data": "2026-12-21",
+ "quando_utc": "2026-12-21T21:38:08Z",
+ "esito": "success",
+ "file": [],
+ "ultimo_successo": "2026-12-21"
+}
