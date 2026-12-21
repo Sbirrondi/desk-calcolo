@@ -1,0 +1,101 @@
+{
+ "data": "2026-12-21",
+ "parametri": {
+  "periodo": 2,
+  "filtro": 200,
+  "entrata": 10,
+  "uscita": 70
+ },
+ "sharpe_scelta": 0.5287597824018957,
+ "vicini": [
+  {
+   "parametri": {
+    "periodo": 2,
+    "filtro": 150,
+    "entrata": 10,
+    "uscita": 70
+   },
+   "sharpe": 0.5416872096721388
+  },
+  {
+   "parametri": {
+    "periodo": 2,
+    "filtro": 250,
+    "entrata": 10,
+    "uscita": 70
+   },
+   "sharpe": 0.41134365020425384
+  },
+  {
+   "parametri": {
+    "periodo": 2,
+    "filtro": 200,
+    "entrata": 8,
+    "uscita": 70
+   },
+   "sharpe": 0.5266869487502885
+  },
+  {
+   "parametri": {
+    "periodo": 2,
+    "filtro": 200,
+    "entrata": 12,
+    "uscita": 70
+   },
+   "sharpe": 0.42258324827649735
+  },
+  {
+   "parametri": {
+    "periodo": 2,
+    "filtro": 200,
+    "entrata": 10,
+    "uscita": 52
+   },
+   "sharpe": 0.3344468797401526
+  },
+  {
+   "parametri": {
+    "periodo": 2,
+    "filtro": 200,
+    "entrata": 10,
+    "uscita": 88
+   },
+   "sharpe": 0.4482439213776283
+  }
+ ],
+ "vicini_tengono": true,
+ "sottoperiodi": [
+  {
+   "dal": "2001-10-23",
+   "al": "2010-03-11",
+   "sharpe": 0.5433607910565774,
+   "confronto": 0.43297615545769746
+  },
+  {
+   "dal": "2010-03-12",
+   "al": "2018-07-27",
+   "sharpe": 0.5211949944982703,
+   "confronto": 0.34674454880470734
+  },
+  {
+   "dal": "2018-07-30",
+   "al": "2026-12-21",
+   "sharpe": 0.5220054610848245,
+   "confronto": 0.5283622767717431
+  }
+ ],
+ "sharpe_fuori_campione": 0.5266372710227069,
+ "sharpe_costi_doppi": 0.2977619218960617,
+ "tentativi_desk": 354,
+ "sharpe_deflazionato_desk": 0.9162294329084064,
+ "costi_bps": 10.0,
+ "costo_di_pareggio": {
+  "caso": "pareggio",
+  "bps": 31.8180136084804
+ },
+ "tasso_privo_di_rischio": "zero",
+ "esito": "fragile",
+ "motivi": [
+  "con i costi doppi lo Sharpe fuori campione è 0,30"
+ ]
+}

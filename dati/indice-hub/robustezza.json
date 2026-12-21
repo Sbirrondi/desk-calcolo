@@ -1,0 +1,12 @@
+{
+ "flusso": "robustezza.yml",
+ "nome": "Robustezza delle promosse",
+ "data": "2026-12-21",
+ "quando_utc": "2026-12-21T17:16:50Z",
+ "esito": "success",
+ "file": [
+  "dati/backtest/registro_varianti.json",
+  "dati/backtest/robustezza/2026-12-21-paniere-rsi2-europa.json"
+ ],
+ "ultimo_successo": "2026-12-21"
+}
