@@ -541,7 +541,32 @@ def rapporto_regime(c: pd.DataFrame, media: int = 100, ciclici: str = "") -> pd.
     return pesi.where(mm.notna(), np.nan)
 
 
-REGOLE_MULTI = {"rapporto_regime": rapporto_regime, "picco_vix": picco_vix, "giorni_evento": giorni_evento, "prefestivi": prefestivi, "scambio_livello": scambio_livello, "ritorno_breve": ritorno_breve, "segnale_soglia": segnale_soglia, "insider_grappolo": insider_grappolo, "calendario": calendario, "premio_volatilita": premio_volatilita, "regime_macro": regime_macro,
+def pressione_copertura(c: pd.DataFrame, quanti: int = 3, finestra: int = 756, corti: int = 0) -> pd.DataFrame:
+    """Pressione di copertura sulle materie prime (de Roon, Nijman e Veld 2000; Basu e Miffre 2013): i negoziabili
+    (ETF su future) e le serie `cot:<CODICE>` vanno nello stesso ordine nell'universo. Ogni giorno la pressione di
+    ciascun mercato si misura contro la sua storia di `finestra` sedute (z); lunghi a pesi uguali i `quanti` mercati
+    dove i produttori sono più corti del solito. Con `corti` 1 si vendono anche i `quanti` dove sono più lunghi (metà
+    del capitale per lato). La serie cot: entra già con il ritardo di pubblicazione (vale dal lunedì dopo)."""
+    cols = _negoziabili(c)
+    segnali = [x for x in c.columns if str(x).startswith("cot:")]
+    quanti = int(quanti)
+    if not cols or len(cols) != len(segnali):
+        raise ValueError("pressione_copertura: universo [negoziabili, poi una serie cot: per ciascuno, stesso ordine]")
+    if quanti < 1 or quanti * (2 if int(corti) else 1) > len(cols):
+        raise ValueError("pressione_copertura: `quanti` troppo grande per i mercati dell'universo")
+    x = c[segnali]
+    z = (x - x.rolling(finestra, min_periods=finestra // 2).mean()) / x.rolling(finestra, min_periods=finestra // 2).std()
+    z.columns = cols
+    rango = z.rank(axis=1, ascending=False, method="first")
+    lato = 0.5 if int(corti) else 1.0
+    pesi = pd.DataFrame(0.0, index=c.index, columns=c.columns)
+    pesi[cols] = (rango <= quanti).astype(float) * lato / quanti
+    if int(corti):
+        pesi[cols] -= (rango > len(cols) - quanti).astype(float) * lato / quanti
+    return pesi.where(z.notna().all(axis=1), np.nan, axis=0)
+
+
+REGOLE_MULTI = {"pressione_copertura": pressione_copertura, "rapporto_regime": rapporto_regime, "picco_vix": picco_vix, "giorni_evento": giorni_evento, "prefestivi": prefestivi, "scambio_livello": scambio_livello, "ritorno_breve": ritorno_breve, "segnale_soglia": segnale_soglia, "insider_grappolo": insider_grappolo, "calendario": calendario, "premio_volatilita": premio_volatilita, "regime_macro": regime_macro,
                 "momento_relativo": momento_relativo, "momento_doppio": momento_doppio, "tendenza": tendenza,
                 "coppia": coppia, "svolta_mese": svolta_mese, "struttura_vix": struttura_vix,
                 "paniere_rsi": paniere_rsi, "carry": carry, "deriva_utili": deriva_utili,

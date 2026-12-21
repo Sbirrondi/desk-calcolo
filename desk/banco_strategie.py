@@ -17,7 +17,10 @@ from .banco_segnali import AZIONI, TASSI
 
 COSTI_PB = 10
 FREQUENZE = ("ora", "giorno", "settimana")
-REGOLE = tuple(sorted([*bt.REGOLE, *pf.REGOLE_MULTI, *("mix_" + x for x in cb.REGOLE)]))
+# Regole che hanno senso solo su un paniere costruito apposta nella scheda (un ETF per ogni contratto CFTC): sul banco
+# un mercato alla volta non hanno un confronto, quindi restano fuori dalla matrice.
+SOLO_SCHEDE = {"pressione_copertura"}
+REGOLE = tuple(sorted({*bt.REGOLE, *pf.REGOLE_MULTI, *("mix_" + x for x in cb.REGOLE)} - SOLO_SCHEDE))
 
 
 def griglia(regola: str, barre: str) -> list[dict]:
