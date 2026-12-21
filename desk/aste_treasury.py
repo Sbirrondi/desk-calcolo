@@ -18,8 +18,18 @@ from datetime import date
 from pathlib import Path
 from typing import Callable
 
-URL = ("https://www.treasurydirect.gov/TA_WS/securities/search?format=json&type={tipo}"
-       "&dateFieldName=auctionDate&startDate={dal}")
+URL = ("https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query"
+       "?filter=auction_date:gte:{dal},security_type:eq:{tipo}&page[size]=10000&sort=auction_date")
+# I due formati dei dati del Tesoro: TreasuryDirect (camelCase) e Fiscal Data (snake_case)
+ALIAS = {"securityTerm": "security_term", "originalSecurityTerm": "original_security_term",
+         "auctionDate": "auction_date", "highYield": "high_yield", "averageMedianYield": "avg_med_yield",
+         "bidToCoverRatio": "bid_to_cover_ratio", "indirectBidderAccepted": "indirect_bidder_accepted",
+         "primaryDealerAccepted": "primary_dealer_accepted", "totalAccepted": "total_accepted",
+         "inflationIndexSecurity": "inflation_index_security", "floatingRate": "floating_rate", "cusip": "cusip"}
+
+
+def _normalizza(r: dict) -> dict:
+    return {k: r.get(k, r.get(v)) for k, v in ALIAS.items()}
 TIPI = ("Note", "Bond")
 SCADENZE = ("2-Year", "3-Year", "5-Year", "7-Year", "10-Year", "20-Year", "30-Year")
 STORIA = 12
@@ -39,10 +49,12 @@ def _num(x) -> float | None:
 def leggi(righe: list[dict]) -> list[dict]:
     """Aste nominali (niente TIPS né FRN) con i campi che servono; le righe incomplete si saltano."""
     out = []
-    for r in righe:
-        if str(r.get("inflationIndexSecurity", "No")).lower() == "yes" or r.get("floatingRate") == "Yes":
+    for r in map(_normalizza, righe):
+        if str(r.get("inflationIndexSecurity", "No")).lower() == "yes" or str(r.get("floatingRate")).lower() == "yes":
             continue
-        termine = (r.get("originalSecurityTerm") or r.get("securityTerm") or "").strip()  # riaperture: termine originale
+        # riaperture: conta il termine originale; Fiscal Data scrive "null" per i campi vuoti
+        termine = next((str(x).strip() for x in (r.get("originalSecurityTerm"), r.get("securityTerm"))
+                        if x and str(x).strip() not in ("", "null")), "")
         tot = _num(r.get("totalAccepted"))
         campi = {k: _num(r.get(k)) for k in ("highYield", "averageMedianYield", "bidToCoverRatio",
                                                "indirectBidderAccepted", "primaryDealerAccepted")}
@@ -89,8 +101,8 @@ def valuta(aste: list[dict], oggi: date) -> dict:
             brief.append(f"Asta Treasury {termine} del {ultima['data']} {giudizio}: bid-to-cover "
                          f"{ultima['bid_to_cover']:.2f} (z {_zz(z['z_bid_to_cover'])}), dealer "
                          f"{ultima['quota_dealer']:.0%} (z {_zz(z['z_quota_dealer'])}), rendimento "
-                         f"{ultima['rendimento']:.3f}% (TreasuryDirect).")
-    return {"data": oggi.isoformat(), "fonte": "TreasuryDirect, aste nominali", "scadenze": scadenze,
+                         f"{ultima['rendimento']:.3f}% (Tesoro USA).")
+    return {"data": oggi.isoformat(), "fonte": "Tesoro USA (Fiscal Data, auctions_query), aste nominali", "scadenze": scadenze,
             "per_il_brief": brief, "nota": "Coda contro il when-issued non disponibile gratis: si usa la "
                                            "dispersione tra rendimento massimo e mediano."}
 

@@ -67,3 +67,12 @@ def test_raccogli_con_riaperture_e_controllo(tmp_path):
     assert q["controllo"]["righe_scaricate"] == 12 and q["controllo"]["aste_valide"] == 12
     with pytest.raises(ValueError):
         at.raccogli(C, http=lambda url: json.dumps([{"a": 1}]).encode(), oggi=date(2026, 12, 18))
+
+
+def test_formato_fiscal_data():
+    r = {"security_type": "Note", "security_term": "10-Year", "original_security_term": "10-Year",
+         "auction_date": "2026-12-10", "high_yield": "4.200", "avg_med_yield": "4.150", "bid_to_cover_ratio": "2.50",
+         "indirect_bidder_accepted": "65000000000", "primary_dealer_accepted": "20000000000",
+         "total_accepted": "100000000000", "inflation_index_security": "No", "floating_rate": "No"}
+    a = at.leggi([r, {**r, "inflation_index_security": "Yes"}, {**r, "high_yield": "null"}])
+    assert len(a) == 1 and a[0]["quota_dealer"] == pytest.approx(0.20) and a[0]["dispersione_pb"] == pytest.approx(5)
