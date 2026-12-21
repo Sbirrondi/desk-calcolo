@@ -34,6 +34,8 @@ jobs:
             echo "fatto=si" >> "$GITHUB_OUTPUT"; else echo "fatto=no" >> "$GITHUB_OUTPUT"; fi
       - name: Sensori del mattino
         if: steps.guardia.outputs.fatto != 'si'
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}  # facoltativa: chiave gratuita FRED per le serie che rispondono 403
         run: desk mattino-pubblico
       - name: Salva
         if: steps.guardia.outputs.fatto != 'si'
