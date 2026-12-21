@@ -2,6 +2,11 @@ name: Robustezza delle promosse
 
 on:
   workflow_dispatch:
+    inputs:
+      schede:
+        description: "Schede da esaminare (percorsi separati da spazi); vuoto = le promosse in paper trading"
+        required: false
+        default: ""
   schedule:
     - cron: "15 7 * * 0"  # domenica, prima del ciclo del PM
 
@@ -25,7 +30,10 @@ jobs:
       - name: Parametri vicini, sottoperiodi, costi doppi
         env:
           SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
-        run: desk robustezza
+          SCHEDE: ${{ inputs.schede }}
+        run: |
+          for f in $SCHEDE; do case "$f" in idee/strategie/*.md) [ -f "$f" ] || { echo "manca $f"; exit 1; } ;; *) echo "percorso non ammesso: $f"; exit 1 ;; esac; done
+          desk robustezza $SCHEDE
       - name: Salva
         run: |
           git config user.name "ai-desk-bot"
