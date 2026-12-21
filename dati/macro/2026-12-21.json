@@ -1,6 +1,6 @@
 {
  "data": "2026-12-21",
- "creato": "2026-12-21T15:16Z",
+ "creato": "2026-12-21T19:58Z",
  "quadro": {
   "DGS3MO": {
    "nome": "Treasury 3 mesi (%)",
@@ -20,11 +20,11 @@
   },
   "DGS10": {
    "nome": "Treasury 10 anni (%)",
-   "data": "2026-12-17",
-   "valore": 4.99,
-   "var_5g": 0.06,
-   "var_20g": -0.05,
-   "fonte": "FRED"
+   "data": "2026-12-18",
+   "valore": 4.98,
+   "var_5g": 0.1,
+   "var_20g": 0.06,
+   "fonte": "Tesoro USA"
   },
   "DGS30": {
    "nome": "Treasury 30 anni (%)",
@@ -68,19 +68,19 @@
   },
   "DFII10": {
    "nome": "Rendimento reale 10 anni (%)",
-   "data": "2026-12-18",
-   "valore": 2.84,
-   "var_5g": 0.05,
-   "var_20g": 0.07,
-   "fonte": "Tesoro USA"
+   "data": "2026-12-17",
+   "valore": 2.86,
+   "var_5g": 0.06,
+   "var_20g": -0.02,
+   "fonte": "FRED"
   },
   "DTWEXBGS": {
    "nome": "Dollaro ampio pesato (indice)",
-   "data": "2026-12-21",
-   "valore": 103.891,
-   "var_5g": 0.207,
-   "var_20g": 1.487,
-   "fonte": "stima del desk da cambi BCE e pesi Fed H.10"
+   "data": "2026-12-11",
+   "valore": 125.16,
+   "var_5g": 0.571,
+   "var_20g": 2.5099,
+   "fonte": "FRED"
   }
  },
  "semaforo": {
@@ -88,22 +88,28 @@
   "punteggio": 0,
   "motivi": []
  },
- "segnali": [],
+ "segnali": [
+  {
+   "ticker": null,
+   "tipo": "dollaro",
+   "forza": "media",
+   "messaggio": "Dollaro ampio +2,0% in 20 giorni"
+  }
+ ],
  "sorprese": {
   "eventi": [],
   "indice": 0,
   "n": 0
  },
  "fonti_ricambio": {
-  "DFII10": "Tesoro USA",
-  "T10Y3M": "Tesoro USA",
-  "T10YIE": "Tesoro USA",
-  "T5YIE": "Tesoro USA",
-  "T10Y2Y": "Tesoro USA",
-  "DGS2": "Tesoro USA",
-  "DGS30": "Tesoro USA",
   "DGS3MO": "Tesoro USA",
-  "DTWEXBGS": "stima del desk da cambi BCE e pesi Fed H.10"
+  "T10YIE": "Tesoro USA",
+  "DGS2": "Tesoro USA",
+  "DGS10": "Tesoro USA",
+  "DGS30": "Tesoro USA",
+  "T5YIE": "Tesoro USA",
+  "T10Y3M": "Tesoro USA",
+  "T10Y2Y": "Tesoro USA"
  },
  "errori": {
   "BAMLH0A0HYM2": "HTTPError: HTTP Error 403: Forbidden",

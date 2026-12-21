@@ -1,6 +1,6 @@
 {
  "data": "2026-12-21",
- "creato": "2026-12-21T15:17Z",
+ "creato": "2026-12-21T19:58Z",
  "data_fred": "2026-12-21",
  "tassi": {
   "FED_BASSO": {
@@ -14,8 +14,8 @@
   },
   "FED_ALTO": {
    "nome": "Fed funds, limite alto (%)",
-   "fonte": "Fed di New York",
-   "data": "2026-12-18",
+   "fonte": "FRED",
+   "data": "2026-12-21",
    "valore": 4.25,
    "var_5g": 0.0,
    "var_20g": 0.25,
@@ -50,11 +50,11 @@
   },
   "USA_10A": {
    "nome": "Treasury 10 anni (%)",
-   "fonte": "FRED",
-   "data": "2026-12-17",
-   "valore": 4.99,
-   "var_5g": 0.06,
-   "var_20g": -0.05,
+   "fonte": "Tesoro USA",
+   "data": "2026-12-18",
+   "valore": 4.98,
+   "var_5g": 0.1,
+   "var_20g": 0.06,
    "unita": "pp"
   },
   "USA_30A": {
@@ -75,6 +75,15 @@
    "var_20g": -0.061,
    "unita": "pp"
   },
+  "EUR_10A": {
+   "nome": "Curva euro AAA 10 anni (%)",
+   "fonte": "BCE",
+   "data": "2026-12-18",
+   "valore": 3.2354,
+   "var_5g": 0.069,
+   "var_20g": -0.125,
+   "unita": "pp"
+  },
   "EUR_30A": {
    "nome": "Curva euro AAA 30 anni (%)",
    "fonte": "BCE",
@@ -92,6 +101,24 @@
    "var_5g": 0.03,
    "var_20g": -0.12,
    "unita": "pp"
+  },
+  "EUR_10_2": {
+   "nome": "Inclinazione euro 10-2 anni (pp)",
+   "fonte": "BCE",
+   "data": "2026-12-18",
+   "valore": 0.266,
+   "var_5g": 0.022,
+   "var_20g": -0.064,
+   "unita": "pp"
+  },
+  "DIFF_10A": {
+   "nome": "Differenziale 10 anni USA meno euro (pp)",
+   "fonte": "Tesoro USA e BCE",
+   "data": "2026-12-18",
+   "valore": 1.745,
+   "var_5g": 0.031,
+   "var_20g": 0.185,
+   "unita": "pp"
   }
  },
  "curve": [
@@ -105,9 +132,29 @@
    "var_20g": -0.12,
    "unita": "pp",
    "lettura": "positiva, ferma"
+  },
+  {
+   "area": "area euro",
+   "nome": "Inclinazione euro 10-2 anni (pp)",
+   "fonte": "BCE",
+   "data": "2026-12-18",
+   "valore": 0.266,
+   "var_5g": 0.022,
+   "var_20g": -0.064,
+   "unita": "pp",
+   "lettura": "positiva, ferma"
   }
  ],
  "cambi": {
+  "EURUSD": {
+   "nome": "Euro/dollaro",
+   "fonte": "BCE",
+   "data": "2026-12-21",
+   "valore": 1.0707,
+   "var_5g": -0.44,
+   "var_20g": -2.12,
+   "unita": "%"
+  },
   "EURCHF": {
    "nome": "Euro/franco",
    "fonte": "BCE",
@@ -115,6 +162,15 @@
    "valore": 0.9277,
    "var_5g": -0.31,
    "var_20g": 0.99,
+   "unita": "%"
+  },
+  "EURJPY": {
+   "nome": "Euro/yen",
+   "fonte": "BCE",
+   "data": "2026-12-21",
+   "valore": 173.05,
+   "var_5g": -0.59,
+   "var_20g": -0.55,
    "unita": "%"
   },
   "EURGBP": {
@@ -128,11 +184,11 @@
   },
   "DOLLARO": {
    "nome": "Dollaro ampio pesato (indice)",
-   "fonte": "stima del desk da cambi BCE e pesi Fed H.10",
-   "data": "2026-12-21",
-   "valore": 103.891,
-   "var_5g": 0.207,
-   "var_20g": 1.487,
+   "fonte": "FRED",
+   "data": "2026-12-11",
+   "valore": 125.16,
+   "var_5g": 0.571,
+   "var_20g": 2.5099,
    "unita": "punti"
   }
  },
@@ -155,7 +211,7 @@
   {
    "tema": "dollaro",
    "direzione": "più forte",
-   "motivo": "dollaro ampio +1,5% in 20 giorni"
+   "motivo": "dollaro ampio +2,0% in 20 giorni; euro/dollaro -2,1%"
   }
  ],
  "riunioni": [
@@ -194,7 +250,7 @@
     "prob": 0.905,
     "var_1g": -0.005,
     "domanda": "Will the ECB make no change to the deposit facility rate at the February meeting?",
-    "volume_24h": 1040
+    "volume_24h": 968
    },
    "quote": [
     {
@@ -202,14 +258,14 @@
      "prob": 0.905,
      "var_1g": -0.005,
      "domanda": "Will the ECB make no change to the deposit facility rate at the February meeting?",
-     "volume_24h": 1040
+     "volume_24h": 968
     },
     {
      "esito": "rialzo 25 pb",
      "prob": 0.089,
-     "var_1g": 0.0055,
+     "var_1g": 0.003,
      "domanda": "Will the ECB increase the deposit facility rate by 25 bps at the February meeting?",
-     "volume_24h": 464
+     "volume_24h": 343
     },
     {
      "esito": "taglio 50+ pb",
@@ -258,9 +314,5 @@
   }
  ],
  "giorni_riunioni": 14,
- "errori": {
-  "EUR_10A": "TimeoutError: The read operation timed out",
-  "EURUSD": "TimeoutError: The read operation timed out",
-  "EURJPY": "TimeoutError: The read operation timed out"
- }
+ "errori": {}
 }

@@ -18,7 +18,10 @@
   "dati/calendario/2026-12-21.json",
   "dati/aste/ultimo.json",
   "dati/aste/ultimo.md",
-  "dati/aste/2026-12-21.json"
+  "dati/aste/2026-12-21.json",
+  "dati/stime/ultimo.json",
+  "dati/stime/ultimo.md",
+  "dati/stime/2026-12-21.json"
  ],
  "errori": {}
 }
