@@ -27,3 +27,36 @@ dal: 2001-01-01
 
 ## Cosa la smentirebbe
 - Verdetto diverso da PROMOSSA. Se regge anche qui, insieme al paniere europeo, il ritorno alla media a 2 giorni è un fenomeno generale delle azioni.
+
+## Backtest (2026-12-21, `desk backtest`)
+
+**Verdetto: DA RIVEDERE** · Sharpe fuori campione 0,36 sotto 0,50.
+
+| | Strategia (fuori campione) | Pesi uguali |
+|---|---:|---:|
+| Rendimento annuo | 2,0% | 7,1% |
+| Volatilità annua | 5,9% | 23,4% |
+| Sharpe | 0,36 | 0,41 |
+| Max drawdown | -11,2% | -62,0% |
+| Trade | 1032 | 1 |
+| Esposizione | 43,4% | 100,0% |
+
+Periodo fuori campione 2006-03-16 → 2026-12-21 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,95 su 1 tentativi. Costi 10 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 25,9 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+
+Pesi uguali a pari esposizione (13,3% investito, resto in liquidità a tasso zero). Rendimento annuo 1,2%, Sharpe 0,41, max drawdown -10,7%. Il drawdown della strategia è peggiore. Il confronto è diagnostico e non cambia il verdetto.
+
+Universo EWJ, EWA, EWH, EWS, EWT, EWY, EWZ, EWW (i simboli con ^ sono solo segnali); storia comune dal 2001-01-02. Esposizione lorda media 0,13, rotazione annua 12,71 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
+
+### Regime del cockpit fuori campione
+
+| | Rialzo | Neutro | Stress |
+|---|---:|---:|---:|
+| Sedute | 2457 | 1393 | 1375 |
+| Media netta per seduta (pb) | 0,69 | 0,96 | 1,01 |
+| Sharpe strategia | 0,26 | 0,44 | 0,53 |
+| Sharpe confronto | 0,39 | 0,73 | 0,33 |
+| Esito sullo Sharpe | debole | debole | favorevole |
+
+**Sharpe favorevole solo in stress.**
+
+Storico settimanale ricostruito al 2026-12-21, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.
