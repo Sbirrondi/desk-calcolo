@@ -186,6 +186,8 @@ def confronta_entrata(spec: Spec, c: pd.DataFrame, o: pd.DataFrame, par: dict) -
     """Stessi parametri fissi su tutta la storia: entrata alla chiusura del segnale contro l'apertura dopo."""
     if spec.dal:
         c, o = c[c.index >= pd.Timestamp(spec.dal)], o[o.index >= pd.Timestamp(spec.dal)]
+    # aperture mancanti o a zero (capita sugli ETF di Xetra in Yahoo): si usa la chiusura di ieri, niente salto notturno
+    o = o.reindex(c.index).where(lambda x: x > 0).fillna(c.shift(1))
     ok = c.notna().all(axis=1) & o.notna().all(axis=1)
     c, o = c[ok], o[ok]
     chiusura = riassunto(rendimenti(spec, c, par))
@@ -197,8 +199,12 @@ def confronta_entrata(spec: Spec, c: pd.DataFrame, o: pd.DataFrame, par: dict) -
 def buchi_recenti(c: pd.DataFrame, sedute: int = 10) -> dict:
     """Date delle ultime `sedute` in cui qualche simbolo non ha la chiusura mentre gli altri sì."""
     coda = c.iloc[-sedute:]
-    return {str(d.date()): [s for s in c.columns if pd.isna(riga[s])] for d, riga in coda.iterrows()
-            if riga.isna().any() and riga.notna().any()}
+    out = {str(d.date()): [s for s in c.columns if pd.isna(riga[s])] for d, riga in coda.iterrows()
+           if riga.isna().any() and riga.notna().any()}
+    # giorni feriali senza nessuna chiusura (festivi compresi: da leggere col calendario della borsa)
+    for d in pd.bdate_range(coda.index[0], coda.index[-1]).difference(coda.index):
+        out[str(d.date())] = ["tutti"]
+    return dict(sorted(out.items()))
 
 
 ENTRATA = [
@@ -337,13 +343,15 @@ def esegui(cartella: Path = Path(".")) -> dict:  # pragma: no cover - rete
 
 
 def esegui_entrata(cartella: Path = Path(".")) -> dict:  # pragma: no cover - rete
-    righe, buchi = [], {}
+    righe, buchi, aperture_sostituite = [], {}, {}
     for spec, par in ENTRATA:
         c, o = scarica(spec.simboli), scarica(spec.simboli, "Open")
+        aperture_sostituite[spec.scheda] = int(((o <= 0) | o.isna()).where(c.notna()).sum().sum())
         righe.append(confronta_entrata(spec, c, o, par))
         buchi[spec.scheda] = buchi_recenti(c)
     out = {"generato": pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d %H:%M UTC"), "confronti": righe,
-           "buchi_recenti": buchi}
+           "buchi_recenti": buchi,
+           "aperture_sostituite": aperture_sostituite}
     (cartella / FILE_ENTRATA).write_text(json.dumps(out, indent=1, ensure_ascii=False, default=float))
     return out
 

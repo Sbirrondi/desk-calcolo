@@ -99,3 +99,14 @@ def test_momento_e_buchi():
     assert w.iloc[-1]["A"] == 1.0
     c.iloc[-2, 1] = np.nan
     assert ci.buchi_recenti(c) == {str(idx[-2].date()): ["B"]}
+    senza = c.drop(index=idx[-3])
+    assert ci.buchi_recenti(senza)[str(idx[-3].date())] == ["tutti"]
+
+
+def test_aperture_a_zero_non_rompono_il_confronto():
+    c = _prezzi(400).to_frame("A")
+    o = c.shift(1).bfill()
+    o.iloc[100:110] = 0.0
+    spec = ci.Spec("x", "sopra_media", ["A"], {}, {}, 10)
+    r = ci.confronta_entrata(spec, c, o, {"finestra": 50})
+    assert math.isfinite(r["apertura"]["sharpe"]) and math.isfinite(r["apertura"]["rendimento_annuo"])
