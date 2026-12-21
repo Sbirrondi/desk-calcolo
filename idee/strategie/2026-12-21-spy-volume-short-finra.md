@@ -17,8 +17,8 @@ sopra la sua media dell'ultimo anno: chi vende allo scoperto in quantità sa spe
   la quota rispetto alla propria storia, non il livello.
 
 ## Regole
-- Quota short = volume short / volume totale FINRA di SPY (consolidato CNMS o somma delle sedi; QQQQ fino al 2011
-  per il Nasdaq 100), media a 5 sedute, z sull'ultimo anno (252 sedute). Il file esce la sera: vale dalla seduta dopo.
+- Quota short = volume short / volume totale FINRA di SPY (consolidato CNMS o somma delle sedi,
+  media a 5 sedute, z sull'ultimo anno (252 sedute). Il file esce la sera: vale dalla seduta dopo.
 - Variante A (`entrata` −1, `uscita` −1,5): sempre investiti, fuori quando z supera 1,5, si rientra sotto 1.
 - Variante B (`entrata` 1, `uscita` 0): investiti solo quando la quota è anormalmente bassa (z sotto −1),
   fuori quando torna sopra la media.
@@ -41,23 +41,11 @@ Il confronto del motore è SPY comprato e tenuto.
 ## Avvisi sui dati
 - Archivio costruito il 21/12 nel repo pubblico: dal 2009 al 2018 somma delle sedi Nasdaq (FNSQ) e NYSE (FNYX), a
   volte con l'ADF (FNRA); dall'agosto 2018 il consolidato CNMS. I salti di livello tra fonti sono assorbiti solo in
-  parte dalla z su un anno. Per QQQ i file FINRA non hanno il vecchio QQQQ nel 2010: la storia parte nel 2011.
+  parte dalla z su un anno.
 
 ## Cosa la smentirebbe
 - Verdetto diverso da PROMOSSA: se uscire nei giorni di volume short alto non migliora lo Sharpe del tenere SPY, il
   dato su un ETF di indice è solo rumore dei market maker.
-
-
-## Robustezza (2026-12-21, `desk robustezza`)
-
-**Esito: SOLIDA** · parametri vicini, sottoperiodi e costi doppi reggono.
-
-- Parametri della scelta finale: `{"media": 5, "finestra": 252, "verso": -1, "entrata": -1.0, "uscita": -1.5}`, Sharpe su tutta la storia 0,95.
-- Parametri vicini (±25% gli interi, ±10% i decimali, 10 prove): Sharpe da 0,76 a 0,96.
-- Sottoperiodi (strategia / confronto): 2010-2015 0,98 / 0,86; 2015-2021 1,18 / 0,90; 2021-2026 0,72 / 0,74.
-- Costi doppi: Sharpe fuori campione 0,79 (con i costi normali 0,81).
-- Costo di pareggio: il rendimento composto fuori campione si azzera a 148,59 pb per unità scambiata (la scheda ne usa 5 pb, margine 29,7 volte); parametri scelti fissi, tasso zero, costi nella valuta del titolo (il cambio EUR non è incluso).
-- Sharpe deflazionato contando i 287 tentativi di tutto il desk: 0,98 (informativo: il verdetto usa i tentativi del file).
 
 ## Backtest (2026-12-21, `desk backtest`)
 
@@ -89,3 +77,14 @@ Universo SPY, finra:SPY (i simboli con ^ sono solo segnali); storia comune dal 2
 | Esito sullo Sharpe | favorevole | debole | favorevole |
 
 Storico settimanale ricostruito al 2026-12-18, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.
+
+## Robustezza (2026-12-21, `desk robustezza`)
+
+**Esito: SOLIDA** · parametri vicini, sottoperiodi e costi doppi reggono.
+
+- Parametri della scelta finale: `{"media": 5, "finestra": 252, "verso": -1, "entrata": -1.0, "uscita": -1.5}`, Sharpe su tutta la storia 0,95.
+- Parametri vicini (±25% gli interi, ±10% i decimali, 10 prove): Sharpe da 0,76 a 0,96.
+- Sottoperiodi (strategia / confronto): 2010-2015 0,98 / 0,86; 2015-2021 1,18 / 0,90; 2021-2026 0,72 / 0,74.
+- Costi doppi: Sharpe fuori campione 0,79 (con i costi normali 0,81).
+- Costo di pareggio: il rendimento composto fuori campione si azzera a 148,59 pb per unità scambiata (la scheda ne usa 5 pb, margine 29,7 volte); parametri scelti fissi, tasso zero, costi nella valuta del titolo (il cambio EUR non è incluso).
+- Sharpe deflazionato contando i 287 tentativi di tutto il desk: 0,98 (informativo: il verdetto usa i tentativi del file).
