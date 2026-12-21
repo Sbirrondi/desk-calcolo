@@ -4,14 +4,14 @@ Numeri dal codice (`desk fx`): cambi di riferimento BCE, tassi €STR (BCE), SOF
 
 ## Per il brief
 
-- **FX**: euro/dollaro 1,0704 (-2,6% in 20 s., carry -1,72 pp); euro/yen 172,87 (-0,8% in 20 s., carry +1,20 pp); euro/franco 0,9293 (+0,8% in 20 s., carry +2,45 pp); euro/sterlina 0,8365 (-0,1% in 20 s., carry -1,55 pp); differenziale 2a USA-euro 1,84 pp (+0,24 pp in 20 g).
+- **FX**: euro/dollaro 1,0704 (-2,6% in 20 s., carry -1,73 pp); euro/yen 172,87 (-0,8% in 20 s., carry +1,20 pp); euro/franco 0,9293 (+0,8% in 20 s., carry +2,45 pp); euro/sterlina 0,8365 (-0,1% in 20 s., carry -1,55 pp); differenziale 2a USA-euro 1,84 pp (+0,24 pp in 20 g).
 - **Idee e scenari FX** (da vagliare): EURGBP short (tendenza con carry, stop 0,8468); BCE 04/2: prezzato tassi fermi 90%, sorpresa falco → euro su contro tutte.
 
 ## Coppie contro euro
 
 | Coppia | Data | Cambio | 20 sedute | 60 sedute | Range 1 anno | Vol 3m | Tasso euro | Tasso valuta | Carry euro−valuta | Carry/vol |
 |---|---|---:|---:|---:|---|---:|---:|---:|---:|---:|
-| EURUSD | 2026-12-18 | 1,0704 | -2,6% | -6,1% | 1,0704–1,1974 (0%) | 5,3% | 2,45% | 4,17% (Fed di New York 2026-12-17) | -1,72 pp | -0,32 |
+| EURUSD | 2026-12-18 | 1,0704 | -2,6% | -6,1% | 1,0704–1,1974 (0%) | 5,3% | 2,45% | 4,18% (Fed di New York 2026-12-18) | -1,73 pp | -0,33 |
 | EURJPY | 2026-12-18 | 172,87 | -0,8% | -3,8% | 172,65–187,72 (1%) | 6,1% | 2,45% | 1,25% (BRI 2026-12-15) | +1,20 pp | 0,20 |
 | EURGBP | 2026-12-18 | 0,8365 | -0,1% | -2,8% | 0,8329–0,8763 (8%) | 2,8% | 2,45% | 4,00% (BRI 2026-12-14) | -1,55 pp | -0,55 |
 | EURCHF | 2026-12-18 | 0,9293 | +0,8% | -1,6% | 0,9008–0,9478 (61%) | 6,0% | 2,45% | 0,00% (BRI 2026-12-15) | +2,45 pp | 0,41 |

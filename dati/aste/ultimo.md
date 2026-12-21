@@ -12,5 +12,7 @@ Coda contro il when-issued non disponibile gratis: si usa la dispersione tra ren
 | 20-Year | 2026-09-15 | 5.420% | 2.57 (-0.5) | 52% (-1.3) | 17% (+2.4) | debole |
 | 30-Year | 2026-10-08 | 5.618% | 2.54 (+1.1) | 70% (+1.2) | 7% (-0.8) | normale |
 
+**Fonte indietro**: ultima asta valida del 2026-10-08, ultima riga scaricata del 2026-10-21, righe recenti scartate: 1. Niente righe nel brief finché la fonte non si aggiorna.
+
 ## Per il brief
 - Nessuna asta fuori dal solito.

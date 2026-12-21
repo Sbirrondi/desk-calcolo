@@ -546,6 +546,14 @@
    "con_tesi": false
   },
   {
+   "ticker": "KR",
+   "giorno": "2027-03-04",
+   "stima_eps": 1.36483,
+   "stima_ricavi": 35206593520,
+   "nel_book": false,
+   "con_tesi": false
+  },
+  {
    "ticker": "SSYS",
    "giorno": "2027-03-04",
    "stima_eps": 0.0525,

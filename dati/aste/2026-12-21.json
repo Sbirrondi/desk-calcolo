@@ -161,6 +161,23 @@
    "fima_noncomp_accepted",
    "fima_noncomp_tendered",
    "first_int_payment_date"
+  ],
+  "ultima_data_scaricata": "2026-10-21",
+  "ultima_asta_valida": "2026-10-08",
+  "scartate_recenti": [
+   {
+    "data": "2026-10-21",
+    "termine": "20-Year",
+    "manca": [
+     "highYield",
+     "averageMedianYield",
+     "bidToCoverRatio",
+     "indirectBidderAccepted",
+     "primaryDealerAccepted",
+     "totalAccepted"
+    ]
+   }
   ]
- }
+ },
+ "fonte_indietro": true
 }

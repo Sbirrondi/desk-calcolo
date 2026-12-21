@@ -1,6 +1,6 @@
 {
  "data": "2026-12-21",
- "creato": "2026-12-21T12:05Z",
+ "creato": "2026-12-21T14:52Z",
  "coppie": {
   "USD": {
    "coppia": "EURUSD",
@@ -227,13 +227,13 @@
     "fonte": "BCE"
    },
    "tasso_valuta": {
-    "data": "2026-12-17",
-    "valore": 4.17,
+    "data": "2026-12-18",
+    "valore": 4.18,
     "vecchio": false,
     "fonte": "Fed di New York"
    },
-   "carry_pp": -1.72,
-   "carry_su_vol": -0.32,
+   "carry_pp": -1.73,
+   "carry_su_vol": -0.33,
    "posizionamento": {
     "giorno": "2026-12-16",
     "leva_pct_oi": -9.4,
