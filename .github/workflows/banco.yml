@@ -117,7 +117,9 @@ jobs:
         run: |
           git config user.name "ai-desk-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          desk indice-corsa --flusso banco.yml --esito success --file "data/banco/$GIORNO.json" --file "data/banco/$GIORNO.md"  # B-166
           git add -- "data/banco/$GIORNO.json" "data/banco/$GIORNO.md"
+          git add dati/indice-hub/
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Banco di prova $GIORNO"
           for i in 1 2 3; do
@@ -125,3 +127,12 @@ jobs:
             sleep 5
           done
           exit 1
+      - name: Segna la corsa non riuscita per l'Hub (B-166)
+        if: (failure() || cancelled()) && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "ai-desk-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git stash -u -q || true
+          desk indice-corsa --flusso banco.yml --esito ${{ job.status }} || exit 0
+          git add dati/indice-hub/ && git commit -q -m "Corsa non riuscita: banco.yml $(date -u +%Y-%m-%d)" || exit 0
+          for i in 1 2 3; do git pull --rebase && git push && break || sleep 5; done

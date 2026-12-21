@@ -193,5 +193,8 @@ def importa(config: Config, base: str = URL_BASE, http: Callable[[str], bytes] =
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(http(base + rel))
         scritti.append(rel)
+    from .indice_corse import importa as importa_corse
+
+    corse = importa_corse(config.radice, base, http)  # B-166: esito di ogni workflow pubblico per l'Hub
     return {"data": ind.get("data"), "scritti": scritti, "saltati": saltati, "errori": ind.get("errori") or {},
-            "rifiniti": rifinisci(config)}
+            "rifiniti": rifinisci(config), "corse": len(corse["corse"])}

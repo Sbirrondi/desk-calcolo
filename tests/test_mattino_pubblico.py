@@ -44,6 +44,7 @@ def test_importa_scrive_solo_percorsi_sicuri(tmp_path):
     esito = mp.importa(cfg, base="", http=lambda u: file[u])
     assert esito["scritti"] == ["dati/macro/ultimo.md"] and len(esito["saltati"]) == 2
     assert (tmp_path / "dati/macro/ultimo.md").read_text() == "# Macro"
+    assert esito["corse"] == 0 and (tmp_path / "dati/indice-hub.json").is_file()  # B-166: nessuna corsa, indice vuoto
 
 
 def test_rifinisci_rimette_le_etichette_del_calendario(tmp_path, monkeypatch):
