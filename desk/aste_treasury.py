@@ -35,6 +35,9 @@ SCADENZE = ("2-Year", "3-Year", "5-Year", "7-Year", "10-Year", "20-Year", "30-Ye
 STORIA = 12
 SOGLIA = 1.5
 GIORNI_BRIEF = 7
+GIORNI_INDIETRO = 21  # c'è un'asta nominale quasi ogni settimana: oltre 3 settimane senza aste la fonte è indietro
+CAMPI = ("highYield", "averageMedianYield", "bidToCoverRatio", "indirectBidderAccepted", "primaryDealerAccepted",
+         "totalAccepted")
 CARTELLA = Path("aste")
 
 
@@ -53,8 +56,7 @@ def leggi(righe: list[dict]) -> list[dict]:
         if str(r.get("inflationIndexSecurity", "No")).lower() == "yes" or str(r.get("floatingRate")).lower() == "yes":
             continue
         # riaperture: conta il termine originale; Fiscal Data scrive "null" per i campi vuoti
-        termine = next((str(x).strip() for x in (r.get("originalSecurityTerm"), r.get("securityTerm"))
-                        if x and str(x).strip() not in ("", "null")), "")
+        termine = _termine(r)
         tot = _num(r.get("totalAccepted"))
         campi = {k: _num(r.get(k)) for k in ("highYield", "averageMedianYield", "bidToCoverRatio",
                                                "indirectBidderAccepted", "primaryDealerAccepted")}
@@ -66,6 +68,27 @@ def leggi(righe: list[dict]) -> list[dict]:
                     "quota_dealer": campi["primaryDealerAccepted"] / tot,
                     "dispersione_pb": 100 * (campi["highYield"] - campi["averageMedianYield"])})
     return sorted({(a["termine"], a["data"]): a for a in out}.values(), key=lambda a: (a["termine"], a["data"]))
+
+
+def _termine(r: dict) -> str:
+    return next((str(x).strip() for x in (r.get("originalSecurityTerm"), r.get("securityTerm"))
+                 if x and str(x).strip() not in ("", "null")), "")
+
+
+def diagnosi(righe: list[dict], aste: list[dict], oggi: date) -> dict:
+    """Perché mancano le aste recenti: fonte indietro (nessuna riga dopo l'ultima valida) o righe scartate."""
+    norm = [r for r in map(_normalizza, righe) if r.get("auctionDate")
+            and str(r.get("inflationIndexSecurity", "No")).lower() != "yes" and str(r.get("floatingRate")).lower() != "yes"]
+    ultima_valida = max((a["data"] for a in aste), default=None)
+    date_scaricate = [str(r["auctionDate"])[:10] for r in norm]
+    validi = {(a["termine"], a["data"]) for a in aste}
+    scartate = []
+    for r in norm:
+        d, t = str(r["auctionDate"])[:10], _termine(r)
+        if t in SCADENZE and (t, d) not in validi and d <= oggi.isoformat() and (ultima_valida is None or d > ultima_valida):
+            scartate.append({"data": d, "termine": t, "manca": [k for k in CAMPI if _num(r.get(k)) is None]})
+    return {"ultima_data_scaricata": max(date_scaricate, default=None), "ultima_asta_valida": ultima_valida,
+            "scartate_recenti": sorted(scartate, key=lambda x: (x["data"], x["termine"]))}
 
 
 def _z(x: float, storia: list[float]) -> float | None:
@@ -116,6 +139,11 @@ def in_markdown(q: dict) -> str:
         righe.append(f"| {t} | {v['data']} | {v['rendimento']:.3f}% | {v['bid_to_cover']:.2f} ({zz(v['z_bid_to_cover'])})"
                      f" | {v['quota_indiretti']:.0%} ({zz(v['z_quota_indiretti'])}) | {v['quota_dealer']:.0%} "
                      f"({zz(v['z_quota_dealer'])}) | {v['giudizio']} |")
+    if q.get("fonte_indietro"):
+        c = q.get("controllo", {})
+        righe += ["", f"**Fonte indietro**: ultima asta valida del {c.get('ultima_asta_valida')}, ultima riga scaricata "
+                      f"del {c.get('ultima_data_scaricata')}, righe recenti scartate: {len(c.get('scartate_recenti', []))}."
+                      " Niente righe nel brief finché la fonte non si aggiorna."]
     righe += ["", "## Per il brief", *(f"- {r}" for r in q["per_il_brief"] or ["Nessuna asta fuori dal solito."])]
     return "\n".join(righe) + "\n"
 
@@ -144,7 +172,9 @@ def raccogli(config, http: Callable[[str], bytes] | None = None, oggi: date | No
     aste = leggi(righe)
     q = valuta(aste, oggi)
     q["controllo"] = {"righe_scaricate": len(righe), "aste_valide": len(aste),
-                      "campi_prima_riga": sorted(righe[0])[:40] if righe else []}
+                      "campi_prima_riga": sorted(righe[0])[:40] if righe else [], **diagnosi(righe, aste, oggi)}
+    uv = q["controllo"]["ultima_asta_valida"]
+    q["fonte_indietro"] = uv is None or (oggi - date.fromisoformat(uv)).days > GIORNI_INDIETRO
     if righe and not aste:
         raise ValueError(f"aste: {len(righe)} righe ma nessuna valida; campi {sorted(righe[0])[:20]}")
     scrivi(q, config.cartella_dati / CARTELLA)
