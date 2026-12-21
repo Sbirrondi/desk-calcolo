@@ -1,0 +1,205 @@
+{
+ "data": "2026-12-21",
+ "creato": "2026-12-21T06:32Z",
+ "data_fred": "2026-12-21",
+ "tassi": {
+  "FED_BASSO": {
+   "nome": "Fed funds, limite basso (%)",
+   "fonte": "Fed di New York",
+   "data": "2026-12-17",
+   "valore": 4.0,
+   "var_5g": 0.0,
+   "var_20g": 0.25,
+   "unita": "pp"
+  },
+  "FED_ALTO": {
+   "nome": "Fed funds, limite alto (%)",
+   "fonte": "Fed di New York",
+   "data": "2026-12-17",
+   "valore": 4.25,
+   "var_5g": 0.0,
+   "var_20g": 0.25,
+   "unita": "pp"
+  },
+  "BCE_DFR": {
+   "nome": "BCE, tasso sui depositi (%)",
+   "fonte": "BCE",
+   "data": "2026-12-21",
+   "valore": 2.5,
+   "var_5g": 0.0,
+   "var_20g": 0.0,
+   "unita": "pp"
+  },
+  "ESTR": {
+   "nome": "€STR (%)",
+   "fonte": "BCE",
+   "data": "2026-12-17",
+   "valore": 2.443,
+   "var_5g": 0.0,
+   "var_20g": 0.002,
+   "unita": "pp"
+  },
+  "USA_2A": {
+   "nome": "Treasury 2 anni (%)",
+   "fonte": "Tesoro USA",
+   "data": "2026-12-18",
+   "valore": 4.81,
+   "var_5g": 0.07,
+   "var_20g": 0.18,
+   "unita": "pp"
+  },
+  "USA_10A": {
+   "nome": "Treasury 10 anni (%)",
+   "fonte": "Tesoro USA",
+   "data": "2026-12-18",
+   "valore": 4.98,
+   "var_5g": 0.1,
+   "var_20g": 0.06,
+   "unita": "pp"
+  },
+  "USA_30A": {
+   "nome": "Treasury 30 anni (%)",
+   "fonte": "Tesoro USA",
+   "data": "2026-12-18",
+   "valore": 5.37,
+   "var_5g": 0.11,
+   "var_20g": 0.06,
+   "unita": "pp"
+  },
+  "EUR_2A": {
+   "nome": "Curva euro AAA 2 anni (%)",
+   "fonte": "BCE",
+   "data": "2026-12-17",
+   "valore": 2.9694,
+   "var_5g": -0.005,
+   "var_20g": -0.156,
+   "unita": "pp"
+  },
+  "EUR_10A": {
+   "nome": "Curva euro AAA 10 anni (%)",
+   "fonte": "BCE",
+   "data": "2026-12-17",
+   "valore": 3.2139,
+   "var_5g": 0.013,
+   "var_20g": -0.228,
+   "unita": "pp"
+  },
+  "USA_10_2": {
+   "nome": "Inclinazione 10-2 anni (pp)",
+   "fonte": "Tesoro USA",
+   "data": "2026-12-18",
+   "valore": 0.17,
+   "var_5g": 0.03,
+   "var_20g": -0.12,
+   "unita": "pp"
+  },
+  "EUR_10_2": {
+   "nome": "Inclinazione euro 10-2 anni (pp)",
+   "fonte": "BCE",
+   "data": "2026-12-17",
+   "valore": 0.245,
+   "var_5g": 0.018,
+   "var_20g": -0.072,
+   "unita": "pp"
+  },
+  "DIFF_10A": {
+   "nome": "Differenziale 10 anni USA meno euro (pp)",
+   "fonte": "Tesoro USA e BCE",
+   "data": "2026-12-17",
+   "valore": 1.766,
+   "var_5g": 0.087,
+   "var_20g": 0.288,
+   "unita": "pp"
+  }
+ },
+ "curve": [
+  {
+   "area": "USA",
+   "nome": "Inclinazione 10-2 anni (pp)",
+   "fonte": "Tesoro USA",
+   "data": "2026-12-18",
+   "valore": 0.17,
+   "var_5g": 0.03,
+   "var_20g": -0.12,
+   "unita": "pp",
+   "lettura": "positiva, ferma"
+  },
+  {
+   "area": "area euro",
+   "nome": "Inclinazione euro 10-2 anni (pp)",
+   "fonte": "BCE",
+   "data": "2026-12-17",
+   "valore": 0.245,
+   "var_5g": 0.018,
+   "var_20g": -0.072,
+   "unita": "pp",
+   "lettura": "positiva, ferma"
+  }
+ ],
+ "cambi": {
+  "EURUSD": {
+   "nome": "Euro/dollaro",
+   "fonte": "BCE",
+   "data": "2026-12-18",
+   "valore": 1.0704,
+   "var_5g": -1.07,
+   "var_20g": -2.6,
+   "unita": "%"
+  },
+  "EURCHF": {
+   "nome": "Euro/franco",
+   "fonte": "BCE",
+   "data": "2026-12-18",
+   "valore": 0.9293,
+   "var_5g": -0.04,
+   "var_20g": 0.76,
+   "unita": "%"
+  },
+  "EURJPY": {
+   "nome": "Euro/yen",
+   "fonte": "BCE",
+   "data": "2026-12-18",
+   "valore": 172.87,
+   "var_5g": -0.89,
+   "var_20g": -0.85,
+   "unita": "%"
+  },
+  "EURGBP": {
+   "nome": "Euro/sterlina",
+   "fonte": "BCE",
+   "data": "2026-12-18",
+   "valore": 0.8365,
+   "var_5g": 0.17,
+   "var_20g": -0.1,
+   "unita": "%"
+  }
+ },
+ "mappa": [
+  {
+   "tema": "crescita",
+   "direzione": "da leggere",
+   "motivo": "nessuna sorpresa archiviata; curva 10 anni-3 mesi -0,04 pp in 20 giorni"
+  },
+  {
+   "tema": "inflazione attesa",
+   "direzione": "stabile",
+   "motivo": "breakeven 5 anni 2,13% (-0,05 pp in 20 giorni)"
+  },
+  {
+   "tema": "condizioni finanziarie",
+   "direzione": "neutre",
+   "motivo": "semaforo neutro: nessun punto oltre le soglie"
+  },
+  {
+   "tema": "dollaro",
+   "direzione": "più forte",
+   "motivo": "euro/dollaro -2,6% in 20 giorni (dollaro ampio non disponibile)"
+  }
+ ],
+ "riunioni": [],
+ "agenda": [],
+ "giorni_riunioni": 14,
+ "errori": {
+  "EUR_30A": "TimeoutError: The read operation timed out"
+ }
+}

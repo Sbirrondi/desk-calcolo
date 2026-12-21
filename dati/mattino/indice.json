@@ -1,0 +1,21 @@
+{
+ "data": "2026-12-21",
+ "file": [
+  "dati/macro/apertura.json",
+  "dati/macro/apertura.md",
+  "dati/macro/ultimo.md",
+  "dati/macro/2026-12-21.json",
+  "dati/banche_centrali/ultimo.md",
+  "dati/banche_centrali/2026-12-21.json",
+  "dati/fx/ultimo.json",
+  "dati/fx/ultimo.md",
+  "dati/fx/2026-12-21.json",
+  "dati/materie_prime/ultimo.md",
+  "dati/materie/ultimo.json",
+  "dati/materie/ultimo.md",
+  "dati/materie/2026-12-21.json",
+  "dati/calendario/ultimo.md",
+  "dati/calendario/2026-12-21.json"
+ ],
+ "errori": {}
+}

@@ -1,0 +1,112 @@
+{
+ "data": "2026-12-21",
+ "creato": "2026-12-21T06:31Z",
+ "quadro": {
+  "DGS3MO": {
+   "nome": "Treasury 3 mesi (%)",
+   "data": "2026-12-18",
+   "valore": 4.42,
+   "var_5g": 0.05,
+   "var_20g": 0.1,
+   "fonte": "Tesoro USA"
+  },
+  "DGS2": {
+   "nome": "Treasury 2 anni (%)",
+   "data": "2026-12-18",
+   "valore": 4.81,
+   "var_5g": 0.07,
+   "var_20g": 0.18,
+   "fonte": "Tesoro USA"
+  },
+  "DGS10": {
+   "nome": "Treasury 10 anni (%)",
+   "data": "2026-12-18",
+   "valore": 4.98,
+   "var_5g": 0.1,
+   "var_20g": 0.06,
+   "fonte": "Tesoro USA"
+  },
+  "DGS30": {
+   "nome": "Treasury 30 anni (%)",
+   "data": "2026-12-18",
+   "valore": 5.37,
+   "var_5g": 0.11,
+   "var_20g": 0.06,
+   "fonte": "Tesoro USA"
+  },
+  "T10Y2Y": {
+   "nome": "Inclinazione 10-2 anni (pp)",
+   "data": "2026-12-18",
+   "valore": 0.17,
+   "var_5g": 0.03,
+   "var_20g": -0.12,
+   "fonte": "Tesoro USA"
+  },
+  "T10Y3M": {
+   "nome": "Inclinazione 10 anni-3 mesi (pp)",
+   "data": "2026-12-18",
+   "valore": 0.56,
+   "var_5g": 0.05,
+   "var_20g": -0.04,
+   "fonte": "Tesoro USA"
+  },
+  "T5YIE": {
+   "nome": "Inflazione attesa 5 anni (%)",
+   "data": "2026-12-18",
+   "valore": 2.13,
+   "var_5g": 0.04,
+   "var_20g": -0.05,
+   "fonte": "Tesoro USA"
+  },
+  "T10YIE": {
+   "nome": "Inflazione attesa 10 anni (%)",
+   "data": "2026-12-18",
+   "valore": 2.14,
+   "var_5g": 0.05,
+   "var_20g": -0.01,
+   "fonte": "Tesoro USA"
+  },
+  "DFII10": {
+   "nome": "Rendimento reale 10 anni (%)",
+   "data": "2026-12-18",
+   "valore": 2.84,
+   "var_5g": 0.05,
+   "var_20g": 0.07,
+   "fonte": "Tesoro USA"
+  }
+ },
+ "semaforo": {
+  "stato": "neutro",
+  "punteggio": 0,
+  "motivi": []
+ },
+ "segnali": [],
+ "sorprese": {
+  "eventi": [],
+  "indice": 0,
+  "n": 0
+ },
+ "fonti_ricambio": {
+  "DGS3MO": "Tesoro USA",
+  "DGS30": "Tesoro USA",
+  "T5YIE": "Tesoro USA",
+  "DGS10": "Tesoro USA",
+  "DGS2": "Tesoro USA",
+  "T10Y2Y": "Tesoro USA",
+  "T10YIE": "Tesoro USA",
+  "DFII10": "Tesoro USA",
+  "T10Y3M": "Tesoro USA"
+ },
+ "errori": {
+  "BAMLH0A0HYM2": "HTTPError: HTTP Error 403: Forbidden",
+  "BAMLC0A0CM": "HTTPError: HTTP Error 403: Forbidden",
+  "NFCI": "ricambio fermo al 2026-04-24 (Fed di Chicago)",
+  "STLFSI4": "HTTPError: HTTP Error 403: Forbidden",
+  "DTWEXBGS": "HTTPError: HTTP Error 403: Forbidden",
+  "INDPRO": "HTTPError: HTTP Error 403: Forbidden",
+  "PCEPILFE": "HTTPError: HTTP Error 403: Forbidden",
+  "RSAFS": "HTTPError: HTTP Error 403: Forbidden",
+  "RSFSXMV": "HTTPError: HTTP Error 403: Forbidden",
+  "dollaro ampio stimato (cambi BCE)": "TimeoutError: The read operation timed out"
+ }
+}
