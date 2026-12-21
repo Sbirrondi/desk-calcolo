@@ -29,22 +29,6 @@ costi_bps: 15
 ## Cosa la smentirebbe
 Sharpe non vicino ai pesi uguali degli stessi 40 titoli o drawdown non migliore.
 
-## Backtest (2026-12-14, `desk backtest`)
-
-**Verdetto: PROMOSSA** · supera tutte le soglie.
-
-| | Strategia (fuori campione) | Pesi uguali |
-|---|---:|---:|
-| Rendimento annuo | 14,5% | 14,6% |
-| Volatilità annua | 20,9% | 18,4% |
-| Sharpe | 0,75 | 0,83 |
-| Max drawdown | -36,6% | -40,1% |
-| Trade | 371 | 1 |
-| Esposizione | 100,0% | 100,0% |
-
-Periodo fuori campione 2012-06-11 → 2026-12-11 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 1,00 su 4 tentativi. Costi 15 bps per cambio, tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 18,4 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
-
-Universo ASML.AS, SAP.DE, MC.PA, SIE.DE, TTE.PA, ALV.DE, SAN.PA, OR.PA, AIR.PA, SU.PA, DTE.DE, IBE.MC, BNP.PA, ENEL.MI, ISP.MI, SAN.MC, BBVA.MC, AI.PA, CS.PA, MUV2.DE, ITX.MC, EL.PA, RMS.PA, DG.PA, SAF.PA, BAS.DE, BAYN.DE, BMW.DE, MBG.DE, VOW3.DE, ADS.DE, DB1.DE, IFX.DE, ENI.MI, UCG.MI, INGA.AS, AD.AS, KER.PA, RI.PA, BN.PA (i simboli con ^ sono solo segnali); storia comune dal 2008-10-24. Esposizione lorda media 1,00, rotazione annua 7,79 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi.
 
 ## Robustezza (2026-12-21, `desk robustezza`)
 
@@ -56,3 +40,36 @@ Universo ASML.AS, SAP.DE, MC.PA, SIE.DE, TTE.PA, ALV.DE, SAN.PA, OR.PA, AIR.PA, 
 - Costi doppi: Sharpe fuori campione 0,68 (con i costi normali 0,75).
 - Costo di pareggio: il rendimento composto fuori campione si azzera a 151,18 pb per unità scambiata (la scheda ne usa 15 pb, margine 10,1 volte); parametri scelti fissi, tasso zero, costi nella valuta del titolo (il cambio EUR non è incluso).
 - Sharpe deflazionato contando i 307 tentativi di tutto il desk: 0,99 (informativo: il verdetto usa i tentativi del file).
+
+## Backtest (2026-12-21, `desk backtest`)
+
+**Verdetto: PROMOSSA** · supera tutte le soglie.
+
+| | Strategia (fuori campione) | Pesi uguali |
+|---|---:|---:|
+| Rendimento annuo | 14,4% | 14,6% |
+| Volatilità annua | 20,9% | 18,4% |
+| Sharpe | 0,75 | 0,83 |
+| Max drawdown | -36,8% | -40,1% |
+| Trade | 371 | 1 |
+| Esposizione | 100,0% | 100,0% |
+
+Periodo fuori campione 2012-06-12 → 2026-12-21 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 1,00 su 4 tentativi. Costi 15 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 18,5 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+
+Pesi uguali a pari esposizione (100,0% investito, resto in liquidità a tasso zero). Rendimento annuo 14,6%, Sharpe 0,83, max drawdown -40,1%. Il drawdown della strategia è migliore. Il confronto è diagnostico e non cambia il verdetto.
+
+Universo ASML.AS, SAP.DE, MC.PA, SIE.DE, TTE.PA, ALV.DE, SAN.PA, OR.PA, AIR.PA, SU.PA, DTE.DE, IBE.MC, BNP.PA, ENEL.MI, ISP.MI, SAN.MC, BBVA.MC, AI.PA, CS.PA, MUV2.DE, ITX.MC, EL.PA, RMS.PA, DG.PA, SAF.PA, BAS.DE, BAYN.DE, BMW.DE, MBG.DE, VOW3.DE, ADS.DE, DB1.DE, IFX.DE, ENI.MI, UCG.MI, INGA.AS, AD.AS, KER.PA, RI.PA, BN.PA (i simboli con ^ sono solo segnali); storia comune dal 2008-10-24. Esposizione lorda media 1,00, rotazione annua 9,84 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
+
+### Regime del cockpit fuori campione
+
+| | Rialzo | Neutro | Stress |
+|---|---:|---:|---:|
+| Sedute | 1767 | 1166 | 788 |
+| Media netta per seduta (pb) | 5,28 | 6,58 | 7,77 |
+| Sharpe strategia | 0,72 | 0,81 | 0,75 |
+| Sharpe confronto | 0,83 | 0,67 | 1,11 |
+| Esito sullo Sharpe | debole | favorevole | debole |
+
+**Sharpe favorevole solo in neutro.**
+
+Storico settimanale ricostruito al 2026-12-21, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.

@@ -29,19 +29,35 @@ dal: 2017-11-10
 ## Cosa la smentirebbe
 Sharpe fuori campione non migliore dei pesi uguali o drawdown peggiore.
 
-## Backtest (2026-12-13, `desk backtest`)
+## Backtest (2026-12-21, `desk backtest`)
 
 **Verdetto: DA RIVEDERE** · solo 27 trade fuori campione (minimo 30).
 
 | | Strategia (fuori campione) | Pesi uguali |
 |---|---:|---:|
-| Rendimento annuo | 33,6% | 30,1% |
-| Volatilità annua | 46,6% | 65,2% |
-| Sharpe | 0,86 | 0,74 |
+| Rendimento annuo | 33,2% | 30,0% |
+| Volatilità annua | 46,5% | 65,1% |
+| Sharpe | 0,86 | 0,73 |
 | Max drawdown | -57,6% | -76,3% |
 | Trade | 27 | 1 |
-| Esposizione | 61,2% | 100,0% |
+| Esposizione | 61,0% | 100,0% |
 
-Periodo fuori campione 2019-09-05 → 2026-12-11 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,98 su 3 tentativi. Costi 20 bps per cambio, tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 9,4 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+Periodo fuori campione 2019-09-06 → 2026-12-21 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,98 su 3 tentativi. Costi 20 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 9,4 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
 
-Universo BTC-USD, ETH-USD (i simboli con ^ sono solo segnali); storia comune dal 2017-11-10. Esposizione lorda media 0,55, rotazione annua 4,06 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi.
+Pesi uguali a pari esposizione (54,8% investito, resto in liquidità a tasso zero). Rendimento annuo 21,9%, Sharpe 0,73, max drawdown -51,2%. Il drawdown della strategia è peggiore. Il confronto è diagnostico e non cambia il verdetto.
+
+Universo BTC-USD, ETH-USD (i simboli con ^ sono solo segnali); storia comune dal 2017-11-10. Esposizione lorda media 0,55, rotazione annua 5,30 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
+
+### Regime del cockpit fuori campione
+
+| | Rialzo | Neutro | Stress |
+|---|---:|---:|---:|
+| Sedute | 915 | 590 | 397 |
+| Media netta per seduta (pb) | 24,53 | 17,55 | -6,87 |
+| Sharpe strategia | 1,16 | 1,18 | -0,42 |
+| Sharpe confronto | 1,31 | 0,33 | 0,08 |
+| Esito sullo Sharpe | debole | favorevole | debole |
+
+**Sharpe favorevole solo in neutro.**
+
+Storico settimanale ricostruito al 2026-12-21, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.

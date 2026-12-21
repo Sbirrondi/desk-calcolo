@@ -34,17 +34,33 @@ Verdetto diverso da PROMOSSA, oppure vantaggio che dipende solo dal 2018 o dal 2
 ## Lettura del desk (Claude, 13/12)
 Promettente ma non ancora provata: fuori campione Sharpe 0,72 contro 0,64 e drawdown -64% contro -79%, con 29 trade (ne servono 30). Prossimo passo: rifarla con storia giornaliera più lunga o su BTC-USD come controllo. Per oggi la regola direbbe «fuori» da ETH (1.458 $ contro una media a 200 giorni di ~2.059 $).
 
-## Backtest (2026-12-13, `desk backtest`)
+## Backtest (2026-12-21, `desk backtest`)
 
 **Verdetto: DA RIVEDERE** · solo 29 trade fuori campione (minimo 30).
 
 | | Strategia (fuori campione) | Compra e tieni |
 |---|---:|---:|
-| Rendimento annuo | 25,6% | 22,3% |
-| Volatilità annua | 48,2% | 65,4% |
+| Rendimento annuo | 25,6% | 22,5% |
+| Volatilità annua | 48,1% | 65,4% |
 | Sharpe | 0,72 | 0,64 |
-| Max drawdown | -64,2% | -79,4% |
+| Max drawdown | -64,0% | -79,4% |
 | Trade | 29 | 1 |
-| Esposizione | 54,3% | 100,0% |
+| Esposizione | 54,0% | 100,0% |
 
-Periodo fuori campione 2019-09-05 → 2026-12-13 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,98 su 3 tentativi. Costi 20 bps per cambio, tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 13,2 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+Periodo fuori campione 2019-09-06 → 2026-12-21 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,98 su 3 tentativi. Costi 20 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 13,2 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+
+Compra e tieni a pari esposizione (54,0% investito, resto in liquidità a tasso zero). Rendimento annuo 17,8%, Sharpe 0,64, max drawdown -55,0%. Il drawdown della strategia è peggiore. Il confronto è diagnostico e non cambia il verdetto.
+
+### Regime del cockpit fuori campione
+
+| | Rialzo | Neutro | Stress |
+|---|---:|---:|---:|
+| Sedute | 1281 | 826 | 557 |
+| Media netta per seduta (pb) | 27,85 | 4,45 | -4,79 |
+| Sharpe strategia | 1,22 | 0,29 | -0,34 |
+| Sharpe confronto | 1,12 | 0,11 | 0,28 |
+| Esito sullo Sharpe | favorevole | debole | debole |
+
+**Sharpe favorevole solo in rialzo.**
+
+Storico settimanale ricostruito al 2026-12-21, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.

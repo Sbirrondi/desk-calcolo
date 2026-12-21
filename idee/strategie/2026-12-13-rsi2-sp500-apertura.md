@@ -26,20 +26,6 @@ dal: 1995-01-01
 ## Cosa la smentirebbe
 Sharpe fuori campione sotto 0,3: allora la RSI2 si fa solo con ordini in chiusura.
 
-## Backtest (2026-12-13, `desk backtest`)
-
-**Verdetto: PROMOSSA** · supera tutte le soglie.
-
-| | Strategia (fuori campione) | Compra e tieni |
-|---|---:|---:|
-| Rendimento annuo | 3,3% | 8,9% |
-| Volatilità annua | 6,6% | 19,0% |
-| Sharpe | 0,52 | 0,55 |
-| Max drawdown | -15,6% | -55,2% |
-| Trade | 185 | 1 |
-| Esposizione | 13,4% | 100,0% |
-
-Periodo fuori campione 2001-05-16 → 2026-12-11 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,99 su 1 tentativi. Costi 5 bps per cambio, tasso privo di rischio zero. Esecuzione all'apertura della seduta dopo il segnale. Storia 31,9 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
 
 ## Robustezza (2026-12-21, `desk robustezza`)
 
@@ -51,3 +37,34 @@ Periodo fuori campione 2001-05-16 → 2026-12-11 (walk-forward ancorata in 5 blo
 - Costi doppi: Sharpe fuori campione 0,41 (con i costi normali 0,52).
 - Costo di pareggio: il rendimento composto fuori campione si azzera a 27,08 pb per unità scambiata (la scheda ne usa 5 pb, margine 5,4 volte); parametri scelti fissi, tasso zero, costi nella valuta del titolo (il cambio EUR non è incluso).
 - Sharpe deflazionato contando i 287 tentativi di tutto il desk: 0,89 (informativo: il verdetto usa i tentativi del file).
+
+## Backtest (2026-12-21, `desk backtest`)
+
+**Verdetto: PROMOSSA** · supera tutte le soglie.
+
+| | Strategia (fuori campione) | Compra e tieni |
+|---|---:|---:|
+| Rendimento annuo | 3,3% | 9,0% |
+| Volatilità annua | 6,6% | 19,0% |
+| Sharpe | 0,52 | 0,55 |
+| Max drawdown | -15,6% | -55,2% |
+| Trade | 185 | 1 |
+| Esposizione | 13,4% | 100,0% |
+
+Periodo fuori campione 2001-05-17 → 2026-12-18 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,99 su 1 tentativi. Costi 5 bps per cambio. Tasso privo di rischio zero. Esecuzione all'apertura della seduta dopo il segnale. Storia 31,9 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+
+Compra e tieni a pari esposizione (13,4% investito, resto in liquidità a tasso zero). Rendimento annuo 1,4%, Sharpe 0,55, max drawdown -9,1%. Il drawdown della strategia è peggiore. Il confronto è diagnostico e non cambia il verdetto.
+
+### Regime del cockpit fuori campione
+
+| | Rialzo | Neutro | Stress |
+|---|---:|---:|---:|
+| Sedute | 3023 | 1771 | 1642 |
+| Media netta per seduta (pb) | 1,43 | 1,96 | 0,57 |
+| Sharpe strategia | 0,53 | 0,63 | 0,33 |
+| Sharpe confronto | 0,90 | 0,53 | 0,38 |
+| Esito sullo Sharpe | debole | favorevole | debole |
+
+**Sharpe favorevole solo in neutro.**
+
+Storico settimanale ricostruito al 2026-12-21, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.

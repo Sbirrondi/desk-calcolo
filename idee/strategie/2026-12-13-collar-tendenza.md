@@ -27,22 +27,6 @@ costi_bps: 5
 ## Cosa la smentirebbe
 Sharpe non vicino al confronto o drawdown non migliore.
 
-## Backtest (2026-12-13, `desk backtest`)
-
-**Verdetto: PROMOSSA** · supera tutte le soglie.
-
-| | Strategia (fuori campione) | Pesi uguali |
-|---|---:|---:|
-| Rendimento annuo | 10,8% | 11,7% |
-| Volatilità annua | 13,5% | 13,5% |
-| Sharpe | 0,83 | 0,88 |
-| Max drawdown | -22,0% | -24,4% |
-| Trade | 102 | 1 |
-| Esposizione | 100,0% | 100,0% |
-
-Periodo fuori campione 2012-04-23 → 2026-12-11 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 1,00 su 2 tentativi. Costi 5 bps per cambio, tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 18,3 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
-
-Universo SPY, cboeidx:CLL (i simboli con ^ sono solo segnali); storia comune dal 2008-08-26. Esposizione lorda media 1,00, rotazione annua 13,82 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Indici usati come investibili (proxy di ricerca, non comprabili così): cboeidx:CLL.
 
 ## Robustezza (2026-12-21, `desk robustezza`)
 
@@ -54,3 +38,34 @@ Universo SPY, cboeidx:CLL (i simboli con ^ sono solo segnali); storia comune dal
 - Costi doppi: Sharpe fuori campione 0,78 (con i costi normali 0,83).
 - Costo di pareggio: il rendimento composto fuori campione si azzera a 79,07 pb per unità scambiata (la scheda ne usa 5 pb, margine 15,8 volte); parametri scelti fissi, tasso zero, costi nella valuta del titolo (il cambio EUR non è incluso).
 - Sharpe deflazionato contando i 307 tentativi di tutto il desk: 0,99 (informativo: il verdetto usa i tentativi del file).
+
+## Backtest (2026-12-21, `desk backtest`)
+
+**Verdetto: PROMOSSA** · supera tutte le soglie.
+
+| | Strategia (fuori campione) | Pesi uguali |
+|---|---:|---:|
+| Rendimento annuo | 10,9% | 11,9% |
+| Volatilità annua | 13,5% | 13,5% |
+| Sharpe | 0,83 | 0,90 |
+| Max drawdown | -22,0% | -24,4% |
+| Trade | 102 | 1 |
+| Esposizione | 100,0% | 100,0% |
+
+Periodo fuori campione 2012-04-24 → 2026-12-18 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 1,00 su 2 tentativi. Costi 5 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 18,3 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+
+Pesi uguali a pari esposizione (100,0% investito, resto in liquidità a tasso zero). Rendimento annuo 11,9%, Sharpe 0,90, max drawdown -24,4%. Il drawdown della strategia è migliore. Il confronto è diagnostico e non cambia il verdetto.
+
+Universo SPY, cboeidx:CLL (i simboli con ^ sono solo segnali); storia comune dal 2008-08-26. Esposizione lorda media 1,00, rotazione annua 13,80 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Indici usati come investibili (proxy di ricerca, non comprabili così): cboeidx:CLL. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
+
+### Regime del cockpit fuori campione
+
+| | Rialzo | Neutro | Stress |
+|---|---:|---:|---:|
+| Sedute | 1754 | 1157 | 777 |
+| Media netta per seduta (pb) | 4,67 | 3,09 | 6,01 |
+| Sharpe strategia | 1,01 | 0,51 | 1,05 |
+| Sharpe confronto | 1,02 | 0,66 | 1,08 |
+| Esito sullo Sharpe | favorevole | debole | favorevole |
+
+Storico settimanale ricostruito al 2026-12-21, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.

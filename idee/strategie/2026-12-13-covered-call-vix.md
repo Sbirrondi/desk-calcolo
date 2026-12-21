@@ -29,22 +29,6 @@ costi_bps: 5
 ## Cosa la smentirebbe
 Sharpe non vicino al confronto o drawdown non migliore.
 
-## Backtest (2026-12-13, `desk backtest`)
-
-**Verdetto: PROMOSSA** · supera tutte le soglie.
-
-| | Strategia (fuori campione) | Pesi uguali |
-|---|---:|---:|
-| Rendimento annuo | 8,3% | 8,3% |
-| Volatilità annua | 16,5% | 16,6% |
-| Sharpe | 0,57 | 0,56 |
-| Max drawdown | -46,6% | -47,5% |
-| Trade | 106 | 1 |
-| Esposizione | 100,0% | 100,0% |
-
-Periodo fuori campione 2007-03-05 → 2026-12-11 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,99 su 2 tentativi. Costi 5 bps per cambio, tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 24,7 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
-
-Universo SPY, cboeidx:BXM, ^VIX (i simboli con ^ sono solo segnali); storia comune dal 2002-03-22. Esposizione lorda media 1,00, rotazione annua 10,63 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Indici usati come investibili (proxy di ricerca, non comprabili così): cboeidx:BXM.
 
 ## Robustezza (2026-12-21, `desk robustezza`)
 
@@ -56,3 +40,34 @@ Universo SPY, cboeidx:BXM, ^VIX (i simboli con ^ sono solo segnali); storia comu
 - Costi doppi: Sharpe fuori campione 0,55 (con i costi normali 0,58).
 - Costo di pareggio: il rendimento composto fuori campione si azzera a 81,11 pb per unità scambiata (la scheda ne usa 5 pb, margine 16,2 volte); parametri scelti fissi, tasso zero, costi nella valuta del titolo (il cambio EUR non è incluso).
 - Sharpe deflazionato contando i 307 tentativi di tutto il desk: 0,99 (informativo: il verdetto usa i tentativi del file).
+
+## Backtest (2026-12-21, `desk backtest`)
+
+**Verdetto: PROMOSSA** · supera tutte le soglie.
+
+| | Strategia (fuori campione) | Pesi uguali |
+|---|---:|---:|
+| Rendimento annuo | 8,5% | 8,5% |
+| Volatilità annua | 16,5% | 16,6% |
+| Sharpe | 0,58 | 0,57 |
+| Max drawdown | -46,6% | -47,5% |
+| Trade | 106 | 1 |
+| Esposizione | 100,0% | 100,0% |
+
+Periodo fuori campione 2007-03-06 → 2026-12-18 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,99 su 2 tentativi. Costi 5 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 24,7 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+
+Pesi uguali a pari esposizione (100,0% investito, resto in liquidità a tasso zero). Rendimento annuo 8,5%, Sharpe 0,57, max drawdown -47,5%. Il drawdown della strategia è migliore. Il confronto è diagnostico e non cambia il verdetto.
+
+Universo SPY, cboeidx:BXM, ^VIX (i simboli con ^ sono solo segnali); storia comune dal 2002-03-22. Esposizione lorda media 1,00, rotazione annua 10,62 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Indici usati come investibili (proxy di ricerca, non comprabili così): cboeidx:BXM. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
+
+### Regime del cockpit fuori campione
+
+| | Rialzo | Neutro | Stress |
+|---|---:|---:|---:|
+| Sedute | 2303 | 1355 | 1326 |
+| Media netta per seduta (pb) | 4,33 | 5,07 | 1,50 |
+| Sharpe strategia | 0,92 | 0,88 | 0,16 |
+| Sharpe confronto | 0,91 | 0,88 | 0,28 |
+| Esito sullo Sharpe | favorevole | favorevole | debole |
+
+Storico settimanale ricostruito al 2026-12-21, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.

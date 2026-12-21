@@ -1,5 +1,5 @@
 {
- "data": "2026-12-20",
+ "data": "2026-12-21",
  "file": "idee/strategie/2026-12-20-settori-momento-doppio.md",
  "ticker": "XLK+XLF+XLE+XLV+XLI+XLY+XLP+XLU+XLB+SHY",
  "universo": [
@@ -29,24 +29,24 @@
  "verdetto": "PROMOSSA",
  "motivo": "supera tutte le soglie",
  "fuori_campione": {
-  "rendimento_annuo": 0.08200150615760227,
-  "volatilita_annua": 0.16747685086963898,
-  "sharpe": 0.5546424087488904,
-  "max_drawdown": -0.34663261478434804,
+  "rendimento_annuo": 0.08200154369414037,
+  "volatilita_annua": 0.16747683662196117,
+  "sharpe": 0.5546426496939542,
+  "max_drawdown": -0.3466326707694255,
   "trade": 164,
   "esposizione": 1.0,
   "giorni": 4824,
   "dal": "2007-10-17",
   "al": "2026-12-18",
   "esposizione_lorda_media": 1.0,
-  "rotazione_annua": 7.115792575779509
+  "rotazione_annua": 7.115792710103316
  },
- "sharpe_deflazionato": 0.9843340877464735,
+ "sharpe_deflazionato": 0.9843340889001175,
  "compra_e_tieni_stesso_periodo": {
-  "rendimento_annuo": 0.09380074142738781,
-  "volatilita_annua": 0.16985418734150598,
-  "sharpe": 0.6130633579813689,
-  "max_drawdown": -0.47776142564315216,
+  "rendimento_annuo": 0.09380074473326672,
+  "volatilita_annua": 0.16985418138352404,
+  "sharpe": 0.6130633918811962,
+  "max_drawdown": -0.47776132845231567,
   "trade": 1,
   "esposizione": 1.0,
   "giorni": 4824,
@@ -57,10 +57,10 @@
  "note": "Universo XLK, XLF, XLE, XLV, XLI, XLY, XLP, XLU, XLB, SHY (i simboli con ^ sono solo segnali); storia comune dal 2003-01-02. Esposizione lorda media 1,00, rotazione annua 7,12 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.",
  "esposizione_media": 1.0,
  "compra_e_tieni_pari_esposizione": {
-  "rendimento_annuo": 0.09380074142738781,
-  "volatilita_annua": 0.16985418734150598,
-  "sharpe": 0.6130633579813689,
-  "max_drawdown": -0.47776142564315216,
+  "rendimento_annuo": 0.09380074473326672,
+  "volatilita_annua": 0.16985418138352404,
+  "sharpe": 0.6130633918811962,
+  "max_drawdown": -0.47776132845231567,
   "trade": 1,
   "esposizione": 1.0,
   "giorni": 4824,
@@ -79,7 +79,7 @@
     "ribilancio": 21,
     "finestra": 126
    },
-   "sharpe_blocco": -0.032012666811456786
+   "sharpe_blocco": -0.03201170708310436
   },
   {
    "blocco": 2,
@@ -91,7 +91,7 @@
     "ribilancio": 21,
     "finestra": 252
    },
-   "sharpe_blocco": 0.9043415566889694
+   "sharpe_blocco": 0.9043417648588886
   },
   {
    "blocco": 3,
@@ -103,7 +103,7 @@
     "ribilancio": 21,
     "finestra": 252
    },
-   "sharpe_blocco": 0.5518193760641396
+   "sharpe_blocco": 0.5518197488627835
   },
   {
    "blocco": 4,
@@ -115,12 +115,12 @@
     "ribilancio": 21,
     "finestra": 252
    },
-   "sharpe_blocco": 0.9302993558409738
+   "sharpe_blocco": 0.9302988018790385
   }
  ],
  "sharpe_in_campione_per_combinazione": {
-  "{\"finestra\": 126, \"primi\": 3, \"ribilancio\": 21, \"rifugio\": \"SHY\", \"salto\": 0}": 0.5180496929357448,
-  "{\"finestra\": 252, \"primi\": 3, \"ribilancio\": 21, \"rifugio\": \"SHY\", \"salto\": 0}": 0.6766010888182605
+  "{\"finestra\": 126, \"primi\": 3, \"ribilancio\": 21, \"rifugio\": \"SHY\", \"salto\": 0}": 0.5180495516352195,
+  "{\"finestra\": 252, \"primi\": 3, \"ribilancio\": 21, \"rifugio\": \"SHY\", \"salto\": 0}": 0.6766015434575984
  },
  "combinazioni": [
   {
@@ -131,7 +131,7 @@
     "ribilancio": 21,
     "finestra": 126
    },
-   "sharpe": 0.5180496929357448
+   "sharpe": 0.5180495516352195
   },
   {
    "parametri": {
@@ -141,34 +141,35 @@
     "ribilancio": 21,
     "finestra": 252
    },
-   "sharpe": 0.6766010888182605
+   "sharpe": 0.6766015434575984
   }
  ],
  "per_regime": {
-  "ultimo_dato": "2026-12-18",
+  "ultimo_dato": "2026-12-21",
   "gruppi": {
    "rialzo": {
     "giorni": 2258,
     "esito": "debole",
-    "media_bps": 4.045326467154528,
-    "sharpe": 0.6979314966779673,
-    "sharpe_confronto": 0.9217258183168711
+    "media_bps": 4.045329401509848,
+    "sharpe": 0.6979319175053182,
+    "sharpe_confronto": 0.9217246862228862
    },
    "neutro": {
     "giorni": 1292,
     "esito": "debole",
-    "media_bps": 4.395945775450197,
-    "sharpe": 0.6987871020914869,
-    "sharpe_confronto": 0.8104822101425448
+    "media_bps": 4.395934960598702,
+    "sharpe": 0.6987860898526188,
+    "sharpe_confronto": 0.81048244586074
    },
    "stress": {
     "giorni": 1274,
     "esito": "debole",
-    "media_bps": 2.3295492257058097,
-    "sharpe": 0.28326963090280943,
-    "sharpe_confronto": 0.39400330602556677
+    "media_bps": 2.3295598685143672,
+    "sharpe": 0.283270844823905,
+    "sharpe_confronto": 0.39400386889199207
    }
   },
+  "osservati": false,
   "non_classificati": 0,
   "favorevole_solo_in": null
  },
@@ -1231,7 +1232,7 @@
    0.7926,
    0.792,
    0.7944,
-   0.7949,
+   0.7948,
    0.7963,
    0.7984,
    0.802,
@@ -1674,7 +1675,7 @@
    1.4725,
    1.4448,
    1.4681,
-   1.494,
+   1.4941,
    1.5104,
    1.5051,
    1.4967,
@@ -1817,7 +1818,7 @@
    1.9274,
    1.9392,
    1.9783,
-   1.96,
+   1.9601,
    1.9176,
    1.9874,
    2.0251,
@@ -1867,7 +1868,7 @@
    2.0668,
    2.0623,
    2.0879,
-   2.1663,
+   2.1664,
    2.1242,
    2.1632,
    2.0715,
@@ -1879,7 +1880,7 @@
    2.1812,
    2.1094,
    2.1667,
-   2.1784,
+   2.1785,
    2.1859,
    2.2009,
    2.1924,
@@ -1911,7 +1912,7 @@
    2.268,
    2.2699,
    2.3018,
-   2.296,
+   2.2961,
    2.2539,
    2.2382,
    2.2143,
@@ -1948,7 +1949,7 @@
    2.3172,
    2.2912,
    2.319,
-   2.4616,
+   2.4617,
    2.41,
    2.5052,
    2.5422,
@@ -2048,7 +2049,7 @@
    3.1789,
    3.2055,
    3.2428,
-   3.2274,
+   3.2275,
    3.2644,
    3.3176,
    3.2742,
@@ -2067,7 +2068,7 @@
    3.5775,
    3.5268,
    3.4625,
-   3.6104,
+   3.6105,
    3.5512,
    3.6277,
    3.6768,
@@ -2135,7 +2136,7 @@
    3.7974,
    3.881,
    3.923,
-   3.9865,
+   3.9866,
    3.92,
    3.9115,
    3.8895,
@@ -2157,7 +2158,7 @@
    4.4487,
    4.4147,
    4.4838,
-   4.4808,
+   4.4809,
    4.5637,
    4.7117,
    4.7674,
