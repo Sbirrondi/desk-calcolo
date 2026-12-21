@@ -1,0 +1,43 @@
+# Calendario delle banche centrali per l'agente macro (`desk apertura-macro`).
+# Una data = il giorno dell'annuncio della decisione (per Fed e BoJ il secondo giorno della riunione).
+# `storiche` (facoltativo): riunioni passate, usate per la reazione storica dei mercati (`desk banche-centrali`).
+# Orari in ora di Roma. Verificato il 16/12/2026 sulle pagine ufficiali (link in `fonte`); da aggiornare quando
+# le banche pubblicano il calendario dell'anno dopo (di solito tra giugno e dicembre).
+banche:
+  fed:
+    nome: Fed
+    ora: "20:00"
+    fonte: https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm
+    date: [2027-01-27, 2027-03-17, 2027-04-28, 2027-06-09, 2027-07-28, 2027-09-15, 2027-11-17]
+    # Decisioni passate (secondo giorno della riunione) da federalreserve.gov/monetarypolicy/fomccalendars.htm,
+    # lette il 20/12/2026; esclusa la votazione straordinaria per notazione del 22/8/2025.
+    storiche: [2024-07-31, 2024-09-18, 2024-11-07, 2024-12-18, 2025-01-29, 2025-03-19, 2025-05-07, 2025-06-18,
+               2025-07-30, 2025-09-17, 2025-10-29, 2025-12-10, 2026-01-28, 2026-03-18, 2026-04-29, 2026-06-17,
+               2026-07-29, 2026-09-16, 2026-10-28, 2026-12-09]
+    note:
+      2027-10-27: "riunione sulla strategia, nessuna decisione sui tassi"
+  bce:
+    nome: BCE
+    ora: "14:15"
+    fonte: https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
+    date: [2026-12-17, 2027-02-04, 2027-03-18, 2027-04-29, 2027-06-10, 2027-07-22, 2027-09-09, 2027-10-28,
+           2027-12-16]
+    # Riunioni di politica monetaria 2022-2026 dalle pagine ufficiali (giorno dell'annuncio); quelle del 2026 dal
+    # comunicato BCE del 24/4/2025 (ecb.pr250424), aggiunte il 20/12/2026 per la reazione agli eventi (B-122).
+    storiche: [2022-02-03, 2022-03-10, 2022-04-14, 2022-06-09, 2022-07-21, 2022-09-08, 2022-10-27, 2022-12-15,
+               2023-02-02, 2023-03-16, 2023-05-04, 2023-06-15, 2023-07-27, 2023-09-14, 2023-10-26, 2023-12-14,
+               2024-01-25, 2024-03-07, 2024-04-11, 2024-06-06, 2024-07-18, 2024-09-12, 2024-10-17, 2024-12-12,
+               2025-01-30, 2025-03-06, 2025-04-17, 2025-06-05, 2025-07-24, 2025-09-11, 2025-10-30, 2025-12-18,
+               2026-02-05, 2026-03-19, 2026-04-30, 2026-06-11, 2026-07-23, 2026-09-10, 2026-10-29]
+  boe:
+    nome: Banca d'Inghilterra
+    ora: "13:00"
+    fonte: https://www.bankofengland.co.uk/news/2026/september/monetary-policy-committee-dates-for-2027
+    date: [2026-12-17, 2027-02-04, 2027-03-18, 2027-04-29, 2027-06-17, 2027-07-29, 2027-09-16, 2027-11-04,
+           2027-12-16]
+  boj:
+    nome: Banca del Giappone
+    ora: "mattina (ora non fissa)"
+    fonte: https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm
+    date: [2026-12-18, 2027-01-22, 2027-03-18, 2027-04-28, 2027-06-11, 2027-07-22, 2027-09-22, 2027-10-29,
+           2027-12-17]
