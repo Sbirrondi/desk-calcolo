@@ -1,5 +1,5 @@
 # Bitcoin ed Ethereum solo sopra la media di lungo periodo
-Famiglia: strategia · 13/12/2026 · Claude (team quant) · Stato: da rivedere (Sharpe 0,86 contro 0,74, drawdown -58% contro -76%, ma 27 trade su 30 e ultimo blocco 2025-26 negativo)
+Famiglia: strategia · 13/12/2026 · Claude (team quant) · Stato: fuori gara dal 21/12 (doppione di «tendenza cripto cinque», correlazione 0,91 tra le curve: in campionato resta la migliore della famiglia). Prima: da rivedere (Sharpe 0,86 contro 0,74, drawdown -58% contro -76%, ma 27 trade su 30 e ultimo blocco 2025-26 negativo)
 
 ## In una riga
 Tenere BTC ed ETH (pesi inversi alla volatilità) solo quando ciascuno è sopra la sua media a 50, 100 o 200 giorni.

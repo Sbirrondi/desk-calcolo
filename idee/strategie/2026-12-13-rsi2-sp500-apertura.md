@@ -1,5 +1,5 @@
 # RSI a 2 giorni sullo S&P 500, eseguita all'apertura dopo il segnale
-Famiglia: strategia · 13/12/2026 · Claude (team quant) · Stato: promossa (Sharpe 0,52 contro 0,55, drawdown -16% contro -55%; debole nel blocco 2014-2020, Sharpe 0,18) → paper trading insieme alla versione in chiusura
+Famiglia: strategia · 13/12/2026 · Claude (team quant) · Stato: fuori gara dal 21/12 (doppione di «rsi2 sp500 (alla chiusura)», correlazione 0,94 tra le curve: in campionato resta la migliore della famiglia). Prima: promossa (Sharpe 0,52 contro 0,55, drawdown -16% contro -55%; debole nel blocco 2014-2020, Sharpe 0,18) → campionato insieme alla versione in chiusura
 
 ## In una riga
 La stessa regola promossa sullo S&P 500, ma con l'ordine eseguito all'apertura della seduta dopo il segnale invece che

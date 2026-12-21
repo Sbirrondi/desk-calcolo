@@ -1,5 +1,5 @@
 # Rotazione dei settori USA con il freno del momento assoluto
-Famiglia: strategia · 20/12/2026 · Claude (team quant, 14° giro) · Stato: da rivedere (promossa dal motore senza margine: Sharpe 0,55 contro 0,61 dei pesi uguali, drawdown -34,7% contro -47,8%; meglio della rotazione del 13/12, 0,51)
+Famiglia: strategia · 20/12/2026 · Claude (team quant, 14° giro) · Stato: da rivedere (SOLIDA alla robustezza del 21/12; promossa dal motore senza margine: Sharpe 0,55 contro 0,61 dei pesi uguali, drawdown -34,7% contro -47,8%; meglio della rotazione del 13/12, 0,51)
 
 ## In una riga
 I tre settori SPDR più forti, ma solo quelli che battono i titoli di Stato brevi (SHY); la quota che non li batte va in SHY.

@@ -1,5 +1,5 @@
 # Deriva dopo i conti misurata col prezzo (mossa reale contro tipica), aziende medie USA
-Famiglia: strategia · 14/12/2026 · Claude (team quant) · Stato: da rivedere (promossa dal motore senza margine: Sharpe 0,81 contro 0,89 dei pesi uguali e 0,92 della versione con la SUE)
+Famiglia: strategia · 14/12/2026 · Claude (team quant) · Stato: fuori gara dal 21/12 (doppione di «deriva utili medie usa», correlazione 0,82 tra le curve: in campionato resta la migliore della famiglia). Prima: da rivedere (SOLIDA alla robustezza del 21/12; promossa dal motore senza margine: Sharpe 0,81 contro 0,89 dei pesi uguali e 0,92 della versione con la SUE)
 
 ## In una riga
 Dopo i conti, compra le aziende medie USA che si sono mosse molto più del solito al rialzo, e tienile finché la

@@ -1,5 +1,5 @@
 # RSI a 2 giorni su un paniere di 5 indici
-Famiglia: strategia · 13/12/2026 · Claude (team quant) · Stato: da rivedere (il motore la promuove, ma Sharpe 0,56 non migliora la RSI2 sul solo SPY, 0,59: il paniere non aggiunge)
+Famiglia: strategia · 13/12/2026 · Claude (team quant) · Stato: da rivedere (SOLIDA alla robustezza del 21/12; il motore la promuove, ma Sharpe 0,56 non migliora la RSI2 sul solo SPY, 0,59: il paniere non aggiunge)
 
 ## In una riga
 La RSI2 su SPY, QQQ, DIA, IWM ed EFA insieme, con un quinto del capitale per indice: più segnali, meno tempo in

@@ -1,5 +1,5 @@
 # Collar sistematico sotto la media a 200 giorni (indice CBOE CLL)
-Famiglia: strategia · 13/12/2026 · Claude (team quant) · Stato: da rivedere (promossa dal motore ma senza margine: Sharpe 0,83 contro 0,88, drawdown -22% contro -24%)
+Famiglia: strategia · 13/12/2026 · Claude (team quant) · Stato: da rivedere (SOLIDA alla robustezza del 21/12; promossa dal motore ma senza margine: Sharpe 0,83 contro 0,88, drawdown -22% contro -24%)
 
 ## In una riga
 S&P 500 pieno quando è sopra la sua media a 200 giorni; sotto la media si passa al collar (indice CBOE CLL: indice più

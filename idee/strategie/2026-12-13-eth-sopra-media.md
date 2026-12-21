@@ -1,5 +1,5 @@
 # Ethereum solo sopra la sua media di lungo periodo
-Famiglia: strategia · 13/12/2026 · Claude (ricerca) · Stato: da rivedere (29 trade su 30 minimi)
+Famiglia: strategia · 13/12/2026 · Claude (ricerca) · Stato: fuori gara dal 21/12 (doppione di «tendenza cripto cinque», correlazione 0,78; 0,86 con tendenza cripto tra le curve: in campionato resta la migliore della famiglia). Prima: da rivedere (29 trade su 30 minimi)
 
 ## Cosa si dice online
 - ETH ha perso il 71% dal massimo dell'agosto 2025; deflussi dagli ETF per 16 sedute e liquidazioni per 780 M$ il 5/12

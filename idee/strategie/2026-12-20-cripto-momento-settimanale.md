@@ -1,5 +1,5 @@
 # Cripto: le due più forti della settimana, solo se salgono
-Famiglia: strategia · 20/12/2026 · Claude (team quant, 14° giro) · Stato: da rivedere (promossa dal motore: Sharpe 0,81 contro 0,69, ma drawdown -69% contro -70% e sotto la tendenza a 5 cripto già in gara, 0,88: la mia soglia dichiarata prima dell'esame non è passata)
+Famiglia: strategia · 20/12/2026 · Claude (team quant, 14° giro) · Stato: fuori gara dal 21/12 (doppione di «tendenza cripto cinque», correlazione 0,82 tra le curve: in campionato resta la migliore della famiglia). Prima: da rivedere (SOLIDA alla robustezza del 21/12; promossa dal motore: Sharpe 0,81 contro 0,69, ma drawdown -69% contro -70% e sotto la tendenza a 5 cripto già in gara, 0,88: la mia soglia dichiarata prima dell'esame non è passata)
 
 ## In una riga
 Tra BTC, ETH, XRP, LTC e ADA, ogni settimana le due con il rendimento migliore a 1 o 4 settimane, solo se battono i

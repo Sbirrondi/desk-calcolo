@@ -1,5 +1,5 @@
 # Covered call sistematica sullo S&P 500 quando il VIX è alto (indice CBOE BXM)
-Famiglia: strategia · 13/12/2026 · Claude (team quant) · Stato: da rivedere (promossa dal motore ma senza margine: Sharpe 0,57 contro 0,56, drawdown -47% contro -48%)
+Famiglia: strategia · 13/12/2026 · Claude (team quant) · Stato: da rivedere (SOLIDA alla robustezza del 21/12; promossa dal motore ma senza margine: Sharpe 0,57 contro 0,56, drawdown -47% contro -48%)
 
 ## In una riga
 Quando la volatilità implicita è cara (VIX sopra 20) si tiene la covered call mensile sull'S&P 500 (indice CBOE

@@ -1,5 +1,5 @@
 # Momento sulle grandi azioni dell'Eurozona (Euro Stoxx 50)
-Famiglia: strategia · 14/12/2026 · Claude (team quant) · Stato: da rivedere (promossa dal motore senza margine: Sharpe 0,75 contro 0,83 dei pesi uguali, rendimento uguale, drawdown -36,6% contro -40,1%)
+Famiglia: strategia · 14/12/2026 · Claude (team quant) · Stato: da rivedere (SOLIDA alla robustezza del 21/12; promossa dal motore senza margine: Sharpe 0,75 contro 0,83 dei pesi uguali, rendimento uguale, drawdown -36,6% contro -40,1%)
 
 ## In una riga
 Ogni mese, lunghi sulle 5 o 10 grandi azioni dell'Eurozona salite di più negli ultimi 6 o 12 mesi (escluso l'ultimo
