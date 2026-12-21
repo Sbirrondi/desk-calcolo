@@ -1,6 +1,6 @@
 # Settori USA senza quelli dove il volume short è anormalmente alto
 
-Famiglia: strategia · 21/12/2026 · Claude (team quant, 27° giro, B-171) · Stato: in esame
+Famiglia: strategia · 21/12/2026 · Claude (team quant, 27° giro, B-171) · Stato: scartata (il motore dice DA RIVEDERE ma rende meno dei 9 settori tenuti sempre: Sharpe 0,70 contro 0,81, 10,2% contro 12,2% l'anno, drawdown appena migliore −34% contro −37%; il volume short FINRA non regge su quattro prove su cinque, la famiglia si chiude)
 
 ## In una riga
 Si tengono a pesi uguali i 9 settori storici dell'S&P 500 tranne i 3 dove la quota di volume venduto allo scoperto,
