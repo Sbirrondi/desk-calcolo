@@ -1,0 +1,40 @@
+name: Prova delle fonti delle aste del Tesoro
+
+# Diagnostica a mano: le aste di Fiscal Data si fermano al 21/10/2026 (ultima con risultati l'8/10). Per ogni fonte
+# gratuita del Tesoro USA: codice HTTP e data dell'asta più recente con risultati. Sola lettura, niente commit.
+on:
+  workflow_dispatch:
+
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Date più recenti per fonte
+        run: |
+          UA="desk-calcolo (github.com/Sbirrondi/desk-calcolo)"
+          FD="https://api.fiscaldata.treasury.gov/services/api/fiscal_service"
+          for u in \
+            "$FD/v1/accounting/od/auctions_query?sort=-auction_date&page%5Bsize%5D=5&fields=auction_date,security_term,security_type,bid_to_cover_ratio,high_yield" \
+            "$FD/v1/accounting/od/auctions_query?filter=bid_to_cover_ratio:gt:0&sort=-auction_date&page%5Bsize%5D=5&fields=auction_date,security_term,security_type,bid_to_cover_ratio" \
+            "$FD/v1/accounting/od/upcoming_auctions?sort=-auction_date&page%5Bsize%5D=5" \
+            "$FD/v2/accounting/od/avg_interest_rates?sort=-record_date&page%5Bsize%5D=1" \
+            "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json&type=Note&days=60" \
+            "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json&type=Bond&days=60" \
+            "https://www.treasurydirect.gov/TA_WS/securities/search?format=json&type=Note&startDate=2026-11-01" \
+            "https://www.treasurydirect.gov/TA_WS/securities/announced?format=json&type=Note&days=30"; do
+            code=$(curl -s -m 60 -o /tmp/r -w '%{http_code}' -H "User-Agent: $UA" "$u")
+            echo "== $code $(wc -c < /tmp/r) $u"
+            python3 - <<'PY' || head -c 300 /tmp/r
+          import json
+          d = json.load(open("/tmp/r"))
+          righe = d.get("data", d) if isinstance(d, dict) else d
+          righe = righe if isinstance(righe, list) else []
+          for r in righe[:5]:
+              print("  ", {k: r.get(k) for k in ("auction_date", "auctionDate", "security_term", "securityTerm",
+                                                  "bid_to_cover_ratio", "bidToCoverRatio", "record_date") if k in r})
+          if isinstance(d, dict) and "meta" in d:
+              print("   totale:", d["meta"].get("total-count"))
+          PY
+            echo
+          done
