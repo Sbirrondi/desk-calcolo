@@ -1,6 +1,6 @@
 # DIA fuori quando il volume venduto allo scoperto è anormalmente alto
 
-Famiglia: strategia · 21/12/2026 · Claude (team quant, 26° giro, B-169) · Stato: in esame (conferma su un altro mercato della regola promossa su SPY, stessi parametri)
+Famiglia: strategia · 21/12/2026 · Claude (team quant, 26° giro, B-169) · Stato: scartata (BOCCIATA: Sharpe 0,56 contro 0,75 di DIA tenuto, drawdown −40% contro −37%; non conferma SPY)
 
 ## In una riga
 Si tiene DIA, ma si esce quando la quota di volume venduto allo scoperto riportata ogni sera dalla FINRA è molto
@@ -17,7 +17,7 @@ sopra la sua media dell'ultimo anno: chi vende allo scoperto in quantità sa spe
   la quota rispetto alla propria storia, non il livello.
 
 ## Regole
-- Quota short = volume short / volume totale FINRA di DIA (consolidato CNMS o somma delle sedi,
+- Quota short = volume short / volume totale FINRA di DIA (consolidato CNMS o somma delle sedi),
   media a 5 sedute, z sull'ultimo anno (252 sedute). Il file esce la sera: vale dalla seduta dopo.
 - Variante A (`entrata` −1, `uscita` −1,5): sempre investiti, fuori quando z supera 1,5, si rientra sotto 1.
 - Variante B (`entrata` 1, `uscita` 0): investiti solo quando la quota è anormalmente bassa (z sotto −1),
