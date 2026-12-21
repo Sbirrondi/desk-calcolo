@@ -18,7 +18,8 @@ from datetime import date
 from pathlib import Path
 from typing import Callable
 
-URL = "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json&type={tipo}&pagesize=250"
+URL = ("https://www.treasurydirect.gov/TA_WS/securities/search?format=json&type={tipo}"
+       "&dateFieldName=auctionDate&startDate={dal}")
 TIPI = ("Note", "Bond")
 SCADENZE = ("2-Year", "3-Year", "5-Year", "7-Year", "10-Year", "20-Year", "30-Year")
 STORIA = 12
@@ -41,7 +42,7 @@ def leggi(righe: list[dict]) -> list[dict]:
     for r in righe:
         if str(r.get("inflationIndexSecurity", "No")).lower() == "yes" or r.get("floatingRate") == "Yes":
             continue
-        termine = (r.get("securityTerm") or "").strip()
+        termine = (r.get("originalSecurityTerm") or r.get("securityTerm") or "").strip()  # riaperture: termine originale
         tot = _num(r.get("totalAccepted"))
         campi = {k: _num(r.get(k)) for k in ("highYield", "averageMedianYield", "bidToCoverRatio",
                                                "indirectBidderAccepted", "primaryDealerAccepted")}
@@ -122,9 +123,17 @@ def _http(url: str) -> bytes:  # pragma: no cover - rete
 
 
 def raccogli(config, http: Callable[[str], bytes] | None = None, oggi: date | None = None) -> dict:
+    oggi = oggi or date.today()
+    dal = oggi.replace(year=oggi.year - 3).isoformat()  # 3 anni: almeno 12 aste per ogni scadenza
     righe = []
     for tipo in TIPI:
-        righe += json.loads((http or _http)(URL.format(tipo=tipo)).decode("utf-8"))
-    q = valuta(leggi(righe), oggi or date.today())
+        dati = json.loads((http or _http)(URL.format(tipo=tipo, dal=dal)).decode("utf-8"))
+        righe += dati if isinstance(dati, list) else (dati.get("securityList") or dati.get("data") or [])
+    aste = leggi(righe)
+    q = valuta(aste, oggi)
+    q["controllo"] = {"righe_scaricate": len(righe), "aste_valide": len(aste),
+                      "campi_prima_riga": sorted(righe[0])[:40] if righe else []}
+    if righe and not aste:
+        raise ValueError(f"aste: {len(righe)} righe ma nessuna valida; campi {sorted(righe[0])[:20]}")
     scrivi(q, config.cartella_dati / CARTELLA)
     return q

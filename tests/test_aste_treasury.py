@@ -55,3 +55,15 @@ def test_scrive_json_e_markdown(tmp_path):
     at.scrivi(q, tmp_path)
     assert json.loads((tmp_path / "ultimo.json").read_text())["data"] == "2026-12-18"
     assert "10-Year" in (tmp_path / "ultimo.md").read_text()
+
+
+def test_raccogli_con_riaperture_e_controllo(tmp_path):
+    class C:
+        cartella_dati = tmp_path
+    riapertura = {**_asta("2026-12-16"), "securityTerm": "9-Year 11-Month", "originalSecurityTerm": "10-Year"}
+    righe = _storia(riapertura)
+    q = at.raccogli(C, http=lambda url: json.dumps(righe if "Note" in url else []).encode(), oggi=date(2026, 12, 18))
+    assert q["scadenze"]["10-Year"]["data"] == "2026-12-16"
+    assert q["controllo"]["righe_scaricate"] == 12 and q["controllo"]["aste_valide"] == 12
+    with pytest.raises(ValueError):
+        at.raccogli(C, http=lambda url: json.dumps([{"a": 1}]).encode(), oggi=date(2026, 12, 18))
