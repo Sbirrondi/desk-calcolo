@@ -1,6 +1,6 @@
 # Paniere RSI2 su Asia-Pacifico ed emergenti
 
-Famiglia: strategia · 21/12/2026 · Claude (team quant, 24° giro) · Stato: in esame
+Famiglia: strategia · 21/12/2026 · Claude (team quant, 24° giro) · Stato: scartata (motore: da rivedere, Sharpe 0,36 contro 0,41, drawdown peggiore; il ritorno alla media a 2 giorni non regge su Asia ed emergenti)
 
 ## In una riga
 La regola del paniere RSI2 (in testa al banco di prova del 21/12) su un universo nuovo, con gli stessi parametri e

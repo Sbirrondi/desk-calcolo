@@ -1,6 +1,6 @@
 # Paniere RSI2 sui paesi europei
 
-Famiglia: strategia · 21/12/2026 · Claude (team quant, 24° giro) · Stato: in esame
+Famiglia: strategia · 21/12/2026 · Claude (team quant, 24° giro) · Stato: da rivedere (promossa dal motore: Sharpe 0,53 contro 0,36, drawdown -8,8% contro -62,1%, 921 trade; retrocessa il 21/12 perché fragile alla robustezza: con i costi doppi lo Sharpe fuori campione scende a 0,30; costo di pareggio 32 pb, sottoperiodi stabili 0,54/0,52/0,52; conferma il paniere USA sui mercati europei)
 
 ## In una riga
 La regola del paniere RSI2 (in testa al banco di prova del 21/12) su un universo nuovo, con gli stessi parametri e

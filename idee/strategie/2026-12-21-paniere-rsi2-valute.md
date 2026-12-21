@@ -1,6 +1,6 @@
 # Paniere RSI2 sulle valute G10
 
-Famiglia: strategia · 21/12/2026 · Claude (team quant, 24° giro) · Stato: in esame
+Famiglia: strategia · 21/12/2026 · Claude (team quant, 24° giro) · Stato: scartata (bocciata: Sharpe -0,62 contro -0,22)
 
 ## In una riga
 La regola del paniere RSI2 (in testa al banco di prova del 21/12) su un universo nuovo, con gli stessi parametri e

@@ -1,6 +1,6 @@
 # Paniere RSI2 su obbligazioni e oro
 
-Famiglia: strategia · 21/12/2026 · Claude (team quant, 24° giro) · Stato: in esame
+Famiglia: strategia · 21/12/2026 · Claude (team quant, 24° giro) · Stato: scartata (bocciata: Sharpe 0,14 contro 0,54)
 
 ## In una riga
 La regola del paniere RSI2 (in testa al banco di prova del 21/12) su un universo nuovo, con gli stessi parametri e
