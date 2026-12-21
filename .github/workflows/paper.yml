@@ -4,6 +4,9 @@ name: Campionato di paper trading
 # I trade del desk restano nel repo privato. Il brief privato legge dati/paper/ultimo.md da raw.githubusercontent.com.
 on:
   workflow_dispatch:
+  workflow_run:                # subito dopo le chiusure: i cron di GitHub a volte non partono
+    workflows: ["Chiusure del mattino"]
+    types: [completed]
   schedule:
     - cron: "37 4 * * 1-6"
 
@@ -16,6 +19,7 @@ concurrency:
 
 jobs:
   paper:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

@@ -65,8 +65,11 @@ def _cmd_dati(args, config) -> int:
 def _cmd_chiusure_pubbliche(args, config) -> int:
     from .mercato_pubblico import leggi_simboli, scarica, scrivi
 
-    dati = scarica(leggi_simboli(Path(args.simboli)))
+    from .mercato_pubblico import FILE_BARRE, separa_barre
+
+    dati, barre = separa_barre(scarica(leggi_simboli(Path(args.simboli))))
     scrivi(dati, Path(args.uscita))
+    scrivi(barre, Path(args.uscita).parent / FILE_BARRE.name)
     falliti = [t for t, s in dati["simboli"].items() if not s.get("chiusure")]
     print(f"Chiusure salvate in {args.uscita}: {dati['simboli_ok']}/{dati['simboli_totali']} simboli")
     if falliti:
@@ -465,9 +468,16 @@ def _cmd_warrant(args, config) -> int:
 
 
 def _cmd_tecnica(args, config) -> int:
+    import os
+
     from .tecnica import esegui, in_markdown
 
-    print(in_markdown(esegui(config, scrivi=not args.prova, titoli=args.titoli or None)), end="")
+    altro = {}
+    if os.environ.get("DESK_FONTE") == "pubblica":  # Actions private ferme: barre dal repo pubblico
+        from .mercato_pubblico import URL_BARRE, _leggi_url, barre_da_file
+
+        altro["scarica"] = barre_da_file(_leggi_url(os.environ.get("DESK_URL_BARRE") or URL_BARRE))
+    print(in_markdown(esegui(config, scrivi=not args.prova, titoli=args.titoli or None, **altro)), end="")
     return 0
 
 

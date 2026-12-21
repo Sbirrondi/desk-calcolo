@@ -24,6 +24,8 @@ log = logging.getLogger(__name__)
 URL_PREDEFINITO = "https://raw.githubusercontent.com/Sbirrondi/desk-calcolo/main/dati/mercato/chiusure.json"
 FILE_SIMBOLI = Path("config") / "simboli_mercato.txt"
 FILE_CHIUSURE = Path("dati") / "mercato" / "chiusure.json"
+FILE_BARRE = Path("dati") / "mercato" / "barre.json"  # massimi e minimi per la scheda tecnica (ATR)
+URL_BARRE = "https://raw.githubusercontent.com/Sbirrondi/desk-calcolo/main/dati/mercato/barre.json"
 GIORNI_STORIA = 760  # ~2 anni di sedute: il modello a fattori del book (desk rischio) li usa
 _ISIN = re.compile(r"[A-Z]{2}[A-Z0-9]{9}\d")
 
@@ -38,6 +40,8 @@ def simboli(config) -> list[str]:
     tutti = [m["ticker"] for m in config.mercato] + [w["ticker"] for w in config.watchlist]
     tutti += list((config.dati.get("chiusure_pubbliche") or {}).get("simboli_extra") or [])
     tutti += [t.ticker for t in Registro(config.cartella_tesi).aperte()]
+    for nomi in ((config.dati.get("tecnica") or {}).get("adr") or {}).values():  # stime dall'ADR della scheda tecnica
+        tutti += [nomi.get("adr") or "", nomi.get("cambio") or ""]
     try:
         tutti += simulati.simboli(config)
     except (ValueError, OSError) as exc:
@@ -83,8 +87,11 @@ def _storia_yahoo(ticker: str, dal: date) -> dict[str, Any]:  # pragma: no cover
     tk = yf.Ticker(ticker)
     storia = tk.history(start=dal.isoformat(), auto_adjust=False)
     chiusure = {g.date().isoformat(): round(float(v), 6) for g, v in storia["Close"].dropna().items()}
+    estremi = {g.date().isoformat(): [round(float(h), 6), round(float(lo), 6)]
+               for g, h, lo in zip(storia.index, storia["High"], storia["Low"])
+               if g.date().isoformat() in chiusure and h == h and lo == lo}
     valuta = (getattr(tk, "history_metadata", None) or {}).get("currency")
-    return {"chiusure": chiusure, "valuta": valuta if isinstance(valuta, str) and valuta else None}
+    return {"chiusure": chiusure, "estremi": estremi, "valuta": valuta if isinstance(valuta, str) and valuta else None}
 
 
 def scarica(elenco: list[str], oggi: date | None = None, storia: Callable[[str, date], dict] | None = None,
@@ -101,6 +108,36 @@ def scarica(elenco: list[str], oggi: date | None = None, storia: Callable[[str, 
         except Exception as exc:  # la fonte gratuita a volte fallisce
             serie[t] = {"chiusure": {}, "errore": f"{type(exc).__name__}: {exc}"[:200]}
     return componi(serie)
+
+
+def separa_barre(dati: dict) -> tuple[dict, dict]:
+    """Dal risultato di `scarica`: (chiusure senza gli estremi, barre {simbolo: {data: [massimo, minimo, chiusura]}}).
+    Le barre stanno in un file a parte perché `FontePubblica` legge le chiusure tutte insieme ogni mattina."""
+    chiusure = {**dati, "simboli": {}}
+    barre: dict[str, dict[str, list]] = {}
+    for t, s in (dati.get("simboli") or {}).items():
+        s = dict(s)
+        estremi = s.pop("estremi", None) or {}
+        chiusure["simboli"][t] = s
+        righe = {g: [*estremi[g], c] for g, c in (s.get("chiusure") or {}).items() if g in estremi}
+        if righe:
+            barre[t] = righe
+    return chiusure, {"generato": dati.get("generato"), "fonte": "Yahoo Finance (massimo, minimo, chiusura)",
+                      "simboli": barre}
+
+
+def barre_da_file(dati: dict) -> Callable[[str], "Any"]:
+    """Per `desk tecnica`: ticker → DataFrame con colonne high, low, close, come le barre di Yahoo."""
+    import pandas as pd
+
+    def scarica(ticker: str):
+        righe = (dati.get("simboli") or {}).get(ticker)
+        if not righe:
+            raise ValueError("simbolo non presente nelle barre pubbliche")
+        giorni = sorted(righe)
+        return pd.DataFrame([righe[g] for g in giorni], columns=["high", "low", "close"],
+                            index=pd.to_datetime(giorni))
+    return scarica
 
 
 def leggi_simboli(percorso: Path) -> list[str]:

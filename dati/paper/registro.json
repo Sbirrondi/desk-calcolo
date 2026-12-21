@@ -413,6 +413,18 @@
   },
   "stato": "attiva"
  },
+ "2026-12-20-coppia-banche-francia": {
+  "dal": "2026-12-21",
+  "file": "idee/strategie/2026-12-20-coppia-banche-francia.md",
+  "lega": "da_rivedere",
+  "parametri": {
+   "arresto": 4,
+   "entrata": 1.5,
+   "finestra": 60,
+   "uscita": 0.5
+  },
+  "stato": "attiva"
+ },
  "2026-12-20-cripto-momento-settimanale": {
   "dal": "2026-12-20",
   "file": "idee/strategie/2026-12-20-cripto-momento-settimanale.md",
@@ -438,6 +450,90 @@
   },
   "stato": "attiva"
  },
+ "2026-12-20-paesi-bassa-volatilita": {
+  "dal": "2026-12-21",
+  "file": "idee/strategie/2026-12-20-paesi-bassa-volatilita.md",
+  "lega": "da_rivedere",
+  "parametri": {
+   "finestra": 63,
+   "primi": 3,
+   "ribilancio": 21
+  },
+  "stato": "attiva"
+ },
+ "2026-12-20-promosse-solide-piu-bassa-volatilita": {
+  "dal": "2026-12-21",
+  "file": "idee/strategie/2026-12-20-promosse-solide-piu-bassa-volatilita.md",
+  "lega": "da_rivedere",
+  "parametri": {
+   "componenti": {
+    "2026-12-13-filtro-200-giorni-nasdaq-leva": {
+     "finestra": 200
+    },
+    "2026-12-13-regime-macro-azioni": {
+     "finestra": 252,
+     "media": 0,
+     "rifugio": "IEF",
+     "rischio": "SPY",
+     "soglia": 1.0
+    },
+    "2026-12-13-rsi2-sp500": {
+     "entrata": 10,
+     "filtro": 200,
+     "periodo": 2,
+     "uscita": 70
+    },
+    "2026-12-13-settori-europa-momento": {
+     "finestra": 252,
+     "primi": 3,
+     "ribilancio": 21,
+     "salto": 21
+    },
+    "2026-12-13-tendenza-cripto-cinque": {
+     "media": 100,
+     "ribilancio": 5,
+     "vol_finestra": 60
+    },
+    "2026-12-20-settori-bassa-volatilita": {
+     "finestra": 126,
+     "primi": 3,
+     "ribilancio": 21
+    },
+    "2026-12-20-settori-europa-bassa-volatilita": {
+     "finestra": 126,
+     "primi": 3,
+     "ribilancio": 21
+    }
+   },
+   "pesi": {
+    "ribilancio": 21,
+    "vol_finestra": 250
+   }
+  },
+  "stato": "attiva"
+ },
+ "2026-12-20-settori-bassa-volatilita": {
+  "dal": "2026-12-21",
+  "file": "idee/strategie/2026-12-20-settori-bassa-volatilita.md",
+  "lega": "promosse",
+  "parametri": {
+   "finestra": 126,
+   "primi": 3,
+   "ribilancio": 21
+  },
+  "stato": "attiva"
+ },
+ "2026-12-20-settori-europa-bassa-volatilita": {
+  "dal": "2026-12-21",
+  "file": "idee/strategie/2026-12-20-settori-europa-bassa-volatilita.md",
+  "lega": "promosse",
+  "parametri": {
+   "finestra": 126,
+   "primi": 3,
+   "ribilancio": 21
+  },
+  "stato": "attiva"
+ },
  "2026-12-20-settori-momento-doppio": {
   "dal": "2026-12-20",
   "file": "idee/strategie/2026-12-20-settori-momento-doppio.md",
@@ -449,6 +545,24 @@
    "rifugio": "SHY",
    "salto": 0
   },
+  "stato": "attiva"
+ },
+ "2026-12-20-settori-vicino-massimi": {
+  "dal": "2026-12-21",
+  "file": "idee/strategie/2026-12-20-settori-vicino-massimi.md",
+  "lega": "da_rivedere",
+  "parametri": {
+   "finestra": 252,
+   "primi": 3,
+   "ribilancio": 21
+  },
+  "stato": "attiva"
+ },
+ "2026-12-20-spy-volatilita-gestita": {
+  "dal": "2026-12-21",
+  "file": "idee/strategie/2026-12-20-spy-volatilita-gestita.md",
+  "lega": "da_rivedere",
+  "parametri": {},
   "stato": "attiva"
  },
  "2026-12-20-tlt-fine-mese": {

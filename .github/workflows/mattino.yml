@@ -5,6 +5,9 @@ name: Dati macro del mattino
 # config/simboli_mercato.txt. Niente dati personali. Il privato li riporta con `desk mattino-importa`.
 on:
   workflow_dispatch:
+  workflow_run:                # subito dopo le chiusure: i cron di GitHub a volte non partono
+    workflows: ["Chiusure del mattino"]
+    types: [completed]
   schedule:
     - cron: "53 4 * * 1-5"   # dopo le chiusure (04:17) e il campionato (04:37), prima del brief (06:38)
     - cron: "33 5 * * 1-5"   # riserva: GitHub a volte ritarda o salta le esecuzioni pianificate
@@ -18,6 +21,7 @@ concurrency:
 
 jobs:
   mattino:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -30,7 +34,7 @@ jobs:
       - name: Salta la riserva se il giro di oggi c'è già
         id: guardia
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ] && grep -q "\"data\": \"$(date -u +%F)\"" dati/mattino/indice.json 2>/dev/null; then
+          if [ "${{ github.event_name }}" != "workflow_dispatch" ] && grep -q "\"data\": \"$(date -u +%F)\"" dati/mattino/indice.json 2>/dev/null; then
             echo "fatto=si" >> "$GITHUB_OUTPUT"; else echo "fatto=no" >> "$GITHUB_OUTPUT"; fi
       - name: Sensori del mattino
         if: steps.guardia.outputs.fatto != 'si'
