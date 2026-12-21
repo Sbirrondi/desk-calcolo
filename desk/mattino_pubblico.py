@@ -1,0 +1,193 @@
+"""Motore dati del mattino nel repo pubblico `desk-calcolo` (21/12/2026).
+
+Le Actions di questo repo sono ferme dal 20/12 (minuti privati finiti). I sensori che usano solo dati di mercato
+pubblici girano nel repo pubblico, ogni mattina prima del brief, e il desk privato li riporta qui:
+
+- `giro(config)` (repo pubblico, `desk mattino-pubblico`): sensori macro FRED, banche centrali, apertura macro,
+  agente FX, materie prime, analista materie e calendario dei conti a 90 giorni sui simboli di
+  `config/simboli_mercato.txt` (lo stesso elenco alfabetico delle chiusure: niente quantità né pesi). Scrive le
+  solite cartelle di `dati/` e l'indice `dati/mattino/indice.json` con i file da riportare.
+- `importa(config)` (repo privato, `desk mattino-importa`): scarica dal raw di GitHub i file dell'indice nelle stesse
+  cartelle di `dati/`, poi rimette le parti personali che nel pubblico non ci sono: l'effetto dei cambi sul book
+  (dal pacchetto `dati/ultimo.json`) e le etichette book/tesi del calendario.
+
+Nel pubblico non c'è il book: il controllo delle parole di `strumenti/calcolo_pubblico.py` lo garantisce.
+"""
+from __future__ import annotations
+
+import json
+import re
+import urllib.request
+from datetime import date
+from pathlib import Path
+from typing import Callable
+
+from .config import Config
+
+URL_BASE = "https://raw.githubusercontent.com/Sbirrondi/desk-calcolo/main/"
+INDICE = "dati/mattino/indice.json"
+CARTELLE = ("macro", "banche_centrali", "fx", "materie_prime", "materie", "calendario")
+GIORNI_CONTI = 90
+DATATO = re.compile(r"^\d{4}-\d{2}-\d{2}\.json$")
+
+
+def _passi() -> list[tuple[str, Callable[[Config], object]]]:
+    """Nell'ordine giusto: l'apertura macro legge le banche centrali, FX e materie leggono l'apertura."""
+    def macro(c):
+        from .macro_sensori import raccogli
+        return raccogli(c)
+
+    def banche(c):
+        from .banche_centrali import raccogli
+        return raccogli(c)
+
+    def apertura(c):
+        from .agente_macro import raccogli
+        return raccogli(c)
+
+    def fx(c):
+        from .agente_fx import raccogli
+        return raccogli(c)
+
+    def materie_prime(c):
+        from .materie_prime import esegui
+        return esegui(c)
+
+    def materie(c):
+        from .agente_materie import raccogli
+        return raccogli(c)
+
+    return [("macro", macro), ("banche centrali", banche), ("apertura macro", apertura), ("fx", fx),
+            ("materie prime", materie_prime), ("materie", materie)]
+
+
+def calendario(config: Config, simboli: list[str], oggi: date | None = None, giorni: int = GIORNI_CONTI,
+               trimestrali: Callable[[list[str]], dict] | None = None,
+               http: Callable[[str], bytes] | None = None) -> dict:
+    """Come `desk calendario`, ma sui simboli pubblici e a `giorni` giorni; etichette book/tesi spente."""
+    from . import sentiment as se
+
+    oggi = oggi or date.today()
+    esito: dict = {"data": oggi.isoformat(), "trimestrali": [], "macro": [], "errori": {}, "giorni": giorni,
+                   "fonte": "repo pubblico, simboli di config/simboli_mercato.txt"}
+    try:
+        esito["trimestrali"] = se.date_trimestrali((trimestrali or se.scarica_trimestrali)(simboli), oggi, giorni)
+        for r in esito["trimestrali"]:
+            r["nel_book"], r["con_tesi"] = False, False
+    except Exception as e:  # noqa: BLE001
+        esito["errori"]["trimestrali"] = f"{type(e).__name__}: {e}"[:300]
+    try:
+        esito["macro"] = se.leggi_macro(json.loads((http or se._http)(se.FOREXFACTORY)), oggi, se.parametri(config))
+    except Exception as e:  # noqa: BLE001
+        esito["errori"]["macro"] = f"{type(e).__name__}: {e}"[:300]
+    cartella = config.cartella_dati / "calendario"
+    cartella.mkdir(parents=True, exist_ok=True)
+    (cartella / f"{oggi.isoformat()}.json").write_text(json.dumps(esito, ensure_ascii=False, indent=1, default=str),
+                                                       encoding="utf-8")
+    (cartella / "ultimo.md").write_text(se.calendario_md(esito), encoding="utf-8")
+    return esito
+
+
+def indice(cartella_dati: Path, oggi: date, errori: dict[str, str] | None = None) -> dict:
+    """File da riportare nel privato: per ogni cartella gli `ultimo.*`/`apertura.*` e il JSON datato più recente."""
+    file = []
+    for nome in CARTELLE:
+        d = cartella_dati / nome
+        if not d.is_dir():
+            continue
+        fissi = sorted(f for f in d.iterdir() if f.is_file() and f.stem in {"ultimo", "apertura"}
+                       and f.suffix in {".md", ".json"})
+        datati = sorted(f for f in d.iterdir() if f.is_file() and DATATO.match(f.name))
+        for f in fissi + datati[-1:]:
+            file.append(f"dati/{nome}/{f.name}")
+    return {"data": oggi.isoformat(), "file": file, "errori": errori or {}}
+
+
+def giro(config: Config, oggi: date | None = None, simboli: list[str] | None = None,
+         passi: list[tuple[str, Callable[[Config], object]]] | None = None, **calendario_kw) -> dict:
+    """Tutti i passi, ognuno con il suo errore: un sensore che cade non ferma gli altri."""
+    from .mercato_pubblico import FILE_SIMBOLI, leggi_simboli
+
+    oggi = oggi or date.today()
+    errori: dict[str, str] = {}
+    for nome, passo in (passi if passi is not None else _passi()):
+        try:
+            passo(config)
+        except Exception as e:  # noqa: BLE001
+            errori[nome] = f"{type(e).__name__}: {e}"[:300]
+    try:
+        elenco = simboli if simboli is not None else leggi_simboli(config.radice / FILE_SIMBOLI)
+        cal = calendario(config, [s for s in elenco if not s.startswith("^") and "=" not in s], oggi,
+                         **calendario_kw)
+        errori.update({f"calendario {k}": v for k, v in cal["errori"].items()})
+    except Exception as e:  # noqa: BLE001
+        errori["calendario"] = f"{type(e).__name__}: {e}"[:300]
+    esito = indice(config.cartella_dati, oggi, errori)
+    f = config.radice / INDICE
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(esito, ensure_ascii=False, indent=1), encoding="utf-8")
+    return esito
+
+
+# ---------------------------------------------------------------- ritorno nel privato
+
+def _http(url: str) -> bytes:  # pragma: no cover - rete
+    req = urllib.request.Request(url, headers={"Cache-Control": "no-cache"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return r.read()
+
+
+def _sicuro(rel: str) -> bool:
+    parti = Path(rel).parts
+    return (len(parti) == 3 and parti[0] == "dati" and parti[1] in CARTELLE and ".." not in parti
+            and re.fullmatch(r"[\w.\-]+\.(md|json)", parti[2]) is not None)
+
+
+def rifinisci(config: Config) -> list[str]:
+    """Rimette le parti personali: cambi sul book e etichette book/tesi del calendario."""
+    fatti = []
+    d = config.cartella_dati
+    try:
+        book = json.loads((d / "ultimo.json").read_text(encoding="utf-8")).get("book")
+    except (OSError, ValueError):
+        book = None
+    fx_file = d / "fx" / "ultimo.json"
+    if book and fx_file.is_file():
+        from . import agente_fx as fx
+
+        esito = json.loads(fx_file.read_text(encoding="utf-8"))
+        esito["book"] = fx.impatto_book(book, esito.get("coppie") or {}, fx.parametri(config))
+        testo = json.dumps(esito, ensure_ascii=False, indent=1)
+        fx_file.write_text(testo, encoding="utf-8")
+        if esito.get("data"):
+            (d / "fx" / f"{esito['data']}.json").write_text(testo, encoding="utf-8")
+        (d / "fx" / "ultimo.md").write_text(fx.in_markdown(esito), encoding="utf-8")
+        fatti.append("cambi sul book")
+    cal = sorted((d / "calendario").glob("????-??-??.json")) if (d / "calendario").is_dir() else []
+    if cal:
+        from . import sentiment as se
+        from .alternativi import universo
+
+        esito = json.loads(cal[-1].read_text(encoding="utf-8"))
+        u = universo(config)
+        for r in esito.get("trimestrali") or []:
+            r["nel_book"], r["con_tesi"] = r.get("ticker") in u["book"], r.get("ticker") in u["tesi"]
+        cal[-1].write_text(json.dumps(esito, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+        (d / "calendario" / "ultimo.md").write_text(se.calendario_md(esito), encoding="utf-8")
+        fatti.append("etichette del calendario")
+    return fatti
+
+
+def importa(config: Config, base: str = URL_BASE, http: Callable[[str], bytes] = _http) -> dict:
+    ind = json.loads(http(base + INDICE).decode("utf-8"))
+    scritti, saltati = [], []
+    for rel in ind.get("file") or []:
+        if not _sicuro(rel):
+            saltati.append(rel)
+            continue
+        dest = config.radice / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(http(base + rel))
+        scritti.append(rel)
+    return {"data": ind.get("data"), "scritti": scritti, "saltati": saltati, "errori": ind.get("errori") or {},
+            "rifiniti": rifinisci(config)}

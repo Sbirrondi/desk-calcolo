@@ -74,6 +74,27 @@ def _cmd_chiusure_pubbliche(args, config) -> int:
     return 0 if dati["simboli_ok"] else 1
 
 
+def _cmd_mattino_pubblico(args, config) -> int:
+    from .mattino_pubblico import giro
+
+    esito = giro(config)
+    print(f"Mattino pubblico: {len(esito['file'])} file nell'indice")
+    for k, v in esito["errori"].items():
+        print(f"  {k}: {v}")
+    return 0 if esito["file"] else 1
+
+
+def _cmd_mattino_importa(args, config) -> int:
+    from .mattino_pubblico import importa
+
+    esito = importa(config)
+    print(f"Mattino del {esito['data']} dal repo pubblico: {len(esito['scritti'])} file; "
+          f"rifiniti: {', '.join(esito['rifiniti']) or 'niente'}")
+    for k, v in esito["errori"].items():
+        print(f"  errore nel pubblico, {k}: {v}")
+    return 0 if esito["scritti"] else 1
+
+
 def _cmd_cruscotto(args, config) -> int:
     from .cruscotto import genera
 
@@ -895,6 +916,11 @@ def costruisci_parser() -> argparse.ArgumentParser:
     cp.add_argument("--simboli", default="config/simboli_mercato.txt")
     cp.add_argument("--uscita", default="dati/mercato/chiusure.json")
     cp.set_defaults(func=_cmd_chiusure_pubbliche)
+
+    mpub = sub.add_parser("mattino-pubblico", help="repo pubblico: macro, banche centrali, FX, materie, calendario conti")
+    mpub.set_defaults(func=_cmd_mattino_pubblico)
+    mimp = sub.add_parser("mattino-importa", help="riporta dal repo pubblico i dati macro, FX, materie e calendario")
+    mimp.set_defaults(func=_cmd_mattino_importa)
 
     c = sub.add_parser("cruscotto", help="crea dati/cruscotto/index.html dai dati locali")
     c.add_argument("--cockpit", action="store_true",

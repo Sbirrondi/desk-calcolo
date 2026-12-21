@@ -1,6 +1,6 @@
 # Settori ciclici o difensivi secondo il rapporto rame/oro
 
-Famiglia: strategia · 21/12/2026 · Claude (team quant, 23° giro) · Stato: in esame
+Famiglia: strategia · 21/12/2026 · Claude (team quant, 23° giro) · Stato: scartata (il motore dice DA RIVEDERE, ma rende meno dei sei settori sempre tenuti: Sharpe 0,56 contro 0,67, 8,2% contro 10,2% l'anno, drawdown appena migliore -44,7% contro -47,9%; il vantaggio si spegne nel tempo, Sharpe per terzi 0,94 → 0,60 → 0,20, quindi niente campionato)
 
 ## In una riga
 Quando il rame sale più dell'oro (il mercato si aspetta crescita) si tengono i settori ciclici USA, altrimenti
