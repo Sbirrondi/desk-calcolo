@@ -35,7 +35,7 @@ dal: 2000-01-01
 ## Cosa la smentirebbe
 - Verdetto diverso da PROMOSSA, oppure promossa ma fragile alla robustezza (costi doppi o finestre vicine).
 
-## Backtest (2026-12-20, `desk backtest`)
+## Backtest (2026-12-21, `desk backtest`)
 
 **Verdetto: BOCCIATA** · Sharpe fuori campione -0,13 sotto 0,50; Sharpe deflazionato 0,06 sotto 0,95 (può essere fortuna); Sharpe -0,13 sotto quello del confronto (0,56) meno 0,10.
 

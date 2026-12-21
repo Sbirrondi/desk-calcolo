@@ -1,5 +1,5 @@
 {
- "data": "2026-12-20",
+ "data": "2026-12-21",
  "file": "idee/strategie/2026-12-20-coppia-auto-germania.md",
  "ticker": "VOW3.DE+BMW.DE",
  "universo": [
@@ -21,24 +21,24 @@
  "verdetto": "BOCCIATA",
  "motivo": "Sharpe fuori campione -0,14 sotto 0,50; Sharpe deflazionato 0,17 sotto 0,95 (può essere fortuna); Sharpe -0,14 sotto quello del confronto (0,43) meno 0,10",
  "fuori_campione": {
-  "rendimento_annuo": -0.02452170181070923,
-  "volatilita_annua": 0.12242343119261255,
-  "sharpe": -0.14128319247827836,
-  "max_drawdown": -0.6487690571984651,
+  "rendimento_annuo": -0.0245217107983976,
+  "volatilita_annua": 0.12242350050817105,
+  "sharpe": -0.14128311773099025,
+  "max_drawdown": -0.6487692285406844,
   "trade": 239,
   "esposizione": 0.46735582154515776,
   "giorni": 5514,
   "dal": "2005-04-14",
   "al": "2026-12-18",
   "esposizione_lorda_media": 0.46735582154515776,
-  "rotazione_annua": 12.801584773563075
+  "rotazione_annua": 12.801585621134633
  },
- "sharpe_deflazionato": 0.165752550277996,
+ "sharpe_deflazionato": 0.16575256759826973,
  "compra_e_tieni_stesso_periodo": {
-  "rendimento_annuo": 0.08608724955993985,
-  "volatilita_annua": 0.30093639399060246,
-  "sharpe": 0.4251226891184102,
-  "max_drawdown": -0.6665905403054062,
+  "rendimento_annuo": 0.0860872444834806,
+  "volatilita_annua": 0.30093639577482334,
+  "sharpe": 0.4251226709376768,
+  "max_drawdown": -0.6665905130986763,
   "trade": 1,
   "esposizione": 1.0,
   "giorni": 5514,
@@ -49,10 +49,10 @@
  "note": "Universo VOW3.DE, BMW.DE (i simboli con ^ sono solo segnali); storia comune dal 2000-01-03. Esposizione lorda media 0,47, rotazione annua 12,80 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.",
  "esposizione_media": 0.46735582154515776,
  "compra_e_tieni_pari_esposizione": {
-  "rendimento_annuo": 0.05115997771582004,
-  "volatilita_annua": 0.14064437564631527,
-  "sharpe": 0.4251226891184101,
-  "max_drawdown": -0.38506841633967936,
+  "rendimento_annuo": 0.05115997534117733,
+  "volatilita_annua": 0.1406443764801813,
+  "sharpe": 0.4251226709376767,
+  "max_drawdown": -0.3850683881764464,
   "trade": 1,
   "esposizione": 1.0,
   "giorni": 5514,
@@ -70,7 +70,7 @@
     "finestra": 120,
     "entrata": 1.5
    },
-   "sharpe_blocco": -0.39270069534251006
+   "sharpe_blocco": -0.39270171982338486
   },
   {
    "blocco": 2,
@@ -81,7 +81,7 @@
     "finestra": 120,
     "entrata": 1.5
    },
-   "sharpe_blocco": 0.023443767336399787
+   "sharpe_blocco": 0.02344427975292467
   },
   {
    "blocco": 3,
@@ -92,7 +92,7 @@
     "finestra": 120,
     "entrata": 1.5
    },
-   "sharpe_blocco": 0.07783206595528842
+   "sharpe_blocco": 0.07783294287808011
   },
   {
    "blocco": 4,
@@ -103,14 +103,14 @@
     "finestra": 120,
     "entrata": 1.5
    },
-   "sharpe_blocco": -0.07430688657281366
+   "sharpe_blocco": -0.07430596574791616
   }
  ],
  "sharpe_in_campione_per_combinazione": {
-  "{\"arresto\": 4, \"entrata\": 1.5, \"finestra\": 60, \"uscita\": 0.5}": -0.10411310974797258,
-  "{\"arresto\": 4, \"entrata\": 2.0, \"finestra\": 60, \"uscita\": 0.5}": -0.08522884316844459,
-  "{\"arresto\": 4, \"entrata\": 1.5, \"finestra\": 120, \"uscita\": 0.5}": 0.018969300872344406,
-  "{\"arresto\": 4, \"entrata\": 2.0, \"finestra\": 120, \"uscita\": 0.5}": 0.00596707890700756
+  "{\"arresto\": 4, \"entrata\": 1.5, \"finestra\": 60, \"uscita\": 0.5}": -0.10411303144816766,
+  "{\"arresto\": 4, \"entrata\": 2.0, \"finestra\": 60, \"uscita\": 0.5}": -0.08522914272228894,
+  "{\"arresto\": 4, \"entrata\": 1.5, \"finestra\": 120, \"uscita\": 0.5}": 0.018969365176815484,
+  "{\"arresto\": 4, \"entrata\": 2.0, \"finestra\": 120, \"uscita\": 0.5}": 0.005967044127305399
  },
  "combinazioni": [
   {
@@ -120,7 +120,7 @@
     "finestra": 60,
     "entrata": 1.5
    },
-   "sharpe": -0.10411310974797258
+   "sharpe": -0.10411303144816766
   },
   {
    "parametri": {
@@ -129,7 +129,7 @@
     "finestra": 60,
     "entrata": 2.0
    },
-   "sharpe": -0.08522884316844459
+   "sharpe": -0.08522914272228894
   },
   {
    "parametri": {
@@ -138,7 +138,7 @@
     "finestra": 120,
     "entrata": 1.5
    },
-   "sharpe": 0.018969300872344406
+   "sharpe": 0.018969365176815484
   },
   {
    "parametri": {
@@ -147,7 +147,7 @@
     "finestra": 120,
     "entrata": 2.0
    },
-   "sharpe": 0.00596707890700756
+   "sharpe": 0.005967044127305399
   }
  ],
  "per_regime": {
@@ -156,23 +156,23 @@
    "rialzo": {
     "giorni": 2617,
     "esito": "debole",
-    "media_bps": 0.6254438800183616,
-    "sharpe": 0.16615508038509688,
-    "sharpe_confronto": 0.36175603204685103
+    "media_bps": 0.6254495742418117,
+    "sharpe": 0.1661565086928075,
+    "sharpe_confronto": 0.3617557283332213
    },
    "neutro": {
     "giorni": 1514,
     "esito": "debole",
-    "media_bps": 0.49137018038802693,
-    "sharpe": 0.14232797682537057,
-    "sharpe_confronto": 0.8570944641997695
+    "media_bps": 0.4913598289214772,
+    "sharpe": 0.1423247683722817,
+    "sharpe_confronto": 0.8570949040254506
    },
    "stress": {
     "giorni": 1383,
     "esito": "debole",
-    "media_bps": -4.457940903192911,
-    "sharpe": -0.6055180338709367,
-    "sharpe_confronto": 0.2161559179797145
+    "media_bps": -4.457940447808595,
+    "sharpe": -0.6055177438871472,
+    "sharpe_confronto": 0.2161558326170109
    }
   },
   "osservati": false,
@@ -2017,7 +2017,7 @@
    0.5957,
    0.5991,
    0.606,
-   0.5976,
+   0.5975,
    0.6011,
    0.602,
    0.5959,
@@ -2760,7 +2760,7 @@
    3.4997,
    3.3826,
    3.5167,
-   3.6758,
+   3.6759,
    3.5338,
    3.5322,
    3.7124,
@@ -2986,12 +2986,12 @@
    7.0762,
    6.9902,
    6.6678,
-   6.5257,
+   6.5256,
    6.7026,
    6.2771,
    5.8491,
    6.0288,
-   5.7724,
+   5.7723,
    6.0617,
    5.9673,
    4.6969,
@@ -3328,7 +3328,7 @@
    8.3632,
    8.0697,
    8.6108,
-   8.4185,
+   8.4184,
    8.2126,
    6.6103,
    6.5627,
@@ -3380,7 +3380,7 @@
    8.0351,
    8.4232,
    8.3245,
-   8.4939,
+   8.4938,
    8.2744,
    8.9262,
    8.5649,

@@ -1,5 +1,5 @@
 {
- "data": "2026-12-20",
+ "data": "2026-12-21",
  "file": "idee/strategie/2026-12-20-coppia-banche-spagna.md",
  "ticker": "SAN.MC+BBVA.MC",
  "universo": [
@@ -21,24 +21,24 @@
  "verdetto": "BOCCIATA",
  "motivo": "Sharpe fuori campione -0,18 sotto 0,50; Sharpe deflazionato 0,13 sotto 0,95 (può essere fortuna); Sharpe -0,18 sotto quello del confronto (0,39) meno 0,10",
  "fuori_campione": {
-  "rendimento_annuo": -0.014169663419454137,
-  "volatilita_annua": 0.06675180436488008,
-  "sharpe": -0.18050667589578676,
-  "max_drawdown": -0.41922603867030994,
+  "rendimento_annuo": -0.01416971461198524,
+  "volatilita_annua": 0.06675184541347894,
+  "sharpe": -0.18050730137041057,
+  "max_drawdown": -0.41922546784987735,
   "trade": 248,
   "esposizione": 0.4740072202166065,
   "giorni": 5540,
   "dal": "2005-04-22",
   "al": "2026-12-18",
   "esposizione_lorda_media": 0.4740072202166065,
-  "rotazione_annua": 13.251560183463212
+  "rotazione_annua": 13.251560401928916
  },
- "sharpe_deflazionato": 0.1258035272764061,
+ "sharpe_deflazionato": 0.12580380027120702,
  "compra_e_tieni_stesso_periodo": {
-  "rendimento_annuo": 0.07643603824287504,
-  "volatilita_annua": 0.33162015332157796,
-  "sharpe": 0.38771363753548177,
-  "max_drawdown": -0.7397806623134238,
+  "rendimento_annuo": 0.07643606072795683,
+  "volatilita_annua": 0.33162010144675047,
+  "sharpe": 0.387713709182004,
+  "max_drawdown": -0.7397805235986379,
   "trade": 1,
   "esposizione": 1.0,
   "giorni": 5540,
@@ -49,10 +49,10 @@
  "note": "Universo SAN.MC, BBVA.MC (i simboli con ^ sono solo segnali); storia comune dal 2000-01-03. Esposizione lorda media 0,47, rotazione annua 13,25 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.",
  "esposizione_media": 0.4740072202166065,
  "compra_e_tieni_pari_esposizione": {
-  "rendimento_annuo": 0.049802811021553595,
-  "volatilita_annua": 0.15719034704376605,
-  "sharpe": 0.3877136375354816,
-  "max_drawdown": -0.4125865813796584,
+  "rendimento_annuo": 0.04980281690235855,
+  "volatilita_annua": 0.15719032245472328,
+  "sharpe": 0.3877137091820039,
+  "max_drawdown": -0.4125864530014376,
   "trade": 1,
   "esposizione": 1.0,
   "giorni": 5540,
@@ -70,7 +70,7 @@
     "finestra": 120,
     "entrata": 1.5
    },
-   "sharpe_blocco": -0.5943825755551775
+   "sharpe_blocco": -0.5943789454985942
   },
   {
    "blocco": 2,
@@ -81,7 +81,7 @@
     "finestra": 60,
     "entrata": 2.0
    },
-   "sharpe_blocco": -0.6927022252060142
+   "sharpe_blocco": -0.692703994995798
   },
   {
    "blocco": 3,
@@ -92,7 +92,7 @@
     "finestra": 120,
     "entrata": 1.5
    },
-   "sharpe_blocco": 0.28782060042907454
+   "sharpe_blocco": 0.28781883536979297
   },
   {
    "blocco": 4,
@@ -103,14 +103,14 @@
     "finestra": 120,
     "entrata": 1.5
    },
-   "sharpe_blocco": 0.09827713699832377
+   "sharpe_blocco": 0.0982751349383215
   }
  ],
  "sharpe_in_campione_per_combinazione": {
-  "{\"arresto\": 4, \"entrata\": 1.5, \"finestra\": 60, \"uscita\": 0.5}": 0.04391976921314634,
-  "{\"arresto\": 4, \"entrata\": 2.0, \"finestra\": 60, \"uscita\": 0.5}": 0.1290185201761293,
-  "{\"arresto\": 4, \"entrata\": 1.5, \"finestra\": 120, \"uscita\": 0.5}": 0.01791621600336159,
-  "{\"arresto\": 4, \"entrata\": 2.0, \"finestra\": 120, \"uscita\": 0.5}": -0.01730830033567914
+  "{\"arresto\": 4, \"entrata\": 1.5, \"finestra\": 60, \"uscita\": 0.5}": 0.04391890240789439,
+  "{\"arresto\": 4, \"entrata\": 2.0, \"finestra\": 60, \"uscita\": 0.5}": 0.12901638839419413,
+  "{\"arresto\": 4, \"entrata\": 1.5, \"finestra\": 120, \"uscita\": 0.5}": 0.017916518029013145,
+  "{\"arresto\": 4, \"entrata\": 2.0, \"finestra\": 120, \"uscita\": 0.5}": -0.017308773585484258
  },
  "combinazioni": [
   {
@@ -120,7 +120,7 @@
     "finestra": 60,
     "entrata": 1.5
    },
-   "sharpe": 0.04391976921314634
+   "sharpe": 0.04391890240789439
   },
   {
    "parametri": {
@@ -129,7 +129,7 @@
     "finestra": 60,
     "entrata": 2.0
    },
-   "sharpe": 0.1290185201761293
+   "sharpe": 0.12901638839419413
   },
   {
    "parametri": {
@@ -138,7 +138,7 @@
     "finestra": 120,
     "entrata": 1.5
    },
-   "sharpe": 0.01791621600336159
+   "sharpe": 0.017916518029013145
   },
   {
    "parametri": {
@@ -147,7 +147,7 @@
     "finestra": 120,
     "entrata": 2.0
    },
-   "sharpe": -0.01730830033567914
+   "sharpe": -0.017308773585484258
   }
  ],
  "per_regime": {
@@ -156,23 +156,23 @@
    "rialzo": {
     "giorni": 2634,
     "esito": "debole",
-    "media_bps": -0.5643824291890729,
-    "sharpe": -0.2503924112059573,
-    "sharpe_confronto": 0.4705439893419383
+    "media_bps": -0.5643824918583987,
+    "sharpe": -0.2503923995016453,
+    "sharpe_confronto": 0.4705437198774037
    },
    "neutro": {
     "giorni": 1515,
     "esito": "debole",
-    "media_bps": 0.6364375031670366,
-    "sharpe": 0.2326339787983756,
-    "sharpe_confronto": 0.5136378599020528
+    "media_bps": 0.6364228937743923,
+    "sharpe": 0.2326285464537445,
+    "sharpe_confronto": 0.5136393371030106
    },
    "stress": {
     "giorni": 1391,
     "esito": "debole",
-    "media_bps": -1.5287700398388429,
-    "sharpe": -0.47927430139384375,
-    "sharpe_confronto": 0.2011074252047198
+    "media_bps": -1.5287617791233294,
+    "sharpe": -0.4792711205700542,
+    "sharpe_confronto": 0.2011066598927268
    }
   },
   "osservati": false,
@@ -1403,7 +1403,7 @@
    0.99,
    0.982,
    0.9809,
-   0.985,
+   0.9849,
    1.0006,
    1.0029,
    1.0029,
@@ -1515,7 +1515,7 @@
    0.8542,
    0.8391,
    0.8168,
-   0.8157,
+   0.8158,
    0.792,
    0.7898,
    0.7942,
@@ -2729,7 +2729,7 @@
    1.2116,
    1.281,
    1.2914,
-   1.2735,
+   1.2736,
    1.2845,
    1.2199,
    1.2496,
@@ -2889,7 +2889,7 @@
    1.1989,
    1.2155,
    1.2641,
-   1.3057,
+   1.3058,
    1.3792,
    1.3188,
    1.2936,
@@ -3066,7 +3066,7 @@
    1.1531,
    1.1902,
    1.1638,
-   1.2435,
+   1.2436,
    1.2929,
    1.3295,
    1.3473,
@@ -3082,7 +3082,7 @@
    1.3837,
    1.4406,
    1.395,
-   1.381,
+   1.3811,
    1.3833,
    1.4222,
    1.4344,
@@ -3513,8 +3513,8 @@
    3.6591,
    3.8214,
    3.8814,
-   3.9319,
-   3.9038,
+   3.932,
+   3.9039,
    3.7783,
    3.8323,
    3.8792,
@@ -3523,7 +3523,7 @@
    4.3307,
    4.1374,
    4.3409,
-   4.4282,
+   4.4283,
    4.5073,
    4.6535,
    4.655,
@@ -3561,14 +3561,14 @@
    6.0402,
    6.0925,
    5.9947,
-   6.0599,
+   6.06,
    6.1395,
    6.1463,
    5.9695,
    6.0462,
    5.6861,
    5.6626,
-   5.7196,
+   5.7197,
    5.4779,
    5.0328,
    5.3761,

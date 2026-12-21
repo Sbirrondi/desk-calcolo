@@ -37,3 +37,36 @@ Il confronto del motore sono i sei settori a pesi uguali sempre investiti.
 ## Cosa la smentirebbe
 - Verdetto diverso da PROMOSSA: se scegliere tra ciclici e difensivi con il rapporto non batte il tenerli tutti, il
   segnale è già nei prezzi dei settori.
+
+## Backtest (2026-12-21, `desk backtest`)
+
+**Verdetto: DA RIVEDERE** · Sharpe 0,56 sotto quello del confronto (0,67) meno 0,10.
+
+| | Strategia (fuori campione) | Pesi uguali |
+|---|---:|---:|
+| Rendimento annuo | 8,2% | 10,2% |
+| Volatilità annua | 16,4% | 16,6% |
+| Sharpe | 0,56 | 0,67 |
+| Max drawdown | -44,7% | -47,9% |
+| Trade | 876 | 1 |
+| Esposizione | 100,0% | 100,0% |
+
+Periodo fuori campione 2005-12-05 → 2026-12-18 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,99 su 2 tentativi. Costi 5 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 26,3 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+
+Pesi uguali a pari esposizione (100,0% investito, resto in liquidità a tasso zero). Rendimento annuo 10,2%, Sharpe 0,67, max drawdown -47,9%. Il drawdown della strategia è migliore. Il confronto è diagnostico e non cambia il verdetto.
+
+Universo XLI, XLB, XLY, XLU, XLP, XLV, yahoo:HG=F, yahoo:GC=F (i simboli con ^ sono solo segnali); storia comune dal 2000-08-30. Esposizione lorda media 1,00, rotazione annua 28,56 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
+
+### Regime del cockpit fuori campione
+
+| | Rialzo | Neutro | Stress |
+|---|---:|---:|---:|
+| Sedute | 2517 | 1409 | 1374 |
+| Media netta per seduta (pb) | 4,67 | 3,64 | 1,84 |
+| Sharpe strategia | 0,94 | 0,60 | 0,20 |
+| Sharpe confronto | 0,90 | 0,88 | 0,47 |
+| Esito sullo Sharpe | favorevole | debole | debole |
+
+**Sharpe favorevole solo in rialzo.**
+
+Storico settimanale ricostruito al 2026-12-18, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.
