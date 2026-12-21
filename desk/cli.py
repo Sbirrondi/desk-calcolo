@@ -98,6 +98,17 @@ def _cmd_mattino_importa(args, config) -> int:
     return 0 if esito["scritti"] else 1
 
 
+def _cmd_indice_corsa(args, config) -> int:
+    from .indice_corse import file_cambiati, registra
+
+    file = list(args.file or [])
+    if args.da_git:
+        file += file_cambiati(config.radice)
+    c = registra(config.radice, args.flusso, args.esito, file=file)
+    print(f"Corsa {c['flusso']} del {c['quando_utc']}: {c['esito']}, {len(c['file'])} file")
+    return 0
+
+
 def _cmd_cruscotto(args, config) -> int:
     from .cruscotto import genera
 
@@ -957,6 +968,13 @@ def costruisci_parser() -> argparse.ArgumentParser:
     mpub.set_defaults(func=_cmd_mattino_pubblico)
     mimp = sub.add_parser("mattino-importa", help="riporta dal repo pubblico i dati macro, FX, materie e calendario")
     mimp.set_defaults(func=_cmd_mattino_importa)
+
+    ixc = sub.add_parser("indice-corsa", help="B-166: segna la corsa di un workflow del repo pubblico per l'Hub")
+    ixc.add_argument("--flusso", required=True, help="file del workflow, es. mattino.yml")
+    ixc.add_argument("--esito", required=True, help="success, failure o cancelled (job.status)")
+    ixc.add_argument("--file", action="append", help="file scritti dalla corsa (ripetibile)")
+    ixc.add_argument("--da-git", action="store_true", help="aggiunge i file di dati/ cambiati secondo git status")
+    ixc.set_defaults(func=_cmd_indice_corsa)
 
     c = sub.add_parser("cruscotto", help="crea dati/cruscotto/index.html dai dati locali")
     c.add_argument("--cockpit", action="store_true",

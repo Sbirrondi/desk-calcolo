@@ -38,7 +38,18 @@ jobs:
         run: |
           git config user.name "ai-desk-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          desk indice-corsa --flusso volume-short.yml --esito success --da-git  # B-166: corsa per l'Hub
           git add -A dati/finra/volume_short/
+          git add dati/indice-hub/
           if git diff --cached --quiet; then echo "Niente da salvare."; exit 0; fi
           git commit -m "Volume short FINRA $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do git pull --rebase && git push && break || sleep 5; done
+      - name: Segna la corsa non riuscita per l'Hub (B-166)
+        if: failure() || cancelled()
+        run: |
+          git config user.name "ai-desk-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git stash -u -q || true
+          desk indice-corsa --flusso volume-short.yml --esito ${{ job.status }} || exit 0
+          git add dati/indice-hub/ && git commit -q -m "Corsa non riuscita: volume-short.yml $(date -u +%Y-%m-%d)" || exit 0
           for i in 1 2 3; do git pull --rebase && git push && break || sleep 5; done
