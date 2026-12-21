@@ -1,6 +1,6 @@
 {
  "data": "2026-12-21",
- "creato": "2026-12-21T06:33Z",
+ "creato": "2026-12-21T06:38Z",
  "coppie": {
   "USD": {
    "coppia": "EURUSD",
@@ -6584,7 +6584,26 @@
    "invalidazione": "chiusura sopra 0,8468 o scadenza senza obiettivo"
   }
  ],
- "scenari": [],
+ "scenari": [
+  {
+   "banca": "bce",
+   "nome": "BCE",
+   "giorno": "2027-02-04",
+   "valuta": "EUR",
+   "prezzato": "tassi fermi",
+   "prob_prezzato": 0.905,
+   "sorpresa": {
+    "esito": "rialzo 25 pb",
+    "prob": 0.089,
+    "tono": "falco",
+    "effetto": "euro su contro tutte",
+    "mossa_tipica": {
+     "pct": 0.31,
+     "fonte": "mediana EURUSD nei giorni BCE dal 2022"
+    }
+   }
+  }
+ ],
  "book": null,
  "parametri": {
   "stop_deviazioni_mensili": 1.5,

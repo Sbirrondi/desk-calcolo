@@ -1,6 +1,6 @@
 {
  "data": "2026-12-21",
- "creato": "2026-12-21T06:31Z",
+ "creato": "2026-12-21T06:36Z",
  "quadro": {
   "DGS3MO": {
    "nome": "Treasury 3 mesi (%)",
@@ -73,6 +73,14 @@
    "var_5g": 0.05,
    "var_20g": 0.07,
    "fonte": "Tesoro USA"
+  },
+  "DTWEXBGS": {
+   "nome": "Dollaro ampio pesato (indice)",
+   "data": "2026-12-18",
+   "valore": 103.967,
+   "var_5g": 0.656,
+   "var_20g": 1.989,
+   "fonte": "stima del desk da cambi BCE e pesi Fed H.10"
   }
  },
  "semaforo": {
@@ -87,26 +95,25 @@
   "n": 0
  },
  "fonti_ricambio": {
-  "DGS3MO": "Tesoro USA",
-  "DGS30": "Tesoro USA",
-  "T5YIE": "Tesoro USA",
-  "DGS10": "Tesoro USA",
-  "DGS2": "Tesoro USA",
-  "T10Y2Y": "Tesoro USA",
-  "T10YIE": "Tesoro USA",
   "DFII10": "Tesoro USA",
-  "T10Y3M": "Tesoro USA"
+  "T10Y2Y": "Tesoro USA",
+  "DGS2": "Tesoro USA",
+  "DGS3MO": "Tesoro USA",
+  "T10Y3M": "Tesoro USA",
+  "DGS30": "Tesoro USA",
+  "DGS10": "Tesoro USA",
+  "T5YIE": "Tesoro USA",
+  "T10YIE": "Tesoro USA",
+  "DTWEXBGS": "stima del desk da cambi BCE e pesi Fed H.10"
  },
  "errori": {
   "BAMLH0A0HYM2": "HTTPError: HTTP Error 403: Forbidden",
   "BAMLC0A0CM": "HTTPError: HTTP Error 403: Forbidden",
   "NFCI": "ricambio fermo al 2026-04-24 (Fed di Chicago)",
   "STLFSI4": "HTTPError: HTTP Error 403: Forbidden",
-  "DTWEXBGS": "HTTPError: HTTP Error 403: Forbidden",
   "INDPRO": "HTTPError: HTTP Error 403: Forbidden",
   "PCEPILFE": "HTTPError: HTTP Error 403: Forbidden",
   "RSAFS": "HTTPError: HTTP Error 403: Forbidden",
-  "RSFSXMV": "HTTPError: HTTP Error 403: Forbidden",
-  "dollaro ampio stimato (cambi BCE)": "TimeoutError: The read operation timed out"
+  "RSFSXMV": "HTTPError: HTTP Error 403: Forbidden"
  }
 }

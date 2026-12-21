@@ -1,6 +1,6 @@
 {
  "data": "2026-12-21",
- "creato": "2026-12-21T06:32Z",
+ "creato": "2026-12-21T06:37Z",
  "data_fred": "2026-12-21",
  "tassi": {
   "FED_BASSO": {
@@ -172,6 +172,15 @@
    "var_5g": 0.17,
    "var_20g": -0.1,
    "unita": "%"
+  },
+  "DOLLARO": {
+   "nome": "Dollaro ampio pesato (indice)",
+   "fonte": "stima del desk da cambi BCE e pesi Fed H.10",
+   "data": "2026-12-18",
+   "valore": 103.967,
+   "var_5g": 0.656,
+   "var_20g": 1.989,
+   "unita": "punti"
   }
  },
  "mappa": [
@@ -193,11 +202,108 @@
   {
    "tema": "dollaro",
    "direzione": "più forte",
-   "motivo": "euro/dollaro -2,6% in 20 giorni (dollaro ampio non disponibile)"
+   "motivo": "dollaro ampio +2,0% in 20 giorni; euro/dollaro -2,6%"
   }
  ],
- "riunioni": [],
- "agenda": [],
+ "riunioni": [
+  {
+   "banca": "boj",
+   "nome": "Banca del Giappone",
+   "giorno": "2027-01-22",
+   "ora": "mattina (ora non fissa)",
+   "tra_giorni": 32,
+   "fonte": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
+   "nota": null,
+   "piu_probabile": null,
+   "quote": []
+  },
+  {
+   "banca": "fed",
+   "nome": "Fed",
+   "giorno": "2027-01-27",
+   "ora": "20:00",
+   "tra_giorni": 37,
+   "fonte": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm",
+   "nota": null,
+   "piu_probabile": null,
+   "quote": []
+  },
+  {
+   "banca": "bce",
+   "nome": "BCE",
+   "giorno": "2027-02-04",
+   "ora": "14:15",
+   "tra_giorni": 45,
+   "fonte": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+   "nota": null,
+   "piu_probabile": {
+    "esito": "tassi fermi",
+    "prob": 0.905,
+    "var_1g": 0.005,
+    "domanda": "Will the ECB make no change to the deposit facility rate at the February meeting?",
+    "volume_24h": 891
+   },
+   "quote": [
+    {
+     "esito": "tassi fermi",
+     "prob": 0.905,
+     "var_1g": 0.005,
+     "domanda": "Will the ECB make no change to the deposit facility rate at the February meeting?",
+     "volume_24h": 891
+    },
+    {
+     "esito": "rialzo 25 pb",
+     "prob": 0.089,
+     "var_1g": -0.001,
+     "domanda": "Will the ECB increase the deposit facility rate by 25 bps at the February meeting?",
+     "volume_24h": 1334
+    },
+    {
+     "esito": "taglio 50+ pb",
+     "prob": 0.004,
+     "var_1g": null,
+     "domanda": "Will the ECB decrease the deposit facility rate by 50+ bps at the February meeting?",
+     "volume_24h": 303
+    },
+    {
+     "esito": "taglio 25 pb",
+     "prob": 0.004,
+     "var_1g": null,
+     "domanda": "Will the ECB decrease the deposit facility rate by 25 bps at the February meeting?",
+     "volume_24h": 303
+    }
+   ]
+  },
+  {
+   "banca": "boe",
+   "nome": "Banca d'Inghilterra",
+   "giorno": "2027-02-04",
+   "ora": "13:00",
+   "tra_giorni": 45,
+   "fonte": "https://www.bankofengland.co.uk/news/2026/september/monetary-policy-committee-dates-for-2027",
+   "nota": null,
+   "piu_probabile": null,
+   "quote": []
+  }
+ ],
+ "agenda": [
+  {
+   "giorno": "2026-12-23",
+   "quando": "2026-12-23T08:30:00-05:00",
+   "valuta": "USD",
+   "evento": "Core PCE Price Index m/m",
+   "previsione": "0.2%",
+   "precedente": "0.3%"
+  },
+  {
+   "giorno": "2026-12-23",
+   "quando": "2026-12-23T08:30:00-05:00",
+   "valuta": "USD",
+   "evento": "Final GDP q/q",
+   "previsione": "4.3%",
+   "precedente": "4.3%"
+  }
+ ],
  "giorni_riunioni": 14,
  "errori": {
   "EUR_30A": "TimeoutError: The read operation timed out"

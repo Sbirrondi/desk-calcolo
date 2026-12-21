@@ -4,7 +4,7 @@ Numeri dal codice (`desk materie`): futures continui Yahoo, CFTC Disaggregated (
 
 ## Per il brief
 
-- **Materie prime e tassi**: oro 3674,30 (+4,5% in 20 s.); petrolio WTI 80,77 (-3,8% in 20 s.); rame 5,5070 (+0,6% in 20 s.); oro/argento 85,2 (58° pct a 5 anni); curva 10-2 USA +0,17 pp (-0,08 pp in 60 s.).
+- **Materie prime e tassi**: oro 3674,30 (+4,5% in 20 s.); petrolio WTI 80,83 (-3,8% in 20 s.); rame 5,5095 (+0,6% in 20 s.); oro/argento 85,2 (58° pct a 5 anni); curva 10-2 USA +0,17 pp (-0,08 pp in 60 s.).
 - **Idee materie e tassi** (da vagliare): oro short (tendenza, stop 4088,76); argento long (inversione, stop 34,37).
 
 ## Materie prime
@@ -12,16 +12,16 @@ Numeri dal codice (`desk materie`): futures continui Yahoo, CFTC Disaggregated (
 | Materia | Data | Prezzo | 20 sedute | 60 sedute | Momento 12-1 | Sopra media 200 | Range 1 anno | Vol 3m | Managed money | Percentile |
 |---|---|---:|---:|---:|---:|---|---|---:|---:|---:|
 | oro | 2026-12-21 | 3674,30 $/oncia | +4,5% | -15,0% | -15,6% | no | 3515,40–5318,40 (9%) | 26,0% | 29,3% | 49° |
-| argento | 2026-12-21 | 43,14 $/oncia | +5,1% | -32,9% | -31,4% | no | 40,05–115,08 (4%) | 46,9% | -2,9% | 3° affollato corto |
-| petrolio WTI | 2026-12-21 | 80,77 $/barile | -3,8% | -12,6% | +48,2% | no | 55,99–112,95 (44%) | 43,7% | -0,0% | 8° affollato corto |
-| petrolio Brent | 2026-12-21 | 87,81 $/barile | -5,1% | -15,8% | +53,8% | no | 59,96–118,35 (48%) | 46,1% | n.d. | n.d. |
-| gas naturale USA | 2026-12-21 | 3,4860 $/MMBtu | +2,2% | +9,1% | -16,4% | sì | 2,5230–7,4600 (20%) | 57,2% | -15,8% | 2° affollato corto |
-| rame | 2026-12-21 | 5,5070 $/libbra | +0,6% | -17,8% | +4,8% | no | 5,2225–6,8035 (18%) | 27,0% | 7,4% | 23° |
+| argento | 2026-12-21 | 43,13 $/oncia | +5,1% | -32,9% | -31,4% | no | 40,05–115,08 (4%) | 46,9% | -2,9% | 3° affollato corto |
+| petrolio WTI | 2026-12-21 | 80,83 $/barile | -3,8% | -12,5% | +48,2% | no | 55,99–112,95 (44%) | 43,7% | -0,0% | 8° affollato corto |
+| petrolio Brent | 2026-12-21 | 87,82 $/barile | -5,1% | -15,8% | +53,8% | no | 59,96–118,35 (48%) | 46,1% | n.d. | n.d. |
+| gas naturale USA | 2026-12-21 | 3,4820 $/MMBtu | +2,1% | +8,9% | -16,4% | sì | 2,5230–7,4600 (19%) | 57,2% | -15,8% | 2° affollato corto |
+| rame | 2026-12-21 | 5,5095 $/libbra | +0,6% | -17,7% | +4,8% | no | 5,2225–6,8035 (18%) | 27,0% | 7,4% | 23° |
 
 ## Rapporti e legami
 
-- **Oro/argento**: 85,2 al 2026-12-21, 58° percentile su 5 anni (+26,6% in 60 sedute).
-- **Rame/oro**: 0,0015 al 2026-12-21, 26° percentile su 5 anni (-3,3% in 60 sedute).
+- **Oro/argento**: 85,2 al 2026-12-21, 58° percentile su 5 anni (+26,7% in 60 sedute).
+- **Rame/oro**: 0,0015 al 2026-12-21, 26° percentile su 5 anni (-3,2% in 60 sedute).
 - **Oro e tasso reale 10 anni**: correlazione 0,02 su 60 sedute; +10 pb sul tasso ≈ +0,1% sul prezzo.
 - **Petrolio WTI e inflazione attesa 10 anni**: correlazione 0,42 su 60 sedute; +10 pb sul tasso ≈ +5,5% sul prezzo.
 
@@ -40,4 +40,4 @@ Numeri dal codice (`desk materie`): futures continui Yahoo, CFTC Disaggregated (
 ## Idee a regole (da vagliare)
 
 - **oro short** (tendenza, GC=F): ingresso 3674,30, stop 4088,76 (distanza 11,28%), obiettivo 2845,38, entro il 2027-02-19; nozionale per perdere al massimo 500 € allo stop: 4.400 €. Perché: momento 12-1 mesi -15,6%; prezzo sotto la media a 200 sedute; managed money al 49° percentile (non affollato da questa parte). Invalidazione: chiusura sopra 4088,76 o scadenza senza obiettivo.
-- **argento long** (inversione, SI=F): ingresso 43,14, stop 34,37 (distanza 20,32%), obiettivo 60,67, entro il 2027-02-19; nozionale per perdere al massimo 500 € allo stop: 2.500 €. Perché: managed money corto al 3° percentile su 156 settimane; argento +5,1% nelle ultime 20 sedute, contro la tendenza. Invalidazione: chiusura sotto 34,37 o scadenza senza obiettivo.
+- **argento long** (inversione, SI=F): ingresso 43,13, stop 34,37 (distanza 20,32%), obiettivo 60,66, entro il 2027-02-19; nozionale per perdere al massimo 500 € allo stop: 2.500 €. Perché: managed money corto al 3° percentile su 156 settimane; argento +5,1% nelle ultime 20 sedute, contro la tendenza. Invalidazione: chiusura sotto 34,37 o scadenza senza obiettivo.

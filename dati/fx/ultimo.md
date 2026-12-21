@@ -5,7 +5,7 @@ Numeri dal codice (`desk fx`): cambi di riferimento BCE, tassi €STR (BCE), SOF
 ## Per il brief
 
 - **FX**: euro/dollaro 1,0704 (-2,6% in 20 s., carry -1,73 pp); euro/yen 172,87 (-0,8% in 20 s., carry +1,19 pp); euro/franco 0,9293 (+0,8% in 20 s., carry +2,44 pp); euro/sterlina 0,8365 (-0,1% in 20 s., carry -1,56 pp); differenziale 2a USA-euro 1,84 pp (+0,34 pp in 20 g).
-- **Idee e scenari FX** (da vagliare): EURGBP short (tendenza con carry, stop 0,8468).
+- **Idee e scenari FX** (da vagliare): EURGBP short (tendenza con carry, stop 0,8468); BCE 04/2: prezzato tassi fermi 90%, sorpresa falco → euro su contro tutte.
 
 ## Coppie contro euro
 
@@ -37,7 +37,7 @@ Differenziale a 2 anni USA meno euro AAA: **1,84 pp** al 2026-12-17 (+0,34 pp in
 
 ## Scenari delle banche centrali
 
-- Nessuna decisione con quote Polymarket nei prossimi 45 giorni.
+- **BCE** 2027-02-04: prezzato tassi fermi al 90%; sorpresa più probabile rialzo 25 pb al 9% (da falco): euro su contro tutte; mossa tipica ±0,31% (mediana EURUSD nei giorni BCE dal 2022).
 
 ## Il cambio sul book
 

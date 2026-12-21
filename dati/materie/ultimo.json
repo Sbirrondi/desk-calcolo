@@ -1,6 +1,6 @@
 {
  "data": "2026-12-21",
- "creato": "2026-12-21T06:34Z",
+ "creato": "2026-12-21T06:38Z",
  "materie": {
   "GC=F": {
    "ticker": "GC=F",
@@ -655,9 +655,9 @@
    "nome": "argento",
    "unita": "$/oncia",
    "data": "2026-12-21",
-   "valore": 43.14,
-   "var_20g": 5.13,
-   "var_60g": -32.85,
+   "valore": 43.13,
+   "var_20g": 5.11,
+   "var_60g": -32.87,
    "min_1a": 40.052,
    "max_1a": 115.08,
    "pos_range_pct": 4,
@@ -865,7 +865,7 @@
     ],
     [
      "2026-12-21",
-     43.14
+     43.13
     ]
    ],
    "sopra_media_200": false,
@@ -1303,13 +1303,13 @@
    "nome": "petrolio WTI",
    "unita": "$/barile",
    "data": "2026-12-21",
-   "valore": 80.77,
-   "var_20g": -3.82,
-   "var_60g": -12.6,
+   "valore": 80.83,
+   "var_20g": -3.75,
+   "var_60g": -12.53,
    "min_1a": 55.99,
    "max_1a": 112.95,
    "pos_range_pct": 44,
-   "vol_3m": 43.7,
+   "vol_3m": 43.69,
    "storia": [
     [
      "2025-12-22",
@@ -1513,7 +1513,7 @@
     ],
     [
      "2026-12-21",
-     80.77
+     80.83
     ]
    ],
    "sopra_media_200": false,
@@ -1951,13 +1951,13 @@
    "nome": "petrolio Brent",
    "unita": "$/barile",
    "data": "2026-12-21",
-   "valore": 87.81,
-   "var_20g": -5.14,
-   "var_60g": -15.83,
+   "valore": 87.82,
+   "var_20g": -5.13,
+   "var_60g": -15.82,
    "min_1a": 59.96,
    "max_1a": 118.35,
    "pos_range_pct": 48,
-   "vol_3m": 46.14,
+   "vol_3m": 46.13,
    "storia": [
     [
      "2025-12-22",
@@ -2161,7 +2161,7 @@
     ],
     [
      "2026-12-21",
-     87.81
+     87.82
     ]
    ],
    "sopra_media_200": false,
@@ -2173,13 +2173,13 @@
    "nome": "gas naturale USA",
    "unita": "$/MMBtu",
    "data": "2026-12-21",
-   "valore": 3.486,
-   "var_20g": 2.2,
-   "var_60g": 9.07,
+   "valore": 3.482,
+   "var_20g": 2.08,
+   "var_60g": 8.95,
    "min_1a": 2.523,
    "max_1a": 7.46,
-   "pos_range_pct": 20,
-   "vol_3m": 57.23,
+   "pos_range_pct": 19,
+   "vol_3m": 57.25,
    "storia": [
     [
      "2025-12-22",
@@ -2383,7 +2383,7 @@
     ],
     [
      "2026-12-21",
-     3.486
+     3.482
     ]
    ],
    "sopra_media_200": true,
@@ -2821,13 +2821,13 @@
    "nome": "rame",
    "unita": "$/libbra",
    "data": "2026-12-21",
-   "valore": 5.507,
-   "var_20g": 0.55,
-   "var_60g": -17.75,
+   "valore": 5.5095,
+   "var_20g": 0.59,
+   "var_60g": -17.71,
    "min_1a": 5.2225,
    "max_1a": 6.8035,
    "pos_range_pct": 18,
-   "vol_3m": 27.01,
+   "vol_3m": 27.02,
    "storia": [
     [
      "2025-12-22",
@@ -3031,7 +3031,7 @@
     ],
     [
      "2026-12-21",
-     5.507
+     5.5095
     ]
    ],
    "sopra_media_200": false,
@@ -3468,10 +3468,10 @@
  "rapporti": {
   "ORO_ARGENTO": {
    "data": "2026-12-21",
-   "valore": 85.1715,
+   "valore": 85.1913,
    "percentile": 58,
    "anni": 5,
-   "var_60g": 26.6,
+   "var_60g": 26.7,
    "storia": [
     [
      "2021-10-26",
@@ -4511,7 +4511,7 @@
     ],
     [
      "2026-12-21",
-     85.1715
+     85.1913
     ]
    ]
   },
@@ -4520,7 +4520,7 @@
    "valore": 0.0015,
    "percentile": 26,
    "anni": 5,
-   "var_60g": -3.3,
+   "var_60g": -3.2,
    "storia": [
     [
      "2021-10-27",
@@ -6105,9 +6105,9 @@
    "tipo": "inversione",
    "lato": "long",
    "unita": "%",
-   "ingresso": 43.14,
+   "ingresso": 43.13,
    "stop": 34.37,
-   "obiettivo": 60.67,
+   "obiettivo": 60.66,
    "stop_pct": 20.32,
    "stop_pp": null,
    "scadenza": "2027-02-19",
