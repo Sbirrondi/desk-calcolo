@@ -26,24 +26,24 @@
  "verdetto": "PROMOSSA",
  "motivo": "supera tutte le soglie",
  "fuori_campione": {
-  "rendimento_annuo": 0.028468201218087685,
-  "volatilita_annua": 0.05630740380304124,
-  "sharpe": 0.5266371648992734,
-  "max_drawdown": -0.08837387095078231,
+  "rendimento_annuo": 0.02846814941111564,
+  "volatilita_annua": 0.056307388620913494,
+  "sharpe": 0.5266363966032412,
+  "max_drawdown": -0.08837382196660526,
   "trade": 921,
   "esposizione": 0.31483253588516746,
   "giorni": 5225,
   "dal": "2006-03-16",
   "al": "2026-12-21",
   "esposizione_lorda_media": 0.12382775119617224,
-  "rotazione_annua": 12.858077577823927
+  "rotazione_annua": 12.858077654888676
  },
- "sharpe_deflazionato": 0.9923153032700306,
+ "sharpe_deflazionato": 0.9923152344065729,
  "compra_e_tieni_stesso_periodo": {
-  "rendimento_annuo": 0.057882240956602216,
-  "volatilita_annua": 0.23167569695923668,
-  "sharpe": 0.35921292179326636,
-  "max_drawdown": -0.6214969006953524,
+  "rendimento_annuo": 0.05788138446550484,
+  "volatilita_annua": 0.2316756482544376,
+  "sharpe": 0.3592094530432638,
+  "max_drawdown": -0.6214969151571195,
   "trade": 1,
   "esposizione": 1.0,
   "giorni": 5225,
@@ -54,10 +54,10 @@
  "note": "Universo EWG, EWQ, EWI, EWP, EWU, EWL, EWN (i simboli con ^ sono solo segnali); storia comune dal 2001-01-02. Esposizione lorda media 0,12, rotazione annua 12,86 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.",
  "esposizione_media": 0.12382775119617224,
  "compra_e_tieni_pari_esposizione": {
-  "rendimento_annuo": 0.009942389593835088,
-  "volatilita_annua": 0.02868788056126816,
-  "sharpe": 0.3592129217932663,
-  "max_drawdown": -0.10104199052814689,
+  "rendimento_annuo": 0.009942287084158119,
+  "volatilita_annua": 0.028687874530262412,
+  "sharpe": 0.3592094530432639,
+  "max_drawdown": -0.10104200404642172,
   "trade": 1,
   "esposizione": 1.0,
   "giorni": 5225,
@@ -75,7 +75,7 @@
     "entrata": 10,
     "uscita": 70
    },
-   "sharpe_blocco": 0.5701010935787232
+   "sharpe_blocco": 0.5700997022171305
   },
   {
    "blocco": 2,
@@ -86,7 +86,7 @@
     "entrata": 10,
     "uscita": 70
    },
-   "sharpe_blocco": 0.5191915537084276
+   "sharpe_blocco": 0.5191924778987864
   },
   {
    "blocco": 3,
@@ -97,7 +97,7 @@
     "entrata": 10,
     "uscita": 70
    },
-   "sharpe_blocco": 0.7277704464442282
+   "sharpe_blocco": 0.727769364506076
   },
   {
    "blocco": 4,
@@ -108,11 +108,11 @@
     "entrata": 10,
     "uscita": 70
    },
-   "sharpe_blocco": 0.35351325653113613
+   "sharpe_blocco": 0.3535120863400449
   }
  ],
  "sharpe_in_campione_per_combinazione": {
-  "{\"entrata\": 10, \"filtro\": 200, \"periodo\": 2, \"uscita\": 70}": 0.5287602689909005
+  "{\"entrata\": 10, \"filtro\": 200, \"periodo\": 2, \"uscita\": 70}": 0.5287593013934492
  },
  "combinazioni": [
   {
@@ -122,7 +122,7 @@
     "entrata": 10,
     "uscita": 70
    },
-   "sharpe": 0.5287602689909005
+   "sharpe": 0.5287593013934492
   }
  ],
  "per_regime": {
@@ -131,23 +131,23 @@
    "rialzo": {
     "giorni": 2457,
     "esito": "favorevole",
-    "media_bps": 1.3711833382323364,
-    "sharpe": 0.5414766635198598,
-    "sharpe_confronto": 0.35488743262113426
+    "media_bps": 1.3711798052526654,
+    "sharpe": 0.5414756571388665,
+    "sharpe_confronto": 0.35488745397655935
    },
    "neutro": {
     "giorni": 1393,
     "esito": "favorevole",
-    "media_bps": 1.4294111413672375,
-    "sharpe": 0.718592393731217,
-    "sharpe_confronto": 0.6482649338243827
+    "media_bps": 1.4294102508974305,
+    "sharpe": 0.7185916845188188,
+    "sharpe_confronto": 0.6482643599083788
    },
    "stress": {
     "giorni": 1375,
     "esito": "debole",
-    "media_bps": 0.5732669007448677,
-    "sharpe": 0.3060220633674756,
-    "sharpe_confronto": 0.22615616027554147
+    "media_bps": 0.5732663868732935,
+    "sharpe": 0.3060216445235142,
+    "sharpe_confronto": 0.22614721948791025
    }
   },
   "osservati": false,
@@ -1517,7 +1517,7 @@
    1.2448,
    1.2442,
    1.2415,
-   1.2413,
+   1.2412,
    1.2443,
    1.2443,
    1.2443,
@@ -2069,7 +2069,7 @@
    1.6077,
    1.6077,
    1.6068,
-   1.6027,
+   1.6026,
    1.5943,
    1.5821,
    1.5906,

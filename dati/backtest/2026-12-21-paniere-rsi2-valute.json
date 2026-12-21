@@ -25,24 +25,24 @@
  "verdetto": "BOCCIATA",
  "motivo": "Sharpe fuori campione -0,62 sotto 0,50; Sharpe deflazionato 0,01 sotto 0,95 (può essere fortuna); Sharpe -0,62 sotto quello del confronto (-0,22) meno 0,10",
  "fuori_campione": {
-  "rendimento_annuo": -0.009199257714674114,
-  "volatilita_annua": 0.014824890005572168,
-  "sharpe": -0.6159769425229585,
-  "max_drawdown": -0.1490475902654187,
+  "rendimento_annuo": -0.00919927673378329,
+  "volatilita_annua": 0.01482484341594309,
+  "sharpe": -0.615980219620155,
+  "max_drawdown": -0.14904765137988796,
   "trade": 451,
   "esposizione": 0.39779834876157116,
   "giorni": 3997,
   "dal": "2011-01-31",
   "al": "2026-12-21",
   "esposizione_lorda_media": 0.1211742139938287,
-  "rotazione_annua": 9.56159591387598
+  "rotazione_annua": 9.561595917627931
  },
- "sharpe_deflazionato": 0.0071521733329856785,
+ "sharpe_deflazionato": 0.007151898825736636,
  "compra_e_tieni_stesso_periodo": {
-  "rendimento_annuo": -0.01628150616535151,
-  "volatilita_annua": 0.06509266633365936,
-  "sharpe": -0.21965440880953796,
-  "max_drawdown": -0.3547627555698407,
+  "rendimento_annuo": -0.016281503375258688,
+  "volatilita_annua": 0.0650925896882065,
+  "sharpe": -0.21965470027799103,
+  "max_drawdown": -0.35476279187231363,
   "trade": 1,
   "esposizione": 1.0,
   "giorni": 3997,
@@ -53,10 +53,10 @@
  "note": "Universo FXE, FXY, FXB, FXA, FXC, FXF (i simboli con ^ sono solo segnali); storia comune dal 2007-02-13. Esposizione lorda media 0,12, rotazione annua 9,56 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.",
  "esposizione_media": 0.1211742139938287,
  "compra_e_tieni_pari_esposizione": {
-  "rendimento_annuo": -0.0017620847806254503,
-  "volatilita_annua": 0.007887552679743729,
-  "sharpe": -0.21965440880953793,
-  "max_drawdown": -0.04935612566235581,
+  "rendimento_annuo": -0.0017620849660299198,
+  "volatilita_annua": 0.00788754339229122,
+  "sharpe": -0.21965470027799103,
+  "max_drawdown": -0.04935613671475181,
   "trade": 1,
   "esposizione": 1.0,
   "giorni": 3997,
@@ -74,7 +74,7 @@
     "entrata": 10,
     "uscita": 70
    },
-   "sharpe_blocco": -0.7984051201013038
+   "sharpe_blocco": -0.7984075216326799
   },
   {
    "blocco": 2,
@@ -85,7 +85,7 @@
     "entrata": 10,
     "uscita": 70
    },
-   "sharpe_blocco": -0.9308198454071528
+   "sharpe_blocco": -0.9308102145080966
   },
   {
    "blocco": 3,
@@ -96,7 +96,7 @@
     "entrata": 10,
     "uscita": 70
    },
-   "sharpe_blocco": 0.09547588447455806
+   "sharpe_blocco": 0.09547061774804179
   },
   {
    "blocco": 4,
@@ -107,11 +107,11 @@
     "entrata": 10,
     "uscita": 70
    },
-   "sharpe_blocco": -0.6625608903074534
+   "sharpe_blocco": -0.6625746104414948
   }
  ],
  "sharpe_in_campione_per_combinazione": {
-  "{\"entrata\": 10, \"filtro\": 200, \"periodo\": 2, \"uscita\": 70}": -0.5378413126382815
+  "{\"entrata\": 10, \"filtro\": 200, \"periodo\": 2, \"uscita\": 70}": -0.5378408046552648
  },
  "combinazioni": [
   {
@@ -121,7 +121,7 @@
     "entrata": 10,
     "uscita": 70
    },
-   "sharpe": -0.5378413126382815
+   "sharpe": -0.5378408046552648
   }
  ],
  "per_regime": {
@@ -130,23 +130,23 @@
    "rialzo": {
     "giorni": 1924,
     "esito": "debole",
-    "media_bps": -0.45142629200281426,
-    "sharpe": -0.7190203925015195,
-    "sharpe_confronto": -0.22937081805808668
+    "media_bps": -0.45142738607382715,
+    "sharpe": -0.7190256060389517,
+    "sharpe_confronto": -0.22937214231177608
    },
    "neutro": {
     "giorni": 1191,
     "esito": "debole",
-    "media_bps": -0.27165465678506695,
-    "sharpe": -0.4455081464505191,
-    "sharpe_confronto": -0.13677469237808676
+    "media_bps": -0.2716563053415441,
+    "sharpe": -0.4455106334941904,
+    "sharpe_confronto": -0.13677288421184053
    },
    "stress": {
     "giorni": 882,
     "esito": "debole",
-    "media_bps": -0.2906105926605212,
-    "sharpe": -0.6387255277495433,
-    "sharpe_confronto": -0.30309387135304655
+    "media_bps": -0.29060955575574243,
+    "sharpe": -0.6387264093389159,
+    "sharpe_confronto": -0.303094875312818
    }
   },
   "osservati": false,
