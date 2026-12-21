@@ -41,7 +41,7 @@ Il confronto del motore è QQQ comprato e tenuto.
 ## Avvisi sui dati
 - Archivio costruito il 21/12 nel repo pubblico: dal 2009 al 2018 somma delle sedi Nasdaq (FNSQ) e NYSE (FNYX), a
   volte con l'ADF (FNRA); dall'agosto 2018 il consolidato CNMS. I salti di livello tra fonti sono assorbiti solo in
-  parte dalla z su un anno. Per QQQ i file FINRA non hanno il vecchio QQQQ nel 2010: la storia parte nel 2011.
+  parte dalla z su un anno. Prima corsa del 21/12 senza il vecchio QQQQ (storia dal 2011, DA RIVEDERE 0,70 contro 0,87); archivio rifatto con QQQQ dal 2009 e seconda corsa.
 
 ## Cosa la smentirebbe
 - Verdetto diverso da PROMOSSA: se uscire nei giorni di volume short alto non migliora lo Sharpe del tenere QQQ, il

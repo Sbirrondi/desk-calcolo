@@ -1,6 +1,6 @@
 # SPY fuori quando il volume venduto allo scoperto è anormalmente alto
 
-Famiglia: strategia · 21/12/2026 · Claude (team quant, 25° giro, B-142) · Stato: in esame
+Famiglia: strategia · 21/12/2026 · Claude (team quant, 25° giro, B-142) · Stato: PROMOSSA (Sharpe 0,81 contro 0,85 di SPY tenuto, drawdown −21,5% contro −33,7%, esposta il 72%; rende meno, 10,2% contro 13,5% l'anno: è una riduzione del rischio, non più rendimento; robustezza lanciata il 21/12, campionato solo se solida)
 
 ## In una riga
 Si tiene SPY, ma si esce quando la quota di volume venduto allo scoperto riportata ogni sera dalla FINRA è molto
