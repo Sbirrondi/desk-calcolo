@@ -43,7 +43,8 @@
    "lenta": 200,
    "veloce": 1
   },
-  "stato": "attiva"
+  "sospesa_il": "2026-12-21",
+  "stato": "sospesa"
  },
  "2026-12-13-filtro-200-giorni-nasdaq-leva": {
   "dal": "2026-12-13",
@@ -205,7 +206,8 @@
    "periodo": 2,
    "uscita": 70
   },
-  "stato": "attiva"
+  "sospesa_il": "2026-12-21",
+  "stato": "sospesa"
  },
  "2026-12-13-semestre-invernale": {
   "dal": "2026-12-13",
@@ -248,7 +250,8 @@
    "ribilancio": 5,
    "vol_finestra": 60
   },
-  "stato": "attiva"
+  "sospesa_il": "2026-12-21",
+  "stato": "sospesa"
  },
  "2026-12-13-tendenza-cripto-cinque": {
   "dal": "2026-12-13",
@@ -305,7 +308,8 @@
    "ribilancio": 5,
    "soglia": 1.0
   },
-  "stato": "attiva"
+  "sospesa_il": "2026-12-21",
+  "stato": "sospesa"
  },
  "2026-12-14-momento-azioni-eurozona": {
   "dal": "2026-12-14",
@@ -436,7 +440,8 @@
    "rifugio": "SHY",
    "salto": 0
   },
-  "stato": "attiva"
+  "sospesa_il": "2026-12-21",
+  "stato": "sospesa"
  },
  "2026-12-20-deriva-doppia-sorpresa-medie-usa": {
   "dal": "2026-12-20",
@@ -448,7 +453,8 @@
    "ribilancio": 5,
    "soglia": 0.5
   },
-  "stato": "attiva"
+  "sospesa_il": "2026-12-21",
+  "stato": "sospesa"
  },
  "2026-12-20-paesi-bassa-volatilita": {
   "dal": "2026-12-21",
@@ -572,6 +578,18 @@
   "parametri": {
    "dopo": 0,
    "prima": 3
+  },
+  "stato": "attiva"
+ },
+ "2026-12-21-paniere-rsi2-europa": {
+  "dal": "2026-12-21",
+  "file": "idee/strategie/2026-12-21-paniere-rsi2-europa.md",
+  "lega": "da_rivedere",
+  "parametri": {
+   "entrata": 10,
+   "filtro": 200,
+   "periodo": 2,
+   "uscita": 70
   },
   "stato": "attiva"
  },

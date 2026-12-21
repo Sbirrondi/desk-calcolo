@@ -4,55 +4,56 @@ Regime del cockpit non disponibile alla data del resoconto.
 
 1.000 € virtuali per concorrente dal giorno dopo l'iscrizione; nessun ordine vero. Sharpe dopo 20 sedute. «Contro C&T» = differenza dal compra e tieni degli stessi strumenti.
 
-**Cambiano posizione alla prossima seduta:** 2026-12-20-coppia-banche-francia → lungo BNP.PA 55%, corto GLE.PA 45%; 2026-12-20-cripto-momento-settimanale → lungo LTC-USD 50%, lungo SHY 50%; 2026-12-20-spy-volatilita-gestita → lungo SPY 100%; 2026-12-20-tlt-fine-mese → liquidità.
+**Cambiano posizione alla prossima seduta:** 2026-12-13-covered-call-vix → lungo SPY 100%; 2026-12-13-rotazione-paesi-europa → lungo EWP 33%, lungo EWN 33%, lungo EWL 33%; 2026-12-20-settori-vicino-massimi → lungo XLV 33%, lungo XLY 33%, lungo XLP 33%; 2026-12-20-spy-volatilita-gestita → lungo SPY 100%; 2026-12-20-tlt-fine-mese → liquidità.
 
 ### Promosse
 
 | # | Concorrente | Oggi | Da inizio | Contro C&T | Drawdown | Sharpe | Posizione |
 |---:|---|---:|---:|---:|---:|---:|---|
-| 1 | 2026-12-13-settori-europa-momento | +1,8% | +1,2% | +0,4% | -2,4% | n.d. | lungo EXV1.DE 33%, lungo EXH1.DE 33%, lungo EXH9.DE 33% |
-| 2 | 2026-12-13-filtro-200-giorni-nasdaq-leva | 0,0% | 0,0% | -17,3% | 0,0% | n.d. | liquidità |
-| 3 | 2026-12-13-rsi2-sp500 | 0,0% | 0,0% | -3,5% | 0,0% | n.d. | liquidità |
-| 4 | 2026-12-13-rsi2-sp500-apertura | 0,0% | 0,0% | -3,5% | 0,0% | n.d. | liquidità |
-| 5 | 2026-12-13-tendenza-cripto-cinque | 0,0% | 0,0% | -0,9% | 0,0% | n.d. | liquidità |
-| 6 | 2026-12-20-settori-bassa-volatilita | 0,0% | 0,0% | 0,0% | 0,0% | n.d. | lungo XLF 33%, lungo XLP 33%, lungo XLU 33% |
-| 7 | 2026-12-20-settori-europa-bassa-volatilita | 0,0% | 0,0% | 0,0% | 0,0% | n.d. | lungo EXH9.DE 33%, lungo EXH5.DE 33%, lungo EXH7.DE 33% |
-| 8 | 2026-12-21-spy-volume-short-finra | 0,0% | 0,0% | 0,0% | 0,0% | n.d. | lungo SPY 100% |
-| 9 | 2026-12-14-promosse-solide-rischio-pari | +0,0% | -0,4% | -0,1% | -0,5% | n.d. | filtro-200-giorni-nasdaq-leva 6%, regime-macro-azioni 36%, rsi2-sp500 29%, settori-europa-momento 16%, tendenza-cripto-cinque 13% |
-| 10 | 2026-12-13-regime-macro-azioni | +0,1% | -0,5% | -2,0% | -1,1% | n.d. | lungo IEF 100% |
+| 1 | 2026-12-13-settori-europa-momento | +1,9% | +1,3% | +0,4% | -2,4% | n.d. | lungo EXV1.DE 33%, lungo EXH1.DE 33%, lungo EXH9.DE 33% |
+| 2 | 2026-12-13-filtro-200-giorni-nasdaq-leva | -0,0% | 0,0% | -17,0% | 0,0% | n.d. | liquidità |
+| 3 | 2026-12-13-rsi2-sp500 | 0,0% | 0,0% | -3,9% | 0,0% | n.d. | liquidità |
+| 4 | 2026-12-13-tendenza-cripto-cinque | 0,0% | 0,0% | -0,3% | 0,0% | n.d. | liquidità |
+| 5 | 2026-12-20-settori-bassa-volatilita | 0,0% | 0,0% | 0,0% | 0,0% | n.d. | lungo XLF 33%, lungo XLP 33%, lungo XLU 33% |
+| 6 | 2026-12-20-settori-europa-bassa-volatilita | 0,0% | 0,0% | 0,0% | 0,0% | n.d. | lungo EXH9.DE 33%, lungo EXH5.DE 33%, lungo EXH7.DE 33% |
+| 7 | 2026-12-21-spy-volume-short-finra | 0,0% | 0,0% | 0,0% | 0,0% | n.d. | lungo SPY 100% |
+| 8 | 2026-12-14-promosse-solide-rischio-pari | +0,2% | -0,2% | -0,2% | -0,5% | n.d. | filtro-200-giorni-nasdaq-leva 6%, regime-macro-azioni 36%, rsi2-sp500 29%, settori-europa-momento 16%, tendenza-cripto-cinque 13% |
+| 9 | 2026-12-13-regime-macro-azioni | -0,2% | -0,7% | -2,3% | -1,2% | n.d. | lungo IEF 100% |
+| 10 | 2026-12-13-rsi2-sp500-apertura (sospesa) (Sharpe del backtest favorevole solo in neutro) | 0,0% | 0,0% | -3,9% | 0,0% | n.d. | liquidità |
 
 ### Da rivedere (in prova per la promozione)
 
 | # | Concorrente | Oggi | Da inizio | Contro C&T | Drawdown | Sharpe | Posizione |
 |---:|---|---:|---:|---:|---:|---:|---|
-| 1 | 2026-12-13-premio-volatilita-svxy | -0,1% | +4,1% | -2,8% | -2,4% | n.d. | liquidità |
-| 2 | 2026-12-13-covered-call-vix | +1,4% | +2,7% | -0,4% | -1,6% | n.d. | lungo cboeidx:BXM 100% |
-| 3 | 2026-12-13-semestre-invernale | +1,1% | +2,4% | -0,0% | -2,3% | n.d. | lungo SPY 20%, lungo QQQ 20%, lungo DIA 20%, lungo IWM 20%, lungo EFA 20% |
-| 4 | 2026-12-14-momento-azioni-eurozona | +0,5% | +2,2% | +1,8% | -1,4% | n.d. | lungo ASML.AS 20%, lungo TTE.PA 20%, lungo BAYN.DE 20%, lungo DB1.DE 20%, lungo ENI.MI 20% |
-| 5 | 2026-12-13-premio-volatilita-azioni | -0,1% | +1,9% | -1,6% | -2,4% | n.d. | liquidità |
-| 6 | 2026-12-13-momento-asset-class | -0,3% | +1,2% | +0,6% | -1,6% | n.d. | lungo EEM 33%, lungo DBC 33%, lungo VNQ 33% |
-| 7 | 2026-12-13-collar-tendenza | +1,1% | +0,9% | -1,3% | -0,3% | n.d. | lungo cboeidx:CLL 100% |
-| 8 | 2026-12-13-rotazione-settori | +1,2% | +0,8% | -0,8% | -2,6% | n.d. | lungo XLF 33%, lungo XLE 33%, lungo XLV 33% |
-| 9 | 2026-12-13-vendita-put-filtro-vix (Sharpe del backtest favorevole solo in rialzo) | +0,1% | +0,1% | -1,4% | 0,0% | n.d. | lungo ^PUT 100% |
-| 10 | 2026-12-13-portafoglio-promosse-rischio-pari | +0,0% | +0,0% | +0,0% | 0,0% | n.d. | filtro-200-giorni-nasdaq-leva 7%, rsi2-sp500 53%, tendenza-cripto-cinque 8%, vendita-put-filtro-vix 32% |
-| 11 | 2026-12-13-watchlist-momento | +0,5% | +0,0% | -6,6% | -4,2% | n.d. | lungo MSFT 20%, lungo RIGL 20%, lungo AMZN 20%, lungo META 20%, lungo LLY 20% |
-| 12 | 2026-12-13-deriva-utili-medie-usa | 0,0% | 0,0% | +1,2% | 0,0% | n.d. | liquidità |
-| 13 | 2026-12-13-eth-sopra-media | -0,0% | 0,0% | -1,3% | 0,0% | n.d. | liquidità |
-| 14 | 2026-12-13-paniere-rsi2 | 0,0% | 0,0% | -2,4% | 0,0% | n.d. | liquidità |
-| 15 | 2026-12-13-soxl-sopra-media | 0,0% | 0,0% | -34,2% | 0,0% | n.d. | liquidità |
-| 16 | 2026-12-13-tendenza-cripto | 0,0% | 0,0% | +0,7% | 0,0% | n.d. | liquidità |
-| 17 | 2026-12-14-prefestivi-indici | 0,0% | 0,0% | -4,9% | 0,0% | n.d. | liquidità |
-| 18 | 2026-12-20-coppia-banche-francia (Sharpe del backtest favorevole solo in rialzo) | 0,0% | 0,0% | 0,0% | 0,0% | n.d. | liquidità |
-| 19 | 2026-12-20-cripto-momento-settimanale | 0,0% | 0,0% | 0,0% | 0,0% | n.d. | lungo SHY 100% |
-| 20 | 2026-12-20-deriva-doppia-sorpresa-medie-usa (Sharpe del backtest favorevole solo in rialzo) | 0,0% | 0,0% | 0,0% | 0,0% | n.d. | liquidità |
-| 21 | 2026-12-20-paesi-bassa-volatilita | 0,0% | 0,0% | 0,0% | 0,0% | n.d. | lungo EWU 33%, lungo EWQ 33%, lungo EWL 33% |
-| 22 | 2026-12-20-promosse-solide-piu-bassa-volatilita | 0,0% | 0,0% | 0,0% | 0,0% | n.d. | filtro-200-giorni-nasdaq-leva 4%, regime-macro-azioni 25%, rsi2-sp500 20%, settori-europa-momento 11%, tendenza-cripto-cinque 9%, settori-bassa-volatilita 16%, settori-europa-bassa-volatilita 15% |
-| 23 | 2026-12-20-settori-momento-doppio | 0,0% | 0,0% | 0,0% | 0,0% | n.d. | lungo XLE 33%, lungo XLV 33%, lungo XLP 33% |
-| 24 | 2026-12-20-settori-vicino-massimi (Sharpe del backtest favorevole solo in neutro) | 0,0% | 0,0% | 0,0% | 0,0% | n.d. | lungo XLF 33%, lungo XLY 33%, lungo XLP 33% |
-| 25 | 2026-12-20-spy-volatilita-gestita | 0,0% | 0,0% | 0,0% | 0,0% | n.d. | lungo SPY 54% |
-| 26 | 2026-12-20-tlt-fine-mese | 0,0% | 0,0% | 0,0% | 0,0% | n.d. | lungo TLT 100% |
-| 27 | 2026-12-13-rotazione-paesi-europa | +0,3% | -0,2% | +0,3% | -2,0% | n.d. | lungo EWP 33%, lungo EWU 33%, lungo EWN 33% |
-| 28 | 2026-12-14-promosse-solide-piu-prefestivi | +0,0% | -0,2% | +0,0% | -0,3% | n.d. | filtro-200-giorni-nasdaq-leva 3%, regime-macro-azioni 21%, rsi2-sp500 16%, settori-europa-momento 9%, tendenza-cripto-cinque 7%, prefestivi-indici 44% |
-| 29 | 2026-12-14-deriva-sorpresa-prezzo-medie-usa | +0,7% | -0,3% | -0,2% | -2,3% | n.d. | lungo OC 20%, lungo JKHY 20%, lungo POOL 20%, lungo GATX 20%, lungo LECO 20% |
-| 30 | 2026-12-13-momento-doppio | +0,0% | -2,6% | -3,6% | -2,6% | n.d. | lungo SHY 100% |
-| 31 | 2026-12-13-volatilita-corta-vix (sospesa) (Sharpe del backtest favorevole solo in stress) | +2,5% | +2,5% | -4,4% | 0,0% | n.d. | lungo SVXY 100% |
+| 1 | 2026-12-13-premio-volatilita-svxy | 0,0% | +4,1% | -3,6% | -2,4% | n.d. | liquidità |
+| 2 | 2026-12-13-semestre-invernale | +0,3% | +2,8% | -0,0% | -2,3% | n.d. | lungo SPY 20%, lungo QQQ 20%, lungo DIA 20%, lungo IWM 20%, lungo EFA 20% |
+| 3 | 2026-12-13-covered-call-vix | 0,0% | +2,7% | -0,6% | -1,6% | n.d. | lungo cboeidx:BXM 100% |
+| 4 | 2026-12-14-momento-azioni-eurozona (Sharpe del backtest favorevole solo in neutro) | +0,5% | +2,2% | +1,9% | -1,4% | n.d. | lungo ASML.AS 20%, lungo TTE.PA 20%, lungo BAYN.DE 20%, lungo DB1.DE 20%, lungo ENI.MI 20% |
+| 5 | 2026-12-13-premio-volatilita-azioni | 0,0% | +1,9% | -2,0% | -2,4% | n.d. | liquidità |
+| 6 | 2026-12-13-rotazione-settori | +0,3% | +1,1% | -0,3% | -2,6% | n.d. | lungo XLF 33%, lungo XLE 33%, lungo XLV 33% |
+| 7 | 2026-12-13-collar-tendenza | 0,0% | +0,9% | -1,5% | -0,3% | n.d. | lungo cboeidx:CLL 100% |
+| 8 | 2026-12-13-rotazione-paesi-europa | +0,8% | +0,6% | -0,1% | -2,0% | n.d. | lungo EWP 33%, lungo EWU 33%, lungo EWN 33% |
+| 9 | 2026-12-13-watchlist-momento | +0,6% | +0,6% | -5,8% | -4,2% | n.d. | lungo MSFT 20%, lungo RIGL 20%, lungo AMZN 20%, lungo META 20%, lungo LLY 20% |
+| 10 | 2026-12-13-momento-asset-class | -0,7% | +0,4% | +0,1% | -1,6% | n.d. | lungo EEM 33%, lungo DBC 33%, lungo VNQ 33% |
+| 11 | 2026-12-13-vendita-put-filtro-vix (Sharpe del backtest favorevole solo in rialzo) | +0,3% | +0,4% | -1,4% | 0,0% | n.d. | lungo ^PUT 100% |
+| 12 | 2026-12-13-portafoglio-promosse-rischio-pari | +0,1% | +0,1% | +0,0% | 0,0% | n.d. | filtro-200-giorni-nasdaq-leva 11%, rsi2-sp500 30%, tendenza-cripto-cinque 17%, vendita-put-filtro-vix 42% |
+| 13 | 2026-12-13-deriva-utili-medie-usa | 0,0% | 0,0% | +1,1% | 0,0% | n.d. | liquidità |
+| 14 | 2026-12-13-paniere-rsi2 | 0,0% | 0,0% | -2,8% | 0,0% | n.d. | liquidità |
+| 15 | 2026-12-13-soxl-sopra-media | -0,0% | 0,0% | -25,3% | 0,0% | n.d. | liquidità |
+| 16 | 2026-12-14-prefestivi-indici | 0,0% | 0,0% | -5,0% | 0,0% | n.d. | liquidità |
+| 17 | 2026-12-20-coppia-banche-francia (Sharpe del backtest favorevole solo in rialzo) | 0,0% | 0,0% | 0,0% | 0,0% | n.d. | liquidità |
+| 18 | 2026-12-20-paesi-bassa-volatilita | 0,0% | 0,0% | 0,0% | 0,0% | n.d. | lungo EWU 33%, lungo EWQ 33%, lungo EWL 33% |
+| 19 | 2026-12-20-promosse-solide-piu-bassa-volatilita | 0,0% | 0,0% | 0,0% | 0,0% | n.d. | filtro-200-giorni-nasdaq-leva 4%, regime-macro-azioni 25%, rsi2-sp500 20%, settori-europa-momento 11%, tendenza-cripto-cinque 9%, settori-bassa-volatilita 16%, settori-europa-bassa-volatilita 15% |
+| 20 | 2026-12-20-settori-vicino-massimi (Sharpe del backtest favorevole solo in neutro) | 0,0% | 0,0% | 0,0% | 0,0% | n.d. | lungo XLF 33%, lungo XLY 33%, lungo XLP 33% |
+| 21 | 2026-12-20-spy-volatilita-gestita | 0,0% | 0,0% | 0,0% | 0,0% | n.d. | lungo SPY 53% |
+| 22 | 2026-12-21-paniere-rsi2-europa | 0,0% | 0,0% | 0,0% | 0,0% | n.d. | liquidità |
+| 23 | 2026-12-14-promosse-solide-piu-prefestivi | +0,1% | -0,1% | -0,2% | -0,3% | n.d. | filtro-200-giorni-nasdaq-leva 3%, regime-macro-azioni 21%, rsi2-sp500 16%, settori-europa-momento 9%, tendenza-cripto-cinque 7%, prefestivi-indici 44% |
+| 24 | 2026-12-20-settori-momento-doppio | -0,2% | -0,2% | -0,1% | -0,2% | n.d. | lungo XLE 33%, lungo XLV 33%, lungo XLP 33% |
+| 25 | 2026-12-20-tlt-fine-mese | -0,4% | -0,4% | 0,0% | -0,4% | n.d. | lungo TLT 100% |
+| 26 | 2026-12-13-momento-doppio | -0,1% | -2,6% | -4,1% | -2,6% | n.d. | lungo SHY 100% |
+| 27 | 2026-12-13-volatilita-corta-vix (sospesa) (Sharpe del backtest favorevole solo in stress) | +2,5% | +2,5% | -4,4% | 0,0% | n.d. | lungo SVXY 100% |
+| 28 | 2026-12-20-deriva-doppia-sorpresa-medie-usa (sospesa) | +0,0% | +0,0% | -0,0% | 0,0% | n.d. | liquidità |
+| 29 | 2026-12-13-eth-sopra-media (sospesa) (Sharpe del backtest favorevole solo in rialzo) | -0,0% | 0,0% | -0,5% | 0,0% | n.d. | liquidità |
+| 30 | 2026-12-13-tendenza-cripto (sospesa) (Sharpe del backtest favorevole solo in neutro) | 0,0% | 0,0% | +1,4% | 0,0% | n.d. | liquidità |
+| 31 | 2026-12-14-deriva-sorpresa-prezzo-medie-usa (sospesa) (Sharpe del backtest favorevole solo in rialzo) | +0,2% | -0,1% | -0,1% | -2,3% | n.d. | lungo OC 20%, lungo JKHY 20%, lungo POOL 20%, lungo GATX 20%, lungo LECO 20% |
+| 32 | 2026-12-20-cripto-momento-settimanale (sospesa) | -0,5% | -0,5% | +1,6% | -0,5% | n.d. | lungo LTC-USD 50%, lungo SHY 50% |
