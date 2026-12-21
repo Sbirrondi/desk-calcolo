@@ -15,6 +15,7 @@ VECCHIO = "Date|Symbol|ShortVolume|TotalVolume|Market\n20090803|SPY|40|100|Q\n"
 def test_legge_solo_i_simboli_scelti_e_riconosce_le_colonne():
     assert vs.leggi(CNMS, {"SPY", "QQQ"}) == {"SPY": (600, 1000), "QQQ": (300, 1000)}
     assert vs.leggi(VECCHIO, {"SPY"}) == {"SPY": (40, 100)}
+    assert vs.leggi(VECCHIO.replace("|SPY|", "|QQQQ|"), {"QQQ"}) == {"QQQ": (40, 100)}  # nome fino al 2011
 
 
 def _http(file: dict):

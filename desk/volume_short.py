@@ -23,6 +23,7 @@ URL = "https://cdn.finra.org/equity/regsho/daily/{sede}shvol{giorno}.txt"
 SEDI = ("FNSQ", "FNQC", "FNYX", "FNRA", "FORF")
 CARTELLA = Path("dati") / "finra" / "volume_short"
 SIMBOLI = frozenset({"SPY", "QQQ", "IWM", "DIA"})
+ALIAS = {"QQQQ": "QQQ"}  # il Nasdaq 100 si chiamava QQQQ fino al 23/3/2011
 INTESTAZIONE = "data,simbolo,short,totale,fonte"
 GREZZO = "https://raw.githubusercontent.com/Sbirrondi/desk-calcolo/main/dati/finra/volume_short/{anno}.csv"
 PRIMO_ANNO = 2009
@@ -42,6 +43,7 @@ def leggi(testo: str, simboli: set[str] | frozenset[str]) -> Giorno:
     for r in righe:
         try:
             s = r[i_s].strip()
+            s = ALIAS.get(s, s)
             if s in simboli:
                 uscita[s] = (int(float(r[i_short])), int(float(r[i_tot])))
         except (IndexError, ValueError):
