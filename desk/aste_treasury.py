@@ -190,25 +190,39 @@ def _scarica(url: str, http: Callable[[str], bytes]) -> list[dict]:
     return righe
 
 
+def unisci(gruppi: list[list[dict]]) -> list[dict]:
+    """Aste di più fonti: per la stessa scadenza e data vince la fonte che viene prima."""
+    tutte: dict = {}
+    for aste in gruppi:
+        for a in aste:
+            tutte.setdefault((a["termine"], a["data"]), a)
+    return sorted(tutte.values(), key=lambda a: (a["termine"], a["data"]))
+
+
 def raccogli(config, http: Callable[[str], bytes] | None = None, oggi: date | None = None) -> dict:
-    """TreasuryDirect prima (aggiornato); Fiscal Data di riserva (dal 21/10/2026 fermo, vedi la diagnosi)."""
+    """TreasuryDirect (fresco, ma solo ~60 giorni) più la storia di Fiscal Data (3 anni, fermo dal 21/10/2026).
+    Per la stessa asta vince TreasuryDirect."""
     oggi, http = oggi or date.today(), http or _http
     dal = oggi.replace(year=oggi.year - 3)  # 3 anni: almeno 12 aste per ogni scadenza
     fonti = [("TreasuryDirect", URL_TD.replace("{giorni}", str((oggi - dal).days))),
              ("Fiscal Data", URL.replace("{dal}", dal.isoformat()))]
-    righe, aste, fonte, errori = [], [], None, {}
+    righe, gruppi, usate, errori = [], [], [], {}
     for nome, url in fonti:
         try:
-            righe = _scarica(url, http)
-        except Exception as exc:  # noqa: BLE001 - si passa alla fonte di riserva
+            r = _scarica(url, http)
+        except Exception as exc:  # noqa: BLE001 - l'altra fonte basta
             errori[nome] = str(exc)[:200]
             continue
-        aste, fonte = leggi(righe), nome
-        if aste:
-            break
-        errori[nome] = f"{len(righe)} righe, nessuna asta valida"
-    if fonte is None:
+        a = leggi(r)
+        righe += r
+        if a:
+            gruppi.append(a)
+            usate.append(nome)
+        else:
+            errori[nome] = f"{len(r)} righe, nessuna asta valida"
+    if not usate and not righe:
         raise ValueError(f"aste: nessuna fonte risponde ({errori})")
+    aste, fonte = unisci(gruppi), " + ".join(usate) or "nessuna"
     q = valuta(aste, oggi)
     q["fonte"] = f"Tesoro USA ({fonte}), aste nominali"
     q["controllo"] = {"fonte_usata": fonte, "errori_fonti": errori, "righe_scaricate": len(righe), "aste_valide": len(aste),
