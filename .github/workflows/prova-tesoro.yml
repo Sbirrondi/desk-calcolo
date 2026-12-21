@@ -34,7 +34,9 @@ jobs:
               print("  ", {k: r.get(k) for k in ("auction_date", "auctionDate", "security_term", "securityTerm",
                                                   "bid_to_cover_ratio", "bidToCoverRatio", "record_date") if k in r})
           if righe and isinstance(righe[0], dict):
-              print("   chiavi:", sorted(righe[0])[:80])
+              print("   chiavi:", sorted(righe[0])[80:])
+              r0 = next((r for r in righe if str(r.get("securityTerm")) in ("10-Year", "9-Year 11-Month", "20-Year")), righe[0])
+              print("   esempio:", {k: v for k, v in r0.items() if any(w in k.lower() for w in ("date", "term", "yield", "accepted", "dealer", "indirect", "total", "cover", "inflation", "floating", "type"))})
               print("   date:", sorted({str(r.get(k))[:10] for r in righe for k in r if "date" in k.lower() and "auction" in k.lower()})[-6:])
           if isinstance(d, dict) and "meta" in d:
               print("   totale:", d["meta"].get("total-count"))
