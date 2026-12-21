@@ -30,9 +30,11 @@ def leggi_commerciali(dati: bytes, codici: set[str] | None = None) -> dict[str, 
     """Lunghi e corti dei commerciali per contratto e data dal file annual.txt (ZIP ufficiale o testo)."""
     if dati.startswith(b"PK"):
         with ZipFile(io.BytesIO(dati)) as z:
-            file = next((f for f in z.infolist() if f.filename.lower() == "annual.txt"), None)
+            testi = [f for f in z.infolist() if f.filename.lower().endswith(".txt")]
+            # di solito annual.txt; in alcuni anni d'archivio il file ha un altro nome: si prende l'unico .txt
+            file = next((f for f in testi if f.filename.lower() == "annual.txt"), testi[0] if len(testi) == 1 else None)
             if file is None or file.file_size > 64_000_000:
-                raise ValueError("File annuale assente o troppo grande")
+                raise ValueError(f"File annuale assente o troppo grande: {[f.filename for f in z.infolist()]}")
             dati = z.read(file)
     lettore = csv.reader(io.StringIO(dati.decode("utf-8-sig", errors="replace")), skipinitialspace=True)
     nomi = [re.sub("[^a-z0-9]", "", s.lower()) for s in next(lettore, [])]
@@ -87,9 +89,12 @@ def storico_pressione(codice: str) -> pd.Series:  # pragma: no cover - rete, gir
     for anno in range(PRIMO_ANNO, date.today().year + 1):
         try:
             osservazioni.update(_anno(anno).get(codice, {}))
-        except Exception:
-            if anno < date.today().year:  # a inizio gennaio l'archivio dell'anno nuovo può non esserci ancora
+        except Exception as e:
+            # a inizio gennaio l'archivio dell'anno nuovo può non esserci ancora; i primi anni servono solo a
+            # riempire la finestra prima del 2011 (gli ETF più giovani): si va avanti e lo si dice nel log
+            if PRIMO_ANNO + 3 <= anno < date.today().year:
                 raise
+            print(f"cot: archivio {anno} non letto ({e}), si va avanti")
     if not osservazioni:
         raise ValueError(f"cot: nessun dato per il contratto {codice}")
     return serie_pressione(osservazioni)

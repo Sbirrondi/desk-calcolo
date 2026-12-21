@@ -16,10 +16,10 @@ INTESTAZIONE = ('"Market and Exchange Names","As of Date in Form YYYY-MM-DD","CF
                 '"Commercial Positions-Long (All)","Commercial Positions-Short (All)"\n')
 
 
-def _zip(righe: list[str]) -> bytes:
+def _zip(righe: list[str], nome: str = "annual.txt") -> bytes:
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as z:
-        z.writestr("annual.txt", INTESTAZIONE + "".join(righe))
+        z.writestr(nome, INTESTAZIONE + "".join(righe))
     return buf.getvalue()
 
 
@@ -28,6 +28,11 @@ def test_legge_le_posizioni_dei_commerciali_dallo_zip():
                  '"ALTRO",2026-12-15,999999,10,1,1,1,1\n'])
     serie = cs.leggi_commerciali(dati, {"088691"})
     assert serie == {"088691": {date(2026, 12, 15): (100000, 300000)}}
+
+
+def test_archivio_con_un_altro_nome_del_file():
+    dati = _zip(['"GOLD",2008-12-16,088691,500000,200000,50000,100000,300000\n'], nome="FUT08.TXT")
+    assert cs.leggi_commerciali(dati, {"088691"}) == {"088691": {date(2008, 12, 16): (100000, 300000)}}
 
 
 def test_il_dato_del_martedi_entra_solo_dal_lunedi_dopo():

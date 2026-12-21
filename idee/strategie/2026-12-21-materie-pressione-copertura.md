@@ -47,3 +47,4 @@ Il confronto del motore sono gli otto ETF a pesi uguali sempre investiti.
   tutte, il premio non arriva fino agli ETF (che pagano il roll) o è sparito dopo il 2008.
 - Avviso sui dati: gli archivi riportano la data di osservazione; nelle chiusure del governo USA (ottobre 2013,
   dicembre 2018-gennaio 2019) i rapporti sono usciti settimane dopo e il backtest li usa prima del possibile.
+- 21/12: la prima corsa si è fermata sulla lettura di un archivio annuale (PR 308 la corregge); questa è la seconda.
