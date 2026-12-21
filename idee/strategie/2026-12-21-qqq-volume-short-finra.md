@@ -49,33 +49,31 @@ Il confronto del motore è QQQ comprato e tenuto.
 
 ## Backtest (2026-12-21, `desk backtest`)
 
-**Verdetto: DA RIVEDERE** · Sharpe 0,70 sotto quello del confronto (0,87) meno 0,10.
+**Verdetto: DA RIVEDERE** · Sharpe deflazionato 0,93 sotto 0,95 (può essere fortuna); Sharpe 0,62 sotto quello del confronto (0,92) meno 0,10.
 
 | | Strategia (fuori campione) | Pesi uguali |
 |---|---:|---:|
-| Rendimento annuo | 13,3% | 17,8% |
-| Volatilità annua | 20,9% | 21,4% |
-| Sharpe | 0,70 | 0,87 |
+| Rendimento annuo | 10,9% | 18,4% |
+| Volatilità annua | 19,7% | 20,8% |
+| Sharpe | 0,62 | 0,92 |
 | Max drawdown | -34,4% | -35,1% |
-| Trade | 59 | 1 |
-| Esposizione | 89,2% | 100,0% |
+| Trade | 49 | 1 |
+| Esposizione | 76,4% | 100,0% |
 
-Periodo fuori campione 2014-05-19 → 2026-12-18 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,96 su 4 tentativi. Costi 5 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 16,3 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+Periodo fuori campione 2013-01-28 → 2026-12-18 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,93 su 4 tentativi. Costi 5 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 18 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
 
-Pesi uguali a pari esposizione (89,2% investito, resto in liquidità a tasso zero). Rendimento annuo 16,0%, Sharpe 0,87, max drawdown -31,7%. Il drawdown della strategia è peggiore. Il confronto è diagnostico e non cambia il verdetto.
+Pesi uguali a pari esposizione (76,4% investito, resto in liquidità a tasso zero). Rendimento annuo 14,2%, Sharpe 0,92, max drawdown -27,6%. Il drawdown della strategia è peggiore. Il confronto è diagnostico e non cambia il verdetto.
 
-Universo QQQ, finra:QQQ (i simboli con ^ sono solo segnali); storia comune dal 2011-03-24. Esposizione lorda media 0,89, rotazione annua 8,90 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
+Universo QQQ, finra:QQQ (i simboli con ^ sono solo segnali); storia comune dal 2009-08-04. Esposizione lorda media 0,76, rotazione annua 6,74 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
 
 ### Regime del cockpit fuori campione
 
 | | Rialzo | Neutro | Stress |
 |---|---:|---:|---:|
-| Sedute | 1375 | 1120 | 790 |
-| Media netta per seduta (pb) | 5,13 | 4,02 | 9,54 |
-| Sharpe strategia | 0,86 | 0,51 | 0,82 |
-| Sharpe confronto | 1,11 | 0,59 | 1,02 |
-| Esito sullo Sharpe | debole | favorevole | debole |
-
-**Sharpe favorevole solo in neutro.**
+| Sedute | 1700 | 1135 | 790 |
+| Media netta per seduta (pb) | 4,05 | 3,43 | 8,67 |
+| Sharpe strategia | 0,74 | 0,45 | 0,75 |
+| Sharpe confronto | 1,17 | 0,63 | 1,02 |
+| Esito sullo Sharpe | debole | debole | debole |
 
 Storico settimanale ricostruito al 2026-12-18, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.
