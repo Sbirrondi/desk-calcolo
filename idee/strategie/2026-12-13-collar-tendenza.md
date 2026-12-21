@@ -43,3 +43,14 @@ Sharpe non vicino al confronto o drawdown non migliore.
 Periodo fuori campione 2012-04-23 → 2026-12-11 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 1,00 su 2 tentativi. Costi 5 bps per cambio, tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 18,3 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
 
 Universo SPY, cboeidx:CLL (i simboli con ^ sono solo segnali); storia comune dal 2008-08-26. Esposizione lorda media 1,00, rotazione annua 13,82 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Indici usati come investibili (proxy di ricerca, non comprabili così): cboeidx:CLL.
+
+## Robustezza (2026-12-21, `desk robustezza`)
+
+**Esito: SOLIDA** · parametri vicini, sottoperiodi e costi doppi reggono.
+
+- Parametri della scelta finale: `{"rischio": "SPY", "rifugio": "cboeidx:CLL", "soglia": 1.0, "media": 150}`, Sharpe su tutta la storia 0,85.
+- Parametri vicini (±25% gli interi, ±10% i decimali, 4 prove): Sharpe da 0,69 a 0,85.
+- Sottoperiodi (strategia / confronto): 2009-2015 1,06 / 0,97; 2015-2021 0,67 / 0,84; 2021-2026 0,84 / 0,78.
+- Costi doppi: Sharpe fuori campione 0,78 (con i costi normali 0,83).
+- Costo di pareggio: il rendimento composto fuori campione si azzera a 79,07 pb per unità scambiata (la scheda ne usa 5 pb, margine 15,8 volte); parametri scelti fissi, tasso zero, costi nella valuta del titolo (il cambio EUR non è incluso).
+- Sharpe deflazionato contando i 307 tentativi di tutto il desk: 0,99 (informativo: il verdetto usa i tentativi del file).

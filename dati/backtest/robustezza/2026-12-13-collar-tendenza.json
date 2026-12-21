@@ -1,0 +1,81 @@
+{
+ "data": "2026-12-21",
+ "parametri": {
+  "rischio": "SPY",
+  "rifugio": "cboeidx:CLL",
+  "soglia": 1.0,
+  "media": 150
+ },
+ "sharpe_scelta": 0.8489176732663778,
+ "vicini": [
+  {
+   "parametri": {
+    "rischio": "SPY",
+    "rifugio": "cboeidx:CLL",
+    "soglia": 0.9,
+    "media": 150
+   },
+   "sharpe": 0.8489176732663778
+  },
+  {
+   "parametri": {
+    "rischio": "SPY",
+    "rifugio": "cboeidx:CLL",
+    "soglia": 1.1,
+    "media": 150
+   },
+   "sharpe": 0.6881512029850331
+  },
+  {
+   "parametri": {
+    "rischio": "SPY",
+    "rifugio": "cboeidx:CLL",
+    "soglia": 1.0,
+    "media": 112
+   },
+   "sharpe": 0.8191046093143525
+  },
+  {
+   "parametri": {
+    "rischio": "SPY",
+    "rifugio": "cboeidx:CLL",
+    "soglia": 1.0,
+    "media": 188
+   },
+   "sharpe": 0.851043995519116
+  }
+ ],
+ "vicini_tengono": true,
+ "sottoperiodi": [
+  {
+   "dal": "2009-04-01",
+   "al": "2015-02-26",
+   "sharpe": 1.0555767370767404,
+   "confronto": 0.966715095306887
+  },
+  {
+   "dal": "2015-02-27",
+   "al": "2021-01-19",
+   "sharpe": 0.6661536430270124,
+   "confronto": 0.8371420024722738
+  },
+  {
+   "dal": "2021-01-20",
+   "al": "2026-12-18",
+   "sharpe": 0.8379241575889795,
+   "confronto": 0.7845751456630103
+  }
+ ],
+ "sharpe_fuori_campione": 0.8341853223335822,
+ "sharpe_costi_doppi": 0.7843595044465719,
+ "tentativi_desk": 307,
+ "sharpe_deflazionato_desk": 0.9919420654211799,
+ "costi_bps": 5.0,
+ "costo_di_pareggio": {
+  "caso": "pareggio",
+  "bps": 79.06794938779439
+ },
+ "tasso_privo_di_rischio": "zero",
+ "esito": "solida",
+ "motivi": []
+}

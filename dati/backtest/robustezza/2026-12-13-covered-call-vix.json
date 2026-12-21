@@ -1,0 +1,86 @@
+{
+ "data": "2026-12-21",
+ "parametri": {
+  "segnale": "^VIX",
+  "sopra": "cboeidx:BXM",
+  "sotto": "SPY",
+  "media": 5,
+  "soglia": 22
+ },
+ "sharpe_scelta": 0.5841448819455041,
+ "vicini": [
+  {
+   "parametri": {
+    "segnale": "^VIX",
+    "sopra": "cboeidx:BXM",
+    "sotto": "SPY",
+    "media": 4,
+    "soglia": 22
+   },
+   "sharpe": 0.5841230675894475
+  },
+  {
+   "parametri": {
+    "segnale": "^VIX",
+    "sopra": "cboeidx:BXM",
+    "sotto": "SPY",
+    "media": 6,
+    "soglia": 22
+   },
+   "sharpe": 0.5849434602082064
+  },
+  {
+   "parametri": {
+    "segnale": "^VIX",
+    "sopra": "cboeidx:BXM",
+    "sotto": "SPY",
+    "media": 5,
+    "soglia": 16
+   },
+   "sharpe": 0.5305683094396859
+  },
+  {
+   "parametri": {
+    "segnale": "^VIX",
+    "sopra": "cboeidx:BXM",
+    "sotto": "SPY",
+    "media": 5,
+    "soglia": 28
+   },
+   "sharpe": 0.5785770948248605
+  }
+ ],
+ "vicini_tengono": true,
+ "sottoperiodi": [
+  {
+   "dal": "2002-04-01",
+   "al": "2010-06-24",
+   "sharpe": 0.24387034678977934,
+   "confronto": 0.1976494454776958
+  },
+  {
+   "dal": "2010-06-25",
+   "al": "2018-09-20",
+   "sharpe": 1.132747125956471,
+   "confronto": 1.0180767564037823
+  },
+  {
+   "dal": "2018-09-21",
+   "al": "2026-12-18",
+   "sharpe": 0.5324216660112703,
+   "confronto": 0.6666241883602588
+  }
+ ],
+ "sharpe_fuori_campione": 0.5781505821023201,
+ "sharpe_costi_doppi": 0.5456584919554247,
+ "tentativi_desk": 307,
+ "sharpe_deflazionato_desk": 0.9872230254173902,
+ "costi_bps": 5.0,
+ "costo_di_pareggio": {
+  "caso": "pareggio",
+  "bps": 81.10559744699975
+ },
+ "tasso_privo_di_rischio": "zero",
+ "esito": "solida",
+ "motivi": []
+}

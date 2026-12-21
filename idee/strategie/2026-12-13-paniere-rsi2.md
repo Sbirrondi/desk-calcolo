@@ -42,3 +42,14 @@ Sharpe fuori campione non migliore della RSI2 sul solo SPY.
 Periodo fuori campione 2006-09-20 → 2026-12-11 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,99 su 1 tentativi. Costi 5 bps per cambio, tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 25,2 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
 
 Universo SPY, QQQ, DIA, IWM, EFA (i simboli con ^ sono solo segnali); storia comune dal 2001-08-27. Esposizione lorda media 0,15, rotazione annua 15,05 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi.
+
+## Robustezza (2026-12-21, `desk robustezza`)
+
+**Esito: SOLIDA** · parametri vicini, sottoperiodi e costi doppi reggono.
+
+- Parametri della scelta finale: `{"periodo": 2, "filtro": 200, "entrata": 10, "uscita": 70}`, Sharpe su tutta la storia 0,60.
+- Parametri vicini (±25% gli interi, ±10% i decimali, 6 prove): Sharpe da 0,44 a 0,68.
+- Sottoperiodi (strategia / confronto): 2002-2010 0,74 / 0,31; 2010-2018 0,50 / 0,92; 2018-2026 0,57 / 0,69.
+- Costi doppi: Sharpe fuori campione 0,43 (con i costi normali 0,56).
+- Costo di pareggio: il rendimento composto fuori campione si azzera a 26,59 pb per unità scambiata (la scheda ne usa 5 pb, margine 5,3 volte); parametri scelti fissi, tasso zero, costi nella valuta del titolo (il cambio EUR non è incluso).
+- Sharpe deflazionato contando i 307 tentativi di tutto il desk: 0,90 (informativo: il verdetto usa i tentativi del file).

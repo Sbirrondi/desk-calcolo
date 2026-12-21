@@ -45,3 +45,14 @@ Sharpe non vicino ai pesi uguali degli stessi 40 titoli o drawdown non migliore.
 Periodo fuori campione 2012-06-11 → 2026-12-11 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 1,00 su 4 tentativi. Costi 15 bps per cambio, tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 18,4 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
 
 Universo ASML.AS, SAP.DE, MC.PA, SIE.DE, TTE.PA, ALV.DE, SAN.PA, OR.PA, AIR.PA, SU.PA, DTE.DE, IBE.MC, BNP.PA, ENEL.MI, ISP.MI, SAN.MC, BBVA.MC, AI.PA, CS.PA, MUV2.DE, ITX.MC, EL.PA, RMS.PA, DG.PA, SAF.PA, BAS.DE, BAYN.DE, BMW.DE, MBG.DE, VOW3.DE, ADS.DE, DB1.DE, IFX.DE, ENI.MI, UCG.MI, INGA.AS, AD.AS, KER.PA, RI.PA, BN.PA (i simboli con ^ sono solo segnali); storia comune dal 2008-10-24. Esposizione lorda media 1,00, rotazione annua 7,79 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi.
+
+## Robustezza (2026-12-21, `desk robustezza`)
+
+**Esito: SOLIDA** · parametri vicini, sottoperiodi e costi doppi reggono.
+
+- Parametri della scelta finale: `{"salto": 21, "ribilancio": 21, "finestra": 252, "primi": 5}`, Sharpe su tutta la storia 0,78.
+- Parametri vicini (±25% gli interi, ±10% i decimali, 8 prove): Sharpe da 0,69 a 0,78.
+- Sottoperiodi (strategia / confronto): 2009-2015 0,84 / 0,84; 2015-2021 0,86 / 0,55; 2021-2026 0,64 / 0,88.
+- Costi doppi: Sharpe fuori campione 0,68 (con i costi normali 0,75).
+- Costo di pareggio: il rendimento composto fuori campione si azzera a 151,18 pb per unità scambiata (la scheda ne usa 15 pb, margine 10,1 volte); parametri scelti fissi, tasso zero, costi nella valuta del titolo (il cambio EUR non è incluso).
+- Sharpe deflazionato contando i 307 tentativi di tutto il desk: 0,99 (informativo: il verdetto usa i tentativi del file).

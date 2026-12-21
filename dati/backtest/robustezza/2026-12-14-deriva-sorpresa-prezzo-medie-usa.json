@@ -1,0 +1,99 @@
+{
+ "data": "2026-12-21",
+ "parametri": {
+  "ribilancio": 5,
+  "soglia": 1.0,
+  "fonte": "ear",
+  "primi": 5
+ },
+ "sharpe_scelta": 0.9222471342726466,
+ "vicini": [
+  {
+   "parametri": {
+    "ribilancio": 4,
+    "soglia": 1.0,
+    "fonte": "ear",
+    "primi": 5
+   },
+   "sharpe": 0.8975166020625447
+  },
+  {
+   "parametri": {
+    "ribilancio": 6,
+    "soglia": 1.0,
+    "fonte": "ear",
+    "primi": 5
+   },
+   "sharpe": 0.8849438175938384
+  },
+  {
+   "parametri": {
+    "ribilancio": 5,
+    "soglia": 0.9,
+    "fonte": "ear",
+    "primi": 5
+   },
+   "sharpe": 0.919019917484307
+  },
+  {
+   "parametri": {
+    "ribilancio": 5,
+    "soglia": 1.1,
+    "fonte": "ear",
+    "primi": 5
+   },
+   "sharpe": 0.9285892697427501
+  },
+  {
+   "parametri": {
+    "ribilancio": 5,
+    "soglia": 1.0,
+    "fonte": "ear",
+    "primi": 4
+   },
+   "sharpe": 0.8761190674807732
+  },
+  {
+   "parametri": {
+    "ribilancio": 5,
+    "soglia": 1.0,
+    "fonte": "ear",
+    "primi": 6
+   },
+   "sharpe": 0.8849321917709208
+  }
+ ],
+ "vicini_tengono": true,
+ "sottoperiodi": [
+  {
+   "dal": "2013-08-20",
+   "al": "2018-01-26",
+   "sharpe": 1.3982324664413066,
+   "confronto": 1.4916107637059042
+  },
+  {
+   "dal": "2018-01-29",
+   "al": "2022-07-08",
+   "sharpe": 0.5105882638148862,
+   "confronto": 0.6167661304849711
+  },
+  {
+   "dal": "2022-07-11",
+   "al": "2026-12-18",
+   "sharpe": 1.0792278992177455,
+   "confronto": 0.941427074288582
+  }
+ ],
+ "sharpe_fuori_campione": 0.8679886069097716,
+ "sharpe_costi_doppi": 0.6900519110052041,
+ "tentativi_desk": 307,
+ "sharpe_deflazionato_desk": 0.9962734395915349,
+ "costi_bps": 15.0,
+ "costo_di_pareggio": {
+  "caso": "pareggio",
+  "bps": 137.3399937076411
+ },
+ "tasso_privo_di_rischio": "zero",
+ "esito": "solida",
+ "motivi": []
+}

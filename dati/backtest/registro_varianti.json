@@ -18,7 +18,7 @@
   },
   "2026-12-13-collar-tendenza": {
    "combinazioni": 2,
-   "vicini": 0
+   "vicini": 4
   },
   "2026-12-13-coppia-australia-canada": {
    "combinazioni": 4,
@@ -30,7 +30,7 @@
   },
   "2026-12-13-covered-call-vix": {
    "combinazioni": 2,
-   "vicini": 0
+   "vicini": 4
   },
   "2026-12-13-deriva-utili-grandi-usa": {
    "combinazioni": 2,
@@ -86,7 +86,7 @@
   },
   "2026-12-13-paniere-rsi2": {
    "combinazioni": 1,
-   "vicini": 0
+   "vicini": 6
   },
   "2026-12-13-piccole-sopra-media": {
    "combinazioni": 2,
@@ -218,7 +218,7 @@
   },
   "2026-12-14-deriva-sorpresa-prezzo-medie-usa": {
    "combinazioni": 2,
-   "vicini": 0
+   "vicini": 6
   },
   "2026-12-14-giorno-bce": {
    "combinazioni": 4,
@@ -234,7 +234,7 @@
   },
   "2026-12-14-momento-azioni-eurozona": {
    "combinazioni": 4,
-   "vicini": 0
+   "vicini": 8
   },
   "2026-12-14-prefestivi-indici": {
    "combinazioni": 2,
@@ -278,11 +278,11 @@
   },
   "2026-12-20-cripto-momento-settimanale": {
    "combinazioni": 2,
-   "vicini": 0
+   "vicini": 4
   },
   "2026-12-20-deriva-doppia-sorpresa-medie-usa": {
    "combinazioni": 2,
-   "vicini": 0
+   "vicini": 6
   },
   "2026-12-20-durata-momento-assoluto": {
    "combinazioni": 2,
@@ -314,7 +314,7 @@
   },
   "2026-12-20-settori-momento-doppio": {
    "combinazioni": 2,
-   "vicini": 0
+   "vicini": 6
   },
   "2026-12-20-settori-vicino-massimi": {
    "combinazioni": 2,
@@ -336,6 +336,14 @@
    "combinazioni": 2,
    "vicini": 0
   },
+  "2026-12-21-dia-volume-short-finra": {
+   "combinazioni": 4,
+   "vicini": 0
+  },
+  "2026-12-21-iwm-volume-short-finra": {
+   "combinazioni": 4,
+   "vicini": 0
+  },
   "2026-12-21-materie-pressione-copertura": {
    "combinazioni": 4,
    "vicini": 0
@@ -345,6 +353,10 @@
    "vicini": 0
   },
   "2026-12-21-rame-oro-ciclici-difensivi": {
+   "combinazioni": 2,
+   "vicini": 0
+  },
+  "2026-12-21-settori-volume-short-finra": {
    "combinazioni": 2,
    "vicini": 0
   },
@@ -364,8 +376,8 @@
   },
   {
    "data": "2026-12-21",
-   "totale": 297
+   "totale": 351
   }
  ],
- "totale": 297
+ "totale": 351
 }

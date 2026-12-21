@@ -1,0 +1,106 @@
+{
+ "data": "2026-12-21",
+ "parametri": {
+  "rifugio": "SHY",
+  "primi": 3,
+  "salto": 0,
+  "ribilancio": 21,
+  "finestra": 252
+ },
+ "sharpe_scelta": 0.6766012747293753,
+ "vicini": [
+  {
+   "parametri": {
+    "rifugio": "SHY",
+    "primi": 2,
+    "salto": 0,
+    "ribilancio": 21,
+    "finestra": 252
+   },
+   "sharpe": 0.6537492883749454
+  },
+  {
+   "parametri": {
+    "rifugio": "SHY",
+    "primi": 4,
+    "salto": 0,
+    "ribilancio": 21,
+    "finestra": 252
+   },
+   "sharpe": 0.7073272667042068
+  },
+  {
+   "parametri": {
+    "rifugio": "SHY",
+    "primi": 3,
+    "salto": 0,
+    "ribilancio": 16,
+    "finestra": 252
+   },
+   "sharpe": 0.6316324784218367
+  },
+  {
+   "parametri": {
+    "rifugio": "SHY",
+    "primi": 3,
+    "salto": 0,
+    "ribilancio": 26,
+    "finestra": 252
+   },
+   "sharpe": 0.603433021787676
+  },
+  {
+   "parametri": {
+    "rifugio": "SHY",
+    "primi": 3,
+    "salto": 0,
+    "ribilancio": 21,
+    "finestra": 189
+   },
+   "sharpe": 0.7329932399741483
+  },
+  {
+   "parametri": {
+    "rifugio": "SHY",
+    "primi": 3,
+    "salto": 0,
+    "ribilancio": 21,
+    "finestra": 315
+   },
+   "sharpe": 0.6369507996459619
+  }
+ ],
+ "vicini_tengono": true,
+ "sottoperiodi": [
+  {
+   "dal": "2004-01-05",
+   "al": "2011-08-24",
+   "sharpe": 0.5159554463617438,
+   "confronto": 0.3721348859230928
+  },
+  {
+   "dal": "2011-08-25",
+   "al": "2019-04-23",
+   "sharpe": 0.7789039305999376,
+   "confronto": 1.0401747658162324
+  },
+  {
+   "dal": "2019-04-24",
+   "al": "2026-12-18",
+   "sharpe": 0.7542676881851548,
+   "confronto": 0.7652515096051588
+  }
+ ],
+ "sharpe_fuori_campione": 0.5546419761826142,
+ "sharpe_costi_doppi": 0.5118868403553993,
+ "tentativi_desk": 307,
+ "sharpe_deflazionato_desk": 0.9667103865359461,
+ "costi_bps": 10.0,
+ "costo_di_pareggio": {
+  "caso": "pareggio",
+  "bps": 120.05366754642938
+ },
+ "tasso_privo_di_rischio": "zero",
+ "esito": "solida",
+ "motivi": []
+}

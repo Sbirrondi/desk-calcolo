@@ -1,0 +1,102 @@
+{
+ "data": "2026-12-21",
+ "parametri": {
+  "ribilancio": 5,
+  "soglia": 0.5,
+  "fonte": "sue+ear",
+  "primi": 8
+ },
+ "sharpe_scelta": NaN,
+ "vicini": [
+  {
+   "parametri": {
+    "ribilancio": 4,
+    "soglia": 0.5,
+    "fonte": "sue+ear",
+    "primi": 8
+   },
+   "sharpe": NaN
+  },
+  {
+   "parametri": {
+    "ribilancio": 6,
+    "soglia": 0.5,
+    "fonte": "sue+ear",
+    "primi": 8
+   },
+   "sharpe": NaN
+  },
+  {
+   "parametri": {
+    "ribilancio": 5,
+    "soglia": 0.45,
+    "fonte": "sue+ear",
+    "primi": 8
+   },
+   "sharpe": NaN
+  },
+  {
+   "parametri": {
+    "ribilancio": 5,
+    "soglia": 0.55,
+    "fonte": "sue+ear",
+    "primi": 8
+   },
+   "sharpe": NaN
+  },
+  {
+   "parametri": {
+    "ribilancio": 5,
+    "soglia": 0.5,
+    "fonte": "sue+ear",
+    "primi": 6
+   },
+   "sharpe": NaN
+  },
+  {
+   "parametri": {
+    "ribilancio": 5,
+    "soglia": 0.5,
+    "fonte": "sue+ear",
+    "primi": 10
+   },
+   "sharpe": NaN
+  }
+ ],
+ "vicini_tengono": true,
+ "sottoperiodi": [
+  {
+   "dal": "2013-08-20",
+   "al": "2018-01-26",
+   "sharpe": NaN,
+   "confronto": 1.4685317551497714
+  },
+  {
+   "dal": "2018-01-29",
+   "al": "2022-07-08",
+   "sharpe": NaN,
+   "confronto": 0.5713682342278765
+  },
+  {
+   "dal": "2022-07-11",
+   "al": "2026-12-18",
+   "sharpe": NaN,
+   "confronto": 0.69797680447326
+  }
+ ],
+ "sharpe_fuori_campione": NaN,
+ "sharpe_costi_doppi": NaN,
+ "tentativi_desk": 307,
+ "sharpe_deflazionato_desk": NaN,
+ "costi_bps": 15.0,
+ "costo_di_pareggio": {
+  "caso": "senza_rotazione",
+  "bps": null
+ },
+ "tasso_privo_di_rischio": "fred:DTB3",
+ "esito": "fragile",
+ "motivi": [
+  "solo 0 sottoperiodi su 3 con Sharpe positivo",
+  "con i costi doppi lo Sharpe fuori campione è n.d."
+ ]
+}

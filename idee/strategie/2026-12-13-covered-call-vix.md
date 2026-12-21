@@ -45,3 +45,14 @@ Sharpe non vicino al confronto o drawdown non migliore.
 Periodo fuori campione 2007-03-05 → 2026-12-11 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,99 su 2 tentativi. Costi 5 bps per cambio, tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 24,7 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
 
 Universo SPY, cboeidx:BXM, ^VIX (i simboli con ^ sono solo segnali); storia comune dal 2002-03-22. Esposizione lorda media 1,00, rotazione annua 10,63 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Indici usati come investibili (proxy di ricerca, non comprabili così): cboeidx:BXM.
+
+## Robustezza (2026-12-21, `desk robustezza`)
+
+**Esito: SOLIDA** · parametri vicini, sottoperiodi e costi doppi reggono.
+
+- Parametri della scelta finale: `{"segnale": "^VIX", "sopra": "cboeidx:BXM", "sotto": "SPY", "media": 5, "soglia": 22}`, Sharpe su tutta la storia 0,58.
+- Parametri vicini (±25% gli interi, ±10% i decimali, 4 prove): Sharpe da 0,53 a 0,58.
+- Sottoperiodi (strategia / confronto): 2002-2010 0,24 / 0,20; 2010-2018 1,13 / 1,02; 2018-2026 0,53 / 0,67.
+- Costi doppi: Sharpe fuori campione 0,55 (con i costi normali 0,58).
+- Costo di pareggio: il rendimento composto fuori campione si azzera a 81,11 pb per unità scambiata (la scheda ne usa 5 pb, margine 16,2 volte); parametri scelti fissi, tasso zero, costi nella valuta del titolo (il cambio EUR non è incluso).
+- Sharpe deflazionato contando i 307 tentativi di tutto il desk: 0,99 (informativo: il verdetto usa i tentativi del file).

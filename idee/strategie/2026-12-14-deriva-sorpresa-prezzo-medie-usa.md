@@ -48,3 +48,14 @@ Sharpe non vicino ai pesi uguali delle stesse 46, o non migliore della versione 
 Periodo fuori campione 2016-04-18 → 2026-12-11 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,99 su 2 tentativi. Costi 15 bps per cambio, tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 13,8 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
 
 Universo WSM, RS, CSL, LII, TTC, SNA, MKSI, OC, DCI, GGG, NDSN, JKHY, MANH, POOL, WST, TXRH, DPZ, CHE, EXPO, ROL, FDS, MSA, AOS, ATR, BMI, CBSH, CW, EME, EXP, FIX, GATX, ITT, KNX, LECO, LSTR, MUSA, NEU, ORI, RLI, SCI, SEIC, THO, UFPI, WSO, WTS, WWD, ear:WSM, ear:RS, ear:CSL, ear:LII, ear:TTC, ear:SNA, ear:MKSI, ear:OC, ear:DCI, ear:GGG, ear:NDSN, ear:JKHY, ear:MANH, ear:POOL, ear:WST, ear:TXRH, ear:DPZ, ear:CHE, ear:EXPO, ear:ROL, ear:FDS, ear:MSA, ear:AOS, ear:ATR, ear:BMI, ear:CBSH, ear:CW, ear:EME, ear:EXP, ear:FIX, ear:GATX, ear:ITT, ear:KNX, ear:LECO, ear:LSTR, ear:MUSA, ear:NEU, ear:ORI, ear:RLI, ear:SCI, ear:SEIC, ear:THO, ear:UFPI, ear:WSO, ear:WTS, ear:WWD (i simboli con ^ sono solo segnali); storia comune dal 2013-08-19. Esposizione lorda media 0,94, rotazione annua 10,66 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi.
+
+## Robustezza (2026-12-21, `desk robustezza`)
+
+**Esito: SOLIDA** · parametri vicini, sottoperiodi e costi doppi reggono.
+
+- Parametri della scelta finale: `{"ribilancio": 5, "soglia": 1.0, "fonte": "ear", "primi": 5}`, Sharpe su tutta la storia 0,92.
+- Parametri vicini (±25% gli interi, ±10% i decimali, 6 prove): Sharpe da 0,88 a 0,93.
+- Sottoperiodi (strategia / confronto): 2013-2018 1,40 / 1,49; 2018-2022 0,51 / 0,62; 2022-2026 1,08 / 0,94.
+- Costi doppi: Sharpe fuori campione 0,69 (con i costi normali 0,87).
+- Costo di pareggio: il rendimento composto fuori campione si azzera a 137,34 pb per unità scambiata (la scheda ne usa 15 pb, margine 9,2 volte); parametri scelti fissi, tasso zero, costi nella valuta del titolo (il cambio EUR non è incluso).
+- Sharpe deflazionato contando i 307 tentativi di tutto il desk: 1,00 (informativo: il verdetto usa i tentativi del file).

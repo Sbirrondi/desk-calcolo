@@ -68,3 +68,14 @@ Universo WSM, RS, CSL, LII, TTC, SNA, MKSI, OC, DCI, GGG, NDSN, JKHY, MANH, POOL
 **Sharpe favorevole solo in rialzo.**
 
 Storico settimanale ricostruito al 2026-12-18, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.
+
+## Robustezza (2026-12-21, `desk robustezza`)
+
+**Esito: FRAGILE** · solo 0 sottoperiodi su 3 con Sharpe positivo; con i costi doppi lo Sharpe fuori campione è n.d.
+
+- Parametri della scelta finale: `{"ribilancio": 5, "soglia": 0.5, "fonte": "sue+ear", "primi": 8}`, Sharpe su tutta la storia n.d..
+- Parametri vicini (±25% gli interi, ±10% i decimali, 6 prove): Sharpe da n.d. a n.d..
+- Sottoperiodi (strategia / confronto): 2013-2018 n.d. / 1,47; 2018-2022 n.d. / 0,57; 2022-2026 n.d. / 0,70.
+- Costi doppi: Sharpe fuori campione n.d. (con i costi normali n.d.).
+- Costo di pareggio: nessuno scambio fuori campione.
+- Sharpe deflazionato contando i 307 tentativi di tutto il desk: n.d. (informativo: il verdetto usa i tentativi del file).
