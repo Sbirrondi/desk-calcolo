@@ -134,3 +134,36 @@ def test_etichette_e_righe_del_brief_solo_book_e_tesi_nuove(tmp_path):
     md = (c.cartella_dati / "stime" / "ultimo.md").read_text()
     assert "## Per il brief" in md and "**[book]**" in md
     assert stime.etichetta(_config(tmp_path / "vuoto"), {"book": [], "tesi": []}) is None
+
+
+# ---------------------------------------------------------------- B-182
+
+def test_prezzo_a_30_giorni_dalla_media_della_finestra_non_da_un_minimo():
+    """Il 20/11/2026 era un minimo dei miner: la partenza è la media delle chiusure tra 32 e 28 giorni fa."""
+    c = {"2026-11-19": 6.48, "2026-11-20": 5.435, "2026-11-23": 6.20, "2026-11-24": 6.10, "2026-12-18": 7.84}
+    oggi = date(2026, 12, 21)  # finestra 19/11-23/11
+    base = (6.48 + 5.435 + 6.20) / 3
+    assert stime.mossa_prezzo(c, oggi, 30) == round(100 * (7.84 - base) / base, 1)
+
+
+def test_prezzo_senza_chiusure_nella_finestra_usa_l_ultima_prima():
+    c = {"2026-11-01": 100.0, "2026-12-21": 110.0}
+    assert stime.mossa_prezzo(c, OGGI, 30) == 10.0
+
+
+def test_utile_quasi_zero_niente_percentuale_ma_variazione_in_valore():
+    """CIFR 21/12: da 0,08 a 0,02 $ non è un −71%, sono 6 centesimi."""
+    r = stime.riga("CIF", _foto([0.0233, 0.08, 0.08, 0.1, 0.29], su=1, giu=3), {}, {}, OGGI)
+    assert r["utili"]["30"] is None
+    assert r["utili_valore_30g"] == pytest.approx(-0.0567, abs=1e-4)
+    assert stime.segnali([r]) == []
+
+
+def test_taglio_forte_senza_revisioni_contate_da_verificare():
+    """VCISY e WQEY 21/12: −12,5% e −26,7% senza nessun taglio contato da Yahoo."""
+    vcisy = stime.riga("VCI", _foto([2.644, 3.022, 3.022, 3.022, 3.022], su=1, giu=0), {}, {}, OGGI)
+    wqey = stime.riga("WQE", _foto([1.43, 1.95, 1.95, None, None], su=0, giu=0), {}, {}, OGGI)
+    gilt = stime.riga("GIL", _foto([0.67, 0.767, 0.767, 0.767, 0.767], su=0, giu=3), {}, {}, OGGI)
+    assert vcisy["da_verificare"] and wqey["da_verificare"]
+    assert not gilt["da_verificare"]
+    assert stime.segnali([vcisy, wqey]) == []

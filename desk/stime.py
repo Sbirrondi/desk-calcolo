@@ -9,6 +9,9 @@ che aggiunge le etichette book/tesi e le righe per il brief (`etichetta`).
 - **Ricavi**: Yahoo dà solo la stima di oggi. Il confronto usa l'archivio del desk e parte quando ci sono abbastanza
   giorni. Se nel frattempo cambia l'esercizio di riferimento (si sposta la base dell'anno prima) non si confronta.
 - **Orizzonte**: il prossimo esercizio (`+1y`), perché a fine anno quello in corso è quasi tutto noto.
+- **B-182**: la partenza del prezzo è la media delle chiusure a ±2 giorni da 30 giorni fa (una sola chiusura può
+  cadere su un minimo); sotto un utile di 0,10 niente percentuale ma la variazione in valore; un taglio o un rialzo
+  oltre il 10% senza nessuna revisione contata nello stesso verso è «da verificare» (dati di Yahoo ribasati).
 - **Divergenza**: a 30 giorni il prezzo va da una parte e le stime dall'altra. È un invito a guardare, non un segnale
   di trading: il desk non l'ha ancora provata su una storia.
 
@@ -26,8 +29,10 @@ PERIODI = ("0q", "0y", "+1y")
 PERIODO = "+1y"
 GIORNI = (7, 30, 90)
 PREDEFINITI: dict[str, Any] = {
-    "base_minima_eps": 0.05,      # sotto, la percentuale non vuol dire niente
+    "base_minima_eps": 0.10,      # sotto, la percentuale non vuol dire niente: si guarda la variazione in valore (B-182)
     "salto_sospetto_pct": 100.0,  # oltre, forse split o cambio di valuta: da verificare, niente segnali
+    "salto_senza_conteggi_pct": 10.0,  # oltre, con zero revisioni contate nello stesso verso: da verificare (B-182)
+    "finestra_prezzo": 2,         # partenza del prezzo = media delle chiusure a ±N giorni dal giorno di 30 fa (B-182)
     "tolleranza_archivio": 5,     # giorni di scarto ammessi quando si cerca la foto di N giorni fa
     "cambio_base_pct": 1.0,       # base dell'anno prima spostata oltre l'1%: esercizio diverso
     "prezzo_vecchio_giorni": 6,   # ultima chiusura più vecchia: niente mossa del prezzo
@@ -89,12 +94,21 @@ def _var_ricavi(ora: dict, prima: dict, p: dict) -> float | None:
     return variazione(ora.get("ricavi"), prima.get("ricavi"))
 
 
-def mossa_prezzo(chiusure: dict[str, float], oggi: date, giorni: int, vecchio: int = 6) -> float | None:
-    """Ultima chiusura contro quella di `giorni` giorni di calendario fa (la prima seduta non dopo quel giorno)."""
+def mossa_prezzo(chiusure: dict[str, float], oggi: date, giorni: int, vecchio: int = 6,
+                 finestra: int = 2) -> float | None:
+    """Ultima chiusura contro la media delle chiusure tra `giorni`+`finestra` e `giorni`−`finestra` giorni fa.
+
+    B-182: una sola chiusura di partenza può cadere su un minimo (il 20/11/2026 per i miner) e gonfiare la mossa.
+    Se nella finestra non c'è nessuna seduta vale l'ultima chiusura prima della finestra."""
     serie = {g: v for g, v in chiusure.items() if v and g <= oggi.isoformat()}
     if not serie or max(serie) < (oggi - timedelta(days=vecchio)).isoformat():
         return None
-    prima = [g for g in serie if g <= (oggi - timedelta(days=giorni)).isoformat()]
+    dal = (oggi - timedelta(days=giorni + finestra)).isoformat()
+    al = (oggi - timedelta(days=giorni - finestra)).isoformat()
+    dentro = [serie[g] for g in serie if dal <= g <= al and g < max(serie)]
+    if dentro:
+        return variazione(serie[max(serie)], sum(dentro) / len(dentro))
+    prima = [g for g in serie if g < dal]
     return variazione(serie[max(serie)], serie[max(prima)]) if prima else None
 
 
@@ -105,14 +119,20 @@ def riga(ticker: str, foto: dict, archivio: dict[str, dict], chiusure: dict[str,
     v = foto.get(PERIODO) or {}
     eps = v.get("eps") or {}
     utili = {str(g): variazione(eps.get("oggi"), eps.get(str(g)), p["base_minima_eps"]) for g in GIORNI}
+    valore_30 = (round(eps["oggi"] - eps["30"], 4) if eps.get("oggi") is not None and eps.get("30") is not None
+                 else None)
+    su, giu = v.get("alzate", 0), v.get("tagliate", 0)
+    v30 = utili["30"]
+    senza_conteggi = v30 is not None and abs(v30) >= p["salto_senza_conteggi_pct"] and (su if v30 > 0 else giu) == 0
     ricavi = {str(g): _var_ricavi(v, _foto_di(archivio, ticker, oggi - timedelta(days=g), p["tolleranza_archivio"])
                                   .get(PERIODO) or {}, p) for g in GIORNI}
     return {"ticker": ticker, "eps": eps.get("oggi"), "eps_30g": eps.get("30"), "in_perdita": (eps.get("oggi") or 0) < 0, "utili": utili,
             "alzate": v.get("alzate", 0), "tagliate": v.get("tagliate", 0), "ricavi_attesi": v.get("ricavi"),
             "valuta": v.get("valuta"), "ricavi": ricavi,
-            "prezzo_30g": mossa_prezzo(chiusure, oggi, 30, p["prezzo_vecchio_giorni"]),
-            "da_verificare": any(abs(x) > p["salto_sospetto_pct"] for x in (*utili.values(), *ricavi.values())
-                                 if x is not None)}
+            "utili_valore_30g": valore_30,
+            "prezzo_30g": mossa_prezzo(chiusure, oggi, 30, p["prezzo_vecchio_giorni"], p["finestra_prezzo"]),
+            "da_verificare": senza_conteggi or any(abs(x) > p["salto_sospetto_pct"]
+                                                   for x in (*utili.values(), *ricavi.values()) if x is not None)}
 
 
 def segnali(righe: list[dict], p: dict | None = None) -> list[dict]:
@@ -265,6 +285,8 @@ def in_markdown(e: dict) -> str:
     for r in sorted(e["righe"], key=lambda r: (r["utili"]["30"] is None, r["utili"]["30"] or 0)):
         eps = "–" if r["eps"] is None else f"{r['eps']:.2f}"
         nota = " (da verificare)" if r["da_verificare"] else " (in perdita)" if r["in_perdita"] else ""
+        if r["utili"]["30"] is None and r.get("utili_valore_30g"):  # base quasi zero: la variazione in valore
+            nota += f" (utile {r['utili_valore_30g']:+.2f} in 30 g, base sotto la soglia)"
         out.append(f"| {r['ticker']}{nota} | {eps} | {_pct(r['utili']['7'])} | {_pct(r['utili']['30'])} | "
                    f"{_pct(r['utili']['90'])} | {r['alzate']} / {r['tagliate']} | {_pct(r['ricavi']['30'])} | "
                    f"{_pct(r['prezzo_30g'])} |")
