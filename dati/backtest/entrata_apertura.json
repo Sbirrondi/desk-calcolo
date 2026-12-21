@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-21 23:32 UTC",
+ "generato": "2026-12-21 23:37 UTC",
  "confronti": [
   {
    "scheda": "2026-12-13-rsi2-sp500",
@@ -11,18 +11,18 @@
    },
    "dal": "1993-01-29",
    "chiusura": {
-    "sharpe": 0.7922280092308345,
-    "rendimento_annuo": 0.05524303866727154,
-    "max_drawdown": -0.1493877748160296,
+    "sharpe": 0.7922290637696596,
+    "rendimento_annuo": 0.05524304023184179,
+    "max_drawdown": -0.14938779478577646,
     "sedute": 8332
    },
    "apertura": {
-    "sharpe": 0.6942626050488726,
-    "rendimento_annuo": 0.04884745881464658,
-    "max_drawdown": -0.15572975527610733,
+    "sharpe": 0.6942614197553291,
+    "rendimento_annuo": 0.048847305379237094,
+    "max_drawdown": -0.15572907045792894,
     "sedute": 8332
    },
-   "scarto_sharpe": -0.09796540418196187
+   "scarto_sharpe": -0.09796764401433056
   },
   {
    "scheda": "2026-12-13-filtro-200-giorni-nasdaq-leva",
@@ -31,18 +31,18 @@
    },
    "dal": "2010-03-01",
    "chiusura": {
-    "sharpe": 0.7724655294201388,
-    "rendimento_annuo": 0.27267363776998876,
-    "max_drawdown": -0.5027718494874006,
+    "sharpe": 0.772465456215162,
+    "rendimento_annuo": 0.27267360805100194,
+    "max_drawdown": -0.5027716125257581,
     "sedute": 4030
    },
    "apertura": {
-    "sharpe": 0.8358324102653374,
-    "rendimento_annuo": 0.3087140343854118,
-    "max_drawdown": -0.47875603239342857,
+    "sharpe": 0.8358322776140829,
+    "rendimento_annuo": 0.3087139781840318,
+    "max_drawdown": -0.4787560870655001,
     "sedute": 4030
    },
-   "scarto_sharpe": 0.06336688084519859
+   "scarto_sharpe": 0.0633668213989208
   },
   {
    "scheda": "2026-12-20-settori-bassa-volatilita",
@@ -53,18 +53,18 @@
    },
    "dal": "2000-01-03",
    "chiusura": {
-    "sharpe": 0.598532947636077,
-    "rendimento_annuo": 0.08014224548243942,
-    "max_drawdown": -0.4108618685750708,
+    "sharpe": 0.598533245107109,
+    "rendimento_annuo": 0.08014226654792123,
+    "max_drawdown": -0.4108617483661676,
     "sedute": 6656
    },
    "apertura": {
-    "sharpe": 0.6078990905102529,
-    "rendimento_annuo": 0.08162305713532114,
-    "max_drawdown": -0.4139346174366566,
+    "sharpe": 0.607899445887813,
+    "rendimento_annuo": 0.0816230859157625,
+    "max_drawdown": -0.4139343370128131,
     "sedute": 6656
    },
-   "scarto_sharpe": 0.00936614287417592
+   "scarto_sharpe": 0.009366200780703937
   },
   {
    "scheda": "2026-12-13-settori-europa-momento",
@@ -76,18 +76,18 @@
    },
    "dal": "2008-01-02",
    "chiusura": {
-    "sharpe": 0.6030997879140969,
-    "rendimento_annuo": 0.09705202156271664,
-    "max_drawdown": -0.33027850244647583,
+    "sharpe": 0.6030995124485982,
+    "rendimento_annuo": 0.0970519369706846,
+    "max_drawdown": -0.3302781421834835,
     "sedute": 4562
    },
    "apertura": {
-    "sharpe": NaN,
-    "rendimento_annuo": Infinity,
-    "max_drawdown": -0.07709510967845146,
+    "sharpe": 0.591847735462518,
+    "rendimento_annuo": 0.0949717658521565,
+    "max_drawdown": -0.3321315820360591,
     "sedute": 4562
    },
-   "scarto_sharpe": NaN
+   "scarto_sharpe": -0.011251776986080153
   },
   {
    "scheda": "2026-12-20-settori-europa-bassa-volatilita",
@@ -98,18 +98,18 @@
    },
    "dal": "2008-01-02",
    "chiusura": {
-    "sharpe": 0.5983616184141888,
-    "rendimento_annuo": 0.08035051516846847,
-    "max_drawdown": -0.2940186290547475,
+    "sharpe": 0.5983615786501284,
+    "rendimento_annuo": 0.08035050586553605,
+    "max_drawdown": -0.2940184575070637,
     "sedute": 4688
    },
    "apertura": {
-    "sharpe": NaN,
-    "rendimento_annuo": Infinity,
-    "max_drawdown": -0.24903644552601867,
+    "sharpe": 0.5905211993302674,
+    "rendimento_annuo": 0.07912246697573333,
+    "max_drawdown": -0.3001311413515021,
     "sedute": 4688
    },
-   "scarto_sharpe": NaN
+   "scarto_sharpe": -0.007840379319861035
   }
  ],
  "buchi_recenti": {
@@ -118,5 +118,12 @@
   "2026-12-20-settori-bassa-volatilita": {},
   "2026-12-13-settori-europa-momento": {},
   "2026-12-20-settori-europa-bassa-volatilita": {}
+ },
+ "aperture_sostituite": {
+  "2026-12-13-rsi2-sp500": 0,
+  "2026-12-13-filtro-200-giorni-nasdaq-leva": 0,
+  "2026-12-20-settori-bassa-volatilita": 0,
+  "2026-12-13-settori-europa-momento": 64,
+  "2026-12-20-settori-europa-bassa-volatilita": 64
  }
 }
