@@ -5,7 +5,7 @@
   "ribilancio": 21,
   "finestra": 126
  },
- "sharpe_scelta": 0.5943150467552509,
+ "sharpe_scelta": 0.5943547457569165,
  "vicini": [
   {
    "parametri": {
@@ -13,7 +13,7 @@
     "ribilancio": 21,
     "finestra": 126
    },
-   "sharpe": 0.6040290493662207
+   "sharpe": 0.6040874810503073
   },
   {
    "parametri": {
@@ -21,7 +21,7 @@
     "ribilancio": 21,
     "finestra": 126
    },
-   "sharpe": 0.5812763728511364
+   "sharpe": 0.5813061378013432
   },
   {
    "parametri": {
@@ -29,7 +29,7 @@
     "ribilancio": 16,
     "finestra": 126
    },
-   "sharpe": 0.5959926100128938
+   "sharpe": 0.5960310716851507
   },
   {
    "parametri": {
@@ -37,7 +37,7 @@
     "ribilancio": 26,
     "finestra": 126
    },
-   "sharpe": 0.6408757143238262
+   "sharpe": 0.6409148863654025
   },
   {
    "parametri": {
@@ -45,7 +45,7 @@
     "ribilancio": 21,
     "finestra": 94
    },
-   "sharpe": 0.5542509582872268
+   "sharpe": 0.5542900745554104
   },
   {
    "parametri": {
@@ -53,7 +53,7 @@
     "ribilancio": 21,
     "finestra": 158
    },
-   "sharpe": 0.6187514220336038
+   "sharpe": 0.618791358815892
   }
  ],
  "vicini_tengono": true,
@@ -61,30 +61,30 @@
   {
    "dal": "2008-07-02",
    "al": "2014-08-25",
-   "sharpe": 0.6304374103867338,
-   "confronto": 0.3674804409429533
+   "sharpe": 0.6304374970492523,
+   "confronto": 0.3674804466062528
   },
   {
    "dal": "2014-08-26",
    "al": "2020-10-28",
-   "sharpe": 0.37796696006870356,
-   "confronto": 0.2277603489615025
+   "sharpe": 0.3779674772805046,
+   "confronto": 0.22776032491979772
   },
   {
    "dal": "2020-10-29",
    "al": "2026-12-21",
-   "sharpe": 0.8438956440290297,
-   "confronto": 1.0559982485199215
+   "sharpe": 0.8440353243825829,
+   "confronto": 1.0559165634989438
   }
  ],
- "sharpe_fuori_campione": 0.7127261929298017,
- "sharpe_costi_doppi": 0.6699173892025715,
+ "sharpe_fuori_campione": 0.7127781998078904,
+ "sharpe_costi_doppi": 0.6699695431634262,
  "tentativi_desk": 287,
- "sharpe_deflazionato_desk": 0.9925058070452071,
+ "sharpe_deflazionato_desk": 0.9925094750213883,
  "costi_bps": 15.0,
  "costo_di_pareggio": {
   "caso": "pareggio",
-  "bps": 239.416680294691
+  "bps": 239.43534864981387
  },
  "tasso_privo_di_rischio": "zero",
  "esito": "solida",

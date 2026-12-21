@@ -73,5 +73,5 @@ Storico settimanale ricostruito al 2026-12-18, soggetto a revisioni. Per ogni se
 - Parametri vicini (±25% gli interi, ±10% i decimali, 6 prove): Sharpe da 0,55 a 0,64.
 - Sottoperiodi (strategia / confronto): 2008-2014 0,63 / 0,37; 2014-2020 0,38 / 0,23; 2020-2026 0,84 / 1,06.
 - Costi doppi: Sharpe fuori campione 0,67 (con i costi normali 0,71).
-- Costo di pareggio: il rendimento composto fuori campione si azzera a 239,42 pb per unità scambiata (la scheda ne usa 15 pb, margine 16,0 volte); parametri scelti fissi, tasso zero, costi nella valuta del titolo (il cambio EUR non è incluso).
+- Costo di pareggio: il rendimento composto fuori campione si azzera a 239,44 pb per unità scambiata (la scheda ne usa 15 pb, margine 16,0 volte); parametri scelti fissi, tasso zero, costi nella valuta del titolo (il cambio EUR non è incluso).
 - Sharpe deflazionato contando i 287 tentativi di tutto il desk: 0,99 (informativo: il verdetto usa i tentativi del file).

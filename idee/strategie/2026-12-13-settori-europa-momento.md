@@ -49,8 +49,8 @@ Universo EXV1.DE, EXV3.DE, EXV4.DE, EXV6.DE, EXH1.DE, EXH3.DE, EXH4.DE, EXH9.DE,
 **Esito: SOLIDA** · parametri vicini, sottoperiodi e costi doppi reggono.
 
 - Parametri della scelta finale: `{"salto": 21, "primi": 3, "ribilancio": 21, "finestra": 252}`, Sharpe su tutta la storia 0,60.
-- Parametri vicini (±25% gli interi, ±10% i decimali, 8 prove): Sharpe da 0,50 a 0,58.
+- Parametri vicini (±25% gli interi, ±10% i decimali, 8 prove): Sharpe da 0,51 a 0,58.
 - Sottoperiodi (strategia / confronto): 2008-2014 0,77 / 0,73; 2014-2020 0,28 / 0,40; 2020-2026 0,76 / 0,86.
 - Costi doppi: Sharpe fuori campione 0,62 (con i costi normali 0,67).
-- Costo di pareggio: il rendimento composto fuori campione si azzera a 180,40 pb per unità scambiata (la scheda ne usa 15 pb, margine 12,0 volte); parametri scelti fissi, tasso zero, costi nella valuta del titolo (il cambio EUR non è incluso).
+- Costo di pareggio: il rendimento composto fuori campione si azzera a 180,49 pb per unità scambiata (la scheda ne usa 15 pb, margine 12,0 volte); parametri scelti fissi, tasso zero, costi nella valuta del titolo (il cambio EUR non è incluso).
 - Sharpe deflazionato contando i 287 tentativi di tutto il desk: 0,99 (informativo: il verdetto usa i tentativi del file).

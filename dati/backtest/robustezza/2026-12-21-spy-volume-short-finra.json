@@ -1,0 +1,146 @@
+{
+ "data": "2026-12-21",
+ "parametri": {
+  "media": 5,
+  "finestra": 252,
+  "verso": -1,
+  "entrata": -1.0,
+  "uscita": -1.5
+ },
+ "sharpe_scelta": 0.9506477697561481,
+ "vicini": [
+  {
+   "parametri": {
+    "media": 4,
+    "finestra": 252,
+    "verso": -1,
+    "entrata": -1.0,
+    "uscita": -1.5
+   },
+   "sharpe": 0.8808394186204007
+  },
+  {
+   "parametri": {
+    "media": 6,
+    "finestra": 252,
+    "verso": -1,
+    "entrata": -1.0,
+    "uscita": -1.5
+   },
+   "sharpe": 0.8952829537590659
+  },
+  {
+   "parametri": {
+    "media": 5,
+    "finestra": 189,
+    "verso": -1,
+    "entrata": -1.0,
+    "uscita": -1.5
+   },
+   "sharpe": 0.9486396332102093
+  },
+  {
+   "parametri": {
+    "media": 5,
+    "finestra": 315,
+    "verso": -1,
+    "entrata": -1.0,
+    "uscita": -1.5
+   },
+   "sharpe": 0.9577006140438657
+  },
+  {
+   "parametri": {
+    "media": 5,
+    "finestra": 252,
+    "verso": 1,
+    "entrata": -1.0,
+    "uscita": -1.5
+   },
+   "sharpe": 0.7572189634136993
+  },
+  {
+   "parametri": {
+    "media": 5,
+    "finestra": 252,
+    "verso": 1,
+    "entrata": -1.0,
+    "uscita": -1.5
+   },
+   "sharpe": 0.7572189634136993
+  },
+  {
+   "parametri": {
+    "media": 5,
+    "finestra": 252,
+    "verso": -1,
+    "entrata": -0.9,
+    "uscita": -1.5
+   },
+   "sharpe": 0.9313157982998719
+  },
+  {
+   "parametri": {
+    "media": 5,
+    "finestra": 252,
+    "verso": -1,
+    "entrata": -1.1,
+    "uscita": -1.5
+   },
+   "sharpe": 0.9207953890909497
+  },
+  {
+   "parametri": {
+    "media": 5,
+    "finestra": 252,
+    "verso": -1,
+    "entrata": -1.0,
+    "uscita": -1.35
+   },
+   "sharpe": 0.9590045072766835
+  },
+  {
+   "parametri": {
+    "media": 5,
+    "finestra": 252,
+    "verso": -1,
+    "entrata": -1.0,
+    "uscita": -1.65
+   },
+   "sharpe": 0.7735113133722417
+  }
+ ],
+ "vicini_tengono": true,
+ "sottoperiodi": [
+  {
+   "dal": "2010-02-02",
+   "al": "2015-09-21",
+   "sharpe": 0.9817364665761104,
+   "confronto": 0.8566139132634795
+  },
+  {
+   "dal": "2015-09-22",
+   "al": "2021-05-05",
+   "sharpe": 1.1784527371580025,
+   "confronto": 0.901956271914381
+  },
+  {
+   "dal": "2021-05-06",
+   "al": "2026-12-18",
+   "sharpe": 0.7158575606229747,
+   "confronto": 0.7351993741700399
+  }
+ ],
+ "sharpe_fuori_campione": 0.8111803386771772,
+ "sharpe_costi_doppi": 0.7853865394192071,
+ "tentativi_desk": 287,
+ "sharpe_deflazionato_desk": 0.9848814241653736,
+ "costi_bps": 5.0,
+ "costo_di_pareggio": {
+  "caso": "pareggio",
+  "bps": 148.59164770939856
+ },
+ "tasso_privo_di_rischio": "zero",
+ "esito": "solida",
+ "motivi": []
+}

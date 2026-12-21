@@ -350,7 +350,7 @@
   },
   "2026-12-21-spy-volume-short-finra": {
    "combinazioni": 4,
-   "vicini": 0
+   "vicini": 10
   }
  },
  "storia": [
@@ -364,8 +364,8 @@
   },
   {
    "data": "2026-12-21",
-   "totale": 287
+   "totale": 297
   }
  ],
- "totale": 287
+ "totale": 297
 }

@@ -7,7 +7,7 @@
   "media": 0,
   "soglia": 1.0
  },
- "sharpe_scelta": 0.9497927129246709,
+ "sharpe_scelta": 0.949790941354864,
  "vicini": [
   {
    "parametri": {
@@ -17,7 +17,7 @@
     "media": 0,
     "soglia": 1.0
    },
-   "sharpe": 0.9539059697043255
+   "sharpe": 0.9539040231544477
   },
   {
    "parametri": {
@@ -27,7 +27,7 @@
     "media": 0,
     "soglia": 1.0
    },
-   "sharpe": 0.8966390727129732
+   "sharpe": 0.8966385904424736
   },
   {
    "parametri": {
@@ -37,7 +37,7 @@
     "media": 0,
     "soglia": 0.9
    },
-   "sharpe": 0.9497927129246709
+   "sharpe": 0.949790941354864
   },
   {
    "parametri": {
@@ -47,7 +47,7 @@
     "media": 0,
     "soglia": 1.1
    },
-   "sharpe": 0.5003274964359483
+   "sharpe": 0.5003258002910703
   }
  ],
  "vicini_tengono": true,
@@ -55,30 +55,30 @@
   {
    "dal": "2003-01-22",
    "al": "2011-01-10",
-   "sharpe": 1.1780449146371497,
-   "confronto": 0.7123426634394713
+   "sharpe": 1.1780458829642566,
+   "confronto": 0.7123408379422347
   },
   {
    "dal": "2011-01-11",
    "al": "2018-12-28",
-   "sharpe": 0.9066205378376091,
-   "confronto": 1.1280571096310055
+   "sharpe": 0.9066151887351641,
+   "confronto": 1.1280575496944882
   },
   {
    "dal": "2018-12-31",
    "al": "2026-12-18",
-   "sharpe": 0.7505745094967973,
-   "confronto": 0.8845273550532735
+   "sharpe": 0.7505728969305384,
+   "confronto": 0.8845263936304065
   }
  ],
- "sharpe_fuori_campione": 0.8918411034680598,
- "sharpe_costi_doppi": 0.8967862979746385,
+ "sharpe_fuori_campione": 0.8918388669053893,
+ "sharpe_costi_doppi": 0.8967829808533606,
  "tentativi_desk": 287,
- "sharpe_deflazionato_desk": 0.924461658529264,
+ "sharpe_deflazionato_desk": 0.9244603289664197,
  "costi_bps": 5.0,
  "costo_di_pareggio": {
   "caso": "pareggio",
-  "bps": 87.83818699492676
+  "bps": 87.83803608083082
  },
  "tasso_privo_di_rischio": "zero",
  "esito": "solida",
