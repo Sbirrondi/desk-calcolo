@@ -410,7 +410,7 @@ def storico_riunioni(banca: str) -> pd.Series:  # pragma: no cover - legge il fi
 def storico_segnale(simbolo: str) -> pd.Series:  # pragma: no cover - rete
     """Serie per i simboli con prefisso: fred:<ID>, sue:<TICKER>, cboe:<equitypc|totalpc|indexpc>,
     cboeidx:<BXM|CLL|PUT|...> (indici CBOE), aaii:<spread|rialzisti|ribassisti>, insider:<TICKER|MERCATO>,
-    insideropp:<TICKER|MERCATO> (solo acquisti opportunistici), riunioni:<FOMC|BCE>, cot:<CODICE CFTC> (pressione di copertura), yahoo:<SIMBOLO> (prezzo usato solo come segnale)."""
+    insideropp:<TICKER|MERCATO> (solo acquisti opportunistici), riunioni:<FOMC|BCE>, cot:<CODICE CFTC> (pressione di copertura), finra:<SIMBOLO> (quota short), yahoo:<SIMBOLO> (prezzo usato solo come segnale)."""
     fonte, _, nome = simbolo.partition(":")
     if fonte == "fred":
         return storico_fred(nome)
@@ -430,6 +430,10 @@ def storico_segnale(simbolo: str) -> pd.Series:  # pragma: no cover - rete
         return storico_riunioni(nome)
     if fonte == "insideropp":
         return storico_insider(nome, solo_opportunisti=True)
+    if fonte == "finra":  # quota di volume short FINRA (archivio del repo pubblico), dalla seduta dopo
+        from .volume_short import storico_finra
+
+        return storico_finra(nome)
     if fonte == "cot":  # pressione di copertura dei commerciali CFTC, dal lunedì dopo la pubblicazione
         from .cot_storico import storico_pressione
 

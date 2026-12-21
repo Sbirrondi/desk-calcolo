@@ -240,6 +240,17 @@ def _cmd_short_interest(args, config) -> int:
     return 0
 
 
+def _cmd_volume_short(args, config) -> int:
+    from datetime import date as _d
+
+    from .volume_short import aggiorna, http_finra
+    dal = _d.fromisoformat(args.dal)
+    al = _d.fromisoformat(args.al) if args.al else _d.today()
+    n = aggiorna(http_finra, dal, al, radice=config.radice, massimo=args.massimo, paralleli=args.paralleli)
+    print(f"Volume short FINRA: {n} giorni nuovi in archivio")
+    return 0
+
+
 def _cmd_sveglia_sec(args, config) -> int:
     from .sveglia_sec import dal_pubblico, in_markdown, sveglia
 
@@ -999,6 +1010,12 @@ def costruisci_parser() -> argparse.ArgumentParser:
                     help="nel repo pubblico: scarica il file FINRA intero in dati/finra/short_interest/")
     si.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/")
     si.set_defaults(func=_cmd_short_interest)
+    vsh = sub.add_parser("volume-short", help="nel repo pubblico: archivio del volume short giornaliero FINRA (B-142)")
+    vsh.add_argument("--dal", default="2009-08-01", help="primo giorno (AAAA-MM-GG)")
+    vsh.add_argument("--al", default=None, help="giorno escluso, oggi se manca")
+    vsh.add_argument("--massimo", type=int, default=None, help="giorni cercati al più in questa corsa")
+    vsh.add_argument("--paralleli", type=int, default=8, help="richieste insieme")
+    vsh.set_defaults(func=_cmd_volume_short)
     sv = sub.add_parser("sveglie", help="eventi dei sensori tra un brief e l'altro (insider del book, Polymarket, semafori)")
     sv.add_argument("--momento", default="manuale", choices=["apertura", "sera", "manuale"])
     sv.set_defaults(func=_cmd_sveglie)

@@ -1,6 +1,6 @@
 # Materie prime dove i produttori si coprono più del solito
 
-Famiglia: strategia · 21/12/2026 · Claude (team quant, 24° giro, B-140) · Stato: in esame
+Famiglia: strategia · 21/12/2026 · Claude (team quant, 24° giro, B-140) · Stato: scartata (BOCCIATA dal motore: Sharpe −0,26 contro 0,14 degli otto ETF tenuti sempre, −7,3% l'anno contro +0,9%, drawdown −79,8% contro −47,7%, debole in tutti i regimi; niente campionato e niente ritocchi dei parametri)
 
 ## In una riga
 Ogni settimana si comprano gli ETF sulle materie prime i cui produttori, nei rapporti della CFTC, sono più corti
