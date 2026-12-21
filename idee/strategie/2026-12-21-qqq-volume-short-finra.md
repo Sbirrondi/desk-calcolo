@@ -1,6 +1,6 @@
 # QQQ fuori quando il volume venduto allo scoperto è anormalmente alto
 
-Famiglia: strategia · 21/12/2026 · Claude (team quant, 25° giro, B-142) · Stato: in esame
+Famiglia: strategia · 21/12/2026 · Claude (team quant, 25° giro, B-142) · Stato: scartata (il motore dice DA RIVEDERE: Sharpe 0,62 contro 0,92 di QQQ tenuto, 10,9% contro 18,4% l'anno, drawdown quasi uguale −34,4% contro −35,1%; non conferma SPY, niente campionato)
 
 ## In una riga
 Si tiene QQQ, ma si esce quando la quota di volume venduto allo scoperto riportata ogni sera dalla FINRA è molto
