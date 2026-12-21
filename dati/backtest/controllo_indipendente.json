@@ -1,0 +1,382 @@
+{
+ "generato": "2026-12-21 21:58 UTC",
+ "soglia_scarto": 0.05,
+ "ricalcoli": [
+  {
+   "scheda": "2026-12-13-rsi2-sp500",
+   "simboli": [
+    "SPY"
+   ],
+   "dal": "1999-11-01",
+   "al": "2026-12-21",
+   "sedute": 6826,
+   "sharpe": 0.6210404150895912,
+   "sharpe_deflazionato": 0.9938858181470035,
+   "tentativi": 4,
+   "scelte": [
+    {
+     "blocco": 1,
+     "dal": "1999-11-01",
+     "parametri": {
+      "periodo": 2,
+      "filtro": 200,
+      "entrata": 10,
+      "uscita": 70
+     }
+    },
+    {
+     "blocco": 2,
+     "dal": "2006-08-15",
+     "parametri": {
+      "periodo": 2,
+      "filtro": 200,
+      "entrata": 10,
+      "uscita": 70
+     }
+    },
+    {
+     "blocco": 3,
+     "dal": "2013-05-29",
+     "parametri": {
+      "periodo": 2,
+      "filtro": 200,
+      "entrata": 10,
+      "uscita": 70
+     }
+    },
+    {
+     "blocco": 4,
+     "dal": "2020-03-09",
+     "parametri": {
+      "periodo": 2,
+      "filtro": 200,
+      "entrata": 10,
+      "uscita": 70
+     }
+    }
+   ],
+   "sharpe_prove": {
+    "{\"entrata\": 5, \"filtro\": 200, \"periodo\": 2, \"uscita\": 60}": 0.5302555519669897,
+    "{\"entrata\": 5, \"filtro\": 200, \"periodo\": 2, \"uscita\": 70}": 0.5595273578198827,
+    "{\"entrata\": 10, \"filtro\": 200, \"periodo\": 2, \"uscita\": 60}": 0.7149166768710508,
+    "{\"entrata\": 10, \"filtro\": 200, \"periodo\": 2, \"uscita\": 70}": 0.7922303701586967
+   },
+   "sharpe_deflazionato_desk": 0.9011746909706657,
+   "tentativi_desk": 360
+  },
+  {
+   "scheda": "2026-12-13-filtro-200-giorni-nasdaq-leva",
+   "simboli": [
+    "TQQQ"
+   ],
+   "dal": "2013-07-10",
+   "al": "2026-12-21",
+   "sedute": 3384,
+   "sharpe": 0.8750569504224941,
+   "sharpe_deflazionato": 0.99880349153626,
+   "tentativi": 3,
+   "scelte": [
+    {
+     "blocco": 1,
+     "dal": "2013-07-10",
+     "parametri": {
+      "finestra": 200
+     }
+    },
+    {
+     "blocco": 2,
+     "dal": "2016-11-15",
+     "parametri": {
+      "finestra": 200
+     }
+    },
+    {
+     "blocco": 3,
+     "dal": "2020-03-30",
+     "parametri": {
+      "finestra": 200
+     }
+    },
+    {
+     "blocco": 4,
+     "dal": "2023-08-09",
+     "parametri": {
+      "finestra": 200
+     }
+    }
+   ],
+   "sharpe_prove": {
+    "{\"finestra\": 150}": 0.7147006800420916,
+    "{\"finestra\": 200}": 0.7724656883636957,
+    "{\"finestra\": 250}": 0.7100610587819349
+   },
+   "sharpe_deflazionato_desk": 0.9972344879900886,
+   "tentativi_desk": 360
+  },
+  {
+   "scheda": "2026-12-20-settori-bassa-volatilita",
+   "simboli": [
+    "XLK",
+    "XLF",
+    "XLE",
+    "XLV",
+    "XLI",
+    "XLY",
+    "XLP",
+    "XLU",
+    "XLB"
+   ],
+   "dal": "2005-05-26",
+   "al": "2026-12-21",
+   "sedute": 5427,
+   "sharpe": 0.7477256152734084,
+   "sharpe_deflazionato": 0.9995320548741524,
+   "tentativi": 2,
+   "scelte": [
+    {
+     "blocco": 1,
+     "dal": "2005-05-26",
+     "parametri": {
+      "primi": 3,
+      "ribilancio": 21,
+      "finestra": 126
+     }
+    },
+    {
+     "blocco": 2,
+     "dal": "2010-10-15",
+     "parametri": {
+      "primi": 3,
+      "ribilancio": 21,
+      "finestra": 126
+     }
+    },
+    {
+     "blocco": 3,
+     "dal": "2016-03-08",
+     "parametri": {
+      "primi": 3,
+      "ribilancio": 21,
+      "finestra": 126
+     }
+    },
+    {
+     "blocco": 4,
+     "dal": "2021-07-28",
+     "parametri": {
+      "primi": 3,
+      "ribilancio": 21,
+      "finestra": 126
+     }
+    }
+   ],
+   "sharpe_prove": {
+    "{\"finestra\": 63, \"primi\": 3, \"ribilancio\": 21}": 0.5249494961423413,
+    "{\"finestra\": 126, \"primi\": 3, \"ribilancio\": 21}": 0.5985328724888388
+   },
+   "sharpe_deflazionato_desk": 0.9968135215795442,
+   "tentativi_desk": 360
+  }
+ ],
+ "confronti": [
+  {
+   "scheda": "2026-12-13-rsi2-sp500",
+   "voci": {
+    "sharpe": {
+     "ricalcolo": 0.6210404150895912,
+     "motore": 0.593201675929394,
+     "scarto": 0.02783873916019719
+    },
+    "sharpe_deflazionato": {
+     "ricalcolo": 0.9938858181470035,
+     "motore": 0.9911319023792304,
+     "scarto": 0.002753915767773063
+    }
+   },
+   "stesse_scelte": true,
+   "scelte_motore": [
+    {
+     "periodo": 2,
+     "filtro": 200,
+     "entrata": 10,
+     "uscita": 70
+    },
+    {
+     "periodo": 2,
+     "filtro": 200,
+     "entrata": 10,
+     "uscita": 70
+    },
+    {
+     "periodo": 2,
+     "filtro": 200,
+     "entrata": 10,
+     "uscita": 70
+    },
+    {
+     "periodo": 2,
+     "filtro": 200,
+     "entrata": 10,
+     "uscita": 70
+    }
+   ],
+   "scelte_ricalcolo": [
+    {
+     "periodo": 2,
+     "filtro": 200,
+     "entrata": 10,
+     "uscita": 70
+    },
+    {
+     "periodo": 2,
+     "filtro": 200,
+     "entrata": 10,
+     "uscita": 70
+    },
+    {
+     "periodo": 2,
+     "filtro": 200,
+     "entrata": 10,
+     "uscita": 70
+    },
+    {
+     "periodo": 2,
+     "filtro": 200,
+     "entrata": 10,
+     "uscita": 70
+    }
+   ],
+   "periodo_motore": [
+    "2001-05-16",
+    "2026-12-11"
+   ],
+   "periodo_ricalcolo": [
+    "1999-11-01",
+    "2026-12-21"
+   ],
+   "scarto_grande": false
+  },
+  {
+   "scheda": "2026-12-13-filtro-200-giorni-nasdaq-leva",
+   "voci": {
+    "sharpe": {
+     "ricalcolo": 0.8750569504224941,
+     "motore": 0.8791366910187273,
+     "scarto": -0.004079740596233172
+    },
+    "sharpe_deflazionato": {
+     "ricalcolo": 0.99880349153626,
+     "motore": 0.9988518382540983,
+     "scarto": -4.834671783826572e-05
+    }
+   },
+   "stesse_scelte": true,
+   "scelte_motore": [
+    {
+     "finestra": 200
+    },
+    {
+     "finestra": 200
+    },
+    {
+     "finestra": 200
+    },
+    {
+     "finestra": 200
+    }
+   ],
+   "scelte_ricalcolo": [
+    {
+     "finestra": 200
+    },
+    {
+     "finestra": 200
+    },
+    {
+     "finestra": 200
+    },
+    {
+     "finestra": 200
+    }
+   ],
+   "periodo_motore": [
+    "2013-07-08",
+    "2026-12-11"
+   ],
+   "periodo_ricalcolo": [
+    "2013-07-10",
+    "2026-12-21"
+   ],
+   "scarto_grande": false
+  },
+  {
+   "scheda": "2026-12-20-settori-bassa-volatilita",
+   "voci": {
+    "sharpe": {
+     "ricalcolo": 0.7477256152734084,
+     "motore": 0.7442172965252427,
+     "scarto": 0.0035083187481657063
+    },
+    "sharpe_deflazionato": {
+     "ricalcolo": 0.9995320548741524,
+     "motore": 0.9994991519785592,
+     "scarto": 3.290289559321202e-05
+    }
+   },
+   "stesse_scelte": true,
+   "scelte_motore": [
+    {
+     "primi": 3,
+     "ribilancio": 21,
+     "finestra": 126
+    },
+    {
+     "primi": 3,
+     "ribilancio": 21,
+     "finestra": 126
+    },
+    {
+     "primi": 3,
+     "ribilancio": 21,
+     "finestra": 126
+    },
+    {
+     "primi": 3,
+     "ribilancio": 21,
+     "finestra": 126
+    }
+   ],
+   "scelte_ricalcolo": [
+    {
+     "primi": 3,
+     "ribilancio": 21,
+     "finestra": 126
+    },
+    {
+     "primi": 3,
+     "ribilancio": 21,
+     "finestra": 126
+    },
+    {
+     "primi": 3,
+     "ribilancio": 21,
+     "finestra": 126
+    },
+    {
+     "primi": 3,
+     "ribilancio": 21,
+     "finestra": 126
+    }
+   ],
+   "periodo_motore": [
+    "2005-05-26",
+    "2026-12-18"
+   ],
+   "periodo_ricalcolo": [
+    "2005-05-26",
+    "2026-12-21"
+   ],
+   "scarto_grande": false
+  }
+ ]
+}
