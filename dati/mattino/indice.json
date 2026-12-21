@@ -21,7 +21,9 @@
   "dati/aste/2026-12-21.json",
   "dati/stime/ultimo.json",
   "dati/stime/ultimo.md",
-  "dati/stime/2026-12-21.json"
+  "dati/stime/2026-12-21.json",
+  "dati/cuscinetto/ultimo.json",
+  "dati/cuscinetto/ultimo.md"
  ],
  "errori": {}
 }

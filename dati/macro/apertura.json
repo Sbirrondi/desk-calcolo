@@ -1,6 +1,6 @@
 {
  "data": "2026-12-21",
- "creato": "2026-12-21T19:58Z",
+ "creato": "2026-12-21T20:09Z",
  "data_fred": "2026-12-21",
  "tassi": {
   "FED_BASSO": {
@@ -14,8 +14,8 @@
   },
   "FED_ALTO": {
    "nome": "Fed funds, limite alto (%)",
-   "fonte": "FRED",
-   "data": "2026-12-21",
+   "fonte": "Fed di New York",
+   "data": "2026-12-18",
    "valore": 4.25,
    "var_5g": 0.0,
    "var_20g": 0.25,
@@ -181,15 +181,6 @@
    "var_5g": 0.25,
    "var_20g": 0.08,
    "unita": "%"
-  },
-  "DOLLARO": {
-   "nome": "Dollaro ampio pesato (indice)",
-   "fonte": "FRED",
-   "data": "2026-12-11",
-   "valore": 125.16,
-   "var_5g": 0.571,
-   "var_20g": 2.5099,
-   "unita": "punti"
   }
  },
  "mappa": [
@@ -211,7 +202,7 @@
   {
    "tema": "dollaro",
    "direzione": "più forte",
-   "motivo": "dollaro ampio +2,0% in 20 giorni; euro/dollaro -2,1%"
+   "motivo": "euro/dollaro -2,1% in 20 giorni (dollaro ampio non disponibile)"
   }
  ],
  "riunioni": [
@@ -263,7 +254,7 @@
     {
      "esito": "rialzo 25 pb",
      "prob": 0.089,
-     "var_1g": 0.003,
+     "var_1g": 0.002,
      "domanda": "Will the ECB increase the deposit facility rate by 25 bps at the February meeting?",
      "volume_24h": 343
     },

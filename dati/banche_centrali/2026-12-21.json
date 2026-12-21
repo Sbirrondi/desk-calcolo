@@ -1,6 +1,6 @@
 {
  "data": "2026-12-21",
- "creato": "2026-12-21T19:58Z",
+ "creato": "2026-12-21T20:09Z",
  "prossima_bce": "2027-02-04",
  "errori": {},
  "polymarket": [
@@ -43,7 +43,7 @@
    "domanda": "Will the ECB increase the deposit facility rate by 25 bps at the February meeting?",
    "slug": "will-the-ecb-increase-the-deposit-facility-rate-by-25-bps-at-the-february-2027-meeting",
    "prob_si": 0.089,
-   "var_1g": 0.003,
+   "var_1g": 0.002,
    "var_1s": 0.0445,
    "volume_24h": 343,
    "scadenza": "2027-02-04"
@@ -130,9 +130,9 @@
    "evento": "ECB Interest Rates: April 2027",
    "domanda": "Will the ECB decrease the deposit facility rate by 25 bps at the April meeting?",
    "slug": "will-the-ecb-decrease-the-deposit-facility-rate-by-25-bps-at-the-april-2027-meeting",
-   "prob_si": 0.054,
-   "var_1g": -0.001,
-   "var_1s": 0.003,
+   "prob_si": 0.053,
+   "var_1g": -0.0015,
+   "var_1s": 0.0025,
    "volume_24h": 0,
    "scadenza": "2027-04-29"
   },

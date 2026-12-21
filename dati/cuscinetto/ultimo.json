@@ -1,0 +1,137 @@
+{
+ "data": "2026-12-21",
+ "creato": "2026-12-21T20:10Z",
+ "fonte": "Yahoo Finance, chiusure rettificate",
+ "dal": "2002-08-09",
+ "settimana": "2026-12-18",
+ "settimane": 1272,
+ "regime": "protegge",
+ "regime_dal": "2026-10-23",
+ "regime_settimane": 9,
+ "correlazioni": {
+  "IEF": {
+   "corr_13": -0.75,
+   "corr_13_eur": -0.78,
+   "corr_52": -0.19,
+   "corr_52_eur": -0.08
+  },
+  "TLT": {
+   "corr_13": -0.75,
+   "corr_13_eur": -0.82,
+   "corr_52": -0.22,
+   "corr_52_eur": -0.16
+  }
+ },
+ "durate": {
+  "protegge": {
+   "episodi": 17,
+   "mediana": 50.0
+  },
+  "non protegge": {
+   "episodi": 17,
+   "mediana": 14.0
+  }
+ },
+ "quota_protegge_pct": 74,
+ "cali": {
+  "IEF": {
+   "protegge": {
+    "n": 92,
+    "media_pct": 0.52,
+    "positivi_pct": 76
+   },
+   "non protegge": {
+    "n": 38,
+    "media_pct": 0.21,
+    "positivi_pct": 50
+   }
+  },
+  "IEF_eur": {
+   "protegge": {
+    "n": 86,
+    "media_pct": 0.99,
+    "positivi_pct": 71
+   },
+   "non protegge": {
+    "n": 38,
+    "media_pct": 0.68,
+    "positivi_pct": 61
+   }
+  },
+  "TLT": {
+   "protegge": {
+    "n": 92,
+    "media_pct": 1.07,
+    "positivi_pct": 74
+   },
+   "non protegge": {
+    "n": 38,
+    "media_pct": 0.3,
+    "positivi_pct": 53
+   }
+  },
+  "TLT_eur": {
+   "protegge": {
+    "n": 86,
+    "media_pct": 1.56,
+    "positivi_pct": 73
+   },
+   "non protegge": {
+    "n": 38,
+    "media_pct": 0.76,
+    "positivi_pct": 61
+   }
+  }
+ },
+ "episodi": [
+  {
+   "regime": "non protegge",
+   "dal": "2022-06-24",
+   "al": "2023-05-19",
+   "settimane": 48
+  },
+  {
+   "regime": "protegge",
+   "dal": "2023-05-26",
+   "al": "2023-08-11",
+   "settimane": 12
+  },
+  {
+   "regime": "non protegge",
+   "dal": "2023-08-18",
+   "al": "2024-09-06",
+   "settimane": 56
+  },
+  {
+   "regime": "protegge",
+   "dal": "2024-09-13",
+   "al": "2024-11-29",
+   "settimane": 12
+  },
+  {
+   "regime": "non protegge",
+   "dal": "2024-12-06",
+   "al": "2025-03-28",
+   "settimane": 17
+  },
+  {
+   "regime": "protegge",
+   "dal": "2025-04-04",
+   "al": "2026-03-13",
+   "settimane": 50
+  },
+  {
+   "regime": "non protegge",
+   "dal": "2026-03-20",
+   "al": "2026-10-16",
+   "settimane": 31
+  },
+  {
+   "regime": "protegge",
+   "dal": "2026-10-23",
+   "al": "2026-12-18",
+   "settimane": 9
+  }
+ ],
+ "righe_brief": []
+}
