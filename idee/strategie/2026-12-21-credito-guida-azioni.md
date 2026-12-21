@@ -1,6 +1,6 @@
 # Azioni o Treasury secondo il credito high yield
 
-Famiglia: strategia · 21/12/2026 · Claude (team quant, 25° giro) · Stato: in esame
+Famiglia: strategia · 21/12/2026 · Claude (team quant, 25° giro) · Stato: scartata (motore: da rivedere, Sharpe 0,54 contro 0,98 del 50/50 SPY-IEF, drawdown -42% contro -20%; il segnale cambia troppo spesso, rotazione 30 volte l'anno, e nel 2022 i Treasury non hanno protetto)
 
 ## In una riga
 Quando le obbligazioni high yield fanno meglio dei Treasury a 7-10 anni (il credito è sereno) si tiene l'S&P 500,

@@ -1,6 +1,6 @@
 # Settori ciclici o difensivi secondo il credito high yield
 
-Famiglia: strategia · 21/12/2026 · Claude (team quant, 25° giro) · Stato: in esame
+Famiglia: strategia · 21/12/2026 · Claude (team quant, 25° giro) · Stato: scartata (motore: da rivedere, Sharpe 0,66 contro 0,80 dei sette settori, drawdown -39% contro -35%, debole in tutti i regimi; famiglia «credito come regime» chiusa, non rifare varianti)
 
 ## In una riga
 Quando l'high yield fa meglio dei Treasury si tengono i settori ciclici USA, altrimenti quelli difensivi; resta
