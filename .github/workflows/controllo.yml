@@ -44,7 +44,7 @@ jobs:
         run: |
           python - <<'PY'
           import yfinance as yf, pandas as pd
-          tt = "^VIX3M ^VIX SVXY BTC-USD ETH-USD XRP-USD EXV1.DE".split()
+          tt = "COPN.SW NOVN.SW ROG.SW NESN.SW NOVO-B.CO".split()
           for t in tt:
               try:
                   a = yf.download(t, period="10d", auto_adjust=True, progress=False)
@@ -55,7 +55,7 @@ jobs:
               except Exception as e:
                   print(t, "errore", e)
           import urllib.request, io
-          for t in ["^VIX3M", "BTC-USD", "ETH-USD"]:
+          for t in ["COPN.SW", "NOVN.SW"]:
               try:
                   h = yf.download(t, period="5d", interval="60m", auto_adjust=True, progress=False)
                   c = h["Close"].iloc[:, 0] if isinstance(h["Close"], pd.DataFrame) else h["Close"]
