@@ -541,6 +541,21 @@ def rapporto_regime(c: pd.DataFrame, media: int = 100, ciclici: str = "") -> pd.
     return pesi.where(mm.notna(), np.nan)
 
 
+def momento_curva(c: pd.DataFrame, finestra: int = 252, salto: int = 21, primi: int = 1, rifugio: str = "SHY",
+                  lungo: str = "^TNX", breve: str = "^IRX", ribilancio: int = 21) -> pd.DataFrame:
+    """Obbligazioni per scadenza (B-175): a ogni ribilancio le `primi` scadenze col momento migliore, rifugio compreso,
+    ma solo se la curva è inclinata in su (rendimento `lungo` sopra `breve`: allungare la scadenza è pagato, il carry di
+    Koijen, Moskowitz, Pedersen e Vrugt 2018); a curva piatta o invertita tutto nel `rifugio`, la scadenza più corta."""
+    if any(x not in c.columns for x in (rifugio, lungo, breve)) or rifugio not in _negoziabili(c):
+        raise ValueError("momento_curva: rifugio negoziabile e i due rendimenti devono essere nell'universo")
+    momento = momento_relativo(c, finestra, salto, primi, ribilancio=1)
+    pendenza = c[lungo] - c[breve]
+    corto = pd.DataFrame(0.0, index=c.index, columns=c.columns)
+    corto[rifugio] = 1.0
+    pesi = momento.clip(lower=0).where(pendenza > 0, corto)
+    return _ogni(pesi.where(momento.notna().all(axis=1) & pendenza.notna(), np.nan), ribilancio)
+
+
 def pressione_copertura(c: pd.DataFrame, quanti: int = 3, finestra: int = 756, corti: int = 0) -> pd.DataFrame:
     """Pressione di copertura sulle materie prime (de Roon, Nijman e Veld 2000; Basu e Miffre 2013): i negoziabili
     (ETF su future) e le serie `cot:<CODICE>` vanno nello stesso ordine nell'universo. Ogni giorno la pressione di
@@ -614,7 +629,7 @@ def stagionalita(c: pd.DataFrame, primi: int = 1, anni_min: int = 5, anni_max: i
     return pesi.reindex(columns=c.columns, fill_value=0.0)
 
 
-REGOLE_MULTI = {"stagionalita": stagionalita, "quota_short_settori": quota_short_settori, "pressione_copertura": pressione_copertura, "rapporto_regime": rapporto_regime, "picco_vix": picco_vix, "giorni_evento": giorni_evento, "prefestivi": prefestivi, "scambio_livello": scambio_livello, "ritorno_breve": ritorno_breve, "segnale_soglia": segnale_soglia, "insider_grappolo": insider_grappolo, "calendario": calendario, "premio_volatilita": premio_volatilita, "regime_macro": regime_macro,
+REGOLE_MULTI = {"momento_curva": momento_curva, "stagionalita": stagionalita, "quota_short_settori": quota_short_settori, "pressione_copertura": pressione_copertura, "rapporto_regime": rapporto_regime, "picco_vix": picco_vix, "giorni_evento": giorni_evento, "prefestivi": prefestivi, "scambio_livello": scambio_livello, "ritorno_breve": ritorno_breve, "segnale_soglia": segnale_soglia, "insider_grappolo": insider_grappolo, "calendario": calendario, "premio_volatilita": premio_volatilita, "regime_macro": regime_macro,
                 "momento_relativo": momento_relativo, "momento_doppio": momento_doppio, "tendenza": tendenza,
                 "coppia": coppia, "svolta_mese": svolta_mese, "struttura_vix": struttura_vix,
                 "paniere_rsi": paniere_rsi, "carry": carry, "deriva_utili": deriva_utili,
