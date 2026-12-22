@@ -27,7 +27,6 @@ Da copiare in testa al brief così com'è. Numeri dal codice: FRED (sensori macr
 | Treasury 10 anni (%) | FRED | 2026-12-18 | 4,98 | +0,10 pp | +0,06 pp |
 | Treasury 30 anni (%) | FRED | 2026-12-18 | 5,37 | +0,11 pp | +0,06 pp |
 | Curva euro AAA 2 anni (%) | BCE | 2026-12-18 | 2,97 | +0,05 pp | -0,06 pp |
-| Curva euro AAA 30 anni (%) | BCE | 2026-12-18 | 3,62 | +0,05 pp | -0,04 pp |
 | Inclinazione 10-2 anni (pp) | FRED | 2026-12-21 | 0,16 | +0,02 pp | -0,13 pp |
 
 ## Cambi
@@ -37,16 +36,17 @@ Da copiare in testa al brief così com'è. Numeri dal codice: FRED (sensori macr
 | Euro/dollaro | BCE | 2026-12-21 | 1,0707 | -0,44% | -2,12% |
 | Euro/franco | BCE | 2026-12-21 | 0,9277 | -0,31% | +0,99% |
 | Euro/yen | BCE | 2026-12-21 | 173,05 | -0,59% | -0,55% |
-| Euro/sterlina | BCE | 2026-12-21 | 0,8374 | +0,25% | +0,08% |
 | Dollaro ampio pesato (indice) | FRED | 2026-12-18 | 125,88 | +0,72 punti | +2,28 punti |
 
 ## Prossime decisioni delle banche centrali
 
 - **Banca del Giappone** ven 22/1, mattina (ora non fissa) (tra 31 giorni): nessun mercato Polymarket liquido
 - **Fed** mer 27/1, ore 20:00 (tra 36 giorni): nessun mercato Polymarket liquido
-- **BCE** gio 4/2, ore 14:15 (tra 44 giorni): tassi fermi 90%, rialzo 25 pb 9%, taglio 50+ pb 0%, taglio 25 pb 0%
+- **BCE** gio 4/2, ore 14:15 (tra 44 giorni): tassi fermi 93%, rialzo 25 pb 5%, taglio 25 pb 0%, taglio 50+ pb 0%
 - **Banca d'Inghilterra** gio 4/2, ore 13:00 (tra 44 giorni): nessun mercato Polymarket liquido
 
 ## Serie non disponibili oggi
 - EUR_10A: TimeoutError: The read operation timed out
+- EUR_30A: TimeoutError: The read operation timed out
 - ESTR: TimeoutError: The read operation timed out
+- EURGBP: TimeoutError: The read operation timed out

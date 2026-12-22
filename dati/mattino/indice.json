@@ -25,5 +25,7 @@
   "dati/cuscinetto/ultimo.json",
   "dati/cuscinetto/ultimo.md"
  ],
- "errori": {}
+ "errori": {
+  "guida ricavi": "HTTPError: HTTP Error 403: Forbidden"
+ }
 }
