@@ -23,7 +23,7 @@ SUFFISSI_EURO = (".DE", ".PA", ".MI", ".AS", ".MC", ".BR", ".F", "-EUR")
 PREDEFINITA = {"dal": "2026-12-22", "quota": 0.20, "anni_minimi": 5, "resa_min_punti": 0.30,
                "dd_tolleranza_punti": 1.0, "dd_min_punti": 1.0, "resa_tolleranza_punti": 0.10,
                "pesi_nucleo": {"azioni": 0.70, "treasury": 0.30},
-               "aliquote": {"azioni": 0.26, "treasury": 0.125, "strategia": 0.26}}
+               "aliquote": {"azioni": 0.26, "treasury": 0.125, "strategia": 0.26}, "ivafe": 0.002}
 
 
 def regola(radice: Path) -> dict:
@@ -61,7 +61,7 @@ def curva_strategia(esito: dict, fx: pd.Series) -> pd.Series | None:
     return (s / fx.reindex(s.index, method="ffill")).dropna()
 
 
-def simula(gambe: pd.DataFrame, pesi: dict, aliquote: dict, annuale: set[str]) -> dict:
+def simula(gambe: pd.DataFrame, pesi: dict, aliquote: dict, annuale: set[str], ivafe: float = 0.0) -> dict:
     """Valore settimanale di 1 € con ribilancio alla prima settimana di ogni anno e tasse italiane.
     Le gambe in `annuale` (la strategia, che compra e vende di continuo) pagano ogni anno sul guadagno dell'anno;
     le altre pagano al ribilancio sulla parte venduta e alla fine sul guadagno non realizzato. Perdite perse."""
@@ -82,6 +82,7 @@ def simula(gambe: pd.DataFrame, pesi: dict, aliquote: dict, annuale: set[str]) -
                 if k in annuale:
                     tasse += max(val[k] - base[k], 0.0) * aliquote[k]
             tot = sum(val.values()) - tasse
+            tot -= tot * ivafe  # IVAFE dell'anno sul valore al 31/12 (conto titoli estero)
             for k in nomi:
                 nuovo = tot * pesi[k]
                 if k not in annuale and val[k] > nuovo and val[k] > 0:
@@ -121,9 +122,10 @@ def misura(esito: dict, nucleo: pd.DataFrame, r: dict) -> dict:
                 .replace(".", ",", 1)}
     q, pn, al = float(r["quota"]), r["pesi_nucleo"], r["aliquote"]
     a, t = float(pn["azioni"]), float(pn["treasury"])
-    pieno = simula(g, {"azioni": a, "treasury": t}, al, set())
-    difeso = simula(g, {"azioni": a * (1 - q), "treasury": t * (1 - q) + q}, al, set())
-    mix = simula(g, {"azioni": a * (1 - q), "treasury": t * (1 - q), "strategia": q}, al, {"strategia"})
+    iv = float(r.get("ivafe", 0.0))
+    pieno = simula(g, {"azioni": a, "treasury": t}, al, set(), iv)
+    difeso = simula(g, {"azioni": a * (1 - q), "treasury": t * (1 - q) + q}, al, set(), iv)
+    mix = simula(g, {"azioni": a * (1 - q), "treasury": t * (1 - q), "strategia": q}, al, {"strategia"}, iv)
     resa = mix["resa_dopo_tasse_pct"] - pieno["resa_dopo_tasse_pct"]
     via_a = resa >= r["resa_min_punti"] and mix["dd_pct"] >= pieno["dd_pct"] - r["dd_tolleranza_punti"]
     via_b = (mix["dd_pct"] >= difeso["dd_pct"] + r["dd_min_punti"]

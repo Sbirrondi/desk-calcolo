@@ -22,3 +22,6 @@ dd_min_punti: 1.0
 resa_tolleranza_punti: 0.10
 pesi_nucleo: {azioni: 0.70, treasury: 0.30}
 aliquote: {azioni: 0.26, treasury: 0.125, strategia: 0.26}
+# Aggiunta la sera del 22/12 dopo la verifica fiscale (desk/fisco_italia.py): IVAFE 0,2% l'anno sul valore al 31/12,
+# uguale per tutte e tre le versioni; le soglie della regola non cambiano.
+ivafe: 0.002

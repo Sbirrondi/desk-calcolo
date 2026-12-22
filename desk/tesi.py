@@ -95,7 +95,7 @@ class Tesi(BaseModel):
     # 22/12: per le long, scritto da `desk tesi vantaggi --scrivi` (desk/valore_tesi.py): vantaggio sul caso e sulla
     # long cieca a deriva 8%, valore atteso in euro al netto dei costi con la p del desk e con la long cieca
     vantaggi: dict | None = None
-    # 22/12 (B-209): scritto da `desk tesi netto --scrivi` (desk/valore_netto.py): valore atteso dopo tasse italiane,
+    # 22/12 (B-217): scritto da `desk tesi netto --scrivi` (desk/valore_netto.py): valore atteso dopo tasse italiane,
     # commissioni e cambio, contro lo stesso capitale nel solo nucleo, e la p che servirebbe per superarlo
     netto: dict | None = None
     # B-058/B-081: la stessa probabilità con GJR-GARCH (volatilità di oggi e code vere), per la calibrazione

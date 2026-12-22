@@ -1227,7 +1227,7 @@ def _cmd_tesi(args, config) -> int:
         cartella.mkdir(parents=True, exist_ok=True)
         (cartella / "ultimo.md").write_text(testo, encoding="utf-8")
         print(testo, end="")
-    elif args.azione == "netto":  # 22/12 (B-209): dopo tasse, costi e cambio, contro lo stesso capitale nel nucleo
+    elif args.azione == "netto":  # 22/12 (B-217): dopo tasse, costi e cambio, contro lo stesso capitale nel nucleo
         from .analisi import carica_storici, esente_dalla_regola_del_caso
         from .contro_consenso import volatilita_storica
         import yaml as _yaml
