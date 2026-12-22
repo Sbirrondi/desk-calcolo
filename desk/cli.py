@@ -130,6 +130,21 @@ def _cmd_hub_portafogli(args, config) -> int:
     return 0
 
 
+def _cmd_decadimento(args, config) -> int:
+    """B-188: congela le soglie di decadimento delle promosse che non le hanno ancora (le altre non si toccano)."""
+    from hub.backend import desk_api
+    from hub.backend.strategie_api import catalogo
+
+    from .decadimento import congela, costruisci
+
+    c = catalogo(desk_api.pacchetto(), config.radice, robustezza=False)["strategie"]
+    nuove = congela(config.radice, c, date.today())
+    print(f"Soglie scritte ora: {', '.join(nuove) if nuove else 'nessuna (già tutte congelate)'}")
+    for r in costruisci(config.radice, c)["strategie"]:
+        print(f"  {r['stato']:<10} {r['nome']}")
+    return 0
+
+
 def _cmd_hub_storia(args, config) -> int:
     from .hub_storia import esegui
 
@@ -1014,6 +1029,8 @@ def costruisci_parser() -> argparse.ArgumentParser:
 
     hs = sub.add_parser("hub-storia", help="storia giornaliera dei prezzi per l'Hub (dati/hub/storia/)")
     hs.set_defaults(func=_cmd_hub_storia)
+    dec = sub.add_parser("decadimento", help="B-188: congela le soglie di decadimento delle promosse e mostra lo stato")
+    dec.set_defaults(func=_cmd_decadimento)
 
     for nome, descrizione in (
         ("ottimizzatore", "confronta minima varianza, parità di rischio e pesi uguali fuori campione"),
