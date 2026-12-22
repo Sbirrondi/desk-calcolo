@@ -43,3 +43,16 @@ def test_paper_segna_le_chiusure_stimate():
     assert bt.STIMATE_CORRENTI["EXV1.DE"] == ["2026-12-18"]
     assert "stimata" in _nota_strategia({"chiusure_stimate": {"EXV1.DE": ["2026-12-18"]}})
     bt.STIMATE_CORRENTI.clear(); bt.STIMATE_TUTTE.clear()
+
+
+def test_rammenda_non_inventa_chiusure_nei_giorni_di_festa():
+    # 24/12/2026 Xetra è chiusa: una barra oraria di Yahoo quel giorno non diventa una chiusura
+    from desk.backtest import rammenda_sedute
+    g = pd.Series([1.0], pd.to_datetime(["2026-12-23"]))
+    o = pd.Series([1.1, 1.2], pd.to_datetime(["2026-12-24 10:00", "2026-12-28 16:00"]))
+    r = rammenda_sedute("SPYL.DE", g, o, pd.Timestamp("2026-12-29"))
+    assert list(r.index.strftime("%Y-%m-%d")) == ["2026-12-23", "2026-12-28"]
+    assert r.attrs["rammendate"] == ["2026-12-28"]
+    # le cripto non hanno feste
+    r = rammenda_sedute("BTC-USD", g, o, pd.Timestamp("2026-12-29"))
+    assert r.attrs["rammendate"] == ["2026-12-24", "2026-12-28"]

@@ -747,6 +747,21 @@ def rammenda(giornaliere: pd.Series, orarie: pd.Series, oggi: pd.Timestamp | Non
     return out
 
 
+def rammenda_sedute(ticker: str, giornaliere: pd.Series, orarie: pd.Series,
+                    oggi: pd.Timestamp | None = None) -> pd.Series:
+    """Come `rammenda`, ma solo nei giorni in cui la borsa del titolo era aperta (config/calendario_borse.yaml): nelle
+    feste Yahoo a volte dà barre orarie ferme, che non devono diventare una chiusura."""
+    from . import calendario_borse as cb
+
+    cal = cb.carica()
+    b = cb.borsa(ticker, cal)
+    o = orarie.dropna()
+    if len(o):
+        giorni = pd.DatetimeIndex(o.index).normalize()
+        o = o[[cb.aperta(b, d.date(), cal) for d in giorni]]
+    return rammenda(giornaliere, o, oggi)
+
+
 def _europeo(ticker: str) -> bool:
     return "." in ticker and not ticker.startswith("^") and not ticker.endswith("=X")
 
@@ -779,7 +794,7 @@ def rammenda_yahoo(ticker: str, c: pd.Series) -> pd.Series:  # pragma: no cover 
         if idx.tz is not None:
             idx = (idx.tz_convert("UTC") if _cripto(ticker) else idx).tz_localize(None)
         o.index = idx
-        c = rammenda(c, o, oggi)
+        c = rammenda_sedute(ticker, c, o, oggi)
     except Exception:  # noqa: BLE001 - senza orarie resta la serie giornaliera
         return c
     _segna_stimate(ticker, c)

@@ -1,0 +1,67 @@
+# Calendario delle borse del desk (B-189, 22/12/2026): giorni feriali senza seduta e mezze sedute, 2026-2027.
+# Usato da desk/calendario_borse.py e dal controllo della catena del mattino. Verificato il 22/12/2026 sulle fonti
+# indicate per ogni borsa; confrontato con la libreria open source exchange_calendars (le differenze sono annotate).
+# Aggiornare a fine 2027 con il calendario 2028.
+
+borse:
+  XNYS:
+    nome: "New York (NYSE, Nasdaq)"
+    fonte: "https://ir.theice.com/press/news-details/2025/NYSE-Group-Announces-2026-2027-and-2028-Holiday-and-Early-Closings-Calendar/default.aspx"
+    chiuse: [2026-01-01, 2026-01-19, 2026-02-16, 2026-04-03, 2026-05-25, 2026-06-19, 2026-07-03, 2026-09-07,
+             2026-11-26, 2026-12-25,
+             2027-01-01, 2027-01-18, 2027-02-15, 2027-03-26, 2027-05-31, 2027-06-18, 2027-07-05, 2027-09-06,
+             2027-11-25, 2027-12-24]
+    mezze: [2026-11-27, 2026-12-24, 2027-11-26]   # chiusura alle 13:00 ET; nessuna mezza seduta il 24/12/2027
+  XMIL:
+    nome: "Milano (Euronext Milan, ETFplus)"
+    fonte: "https://live.euronext.com/resources/trading-hours-holidays; https://www.borsaitaliana.it/borsaitaliana/calendario-e-orari-di-negoziazione/calendario-borsa-orari-di-negoziazione.htm"
+    chiuse: [2026-01-01, 2026-04-03, 2026-04-06, 2026-05-01, 2026-12-24, 2026-12-25, 2026-12-31,
+             2027-01-01, 2027-03-26, 2027-03-29]
+    # 2027: Euronext dà il 24 e il 31/12 come mezze sedute anche per Milano (Borsa Italiana: chiuso solo l'after
+    # hours). exchange_calendars li dà chiusi: vale la fonte ufficiale.
+    mezze: [2027-12-24, 2027-12-31]
+  XPAR:
+    nome: "Euronext Parigi, Amsterdam, Bruxelles, Lisbona"
+    fonte: "https://live.euronext.com/resources/trading-hours-holidays"
+    chiuse: [2026-01-01, 2026-04-03, 2026-04-06, 2026-05-01, 2026-12-25,
+             2027-01-01, 2027-03-26, 2027-03-29]
+    mezze: [2026-12-24, 2026-12-31, 2027-12-24, 2027-12-31]
+  XETR:
+    nome: "Xetra (Francoforte)"
+    fonte: "https://www.cashmarket.deutsche-boerse.com/resource/blob/4481272/0b9e7b9077d51d574b42224af5f425c9/data/deutsche-Boerse-Handelskalender-2026.pdf; https://cashmarket.deutsche-boerse.com/cash-en/trading/trading-calendar-and-trading-hours"
+    chiuse: [2026-01-01, 2026-04-03, 2026-04-06, 2026-05-01, 2026-12-24, 2026-12-25, 2026-12-31,
+             2027-01-01, 2027-03-26, 2027-03-29, 2027-12-24, 2027-12-31]
+    mezze: [2026-12-30, 2027-12-30]   # «orari diversi» annunciati con circolare
+  XSWX:
+    nome: "SIX Swiss Exchange (Zurigo)"
+    fonte: "https://www.calendarlabs.com/six-market-holidays-2026/ (secondaria: il PDF ufficiale di SIX non si legge dal desk); concorda con exchange_calendars"
+    chiuse: [2026-01-01, 2026-01-02, 2026-04-03, 2026-04-06, 2026-05-01, 2026-05-14, 2026-05-25, 2026-12-24,
+             2026-12-25, 2026-12-31,
+             2027-01-01, 2027-03-26, 2027-03-29, 2027-05-06, 2027-05-17, 2027-12-24, 2027-12-31]
+    mezze: []
+  XCSE:
+    nome: "Nasdaq Copenaghen"
+    fonte: "exchange_calendars (non verificato sul sito di Nasdaq Nordic)"
+    chiuse: [2026-01-01, 2026-04-02, 2026-04-03, 2026-04-06, 2026-05-14, 2026-05-15, 2026-05-25, 2026-06-05,
+             2026-12-24, 2026-12-25, 2026-12-31,
+             2027-01-01, 2027-03-25, 2027-03-26, 2027-03-29, 2027-05-06, 2027-05-07, 2027-05-17, 2027-12-24,
+             2027-12-31]
+    mezze: []
+  XMAD:
+    nome: "Borsa di Madrid"
+    fonte: "exchange_calendars (non verificato sul sito di BME)"
+    chiuse: [2026-01-01, 2026-04-03, 2026-04-06, 2026-05-01, 2026-12-25,
+             2027-01-01, 2027-03-26, 2027-03-29]
+    mezze: [2026-12-24, 2026-12-31, 2027-12-24, 2027-12-31]
+  XLON:
+    nome: "Borsa di Londra"
+    fonte: "exchange_calendars (non verificato sul sito di LSE)"
+    chiuse: [2026-01-01, 2026-04-03, 2026-04-06, 2026-05-04, 2026-05-25, 2026-08-31, 2026-12-25, 2026-12-28,
+             2027-01-01, 2027-03-26, 2027-03-29, 2027-05-03, 2027-05-31, 2027-08-30, 2027-12-27, 2027-12-28]
+    mezze: [2026-12-24, 2026-12-31, 2027-12-24, 2027-12-31]
+
+# suffisso Yahoo -> borsa; senza suffisso = XNYS; "-USD" = cripto (tutti i giorni); "=X" = cambi (solo weekend)
+suffissi: {.MI: XMIL, .PA: XPAR, .AS: XPAR, .BR: XPAR, .LS: XPAR, .DE: XETR, .F: XETR, .SW: XSWX, .CO: XCSE,
+           .MC: XMAD, .L: XLON}
+indici: {"^GDAXI": XETR, "^STOXX50E": XETR, "^FCHI": XPAR, "^AEX": XPAR, "^SSMI": XSWX, "^FTSE": XLON,
+         "FTSEMIB.MI": XMIL}
