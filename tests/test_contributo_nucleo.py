@@ -32,7 +32,8 @@ def _esito(curva, dal="2010-01-08"):
 def test_una_strategia_che_rende_molto_aggiunge(tmp_path):
     n = cn.nucleo_settimanale(_nucleo(tmp_path))
     e = _esito(np.cumprod(np.full(len(n), 1.004)))
-    assert cn.misura(e, n, R)["esito"] == "aggiunge"
+    c = cn.misura(e, n, R)
+    assert c["esito"] == "aggiunge" and c["al"] <= n.attrs["ultimo"]  # la settimana in corso non porta date future
 
 
 def test_la_liquidita_non_aggiunge_perche_i_treasury_fanno_meglio(tmp_path):

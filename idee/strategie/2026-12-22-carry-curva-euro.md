@@ -1,5 +1,5 @@
 # Carry della curva euro: Bund lunghi solo a curva inclinata
-Famiglia: strategia · 22/12/2026 · Claude (team quant, regola del nucleo) · Stato: in esame
+Famiglia: strategia · 22/12/2026 · Claude (team quant, regola del nucleo) · Stato: scartata (BOCCIATA: Sharpe 0,15 contro 0,30, 18 trade; regola del nucleo: non aggiunge, −2,3 punti); il carry della curva euro si chiude
 
 ## In una riga
 Titoli di Stato dell'area euro: si tengono le scadenze 7-10 anni e 15-30 anni quando il Bund decennale rende più del

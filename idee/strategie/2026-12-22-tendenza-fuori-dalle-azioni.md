@@ -1,5 +1,5 @@
 # Tendenza su più mercati fuori dalle azioni, come diversificante del nucleo
-Famiglia: strategia · 22/12/2026 · Claude (team quant, regola del nucleo) · Stato: in esame
+Famiglia: strategia · 22/12/2026 · Claude (team quant, regola del nucleo) · Stato: fuori gara dal 22/12 (da rivedere per il motore: 0,36 contro 0,27 dei pesi uguali, drawdown −11% contro −25%; regola del nucleo: non aggiunge, con il 20% del conto rende come mettere quel 20% in Treasury, −1,4 punti contro il nucleo pieno; non può essere promossa, quindi non gareggia)
 
 ## In una riga
 Su oro, Treasury lunghi, Treasury 7-10 anni e materie prime: si tiene ogni mercato il cui rendimento a 6 o 12 mesi è

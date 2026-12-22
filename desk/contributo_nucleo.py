@@ -39,7 +39,9 @@ def nucleo_settimanale(csv: Path) -> pd.DataFrame:
     """Indici settimanali (venerdì) in euro delle due gambe del nucleo e cambio EUR/USD (dollari per un euro)."""
     d = pd.read_csv(csv, parse_dates=["data"]).set_index("data").sort_index().dropna()
     out = pd.DataFrame({"azioni": d["s"] / d["fx"], "treasury": d["i"] / d["fx"], "fx": d["fx"]})
-    return out.resample("W-FRI").last().dropna()
+    w = out.resample("W-FRI").last().dropna()
+    w.attrs["ultimo"] = str(d.index[-1].date())
+    return w
 
 
 def in_euro(esito: dict) -> bool:
@@ -135,7 +137,8 @@ def misura(esito: dict, nucleo: pd.DataFrame, r: dict) -> dict:
         motivo = (f"dopo le tasse {_p(resa)} punti contro il nucleo, drawdown {_p(mix['dd_pct'])}% contro "
                   f"{_p(pieno['dd_pct'])}% (nucleo) e {_p(difeso['dd_pct'])}% (nucleo con più Treasury)")
     return {"esito": "aggiunge" if via_a or via_b else "non aggiunge", "motivo": motivo,
-            "dal": str(g.index[0].date()), "al": str(g.index[-1].date()), "quota": q,
+            "dal": str(g.index[0].date()), "al": min(str(g.index[-1].date()), nucleo.attrs.get("ultimo", "9999")),
+            "quota": q,
             "valuta": "euro" if in_euro(esito) else "dollari, convertiti in euro",
             "nucleo": pieno, "nucleo_difeso": difeso, "con_strategia": mix,
             "differenza_resa_punti": round(resa, 2)}
