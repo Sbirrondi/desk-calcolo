@@ -165,6 +165,8 @@ def _idea(oggi: date, chiave: str, nome: str, ticker: str, verso: int, tipo: str
 
         pr = probabilita(valore, stop, obiettivo, dev_pct * math.sqrt(12), round(p["orizzonte_giorni"] * 252 / 365)) or {}
     return {"p_obiettivo": pr.get("p_obiettivo"), "p_successo": pr.get("p_successo"),
+            "vol_pct": None if unita == "pp" else round(dev_pct * math.sqrt(12), 2),
+            "sedute": round(p["orizzonte_giorni"] * 252 / 365),
             "id": f"{oggi.isoformat()}-materie-{chiave}-{lato}", "chiave": chiave, "nome": nome, "ticker": ticker,
             "tipo": tipo, "lato": lato, "unita": unita, "ingresso": round(valore, cifre), "stop": round(stop, cifre),
             "obiettivo": round(obiettivo, cifre), "stop_pct": stop_pct, "stop_pp": dist,
@@ -244,8 +246,9 @@ def componi(oggi: date, prezzi: dict[str, dict[date, float]], cftc: dict[str, li
             "materie": materie, "rapporti": {k: v for k, v in rapporti.items() if v},
             "curve": {k: v for k, v in curve_.items() if v}, "tassi": livelli,
             "legami": {k: v for k, v in legami.items() if v},
-            "idee": arricchisci(idee(oggi, materie, rapporti, curve_, p), p.get("conto_ue"), p["perdita_max_idea_eur"],
-                                (p.get("conto_ue") or {}).get("eurusd"), None, p["orizzonte_giorni"]),
+            "idee": prova_caso(arricchisci(idee(oggi, materie, rapporti, curve_, p), p.get("conto_ue"),
+                                           p["perdita_max_idea_eur"], (p.get("conto_ue") or {}).get("eurusd"), None,
+                                           p["orizzonte_giorni"]), p),
             "parametri": fx.parametri_pubblici(p, ("stop_deviazioni_mensili", "obiettivo_volte_stop",
                                                    "perdita_max_idea_eur", "percentile_affollato", "percentile_rapporto")),
             "errori": errori or {}}
@@ -255,6 +258,12 @@ def componi(oggi: date, prezzi: dict[str, dict[date, float]], cftc: dict[str, li
 
 def _v(x, unita="") -> str:
     return "n.d." if x is None else fx._num(x, 4 if abs(x) < 10 else 2) + unita
+
+
+def prova_caso(lista: list[dict], p: dict, pagella: dict | None = None) -> list[dict]:
+    """Regola (g) sulle idee materie: future (o lo strumento del conto UE); il roll non è misurato, carry nullo."""
+    from .prova_caso_macro import applica
+    return applica(lista, "materie (regole)", "future", lambda i: None, p.get("prova_caso"), pagella)
 
 
 def righe_brief(a: dict) -> list[str]:
@@ -270,10 +279,11 @@ def righe_brief(a: dict) -> list[str]:
         pezzi.append(f"curva 10-2 USA {fx._pp(c['valore'])} ({fx._pp(c['var_60g'])} in 60 s.)")
     if pezzi:
         r.append("**Materie prime e tassi**: " + "; ".join(pezzi) + ".")
+    from .prova_caso_macro import breve
     if a["idee"]:
         r.append("**Idee materie e tassi** (da vagliare): " + "; ".join(
             f"{i['nome']} {i['lato']} ({i['tipo']}, stop {fx._num(i['stop'], 3 if i['unita'] == 'pp' else 2)}"
-            f"{' pp' if i['unita'] == 'pp' else ''}{fx.breve_ue(i)})" for i in a["idee"][:3]) + ".")
+            f"{' pp' if i['unita'] == 'pp' else ''}{fx.breve_ue(i)}{breve(i)})" for i in a["idee"][:3]) + ".")
     return r
 
 
@@ -325,7 +335,8 @@ def in_markdown(a: dict) -> str:
                     + ("" if pp else " del nozionale"))
                  + (f"; obiettivo toccato entro la scadenza per caso {fx._num(100 * i['p_obiettivo'], 0)}%, chiusa in "
                     f"guadagno {fx._num(100 * i['p_successo'], 0)}%" if i.get("p_obiettivo") is not None else "")
-                 + f". Perché: {'; '.join(i['motivi'])}. Invalidazione: {i['invalidazione']}." + fx.riga_ue(i))
+                 + f". Perché: {'; '.join(i['motivi'])}. Invalidazione: {i['invalidazione']}." + fx.riga_ue(i)
+                 + fx.riga_prova(i))
     if not a["idee"]:
         r.append("- Nessuna idea passa le regole oggi.")
     if a["errori"]:

@@ -156,6 +156,14 @@ def _sicuro(rel: str) -> bool:
             and re.fullmatch(r"[\w.\-]+\.(md|json)", parti[2]) is not None)
 
 
+def _riprova(esito: dict, rifai) -> bool:
+    """Rifà la prova del caso con quello che il privato sa in più (carry col broker, pagella); True se cambia."""
+    idee = esito.get("idee") or []
+    prima = json.dumps([(i.get("prova_caso"), i.get("stato")) for i in idee], sort_keys=True)
+    rifai(idee)
+    return json.dumps([(i.get("prova_caso"), i.get("stato")) for i in idee], sort_keys=True) != prima
+
+
 def rifinisci(config: Config) -> list[str]:
     """Rimette le parti personali: cambi sul book e etichette book/tesi del calendario."""
     fatti = []
@@ -166,6 +174,10 @@ def rifinisci(config: Config) -> list[str]:
         book = None
     fx_file = d / "fx" / "ultimo.json"
     eurusd = None
+    try:  # la pagella delle idee macro dà i punti di storia alla prova del caso (regola g)
+        pagella = json.loads((d / "pagella" / "idee_macro.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        pagella = None
     if fx_file.is_file():
         from . import agente_fx as fx
         from .conto_ue import arricchisci
@@ -187,6 +199,9 @@ def rifinisci(config: Config) -> list[str]:
                         p["orizzonte_giorni"])
             cambiato = True
             fatti.append("idee FX sul conto UE")
+        if _riprova(esito, lambda lista: fx.prova_caso(lista, p, pagella)):
+            cambiato = True
+            fatti.append("prova del caso sulle idee FX")
         if cambiato:
             testo = json.dumps(esito, ensure_ascii=False, indent=1)
             fx_file.write_text(testo, encoding="utf-8")
@@ -211,6 +226,9 @@ def rifinisci(config: Config) -> list[str]:
                         None, p["orizzonte_giorni"])
             cambiato = True
             fatti.append("idee materie sul conto UE")
+        if _riprova(esito, lambda lista: mt.prova_caso(lista, p, pagella)):
+            cambiato = True
+            fatti.append("prova del caso sulle idee materie")
         if cambiato:
             testo = json.dumps(esito, ensure_ascii=False, indent=1)
             mt_file.write_text(testo, encoding="utf-8")

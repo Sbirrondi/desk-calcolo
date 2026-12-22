@@ -198,6 +198,8 @@ def _idea(c: dict, verso: int, tipo: str, motivi: list[str], p: dict, oggi: date
 
     pr = probabilita(x, stop, obiettivo, c["vol_3m"], round(p["orizzonte_giorni"] * 252 / 365)) or {}
     return {"p_obiettivo": pr.get("p_obiettivo"), "p_successo": pr.get("p_successo"),
+            "vol_pct": c["vol_3m"], "sedute": round(p["orizzonte_giorni"] * 252 / 365),
+            "carry_idea_pp": None if c.get("carry_pp") is None else round(verso * c["carry_pp"], 2),
             "id": f"{oggi.isoformat()}-fx-{c['coppia'].lower()}-{lato}", "coppia": c["coppia"], "ticker": c["ticker"],
             "tipo": tipo, "lato": lato, "verso": f"euro {'su' if verso > 0 else 'giù'} contro {c['nome'].split('/')[1]}",
             "ingresso": round(x, cifre), "data_prezzo": c["data"], "stop": round(stop, cifre), "stop_pct": stop_pct,
@@ -228,6 +230,12 @@ def aggiungi_taglia(esito: dict, perdita_max: float | None) -> bool:
         par["perdita_max_idea_eur"] = perdita_max
         cambiato = True
     return cambiato
+
+
+def prova_caso(lista: list[dict], p: dict, pagella: dict | None = None) -> list[dict]:
+    """Regola (g) sulle idee FX: spot, carry dei benchmark (o col broker se c'è il conto UE)."""
+    from .prova_caso_macro import applica
+    return applica(lista, "fx (regole)", "spot", lambda i: i.get("carry_idea_pp"), p.get("prova_caso"), pagella)
 
 
 def parametri_pubblici(p: dict, chiavi: tuple[str, ...]) -> dict:
@@ -326,6 +334,7 @@ def componi(oggi: date, cambi: dict, tassi: dict, cftc_settimane: dict[str, list
 
     lista = arricchisci(idee(quadro, p, oggi), p.get("conto_ue"), p["perdita_max_idea_eur"],
                         (quadro.get("USD") or {}).get("valore"), quadro, p["orizzonte_giorni"])
+    prova_caso(lista, p)
     return {"data": oggi.isoformat(), "creato": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
             "coppie": quadro, "differenziale_2a": diff_2a, "cftc": cftc, "idee": lista,
             "scenari": scenari(riunioni, quadro, reazione_bce, p), "book": impatto_book(book, quadro, p),
@@ -402,14 +411,20 @@ def righe_brief(a: dict) -> list[str]:
         x = b["righe"][0]
         r.append(f"**Cambio sul book**: {NOMI.get(x['valuta'], x['valuta'])} −{_num(b['shock_pct'], 0)}% contro euro "
                  f"≈ {_migliaia(x['shock_eur'])} € ({_num(x['peso_pct'], 0)}% del book in {x['valuta']}).")
+    from .prova_caso_macro import breve
     pezzi = [f"{i['coppia']} {i['lato']} ({i['tipo']}, stop {_num(i['stop'], 4 if i['stop'] < 10 else 2)}"
-             f"{breve_ue(i)})" for i in a["idee"][:3]]
+             f"{breve_ue(i)}{breve(i)})" for i in a["idee"][:3]]
     pezzi += [f"{s['nome']} {s['giorno'][8:]}/{int(s['giorno'][5:7])}: prezzato {s['prezzato']} "
               f"{round(100 * s['prob_prezzato'])}%, sorpresa {s['sorpresa']['tono']} → {s['sorpresa']['effetto']}"
               for s in a["scenari"] if s.get("sorpresa")][:2]
     if pezzi:
         r.append("**Idee e scenari FX** (da vagliare): " + "; ".join(pezzi) + ".")
     return r
+
+
+def riga_prova(i: dict) -> str:
+    from .prova_caso_macro import riga
+    return riga(i)
 
 
 def in_markdown(a: dict) -> str:
@@ -459,7 +474,8 @@ def in_markdown(a: dict) -> str:
                     f"perdita allo stop {_num(i['stop_pct'])}% del nozionale. ")
                  + (f"Obiettivo toccato entro la scadenza per caso: {_num(100 * i['p_obiettivo'], 0)}%; chiusa in guadagno "
                     f"{_num(100 * i['p_successo'], 0)}%. " if i.get("p_obiettivo") is not None else "")
-                 + f"Perché: {'; '.join(i['motivi'])}. Invalidazione: {i['invalidazione']}." + riga_ue(i))
+                 + f"Perché: {'; '.join(i['motivi'])}. Invalidazione: {i['invalidazione']}." + riga_ue(i)
+                 + riga_prova(i))
     if not a["idee"]:
         r.append("- Nessuna coppia passa le regole oggi.")
     r += ["", "## Scenari delle banche centrali", ""]
