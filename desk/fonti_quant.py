@@ -410,7 +410,7 @@ def storico_riunioni(banca: str) -> pd.Series:  # pragma: no cover - legge il fi
 def storico_segnale(simbolo: str) -> pd.Series:  # pragma: no cover - rete
     """Serie per i simboli con prefisso: fred:<ID>, sue:<TICKER>, cboe:<equitypc|totalpc|indexpc>,
     cboeidx:<BXM|CLL|PUT|...> (indici CBOE), aaii:<spread|rialzisti|ribassisti>, insider:<TICKER|MERCATO>,
-    insideropp:<TICKER|MERCATO> (solo acquisti opportunistici), riunioni:<FOMC|BCE>, cot:<CODICE CFTC> (pressione di copertura), finra:<SIMBOLO> (quota short), yahoo:<SIMBOLO> (prezzo usato solo come segnale)."""
+    insideropp:<TICKER|MERCATO> (solo acquisti opportunistici), riunioni:<FOMC|BCE>, cot:<CODICE CFTC> (pressione di copertura), finra:<SIMBOLO> (quota short), ampiezza:<PANIERE>, yahoo:<SIMBOLO> (prezzo usato solo come segnale)."""
     fonte, _, nome = simbolo.partition(":")
     if fonte == "fred":
         return storico_fred(nome)
@@ -438,6 +438,10 @@ def storico_segnale(simbolo: str) -> pd.Series:  # pragma: no cover - rete
         from .cot_storico import storico_pressione
 
         return storico_pressione(nome)
+    if fonte == "ampiezza":  # quota dei titoli di un paniere sopra la media a 200 sedute (B-178)
+        from .ampiezza_storica import storico_ampiezza
+
+        return storico_ampiezza(nome)
     if fonte == "yahoo":  # un prezzo Yahoo usato solo come segnale (es. yahoo:HG=F), non negoziato
         from . import backtest as bt
 

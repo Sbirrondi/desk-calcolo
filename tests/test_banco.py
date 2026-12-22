@@ -55,7 +55,7 @@ def test_selezione_oraria_non_taglia_una_seduta(monkeypatch):
 
 def test_ogni_regola_del_motore_gira_almeno_su_un_mercato():
     assert set(banco.REGOLE) == (set(bt.REGOLE) | set(pf.REGOLE_MULTI) | {"mix_" + x for x in cb.REGOLE}) - strategie.SOLO_SCHEDE
-    assert strategie.SOLO_SCHEDE == {"pressione_copertura", "quota_short_settori", "stagionalita", "momento_curva"}  # ogni esclusione dal banco è dichiarata qui
+    assert strategie.SOLO_SCHEDE == {"momento_ampiezza", "pressione_copertura", "quota_short_settori", "stagionalita", "momento_curva"}  # ogni esclusione dal banco è dichiarata qui
     giorni = pd.bdate_range("2017-01-02", periods=1580)
     rng = np.random.default_rng(92)
     prezzi = {x: _prezzi(giorni, i) for i, x in enumerate([

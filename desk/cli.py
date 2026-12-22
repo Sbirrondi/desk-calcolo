@@ -1200,6 +1200,50 @@ def _cmd_tesi(args, config) -> int:
         cartella.mkdir(parents=True, exist_ok=True)
         (cartella / "ultimo.md").write_text(testo, encoding="utf-8")
         print(testo, end="")
+    elif args.azione == "netto":  # 22/12 (B-209): dopo tasse, costi e cambio, contro lo stesso capitale nel nucleo
+        from .analisi import carica_storici, esente_dalla_regola_del_caso
+        from .contro_consenso import volatilita_storica
+        import yaml as _yaml
+
+        from .valore_netto import dividendo_e_paese, in_markdown as netto_md, misura_netto, parametri
+        from .valore_tesi import costi_eur
+
+        storici = carica_storici(config.cartella_dati)
+        par = parametri(config.dati)
+        capitale = float((config.dati.get("ombra") or {}).get("taglia_eur", 1000))
+        f_div = Path("config/dividendi.yaml")
+        cfg_div = _yaml.safe_load(f_div.read_text(encoding="utf-8")) if f_div.is_file() else {}
+        righe, senza = [], []
+        for t in reg.tutte():
+            if not t.aperta or esente_dalla_regola_del_caso(t) or t.direzione == Direzione.neutrale:
+                continue
+            serie = storici.get(t.ticker)
+            if not serie:
+                senza.append(t.id)
+                continue
+            div, paese = dividendo_e_paese(t.ticker, serie[max(serie)], config.cartella_dati, cfg_div)
+            m = misura_netto(t, serie[max(serie)], volatilita_storica(serie), date.today(), capitale,
+                             costi_eur(t.ticker, capitale, config.dati), par, div, paese, args.percorsi)
+            if not m:
+                continue
+            righe.append((t.id, m))
+            if args.scrivi:
+                t.netto = m
+                reg.salva(t)
+        righe.sort(key=lambda r: -((r[1]["va_eur"] or -1e9) - r[1]["va_nucleo_eur"]))
+        n_sup = sum(1 for _, m in righe if m["supera_nucleo"])
+        testo = (f"# Tesi dopo tasse, costi e cambio contro il solo nucleo ({date.today():%d/%m/%Y})\n\n"
+                 f"Taglia {capitale:.0f} €, verifica alla data della tesi (`desk/valore_netto.py`, parametri in "
+                 f"`config/desk.yaml` → `valore_netto`). Superano il nucleo **{n_sup} su {len(righe)}**. "
+                 "La «p che servirebbe» è la probabilità della condizione, a pari volatilità e stop, con cui il valore "
+                 "atteso dopo le tasse eguaglia il nucleo («nessuna» = nessuna deriva tra −200% e +200% basta). "
+                 "Dopo un'uscita anticipata il capitale rende come il nucleo fino alla verifica.\n\n"
+                 + netto_md(righe)
+                 + (f"\nSenza prezzi in `dati/rischio/storici.json`: {', '.join(senza)}.\n" if senza else ""))
+        cartella = config.cartella_dati / "tesi_netto"
+        cartella.mkdir(parents=True, exist_ok=True)
+        (cartella / "ultimo.md").write_text(testo, encoding="utf-8")
+        print(testo, end="")
     elif args.azione == "deriva":
         from . import tesi_deriva
 
@@ -1596,6 +1640,9 @@ def costruisci_parser() -> argparse.ArgumentParser:
     tv = ts.add_parser("vantaggi", help="tesi long: vantaggio sul caso e sulla long cieca, valore atteso in euro")
     tv.add_argument("--scrivi", action="store_true", help="scrive il blocco `vantaggi` nelle tesi")
     tv.add_argument("--percorsi", type=int, default=20_000)
+    tn = ts.add_parser("netto", help="tesi direzionali: valore atteso dopo tasse, costi e cambio contro il solo nucleo")
+    tn.add_argument("--scrivi", action="store_true", help="scrive il blocco `netto` nelle tesi")
+    tn.add_argument("--percorsi", type=int, default=8_000)
     ts.add_parser("deriva", help="tesi con il prezzo lontano dal riferimento o senza nota (B-079, dati/tesi_deriva/)")
     t.set_defaults(func=_cmd_tesi)
     return p
