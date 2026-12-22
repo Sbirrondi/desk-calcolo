@@ -70,3 +70,43 @@ def test_rifinisci_mette_le_etichette_alle_stime(tmp_path, monkeypatch):
     assert "etichette delle stime" in mp.rifinisci(cfg)
     e = json.loads((tmp_path / "dati/stime/ultimo.json").read_text())
     assert e["righe_brief"] and e["righe_brief"][0].startswith("AAA") and mp._sicuro("dati/stime/ultimo.json")
+
+
+def test_rifinisci_mette_le_idee_sul_conto_ue(tmp_path, monkeypatch):
+    """Le idee arrivano dal pubblico senza conto: il privato aggiunge strumento, leva e perdita (PR 359)."""
+    import yaml
+    from desk import agente_fx, agente_materie
+    md = lambda a: "\n".join(agente_fx.riga_ue(i) for i in a["idee"])  # noqa: E731
+    monkeypatch.setattr(agente_fx, "in_markdown", md)
+    monkeypatch.setattr(agente_materie, "in_markdown", md)
+    (tmp_path / "config").mkdir()
+    (tmp_path / "config" / "strumenti_ue_macro.yaml").write_text(yaml.safe_dump({"strumenti": {
+        "EURGBP=X": [{"nome": "spot EUR.GBP", "tipo": "spot"}],
+        "GC=F": [{"nome": "MGC", "tipo": "future", "unita": 10}, {"nome": "1OZ", "tipo": "future", "unita": 1}]}}))
+    cfg = Config(radice=tmp_path, dati={"conto_ue": {"capitale_eur": 15000, "leva_max": 2.0,
+                                                    "file_strumenti": "config/strumenti_ue_macro.yaml"}})
+    coppie = {"USD": {"valore": 1.07}, "GBP": {"coppia": "EURGBP", "valore": 0.8374, "tasso_eur": {"valore": 2.45},
+                                               "tasso_valuta": {"valore": 4.0}, "vol_3m": 3.2}}
+    fx = {"data": "2026-12-22", "coppie": coppie, "cftc": {}, "scenari": [], "book": None, "errori": {},
+          "parametri": {"perdita_max_idea_eur": 500}, "differenziale_2a": None,
+          "idee": [{"id": "x", "coppia": "EURGBP", "ticker": "EURGBP=X", "tipo": "tendenza con carry", "lato": "short",
+                    "ingresso": 0.8374, "data_prezzo": "2026-12-22", "stop": 0.8476, "stop_pct": 1.22,
+                    "obiettivo": 0.817, "obiettivo_pct": 2.44, "scadenza": "2027-02-20", "nozionale_eur": 41000.0,
+                    "motivi": ["m"], "invalidazione": "i"}]}
+    mat = {"data": "2026-12-22", "materie": {}, "rapporti": {}, "curve": {}, "tassi": {}, "legami": {}, "errori": {},
+           "parametri": {"perdita_max_idea_eur": 500},
+           "idee": [{"id": "y", "chiave": "gc", "nome": "oro", "ticker": "GC=F", "tipo": "tendenza", "lato": "short",
+                     "unita": "%", "ingresso": 3634.6, "stop": 4045.31, "obiettivo": 2813.18, "stop_pct": 11.3,
+                     "stop_pp": None, "scadenza": "2027-02-20", "nozionale_eur": 4400.0, "motivi": ["m"],
+                     "invalidazione": "i"}]}
+    for cart, e in (("fx", fx), ("materie", mat)):
+        (tmp_path / "dati" / cart).mkdir(parents=True)
+        (tmp_path / "dati" / cart / "ultimo.json").write_text(json.dumps(e))
+    fatti = mp.rifinisci(cfg)
+    assert "idee FX sul conto UE" in fatti and "idee materie sul conto UE" in fatti
+    i = json.loads((tmp_path / "dati/fx/ultimo.json").read_text())["idee"][0]
+    assert i["nozionale_eur"] == 30000 and i["ue"]["carry_broker_pp"] < 0
+    assert "Da un conto UE" in (tmp_path / "dati/fx/ultimo.md").read_text()
+    o = json.loads((tmp_path / "dati/materie/2026-12-22.json").read_text())["idee"][0]
+    assert o["ue"]["strumento"] == "1OZ" and "1OZ" in (tmp_path / "dati/materie/ultimo.md").read_text()
+    assert mp.rifinisci(cfg) == []  # la seconda volta non rifà nulla

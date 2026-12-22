@@ -292,6 +292,20 @@ def componi(oggi: date, cambi: dict, tassi: dict, cftc_settimane: dict[str, list
 
 # ---------------------------------------------------------------- testo
 
+def breve_ue(i: dict) -> str:
+    """«, dal conto UE: 1OZ ×1, −384 € allo stop» per le righe del brief (vuota per le idee senza conto)."""
+    u = i.get("ue") or {}
+    if u.get("realizzabile") is None:
+        return ""
+    if not u["realizzabile"]:
+        return ", non fattibile dal conto UE"
+    quanto = f"×{u['quantita']}" if u.get("quantita") else f"{_migliaia(u['nozionale_eur'])} €"
+    r = f", dal conto UE: {u.get('breve') or u['strumento']} {quanto}, −{u['perdita_stop_eur']} € allo stop"
+    if (u.get("carry_broker_pp") or 0) < 0 < (u.get("carry_benchmark_pp") or 0):
+        r += ", carry col broker contro"
+    return r
+
+
 def riga_ue(i: dict) -> str:
     """« Da un conto UE: …» per le idee nuove arricchite da `conto_ue` (vuota per le vecchie)."""
     u = i.get("ue") or {}
@@ -342,8 +356,8 @@ def righe_brief(a: dict) -> list[str]:
         x = b["righe"][0]
         r.append(f"**Cambio sul book**: {NOMI.get(x['valuta'], x['valuta'])} −{_num(b['shock_pct'], 0)}% contro euro "
                  f"≈ {_migliaia(x['shock_eur'])} € ({_num(x['peso_pct'], 0)}% del book in {x['valuta']}).")
-    pezzi = [f"{i['coppia']} {i['lato']} ({i['tipo']}, stop {_num(i['stop'], 4 if i['stop'] < 10 else 2)})"
-             for i in a["idee"][:3]]
+    pezzi = [f"{i['coppia']} {i['lato']} ({i['tipo']}, stop {_num(i['stop'], 4 if i['stop'] < 10 else 2)}"
+             f"{breve_ue(i)})" for i in a["idee"][:3]]
     pezzi += [f"{s['nome']} {s['giorno'][8:]}/{int(s['giorno'][5:7])}: prezzato {s['prezzato']} "
               f"{round(100 * s['prob_prezzato'])}%, sorpresa {s['sorpresa']['tono']} → {s['sorpresa']['effetto']}"
               for s in a["scenari"] if s.get("sorpresa")][:2]

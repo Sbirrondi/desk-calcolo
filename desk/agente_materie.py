@@ -273,7 +273,7 @@ def righe_brief(a: dict) -> list[str]:
     if a["idee"]:
         r.append("**Idee materie e tassi** (da vagliare): " + "; ".join(
             f"{i['nome']} {i['lato']} ({i['tipo']}, stop {fx._num(i['stop'], 3 if i['unita'] == 'pp' else 2)}"
-            f"{' pp' if i['unita'] == 'pp' else ''})" for i in a["idee"][:3]) + ".")
+            f"{' pp' if i['unita'] == 'pp' else ''}{fx.breve_ue(i)})" for i in a["idee"][:3]) + ".")
     return r
 
 

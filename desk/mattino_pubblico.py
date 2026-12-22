@@ -165,17 +165,48 @@ def rifinisci(config: Config) -> list[str]:
     except (OSError, ValueError):
         book = None
     fx_file = d / "fx" / "ultimo.json"
-    if book and fx_file.is_file():
+    eurusd = None
+    if fx_file.is_file():
         from . import agente_fx as fx
+        from .conto_ue import arricchisci
 
         esito = json.loads(fx_file.read_text(encoding="utf-8"))
-        esito["book"] = fx.impatto_book(book, esito.get("coppie") or {}, fx.parametri(config))
-        testo = json.dumps(esito, ensure_ascii=False, indent=1)
-        fx_file.write_text(testo, encoding="utf-8")
-        if esito.get("data"):
-            (d / "fx" / f"{esito['data']}.json").write_text(testo, encoding="utf-8")
-        (d / "fx" / "ultimo.md").write_text(fx.in_markdown(esito), encoding="utf-8")
-        fatti.append("cambi sul book")
+        p = fx.parametri(config)
+        cambiato = False
+        eurusd = ((esito.get("coppie") or {}).get("USD") or {}).get("valore")
+        if book:
+            esito["book"] = fx.impatto_book(book, esito.get("coppie") or {}, p)
+            cambiato = True
+            fatti.append("cambi sul book")
+        nuove = [i for i in esito.get("idee") or [] if "ue" not in i]
+        if p.get("conto_ue") and nuove:  # il conto e la sua dimensione restano nel privato
+            arricchisci(nuove, p["conto_ue"], p["perdita_max_idea_eur"], eurusd, esito.get("coppie"),
+                        p["orizzonte_giorni"])
+            cambiato = True
+            fatti.append("idee FX sul conto UE")
+        if cambiato:
+            testo = json.dumps(esito, ensure_ascii=False, indent=1)
+            fx_file.write_text(testo, encoding="utf-8")
+            if esito.get("data"):
+                (d / "fx" / f"{esito['data']}.json").write_text(testo, encoding="utf-8")
+            (d / "fx" / "ultimo.md").write_text(fx.in_markdown(esito), encoding="utf-8")
+    mt_file = d / "materie" / "ultimo.json"
+    if mt_file.is_file():
+        from . import agente_materie as mt
+        from .conto_ue import arricchisci
+
+        esito = json.loads(mt_file.read_text(encoding="utf-8"))
+        p = mt.parametri(config)
+        nuove = [i for i in esito.get("idee") or [] if "ue" not in i]
+        if p.get("conto_ue") and nuove:
+            arricchisci(nuove, p["conto_ue"], p["perdita_max_idea_eur"], eurusd or p["conto_ue"].get("eurusd"),
+                        None, p["orizzonte_giorni"])
+            testo = json.dumps(esito, ensure_ascii=False, indent=1)
+            mt_file.write_text(testo, encoding="utf-8")
+            if esito.get("data"):
+                (d / "materie" / f"{esito['data']}.json").write_text(testo, encoding="utf-8")
+            (d / "materie" / "ultimo.md").write_text(mt.in_markdown(esito), encoding="utf-8")
+            fatti.append("idee materie sul conto UE")
     cal = sorted((d / "calendario").glob("????-??-??.json")) if (d / "calendario").is_dir() else []
     if cal:
         from . import sentiment as se
