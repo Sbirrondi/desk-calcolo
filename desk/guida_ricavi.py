@@ -218,8 +218,9 @@ def _titolo(cik: int, oggi: date, prima: dict | None, http: Callable[[str], byte
 def raccogli(config: Config, oggi: date | None = None, simboli: list[str] | None = None,
              http: Callable[[str], bytes] | None = None) -> dict:
     from .mercato_pubblico import FILE_SIMBOLI, leggi_simboli
+    from .sec_correnti import http_sec  # con il contatto dichiarato: senza, la SEC risponde 403
 
-    http, oggi = http or al._sec, oggi or date.today()
+    http, oggi = http or http_sec, oggi or date.today()
     elenco = simboli if simboli is not None else leggi_simboli(config.radice / FILE_SIMBOLI)
     mappa = {v["ticker"].upper(): int(v["cik_str"]) for v in json.loads(http(al.SEC_TICKERS)).values()}
     prima, titoli, errori = leggi(config), {}, {}
