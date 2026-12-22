@@ -701,6 +701,29 @@ def scrivi_nel_file(percorso: Path, e: dict, oggi: date) -> None:
     percorso.write_text(testo + sezione(e, oggi), encoding="utf-8")
 
 
+def rammenda(giornaliere: pd.Series, orarie: pd.Series) -> pd.Series:
+    """Yahoo a volte non dà la chiusura giornaliera delle ultime sedute europee (Xetra 18/12/2026: riga vuota) ma ha
+    le barre orarie. Dopo l'ultima chiusura giornaliera valida si aggiunge, per ogni giorno con barre orarie, l'ultima
+    barra oraria (approssima la chiusura: manca l'asta finale). Le date già valide non si toccano."""
+    g = giornaliere.dropna()
+    o = orarie.dropna()
+    if not len(o):
+        return g
+    ultime = o.groupby(pd.DatetimeIndex(o.index).normalize()).last()
+    ultimo = g.index.max() if len(g) else pd.Timestamp.min
+    nuove = ultime[ultime.index > ultimo]
+    if not len(nuove):
+        return g
+    nuove.attrs = {}
+    out = pd.concat([g, nuove]).sort_index()
+    out.attrs["rammendate"] = [str(d.date()) for d in nuove.index]
+    return out
+
+
+def _europeo(ticker: str) -> bool:
+    return "." in ticker and not ticker.startswith("^") and not ticker.endswith("=X")
+
+
 def storico_yahoo(ticker: str, colonna: str = "Close", barre: str = "giorno") -> pd.Series:  # pragma: no cover
     import yfinance as yf
 
@@ -717,7 +740,16 @@ def storico_yahoo(ticker: str, colonna: str = "Close", barre: str = "giorno") ->
     if indice.tz is not None:
         indice = indice.tz_convert("America/New_York" if barre == "ora" else indice.tz).tz_localize(None)
     c.index = indice
-    return c.dropna()
+    c = c.dropna()
+    if barre == "giorno" and colonna == "Close" and _europeo(ticker):
+        try:
+            h = yf.download(ticker, period="10d", interval="60m", auto_adjust=True, progress=False)
+            o = h["Close"].iloc[:, 0] if isinstance(h["Close"], pd.DataFrame) else h["Close"]
+            o.index = pd.to_datetime(o.index).tz_localize(None) if o.index.tz is not None else pd.to_datetime(o.index)
+            c = rammenda(c, o)
+        except Exception:  # noqa: BLE001 - senza orarie resta la serie giornaliera
+            pass
+    return c
 
 
 def carica_segnale(s: "Strategia", cartella_csv: Path | None = None) -> None:

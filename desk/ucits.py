@@ -251,6 +251,16 @@ def _scarica(simbolo: str, grezza: bool = False) -> pd.Series | None:  # pragma:
         c = c.iloc[:, 0]
     c.index = pd.to_datetime(c.index).tz_localize(None)
     c = c.dropna()
+    if not grezza and "=" not in simbolo:
+        from .backtest import _europeo, rammenda
+        if _europeo(simbolo):
+            try:
+                h = yf.download(simbolo, period="10d", interval="60m", auto_adjust=True, progress=False)
+                o = h["Close"].iloc[:, 0] if isinstance(h["Close"], pd.DataFrame) else h["Close"]
+                o.index = pd.to_datetime(o.index).tz_localize(None) if o.index.tz is not None else pd.to_datetime(o.index)
+                c = rammenda(c, o)
+            except Exception:  # noqa: BLE001
+                pass
     if not grezza:
         c = pulisci(simbolo, c)
     return c if c is not None and len(c) > 500 else None
