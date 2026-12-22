@@ -6,10 +6,10 @@ from desk import ucits
 
 
 def test_costo_con_il_minimo_della_borsa():
-    # Xetra, 1.000 € su una gamba: 1,25 € = 12,5 pb, più lo spread stimato
-    assert ucits.costo_bps(1000, 1, "ZPDF.DE") == pytest.approx(12.5 + ucits.SPREAD_BPS_ALTRI)
-    # 3 gambe su Xetra: ordini da 333 €, 37,5 pb
-    assert ucits.costo_bps(1000, 3, "ZPDF.DE") - ucits.SPREAD_BPS_ALTRI == pytest.approx(37.5)
+    # Xetra, 1.000 € su una gamba: 2,19 € con le tasse di borsa = 21,9 pb, più lo spread stimato
+    assert ucits.costo_bps(1000, 1, "ZPDF.DE") == pytest.approx(21.9 + ucits.SPREAD_BPS_ALTRI)
+    # 3 gambe su Xetra: ordini da 333 €, 65,7 pb
+    assert ucits.costo_bps(1000, 3, "ZPDF.DE") - ucits.SPREAD_BPS_ALTRI == pytest.approx(65.7)
     # Londra in dollari: minimo 1,70 $ = 1,45 € a 1,17
     assert ucits.costo_bps(1000, 1, "CSPX.L", eurusd=1.17) == pytest.approx(1.70 / 1.17 * 10 + 2.0)
     # ordini grandi: vale lo 0,05%

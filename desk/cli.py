@@ -123,14 +123,22 @@ def _cmd_piano_paper(args, config) -> int:
 
     radice = Path(config.radice)
     leggi = cm.lettore_locale(Path(args.radice)) if args.radice else cm.lettore_rete()
-    piano = pp.carica(radice / pp.FILE)
     uscita = radice / pp.USCITA
-    f = uscita / f"{piano['id']}.json"
-    prima = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else None
-    e = pp.esegui(piano, leggi, date.fromisoformat(args.oggi) if args.oggi else date.today(), prima,
-                   radice)
-    pp.salva(e, uscita)
-    print(json.dumps(e, ensure_ascii=False, indent=1, default=str) if args.json else pp.testo(e))
+    oggi = date.fromisoformat(args.oggi) if args.oggi else date.today()
+    esiti = []
+    for nome in args.piano or [str(pp.FILE)]:
+        piano = pp.carica(radice / nome)
+        f = uscita / f"{piano['id']}.json"
+        prima = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else None
+        e = pp.esegui(piano, leggi, oggi, prima, radice)
+        pp.salva(e, uscita)
+        esiti.append(e)
+    if args.json:
+        print(json.dumps(esiti[0] if len(esiti) == 1 else esiti, ensure_ascii=False, indent=1, default=str))
+    else:
+        print("\n\n".join(pp.testo(e) for e in esiti))
+        if len(esiti) > 1:
+            print("\n" + pp.confronto(esiti))
     return 0
 
 
@@ -892,6 +900,34 @@ def _cmd_chiusure_csv(args, config) -> int:
     return 0
 
 
+def _cmd_ordini_limite(args, config) -> int:
+    from . import ordini_limite as ol
+
+    esito = ol.esegui(config, Path(args.barre) if args.barre else None, con_studio=not args.solo_ordini)
+    if args.scrivi:
+        ol.scrivi(config, esito)
+    print(ol.in_markdown(esito["ordini"], esito["studio"]))
+    return 0
+
+
+def _cmd_guida_ricavi(args, config) -> int:
+    import json
+
+    from . import guida_ricavi as gr
+
+    if args.sec:
+        e = gr.raccogli(config)
+        print(f"Guide lette: {len(e['titoli'])}, errori: {len(e['errori'])}")
+        return 0
+    archivi = sorted((config.cartella_dati / "stime").glob("????-??-??.json"))
+    if not archivi:
+        print("Nessuna stima in dati/stime/: prima `desk mattino-importa`.", file=sys.stderr)
+        return 1
+    e = json.loads(archivi[-1].read_text(encoding="utf-8"))
+    print(gr.in_markdown(gr.leggi(config), e["foto"], date.fromisoformat(e["data"])))
+    return 0
+
+
 def _cmd_simulati(args, config) -> int:
     from . import simulati
 
@@ -1206,6 +1242,8 @@ def costruisci_parser() -> argparse.ArgumentParser:
     fmm.set_defaults(func=_cmd_freno_mensile)
     ppp = sub.add_parser("piano-paper", help="il piano unico di gennaio in paper (piani/gennaio-2027.yaml)")
     ppp.add_argument("--radice", help="cartella locale di desk-calcolo invece del raw di GitHub")
+    ppp.add_argument("--piano", action="append",
+                     help="file del piano (ripetibile; di base piani/gennaio-2027.yaml); con più piani anche il confronto")
     ppp.add_argument("--oggi", help="AAAA-MM-GG")
     ppp.add_argument("--json", action="store_true")
     ppp.set_defaults(func=_cmd_piano_paper)
@@ -1475,6 +1513,16 @@ def costruisci_parser() -> argparse.ArgumentParser:
     cc = sub.add_parser("chiusure-csv", help="chiusure del repo pubblico come <simbolo>.csv per desk paper --csv (B-124)")
     cc.add_argument("cartella")
     cc.set_defaults(func=_cmd_chiusure_csv)
+
+    om = sub.add_parser("ordini-limite", help="B-177: ordini a limite dei simulati e quanto costa aspettare il ritracciamento")
+    om.add_argument("--barre", help="barre.json locale (altrimenti il repo pubblico)")
+    om.add_argument("--solo-ordini", action="store_true", help="senza lo studio sulle barre")
+    om.add_argument("--scrivi", action="store_true", help="scrive dati/ordini_limite/")
+    om.set_defaults(func=_cmd_ordini_limite)
+
+    gr = sub.add_parser("guida-ricavi", help="B-206: consenso dei ricavi contro la guida delle società (dati/guida_ricavi/)")
+    gr.add_argument("--sec", action="store_true", help="legge le guide dagli 8-K (rete SEC, solo Actions private)")
+    gr.set_defaults(func=_cmd_guida_ricavi)
 
     sm = sub.add_parser("simulati", help="portafogli simulati da 100k gestiti dal desk (dati/portafogli_simulati/)")
     sm.add_argument("--valida", action="store_true", help="controlla solo i file di portafogli_simulati/")

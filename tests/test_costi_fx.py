@@ -61,3 +61,38 @@ def test_filtra_carry_nell_agente():
     gbp = next(i for i in tenute if i["coppia"] == "EURGBP")
     assert "micro future M6E + M6B" in fx.breve_carry(gbp)
     assert fx.breve_carry(next(i for i in tenute if i["coppia"] == "EURCHF")) == ""
+
+
+def test_pacchetto_minimo_e_perdite():
+    usd = cf.pacchetto("USD", COPPIE)
+    assert usd["contratti"] == {"M6E": 1} and usd["nozionale_eur"] == 12500 and usd["residuo_eur"] == 0
+    # 2 ATR = 2 × 1,6 × 5,3/√252 ≈ 1,07% di 12.500 €
+    assert 125 <= usd["perdita_2atr_eur"] <= 140
+    assert usd["margine_eur"] == round(231 * 1.1 / 1.07)
+    gbp = cf.pacchetto("GBP", COPPIE)
+    assert gbp["contratti"] == {"M6E": 1, "M6B": 2} and gbp["residuo_eur"] > 0  # 12.500 £ > 12.500 € × 0,84
+    assert gbp["testo"] == "1 M6E + 2 M6B"
+    assert cf.pacchetto("GBP", {"GBP": COPPIE["GBP"]}) is None  # serve euro/dollaro
+    assert len(cf.tabella_future(COPPIE)) == 3
+
+
+def test_segna_limiti_lascia_in_osservazione():
+    righe = cf.tabella_future(COPPIE)
+    idea = {"coppia": "EURGBP", "lato": "short", "stop_pct": 2.0, "stato": "da vagliare",
+            "controllo_carry": cf.controllo_idea(COPPIE["GBP"], "GBP", -1, 41)}
+    esito = {"future_rischio": righe, "idee": [idea]}
+    assert cf.segna_limiti(esito, [50, 400], 200)
+    gbp = next(r for r in righe if r["valuta"] == "GBP")
+    assert gbp["sopra"] == [50] and "sopra_stop" in gbp
+    # 12.500 € × 2% + pezzo non pareggiato > 200 → niente future
+    assert idea["stato"] == "in osservazione" and idea["future_troppo_grande"]["pacchetto"] == "1 M6E + 2 M6B"
+    from desk import agente_fx as fx
+    assert "niente future" in fx.breve_carry(idea)
+    assert not cf.segna_limiti(esito, [50, 400], 200)  # seconda volta non cambia nulla
+    md = "\n".join(cf.in_markdown_future(righe))
+    assert "Sopra le soglie" in md and "1 M6E + 2 M6B" in md
+    # nel pubblico (nessuna soglia, nessun tetto) niente colonna e nessuna idea toccata
+    idea2 = {**idea, "stato": "da vagliare"}
+    idea2.pop("future_troppo_grande")
+    cf.segna_limiti({"future_rischio": cf.tabella_future(COPPIE), "idee": [idea2]}, [], None)
+    assert idea2["stato"] == "da vagliare"

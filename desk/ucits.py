@@ -7,7 +7,7 @@ il backtest se la stessa regola, con i pesi del motore calcolati sui dati USA, s
 - **USA**: pesi del motore × rendimenti dell'ETF USA, costi della scheda (il riferimento, sullo stesso periodo);
 - **UCITS**: gli stessi pesi, decisi alla chiusura USA di d, si eseguono alla chiusura europea del giorno dopo
   (la borsa europea chiude prima di quella USA), con le commissioni IBKR a scaglioni della borsa di quotazione
-  (Xetra: 0,05%, minimo 1,25 €; Londra, quote in dollari: 0,05%, minimo 1,70 $) sul capitale dato, più uno spread.
+  (Xetra: 0,05%, minimo 1,25 € più circa 0,94 € di tasse di borsa e compensazione; Londra, quote in dollari: 0,05%, minimo 1,70 $) sul capitale dato, più uno spread.
 
 Ogni risultato c'è due volte: nella valuta dello strumento (USA contro UCITS: pesa solo l'esecuzione) e in euro
 (il conto del PM: pesa anche il cambio, uguale per chi compra la quota in dollari o in euro dello stesso fondo).
@@ -66,10 +66,10 @@ SCHEDE = ["2026-12-13-rsi2-sp500", "2026-12-13-filtro-200-giorni-nasdaq-leva", "
           "2026-12-21-spy-volume-short-finra", "2026-12-20-settori-bassa-volatilita"]
 SCHEDE_PAPER = SCHEDE[1:]   # RSI2 non regge l'esecuzione il giorno dopo (scheda di gennaio, 22/12)
 # Listino IBKR Pro a scaglioni, letto il 22/12/2026 (interactivebrokers.co.uk, commissions-stocks-europe).
-LISTINI = {"xetra": {"bps": 5.0, "minimo": 1.25, "valuta": "EUR"},
+LISTINI = {"xetra": {"bps": 5.0, "minimo": 2.19, "valuta": "EUR"},  # 1,25 € + tasse Xetra ≈ 0,94 € (22/12)
            "londra_usd": {"bps": 5.0, "minimo": 1.70, "valuta": "USD"},
            "parigi": {"bps": 5.0, "minimo": 1.25, "valuta": "EUR"},    # Euronext: stesso schema, da verificare
-           "milano": {"bps": 5.0, "minimo": 1.25, "valuta": "EUR"}}    # Borsa Italiana: stesso schema, da verificare
+           "milano": {"bps": 5.0, "minimo": 2.72, "valuta": "EUR"}}    # Borsa Italiana: 1,25 € + borsa 1,20 € + compensazione 0,265 € (22/12)
 EURUSD = 1.17
 SPREAD_BPS = {"SXR8.DE": 2.0, "CSPX.L": 2.0, "IDTM.L": 4.0, "IBTM.MI": 4.0}
 SPREAD_BPS_ALTRI = 8.0

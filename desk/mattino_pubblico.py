@@ -202,6 +202,12 @@ def rifinisci(config: Config) -> list[str]:
         if _riprova(esito, lambda lista: fx.prova_caso(lista, p, pagella)):
             cambiato = True
             fatti.append("prova del caso sulle idee FX")
+        from .costi_fx import segna_limiti, tabella_future
+        if "future_rischio" not in esito and esito.get("coppie"):
+            esito["future_rischio"] = tabella_future(esito["coppie"], p.get("costi_fx"))
+        if segna_limiti(esito, (p.get("costi_fx") or {}).get("soglie_rischio_eur") or [], p.get("perdita_max_idea_eur")):
+            cambiato = True  # soglie e tetto restano nel privato
+            fatti.append("rischio di un solo micro future")
         if cambiato:
             testo = json.dumps(esito, ensure_ascii=False, indent=1)
             fx_file.write_text(testo, encoding="utf-8")

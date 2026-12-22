@@ -35,6 +35,21 @@ PREDEFINITI = {
     "soglia_persa": 0.03,
     "stop_deviazioni_mensili": 1.5,
     "obiettivo_volte_stop": 2.0,
+    # Rischio di un solo contratto (CEO 22/12): ATR stimato dalla volatilità, perché il desk ha solo chiusure.
+    # Range giornaliero atteso di un moto browniano = √(8/π) ≈ 1,6 deviazioni giornaliere.
+    "atr_su_dev_giornaliera": 1.6,
+    "stop_atr": 2.0,
+    "margine_iniziale_su_mantenimento": 1.1,  # CME: iniziale = 110% del mantenimento per chi non copre
+}
+# Micro future CME contro dollaro: taglia (1/10 del contratto standard, CME Group) e margine di mantenimento in USD
+# (tabella AMP Futures letta il 22/12/2026, senza data: i margini CME cambiano, verificare su IBKR prima di usarli).
+SPEC_MICRO = {
+    "M6E": {"valuta": "EUR", "unita": 12500, "margine_usd": 231},
+    "M6B": {"valuta": "GBP", "unita": 6250, "margine_usd": 187},
+    "MJY": {"valuta": "JPY", "unita": 1250000, "margine_usd": 308},
+    "MSF": {"valuta": "CHF", "unita": 12500, "margine_usd": 396},
+    "M6A": {"valuta": "AUD", "unita": 10000, "margine_usd": 193},
+    "MCD": {"valuta": "CAD", "unita": 10000, "margine_usd": 88},
 }
 # Micro future CME contro dollaro (CME Group, E-micro FX): None dove non c'è.
 MICRO = {"USD": "M6E", "GBP": "M6B", "JPY": "MJY", "CHF": "MSF", "AUD": "M6A", "CAD": "MCD"}
@@ -131,4 +146,99 @@ def in_markdown(righe: list[dict]) -> list[str]:
                  f"{celle('costo_future_pct', 'effetto_future', 'persa_future')} |")
     r += ["", "Carry col broker nel caso migliore (saldi sopra le soglie senza interessi); il conto preciso per le idee "
               "nuove è nel blocco «Da un conto UE». Fonti: tariffe IBKR lette il 22/12/2026; tassi dei benchmark del desk."]
+    return r
+
+
+# ---------------------------------------------------------------- un solo contratto su un conto piccolo
+
+def atr_pct(vol_annua_pct: float, p: dict | None = None) -> float:
+    p = {**PREDEFINITI, **(p or {})}
+    return p["atr_su_dev_giornaliera"] * vol_annua_pct / math.sqrt(252)
+
+
+def pacchetto(valuta: str, coppie: dict, p: dict | None = None) -> dict | None:
+    """Il pacchetto minimo di micro future per esporsi su EUR/valuta: 1 M6E e, per gli incroci, il numero intero di
+    contratti dell'altra valuta che pareggia meglio i 12.500 €. Margine e perdite in euro, stime dichiarate."""
+    p = {**PREDEFINITI, **(p or {})}
+    c, usd = coppie.get(valuta) or {}, coppie.get("USD") or {}
+    eurusd, vol_eu, x, vol = usd.get("valore"), usd.get("vol_3m"), c.get("valore"), c.get("vol_3m")
+    if not (eurusd and vol_eu and x and vol) or valuta not in MICRO:
+        return None
+    m6e = SPEC_MICRO["M6E"]
+    contratti = {"M6E": 1}
+    nozionale = m6e["unita"]
+    residuo = 0.0
+    if valuta != "USD":
+        cod = MICRO[valuta]
+        k = max(1, round(nozionale * x / SPEC_MICRO[cod]["unita"]))
+        contratti[cod] = k
+        residuo = k * SPEC_MICRO[cod]["unita"] / x - nozionale  # euro di esposizione al dollaro non pareggiata
+    margine = sum(n * SPEC_MICRO[k]["margine_usd"] for k, n in contratti.items()) \
+        * p["margine_iniziale_su_mantenimento"] / eurusd
+    # perdita a 2 ATR: la coppia sul nozionale, più il pezzo non pareggiato mosso come euro/dollaro (stima)
+    extra = abs(residuo) * p["stop_atr"] * atr_pct(vol_eu, p) / 100
+    return {"valuta": valuta, "coppia": c.get("coppia") or f"EUR{valuta}",
+            "contratti": contratti, "testo": " + ".join(f"{n} {k}" for k, n in contratti.items()),
+            "nozionale_eur": round(nozionale), "residuo_eur": round(residuo), "margine_eur": round(margine),
+            "atr_pct": round(atr_pct(vol, p), 3),
+            "perdita_2atr_eur": round(nozionale * p["stop_atr"] * atr_pct(vol, p) / 100 + extra),
+            "perdita_stop_tipico_eur": round(nozionale * p["stop_deviazioni_mensili"] * vol / math.sqrt(12) / 100
+                                             + extra),
+            "extra_eur": round(extra)}
+
+
+def tabella_future(coppie: dict, p: dict | None = None) -> list[dict]:
+    return [r for v in coppie if (r := pacchetto(v, coppie, p))]
+
+
+def perdita_allo_stop(pac: dict, stop_pct: float) -> float:
+    return round(pac["nozionale_eur"] * stop_pct / 100 + pac.get("extra_eur", 0))
+
+
+def segna_limiti(esito: dict, soglie: list[float], limite: float | None) -> bool:
+    """Solo nel privato: quali pacchetti superano le soglie di rischio e, per le idee a cui il desk suggerirebbe il
+    micro future, se un solo pacchetto sfora il tetto per idea: allora niente future e idea in osservazione."""
+    righe = esito.get("future_rischio") or []
+    prima = repr([(r.get("sopra"), r.get("sopra_stop")) for r in righe]) + repr([(i.get("stato"), i.get("future_troppo_grande"))
+                                                           for i in esito.get("idee") or []])
+    for r in righe:
+        r["sopra"] = [s for s in soglie if r["perdita_2atr_eur"] > s]
+        r["sopra_stop"] = [s for s in soglie if r["perdita_stop_tipico_eur"] > s]
+    per_valuta = {r["valuta"]: r for r in righe}
+    for i in esito.get("idee") or []:
+        k = i.get("controllo_carry") or {}
+        pac = per_valuta.get(i["coppia"][3:])
+        if not (limite and pac and k.get("persa_spot") and k.get("future") and i.get("stop_pct")):
+            continue
+        perdita = perdita_allo_stop(pac, i["stop_pct"])
+        if perdita > limite:
+            i["future_troppo_grande"] = {"pacchetto": pac["testo"], "perdita_eur": perdita, "limite_eur": limite}
+            i["stato"] = "in osservazione"
+        else:
+            i.pop("future_troppo_grande", None)
+    dopo = repr([(r.get("sopra"), r.get("sopra_stop")) for r in righe]) + repr([(i.get("stato"), i.get("future_troppo_grande"))
+                                                          for i in esito.get("idee") or []])
+    return dopo != prima
+
+
+def in_markdown_future(righe: list[dict]) -> list[str]:
+    if not righe:
+        return []
+    soglie = any("sopra" in r for r in righe)
+    r = ["", "## Un solo micro future su un conto piccolo", "",
+         "Pacchetto minimo di micro future CME per coppia (per gli incroci 1 M6E più l'altra valuta contro dollaro), "
+         "margine iniziale stimato, perdita a 2 ATR (ATR stimato = 1,6 deviazioni giornaliere dalla volatilità a 3 mesi) "
+         "e allo stop tipico delle idee (1,5 deviazioni mensili).", "",
+         "| Coppia | Contratti | Nozionale | Non pareggiato | Margine | Perdita a 2 ATR | Allo stop tipico |"
+         + (" Sopra le soglie (2 ATR / stop tipico) |" if soglie else ""),
+         "|---|---|---:|---:|---:|---:|---:|" + ("---|" if soglie else "")]
+    for x in righe:
+        riga = (f"| {x['coppia']} | {x['testo']} | {x['nozionale_eur']:,} € | {x['residuo_eur']:+,} € | "
+                f"{x['margine_eur']:,} € | {x['perdita_2atr_eur']:,} € | {x['perdita_stop_tipico_eur']:,} € |")
+        if soglie:
+            riga += " " + " / ".join((", ".join(f"{s:,.0f} €" for s in x.get(k) or []) or "no")
+                                     for k in ("sopra", "sopra_stop")) + " |"
+        r.append(riga.replace(",", "."))
+    r += ["", "Margini di mantenimento CME da una tabella di un broker letta il 22/12/2026 (senza data): verificarli su "
+              "IBKR prima di usarli. Il pezzo non pareggiato degli incroci è esposto a euro/dollaro."]
     return r

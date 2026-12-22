@@ -245,6 +245,20 @@ def raccogli(config, oggi: date | None = None, simboli: list[str] | None = None,
 
 # ---------------------------------------------------------------- ritorno nel privato
 
+def _segna_fuori_guida(config, esito: dict) -> None:
+    """B-206: ricavi attesi fuori dalla forchetta della società, solo nel privato dove ci sono le guide."""
+    from . import guida_ricavi as gr
+
+    cartella, oggi = config.cartella_dati, date.fromisoformat(esito["data"])
+    guide = gr.leggi(config)
+    archivio = cartella / "stime" / f"{esito['data']}.json"
+    foto = json.loads(archivio.read_text(encoding="utf-8")).get("foto") or {} if archivio.is_file() else {}
+    for r in esito["righe"]:
+        r["fuori_guida"] = gr.fuori_guida(guide.get(r["ticker"]), foto.get(r["ticker"]) or {}, oggi)
+    if guide:
+        (cartella / gr.CARTELLA / "ultimo.md").write_text(gr.in_markdown(guide, foto, oggi), encoding="utf-8")
+
+
 def etichetta(config, universo: dict[str, list[str]]) -> dict | None:
     """Nel privato: etichette book/tesi e righe per il brief, solo segnali nuovi e una riga per titolo."""
     f = config.cartella_dati / "stime" / "ultimo.json"
@@ -253,6 +267,7 @@ def etichetta(config, universo: dict[str, list[str]]) -> dict | None:
     esito = json.loads(f.read_text(encoding="utf-8"))
     for s in (*esito["righe"], *esito["segnali"]):
         s["nel_book"], s["con_tesi"] = s["ticker"] in universo["book"], s["ticker"] in universo["tesi"]
+    _segna_fuori_guida(config, esito)
     esito["segnali"].sort(key=_ordine)
     per_titolo: dict[str, str] = {}
     for s in esito["segnali"]:
@@ -279,6 +294,13 @@ def in_markdown(e: dict) -> str:
         out.append(f"- {s['messaggio']}{dove}{' (nuovo)' if s['nuovo'] else ''}")
     if not e["segnali"]:
         out.append("- Nessuna revisione o divergenza oltre le soglie.")
+    fuori = [(r["ticker"], f) for r in e["righe"] for f in r.get("fuori_guida") or []]
+    if fuori:
+        from .guida_ricavi import messaggio
+
+        out += ["", "## Fuori dalla guida", "", "Consenso dei ricavi oltre il 5% fuori dalla forchetta della società: "
+                "capire perché prima di usarlo in un multiplo (acquisizioni non contate, esercizi diversi).", ""]
+        out += [f"- {messaggio(t, f)} (fonte: {f['fonte']})" for t, f in fuori]
     out += ["", "## Tavola", "",
             "| Titolo | Utile atteso | 7 g | 30 g | 90 g | Alzano / tagliano | Ricavi 30 g | Prezzo 30 g |",
             "|---|---:|---:|---:|---:|---:|---:|---:|"]

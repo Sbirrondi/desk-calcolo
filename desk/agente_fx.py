@@ -354,7 +354,7 @@ def componi(oggi: date, cambi: dict, tassi: dict, cftc_settimane: dict[str, list
     quadro = coppie(cambi, tassi, cftc, p)
     from .conto_ue import arricchisci
 
-    from .costi_fx import tabella
+    from .costi_fx import tabella, tabella_future
 
     lista, scartate = filtra_carry(idee(quadro, p, oggi), quadro, p)
     lista = arricchisci(lista, p.get("conto_ue"), p["perdita_max_idea_eur"],
@@ -364,6 +364,7 @@ def componi(oggi: date, cambi: dict, tassi: dict, cftc_settimane: dict[str, list
             "coppie": quadro, "differenziale_2a": diff_2a, "cftc": cftc, "idee": lista,
             "scenari": scenari(riunioni, quadro, reazione_bce, p), "book": impatto_book(book, quadro, p),
             "costi_carry": tabella(quadro, p.get("costi_fx")), "scartate_carry": scartate,
+            "future_rischio": tabella_future(quadro, p.get("costi_fx")),
             "parametri": parametri_pubblici(p, ("stop_deviazioni_mensili", "obiettivo_volte_stop", "perdita_max_idea_eur",
                                                 "percentile_affollato")),
             "errori": errori or {}}
@@ -450,7 +451,13 @@ def righe_brief(a: dict) -> list[str]:
 
 def breve_carry(i: dict) -> str:
     k = i.get("controllo_carry") or {}
-    return f", a pronti persa per il carry: meglio il micro future {k['future']}" if k.get("persa_spot") and k.get("future") else ""
+    if not (k.get("persa_spot") and k.get("future")):
+        return ""
+    g = i.get("future_troppo_grande")
+    if g:
+        return (f", a pronti persa per il carry e un solo pacchetto {g['pacchetto']} perde {_migliaia(g['perdita_eur'])} € "
+                f"allo stop, sopra il tetto per idea: niente future, resta in osservazione")
+    return f", a pronti persa per il carry: meglio il micro future {k['future']}"
 
 
 def riga_prova(i: dict) -> str:
@@ -534,9 +541,10 @@ def in_markdown(a: dict) -> str:
               for x in b["righe"]] or ["- tutto in euro"]
     else:
         r.append("- Book non disponibile nel pacchetto.")
-    from .costi_fx import in_markdown as tabella_md
+    from .costi_fx import in_markdown as tabella_md, in_markdown_future
 
     r += tabella_md(a.get("costi_carry") or [])
+    r += in_markdown_future(a.get("future_rischio") or [])
     if a["errori"]:
         r += ["", "## Fonti non disponibili oggi"] + [f"- {k}: {v}" for k, v in a["errori"].items()]
     return "\n".join(r) + "\n"
