@@ -62,3 +62,14 @@ def test_un_simbolo_nuovo_riscarica_i_giorni_senza_doppioni(tmp_path):
     assert vs.aggiorna(http, date(2026, 1, 5), date(2026, 1, 6), tmp_path, simboli={"SPY", "QQQ"}) == 1
     righe = (tmp_path / vs.CARTELLA / "2026.csv").read_text().splitlines()
     assert righe[1:] == ["2026-01-05,QQQ,300,1000,CNMS", "2026-01-05,SPY,600,1000,CNMS"]
+
+
+def test_una_riga_con_meno_sedi_non_sostituisce_quella_completa(tmp_path):
+    """22/12: riscaricare un giorno con una sede che non risponde non deve togliere volume all'archivio."""
+    cartella = tmp_path / vs.CARTELLA
+    cartella.mkdir(parents=True)
+    (cartella / "2018.csv").write_text("data,simbolo,short,totale,fonte\n2018-01-02,SPY,100,200,FNSQ+FNYX\n")
+    sedi = {"FNSQshvol20180102": VECCHIO.replace("20090803", "20180102")}
+    vs.aggiorna(_http(sedi), date(2018, 1, 2), date(2018, 1, 3), tmp_path, simboli={"SPY", "XLK"})
+    assert "2018-01-02,SPY,100,200,FNSQ+FNYX" in (cartella / "2018.csv").read_text()
+    assert vs.sedi("x,SPY,1,2,CNMS") > vs.sedi("x,SPY,1,2,FNSQ+FNYX+FNRA") > vs.sedi("x,SPY,1,2,FNSQ")

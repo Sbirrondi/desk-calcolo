@@ -77,6 +77,12 @@ def giorno(http: Callable[[str], bytes], g: date, simboli) -> tuple[str, Giorno]
     return ("+".join(usate), somma) if somma else None
 
 
+def sedi(riga: str) -> int:
+    """Quante fonti FINRA sommate nella riga (consolidato = tutte)."""
+    fonte = riga.rsplit(",", 1)[-1].strip()
+    return 99 if fonte == "CNMS" else len([x for x in fonte.split("+") if x])
+
+
 def _giorni_presenti(f: Path) -> dict[str, set[str]]:
     """Per ogni giorno in archivio i simboli che ci sono."""
     if not f.exists():
@@ -123,7 +129,10 @@ def aggiorna(http: Callable[[str], bytes], dal: date, al: date, radice: Path = P
         f = cartella / f"{anno}.csv"
         vecchie = f.read_text(encoding="utf-8").splitlines()[1:] if f.exists() else []
         per_chiave = {tuple(r.split(",", 2)[:2]): r for r in vecchie}
-        per_chiave.update({tuple(r.split(",", 2)[:2]): r for r in righe})  # il dato nuovo vince
+        for r in righe:  # il dato nuovo vince solo se non conta meno sedi (22/12: riscaricando un settore,
+            k = tuple(r.split(",", 2)[:2])  # le righe di SPY scritte con FNSQ+FNYX tornavano con la sola FNSQ)
+            if k not in per_chiave or sedi(r) >= sedi(per_chiave[k]):
+                per_chiave[k] = r
         f.write_text("\n".join([INTESTAZIONE, *sorted(per_chiave.values())]) + "\n", encoding="utf-8")
     return scritti
 
