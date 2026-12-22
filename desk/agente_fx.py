@@ -232,6 +232,28 @@ def aggiungi_taglia(esito: dict, perdita_max: float | None) -> bool:
     return cambiato
 
 
+def filtra_carry(lista: list[dict], quadro: dict, p: dict) -> tuple[list[dict], list[dict]]:
+    """Toglie le idee perse in partenza per il carry sia a pronti col broker sia col micro future; a quelle perse solo
+    a pronti scrive quale future usare (`desk/costi_fx.py`)."""
+    from .costi_fx import controllo_idea
+
+    tenute, scartate = [], []
+    for i in lista:
+        v = i["coppia"][3:]
+        k = controllo_idea(quadro.get(v) or {}, v, 1 if i["lato"] == "long" else -1, i.get("sedute") or 41,
+                           p.get("costi_fx"))
+        if k:
+            i["controllo_carry"] = k
+        if k and k["persa_spot"] and (k["persa_future"] or not k["future"]):
+            scartate.append({"coppia": i["coppia"], "lato": i["lato"], "tipo": i["tipo"],
+                             "motivo": f"carry contro: {round(100 * k['effetto_spot'])} punti a pronti col broker, "
+                                       + (f"{round(100 * k['effetto_future'])} col future"
+                                          if k["effetto_future"] is not None else "nessun micro future")})
+            continue
+        tenute.append(i)
+    return tenute, scartate
+
+
 def prova_caso(lista: list[dict], p: dict, pagella: dict | None = None) -> list[dict]:
     """Regola (g) sulle idee FX: spot, carry dei benchmark (o col broker se c'è il conto UE)."""
     from .prova_caso_macro import applica
@@ -332,12 +354,16 @@ def componi(oggi: date, cambi: dict, tassi: dict, cftc_settimane: dict[str, list
     quadro = coppie(cambi, tassi, cftc, p)
     from .conto_ue import arricchisci
 
-    lista = arricchisci(idee(quadro, p, oggi), p.get("conto_ue"), p["perdita_max_idea_eur"],
+    from .costi_fx import tabella
+
+    lista, scartate = filtra_carry(idee(quadro, p, oggi), quadro, p)
+    lista = arricchisci(lista, p.get("conto_ue"), p["perdita_max_idea_eur"],
                         (quadro.get("USD") or {}).get("valore"), quadro, p["orizzonte_giorni"])
     prova_caso(lista, p)
     return {"data": oggi.isoformat(), "creato": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
             "coppie": quadro, "differenziale_2a": diff_2a, "cftc": cftc, "idee": lista,
             "scenari": scenari(riunioni, quadro, reazione_bce, p), "book": impatto_book(book, quadro, p),
+            "costi_carry": tabella(quadro, p.get("costi_fx")), "scartate_carry": scartate,
             "parametri": parametri_pubblici(p, ("stop_deviazioni_mensili", "obiettivo_volte_stop", "perdita_max_idea_eur",
                                                 "percentile_affollato")),
             "errori": errori or {}}
@@ -413,13 +439,18 @@ def righe_brief(a: dict) -> list[str]:
                  f"≈ {_migliaia(x['shock_eur'])} € ({_num(x['peso_pct'], 0)}% del book in {x['valuta']}).")
     from .prova_caso_macro import breve
     pezzi = [f"{i['coppia']} {i['lato']} ({i['tipo']}, stop {_num(i['stop'], 4 if i['stop'] < 10 else 2)}"
-             f"{breve_ue(i)}{breve(i)})" for i in a["idee"][:3]]
+             f"{breve_ue(i)}{breve(i)}{breve_carry(i)})" for i in a["idee"][:3]]
     pezzi += [f"{s['nome']} {s['giorno'][8:]}/{int(s['giorno'][5:7])}: prezzato {s['prezzato']} "
               f"{round(100 * s['prob_prezzato'])}%, sorpresa {s['sorpresa']['tono']} → {s['sorpresa']['effetto']}"
               for s in a["scenari"] if s.get("sorpresa")][:2]
     if pezzi:
         r.append("**Idee e scenari FX** (da vagliare): " + "; ".join(pezzi) + ".")
     return r
+
+
+def breve_carry(i: dict) -> str:
+    k = i.get("controllo_carry") or {}
+    return f", a pronti persa per il carry: meglio il micro future {k['future']}" if k.get("persa_spot") and k.get("future") else ""
 
 
 def riga_prova(i: dict) -> str:
@@ -476,6 +507,8 @@ def in_markdown(a: dict) -> str:
                     f"{_num(100 * i['p_successo'], 0)}%. " if i.get("p_obiettivo") is not None else "")
                  + f"Perché: {'; '.join(i['motivi'])}. Invalidazione: {i['invalidazione']}." + riga_ue(i)
                  + riga_prova(i))
+    for x in a.get("scartate_carry") or []:
+        r.append(f"- Scartata: {x['coppia']} {x['lato']} ({x['tipo']}), {x['motivo']}.")
     if not a["idee"]:
         r.append("- Nessuna coppia passa le regole oggi.")
     r += ["", "## Scenari delle banche centrali", ""]
@@ -501,6 +534,9 @@ def in_markdown(a: dict) -> str:
               for x in b["righe"]] or ["- tutto in euro"]
     else:
         r.append("- Book non disponibile nel pacchetto.")
+    from .costi_fx import in_markdown as tabella_md
+
+    r += tabella_md(a.get("costi_carry") or [])
     if a["errori"]:
         r += ["", "## Fonti non disponibili oggi"] + [f"- {k}: {v}" for k, v in a["errori"].items()]
     return "\n".join(r) + "\n"
