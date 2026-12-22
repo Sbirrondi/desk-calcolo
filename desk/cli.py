@@ -988,6 +988,9 @@ def _cmd_contributo_nucleo(args, config) -> int:
 
     from . import contributo_nucleo as cn
 
+    if args.scrivi:
+        print(f"Contributo scritto in {cn.scrivi(config.cartella_dati / 'backtest', config.radice, config.cartella_dati)} esiti")
+        return 0
     righe = cn.rileggi(config.cartella_dati / "backtest", config.radice, config.cartella_dati, args.schede or None)
     print(json.dumps(righe, ensure_ascii=False, indent=1) if args.json else cn.tabella(righe), end="")
     return 0
@@ -1562,6 +1565,7 @@ def costruisci_parser() -> argparse.ArgumentParser:
     cn = sub.add_parser("contributo-nucleo", help="la strategia aggiunge al nucleo 70/30 dopo le tasse? (CEO 22/12)")
     cn.add_argument("schede", nargs="*", help="nomi dei file in dati/backtest senza .json (vuoto: tutti)")
     cn.add_argument("--json", action="store_true")
+    cn.add_argument("--scrivi", action="store_true", help="salva il contributo negli esiti di dati/backtest")
     cn.set_defaults(func=_cmd_contributo_nucleo)
     rb = sub.add_parser("robustezza", help="parametri vicini, sottoperiodi e costi doppi delle promosse; registro varianti")
     rb.add_argument("file", nargs="*", help="file di idee/strategie/ (vuoto = tutte le promosse in paper trading)")

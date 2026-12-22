@@ -29,6 +29,7 @@ import yaml
 
 from . import backtest as bt
 from . import combinata as cb
+from . import contributo_nucleo
 from . import portafogli as pf
 from .combinata import StrategiaCombinata
 from .config import Config
@@ -342,6 +343,7 @@ def esegui(config: Config, oggi: date | None = None, csv_dir=None, leghe: tuple[
                 **{k: voce.get(k) for k in ("file", "dal", "parametri", "stato", "sospesa_il")}}
         if riga["lega"] != "trade":
             riga["favorevole_solo_in"] = _favorevole_solo_in(config.cartella_dati, nome, oggi)
+            riga["non_aggiunge_nucleo"] = contributo_nucleo.etichetta_di(config.cartella_dati, nome)
         try:
             contenuto = (config.radice / voce["file"]).read_text(encoding="utf-8")
             if riga["lega"] == "trade":
@@ -404,6 +406,8 @@ def _nota_regime(esito: dict) -> str:
 def _nota_strategia(x: dict) -> str:
     gruppo = x.get("favorevole_solo_in")
     nota = f" (Sharpe del backtest favorevole solo in {gruppo})" if gruppo else ""
+    if x.get("non_aggiunge_nucleo"):
+        nota += f" (*{x['non_aggiunge_nucleo']}*)"
     stimate = sorted({d for v in (x.get("chiusure_stimate") or {}).values() for d in v})
     if stimate:
         nota += f" (chiusura stimata dalla barra oraria: {', '.join(stimate)})"
@@ -439,6 +443,10 @@ def testo(esito: dict) -> str:
                          f"{_segno(x.get('rendimento'))} | {_segno(x.get('contro_compra_e_tieni'))} | "
                          f"{_f(x.get('max_drawdown'), True)} | {_f(x.get('sharpe'))} | {x.get('posizione_attuale')} |")
         righe.append("")
+    if any(x.get("non_aggiunge_nucleo") for x in esito["strategie"]):
+        righe += [f"*{contributo_nucleo.ETICHETTA.capitalize()}*: con il 20% del conto non rende più del nucleo 70/30 e "
+                  "non toglie più drawdown dei Treasury (regola del 22/12). Resta in paper, ma non si propone per il conto "
+                  "vero.", ""]
     return "\n".join(righe)
 
 

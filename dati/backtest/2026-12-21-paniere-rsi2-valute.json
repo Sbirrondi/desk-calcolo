@@ -2650,5 +2650,30 @@
    0.769,
    0.7708
   ]
+ },
+ "contributo_nucleo": {
+  "esito": "non aggiunge",
+  "motivo": "dopo le tasse -2,2 punti contro il nucleo, drawdown -15,4% contro -19,5% (nucleo) e -14,7% (nucleo con più Treasury)",
+  "dal": "2011-02-04",
+  "al": "2026-12-22",
+  "quota": 0.2,
+  "valuta": "dollari, convertiti in euro",
+  "nucleo": {
+   "resa_dopo_tasse_pct": 10.16,
+   "dd_pct": -19.5,
+   "mese_peggiore_pct": -8.7
+  },
+  "nucleo_difeso": {
+   "resa_dopo_tasse_pct": 8.76,
+   "dd_pct": -14.7,
+   "mese_peggiore_pct": -7.6
+  },
+  "con_strategia": {
+   "resa_dopo_tasse_pct": 7.93,
+   "dd_pct": -15.4,
+   "mese_peggiore_pct": -7.0
+  },
+  "differenza_resa_punti": -2.23,
+  "vincolante": false
  }
 }

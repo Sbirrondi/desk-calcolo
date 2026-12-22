@@ -216,6 +216,45 @@ def rileggi(cartella_backtest: Path, radice: Path, cartella_dati: Path, solo: li
     return fuori
 
 
+ETICHETTA = "non aggiunge al nucleo dopo le tasse"
+
+
+def etichetta(esito: dict | None) -> str | None:
+    """CEO 22/12: le promosse già in gara restano in paper, ma dove è vero portano questa etichetta e non si propongono
+    per il conto vero."""
+    c = (esito or {}).get("contributo_nucleo") or {}
+    return ETICHETTA if c.get("esito") == "non aggiunge" else None
+
+
+def etichetta_di(cartella_dati: Path, nome: str) -> str | None:
+    try:
+        return etichetta(json.loads((cartella_dati / "backtest" / f"{nome}.json").read_bytes()))
+    except (OSError, ValueError):
+        return None
+
+
+def scrivi(cartella_backtest: Path, radice: Path, cartella_dati: Path) -> int:
+    """Scrive `contributo_nucleo` negli esiti salvati, senza toccare il verdetto (per le schede vecchie è
+    un'informazione; per le nuove lo scrive già `desk backtest`). Restituisce quanti file ha aggiornato."""
+    r = regola(radice)
+    nucleo = nucleo_settimanale(cartella_dati / CSV_NUCLEO)
+    n = 0
+    for f in sorted(cartella_backtest.glob("*.json")):
+        try:
+            e = json.loads(f.read_text(encoding="utf-8"))
+        except (ValueError, OSError):
+            continue
+        if not isinstance(e, dict) or "fuori_campione" not in e or e.get("direzione") == "short":
+            continue
+        c = {**misura(e, nucleo, r), "vincolante": False}
+        if e.get("contributo_nucleo", {}).get("vincolante"):
+            continue  # già scritto dal backtest con la regola vincolante
+        e["contributo_nucleo"] = c
+        f.write_text(json.dumps(e, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+        n += 1
+    return n
+
+
 def tabella(righe: list[dict]) -> str:
     out = ["| Scheda | Verdetto del motore | Contributo | Resa dopo tasse (punti) | DD con | DD nucleo | DD difeso |",
            "|---|---|---|---:|---:|---:|---:|"]

@@ -1664,5 +1664,30 @@
    3.5875,
    3.7227
   ]
+ },
+ "contributo_nucleo": {
+  "esito": "aggiunge",
+  "motivo": "rende +0,5 punti in più del nucleo dopo le tasse",
+  "dal": "2017-01-13",
+  "al": "2026-04-10",
+  "quota": 0.2,
+  "valuta": "dollari, convertiti in euro",
+  "nucleo": {
+   "resa_dopo_tasse_pct": 7.59,
+   "dd_pct": -19.5,
+   "mese_peggiore_pct": -8.7
+  },
+  "nucleo_difeso": {
+   "resa_dopo_tasse_pct": 6.07,
+   "dd_pct": -14.4,
+   "mese_peggiore_pct": -7.6
+  },
+  "con_strategia": {
+   "resa_dopo_tasse_pct": 8.11,
+   "dd_pct": -19.4,
+   "mese_peggiore_pct": -9.3
+  },
+  "differenza_resa_punti": 0.52,
+  "vincolante": false
  }
 }

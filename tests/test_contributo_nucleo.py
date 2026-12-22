@@ -71,3 +71,22 @@ def test_tasse_annuali_della_strategia_e_perdite_perse():
 def test_valuta_dai_simboli():
     assert cn.in_euro({"universo": ["SPYL.DE", "VEGF.DE"]}) and not cn.in_euro({"ticker": "SPY"})
     assert cn.in_euro({"universo": ["EXV1.DE", "^VIX"]})
+
+
+def test_etichetta_e_scrittura_negli_esiti(tmp_path):
+    n = cn.nucleo_settimanale(_nucleo(tmp_path))
+    e = _esito(np.ones(len(n)))
+    (tmp_path / "backtest" / "2026-12-13-x.json").write_text(__import__("json").dumps(e), encoding="utf-8")
+    assert cn.scrivi(tmp_path / "backtest", tmp_path, tmp_path) == 1
+    salvato = __import__("json").loads((tmp_path / "backtest" / "2026-12-13-x.json").read_text())
+    assert salvato["verdetto"] == "PROMOSSA" and salvato["contributo_nucleo"]["vincolante"] is False
+    assert cn.etichetta_di(tmp_path, "2026-12-13-x") == cn.ETICHETTA
+    assert cn.etichetta_di(tmp_path, "manca") is None
+
+
+def test_il_campionato_mostra_l_etichetta():
+    from desk import paper
+
+    riga = {"nome": "x", "lega": "promosse", "stato": "attiva", "rendimento": 0.01, "non_aggiunge_nucleo": cn.ETICHETTA}
+    t = paper.testo({"data": "2026-12-22", "strategie": [riga], "leghe": paper.LEGHE})
+    assert cn.ETICHETTA in t and "non si propone per il conto vero" in t
