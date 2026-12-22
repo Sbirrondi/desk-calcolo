@@ -1,5 +1,5 @@
 # Le cinque promosse solide a rischio pari (base del confronto con i pre-festivi)
-Famiglia: strategia · 14/12/2026 · Claude (team quant) · Stato: promossa → paper trading (riesame dopo la PR 130: Sharpe 1,30 contro 1,22 dei pesi uguali, drawdown -10,9%; prende il posto del portafoglio del 13/12, che contiene la vendita di put retrocessa)
+Famiglia: strategia · 14/12/2026 · Claude (team quant) · Stato: promossa → paper trading (riesame dopo la PR 130: Sharpe 1,30 contro 1,22 dei pesi uguali, drawdown -10,9%; riesame del 22/12 con NFCI e STLFSI solo dalla pubblicazione e il fine settimana delle cripto: 1,31 contro 1,23, drawdown −13,6%, resta promossa; prende il posto del portafoglio del 13/12, che contiene la vendita di put retrocessa)
 
 ## In una riga
 Il portafoglio delle strategie promosse e solide alla robustezza (RSI2 S&P 500, 5 cripto, TQQQ sopra media, settori
