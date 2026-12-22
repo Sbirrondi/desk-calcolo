@@ -1,11 +1,70 @@
 {
- "generato": "2026-12-22 02:06 UTC",
+ "generato": "2026-12-22 02:38 UTC",
  "capitale_eur": 1000.0,
- "listino_xetra": {
-  "percentuale_bps": 5.0,
-  "minimo_eur": 1.25
+ "listini": {
+  "xetra": {
+   "bps": 5.0,
+   "minimo": 1.25,
+   "valuta": "EUR"
+  },
+  "londra_usd": {
+   "bps": 5.0,
+   "minimo": 1.7,
+   "valuta": "USD"
+  },
+  "parigi": {
+   "bps": 5.0,
+   "minimo": 1.25,
+   "valuta": "EUR"
+  }
  },
  "confronti": [
+  {
+   "scheda": "2026-12-13-rsi2-sp500",
+   "gambe": 1,
+   "mappa": {
+    "SPY": "CSPX.L"
+   },
+   "usa": {
+    "sharpe": 0.5355503554327941,
+    "rendimento_annuo": 0.03687754891309658,
+    "max_drawdown": -0.1493882446485465,
+    "sedute": 4092,
+    "dal": "2010-09-15",
+    "al": "2026-12-21"
+   },
+   "ucits": {
+    "sharpe": 0.0406405397157142,
+    "rendimento_annuo": 0.00043931209575998054,
+    "max_drawdown": -0.17616155496725894,
+    "sedute": 4106,
+    "dal": "2010-09-16",
+    "al": "2026-12-17"
+   },
+   "scarto_sharpe": -0.49490981571707987,
+   "valuta_ucits": [
+    "USD"
+   ],
+   "costo_usa_bps": 5.0,
+   "costo_ucits_bps": 16.53,
+   "usa_eur": {
+    "sharpe": 0.5693384804661461,
+    "rendimento_annuo": 0.04383155500087654,
+    "max_drawdown": -0.14257512725927146,
+    "sedute": 4092,
+    "dal": "2010-09-15",
+    "al": "2026-12-21"
+   },
+   "ucits_eur": {
+    "sharpe": 0.033894903960133185,
+    "rendimento_annuo": -0.00021222432144618608,
+    "max_drawdown": -0.18474113398833747,
+    "sedute": 4106,
+    "dal": "2010-09-16",
+    "al": "2026-12-17"
+   },
+   "scarto_sharpe_eur": -0.5354435765060129
+  },
   {
    "scheda": "2026-12-13-rsi2-sp500",
    "gambe": 1,
@@ -13,12 +72,12 @@
     "SPY": "SXR8.DE"
    },
    "usa": {
-    "sharpe": 0.5095092318366219,
-    "rendimento_annuo": 0.03516700118570926,
-    "max_drawdown": -0.1493878509851725,
-    "sedute": 4173,
+    "sharpe": 0.5094473144807814,
+    "rendimento_annuo": 0.035158414358777756,
+    "max_drawdown": -0.14938824464854594,
+    "sedute": 4174,
     "dal": "2010-05-19",
-    "al": "2026-12-18"
+    "al": "2026-12-21"
    },
    "ucits": {
     "sharpe": 0.03682399889685587,
@@ -28,35 +87,75 @@
     "dal": "2010-05-20",
     "al": "2026-12-17"
    },
-   "scarto_sharpe": -0.472685232939766,
+   "scarto_sharpe": -0.4726233155839255,
+   "valuta_ucits": [
+    "EUR"
+   ],
    "costo_usa_bps": 5.0,
-   "costo_ucits_bps": 14.5
-  },
-  {
-   "scheda": "2026-12-13-rsi2-sp500",
-   "gambe": 1,
-   "mappa": {
-    "SPY": "CSPX.L"
+   "costo_ucits_bps": 14.5,
+   "usa_eur": {
+    "sharpe": 0.5351917274314225,
+    "rendimento_annuo": 0.04109676552395869,
+    "max_drawdown": -0.1425751272592709,
+    "sedute": 4174,
+    "dal": "2010-05-19",
+    "al": "2026-12-21"
    },
-   "usa": {
-    "sharpe": 0.5356173294278646,
-    "rendimento_annuo": 0.03688678422441094,
-    "max_drawdown": -0.14938785098517282,
-    "sedute": 4091,
-    "dal": "2010-09-15",
-    "al": "2026-12-18"
-   },
-   "ucits": {
-    "sharpe": 0.08848224559698696,
-    "rendimento_annuo": 0.0037154468067528423,
-    "max_drawdown": -0.17364398349513877,
-    "sedute": 4106,
-    "dal": "2010-09-16",
+   "ucits_eur": {
+    "sharpe": 0.03682399889685587,
+    "rendimento_annuo": 8.28343226584316e-05,
+    "max_drawdown": -0.206919622974007,
+    "sedute": 4213,
+    "dal": "2010-05-20",
     "al": "2026-12-17"
    },
-   "scarto_sharpe": -0.4471350838308776,
-   "costo_usa_bps": 5.0,
-   "costo_ucits_bps": 14.5
+   "scarto_sharpe_eur": -0.4983677285345666
+  },
+  {
+   "scheda": "2026-12-13-filtro-200-giorni-nasdaq-leva",
+   "gambe": 1,
+   "mappa": {
+    "TQQQ": "QQQ3.L"
+   },
+   "usa": {
+    "sharpe": 0.8823870092592451,
+    "rendimento_annuo": 0.33790676940397346,
+    "max_drawdown": -0.5015748098718524,
+    "sedute": 3526,
+    "dal": "2012-12-13",
+    "al": "2026-12-21"
+   },
+   "ucits": {
+    "sharpe": 0.88351847335163,
+    "rendimento_annuo": 0.33190304907961,
+    "max_drawdown": -0.5045358885425839,
+    "sedute": 3540,
+    "dal": "2012-12-14",
+    "al": "2026-12-17"
+   },
+   "scarto_sharpe": 0.0011314640923849595,
+   "valuta_ucits": [
+    "USD"
+   ],
+   "costo_usa_bps": 10.0,
+   "costo_ucits_bps": 22.53,
+   "usa_eur": {
+    "sharpe": 0.9071675704383139,
+    "rendimento_annuo": 0.35472333914606646,
+    "max_drawdown": -0.5262154647274184,
+    "sedute": 3526,
+    "dal": "2012-12-13",
+    "al": "2026-12-21"
+   },
+   "ucits_eur": {
+    "sharpe": 0.9170946039626563,
+    "rendimento_annuo": 0.3506097976402174,
+    "max_drawdown": -0.5379009438922948,
+    "sedute": 3540,
+    "dal": "2012-12-14",
+    "al": "2026-12-17"
+   },
+   "scarto_sharpe_eur": 0.009927033524342432
   },
   {
    "scheda": "2026-12-13-filtro-200-giorni-nasdaq-leva",
@@ -65,12 +164,12 @@
     "TQQQ": "LQQ.PA"
    },
    "usa": {
-    "sharpe": 0.7818801069440441,
-    "rendimento_annuo": 0.27792122457630253,
-    "max_drawdown": -0.5027723322883653,
-    "sedute": 4040,
+    "sharpe": 0.7817830788141423,
+    "rendimento_annuo": 0.2778436205817747,
+    "max_drawdown": -0.5027717118877182,
+    "sedute": 4041,
     "dal": "2010-11-26",
-    "al": "2026-12-18"
+    "al": "2026-12-21"
    },
    "ucits": {
     "sharpe": 0.44357862267893017,
@@ -80,62 +179,29 @@
     "dal": "2010-11-30",
     "al": "2026-12-17"
    },
-   "scarto_sharpe": -0.3383014842651139,
+   "scarto_sharpe": -0.33820445613521216,
+   "valuta_ucits": [
+    "EUR"
+   ],
    "costo_usa_bps": 10.0,
-   "costo_ucits_bps": 20.5
-  },
-  {
-   "scheda": "2026-12-13-filtro-200-giorni-nasdaq-leva",
-   "gambe": 1,
-   "mappa": {
-    "TQQQ": "QQQ3.L"
+   "costo_ucits_bps": 20.5,
+   "usa_eur": {
+    "sharpe": 0.782831010427847,
+    "rendimento_annuo": 0.2800099358830457,
+    "max_drawdown": -0.5574687736192578,
+    "sedute": 4041,
+    "dal": "2010-11-26",
+    "al": "2026-12-21"
    },
-   "usa": {
-    "sharpe": 0.882512662579999,
-    "rendimento_annuo": 0.3380173580108716,
-    "max_drawdown": -0.5015748007172491,
-    "sedute": 3525,
-    "dal": "2012-12-13",
-    "al": "2026-12-18"
-   },
-   "ucits": {
-    "sharpe": 0.8858700140769505,
-    "rendimento_annuo": 0.3332501698028367,
-    "max_drawdown": -0.5041368053446545,
-    "sedute": 3540,
-    "dal": "2012-12-14",
+   "ucits_eur": {
+    "sharpe": 0.44357862267893017,
+    "rendimento_annuo": -0.1301248730118787,
+    "max_drawdown": -0.9958349366928559,
+    "sedute": 4107,
+    "dal": "2010-11-30",
     "al": "2026-12-17"
    },
-   "scarto_sharpe": 0.0033573514969514884,
-   "costo_usa_bps": 10.0,
-   "costo_ucits_bps": 20.5
-  },
-  {
-   "scheda": "2026-12-13-regime-macro-azioni",
-   "gambe": 1,
-   "mappa": {
-    "SPY": "SXR8.DE",
-    "IEF": "SXRM.DE"
-   },
-   "usa": {
-    "sharpe": 0.8768215687564748,
-    "rendimento_annuo": 0.08314137047163439,
-    "max_drawdown": -0.19061304743320062,
-    "sedute": 4328,
-    "dal": "2010-05-19",
-    "al": "2026-12-18"
-   },
-   "ucits": {
-    "sharpe": 0.4251398580817072,
-    "rendimento_annuo": 0.04527244103339001,
-    "max_drawdown": -0.2627722281038284,
-    "sedute": 4200,
-    "dal": "2010-05-20",
-    "al": "2026-12-17"
-   },
-   "scarto_sharpe": -0.4516817106747676,
-   "costo_usa_bps": 5.0,
-   "costo_ucits_bps": 20.5
+   "scarto_sharpe_eur": -0.3392523877489168
   },
   {
    "scheda": "2026-12-13-regime-macro-azioni",
@@ -145,24 +211,137 @@
     "IEF": "IBTM.L"
    },
    "usa": {
-    "sharpe": 0.8762869750902469,
-    "rendimento_annuo": 0.08319276250098606,
-    "max_drawdown": -0.19061304743319996,
-    "sedute": 4243,
+    "sharpe": 0.8746026408491199,
+    "rendimento_annuo": 0.08300923734868171,
+    "max_drawdown": -0.19061360207075906,
+    "sedute": 4244,
     "dal": "2010-09-15",
-    "al": "2026-12-18"
+    "al": "2026-12-21"
    },
    "ucits": {
-    "sharpe": 0.78113432774925,
-    "rendimento_annuo": 0.08984056742392132,
-    "max_drawdown": -0.19059000981491359,
+    "sharpe": 0.7946367875248938,
+    "rendimento_annuo": 0.09154937544547703,
+    "max_drawdown": -0.1870555505278766,
     "sedute": 4106,
     "dal": "2010-09-16",
     "al": "2026-12-17"
    },
-   "scarto_sharpe": -0.09515264734099693,
+   "scarto_sharpe": -0.07996585332422612,
+   "valuta_ucits": [
+    "USD"
+   ],
    "costo_usa_bps": 5.0,
-   "costo_ucits_bps": 20.5
+   "costo_ucits_bps": 18.53,
+   "usa_eur": {
+    "sharpe": 0.7854977667237254,
+    "rendimento_annuo": 0.09507468769679539,
+    "max_drawdown": -0.1481422927743049,
+    "sedute": 4244,
+    "dal": "2010-09-15",
+    "al": "2026-12-21"
+   },
+   "ucits_eur": {
+    "sharpe": 0.7573598462439664,
+    "rendimento_annuo": 0.10480854201680012,
+    "max_drawdown": -0.2544227457733157,
+    "sedute": 4106,
+    "dal": "2010-09-16",
+    "al": "2026-12-17"
+   },
+   "scarto_sharpe_eur": -0.02813792047975905
+  },
+  {
+   "scheda": "2026-12-13-regime-macro-azioni",
+   "gambe": 1,
+   "mappa": {
+    "SPY": "SXR8.DE",
+    "IEF": "SXRM.DE"
+   },
+   "usa": {
+    "sharpe": 0.8751685114904377,
+    "rendimento_annuo": 0.08296151655474637,
+    "max_drawdown": -0.1906136020707585,
+    "sedute": 4329,
+    "dal": "2010-05-19",
+    "al": "2026-12-21"
+   },
+   "ucits": {
+    "sharpe": 0.4251398580817072,
+    "rendimento_annuo": 0.04527244103339001,
+    "max_drawdown": -0.2627722281038284,
+    "sedute": 4200,
+    "dal": "2010-05-20",
+    "al": "2026-12-17"
+   },
+   "scarto_sharpe": -0.45002865340873055,
+   "valuta_ucits": [
+    "EUR"
+   ],
+   "costo_usa_bps": 5.0,
+   "costo_ucits_bps": 20.5,
+   "usa_eur": {
+    "sharpe": 0.7538222424750082,
+    "rendimento_annuo": 0.0912675692685112,
+    "max_drawdown": -0.14814229277430513,
+    "sedute": 4329,
+    "dal": "2010-05-19",
+    "al": "2026-12-21"
+   },
+   "ucits_eur": {
+    "sharpe": 0.4251398580817072,
+    "rendimento_annuo": 0.04527244103339001,
+    "max_drawdown": -0.2627722281038284,
+    "sedute": 4200,
+    "dal": "2010-05-20",
+    "al": "2026-12-17"
+   },
+   "scarto_sharpe_eur": -0.328682384393301
+  },
+  {
+   "scheda": "2026-12-21-spy-volume-short-finra",
+   "gambe": 1,
+   "mappa": {
+    "SPY": "CSPX.L"
+   },
+   "usa": {
+    "sharpe": 0.8502538836073515,
+    "rendimento_annuo": 0.1314768337623331,
+    "max_drawdown": -0.2910972356702136,
+    "sedute": 4243,
+    "dal": "2010-09-15",
+    "al": "2026-12-21"
+   },
+   "ucits": {
+    "sharpe": 0.793489953374009,
+    "rendimento_annuo": 0.11097468075091865,
+    "max_drawdown": -0.30019308655939503,
+    "sedute": 4106,
+    "dal": "2010-09-16",
+    "al": "2026-12-17"
+   },
+   "scarto_sharpe": -0.056763930233342585,
+   "valuta_ucits": [
+    "USD"
+   ],
+   "costo_usa_bps": 5.0,
+   "costo_ucits_bps": 16.53,
+   "usa_eur": {
+    "sharpe": 0.7855036188795309,
+    "rendimento_annuo": 0.13223560702196235,
+    "max_drawdown": -0.31397178212027677,
+    "sedute": 4243,
+    "dal": "2010-09-15",
+    "al": "2026-12-21"
+   },
+   "ucits_eur": {
+    "sharpe": 0.7871373731586823,
+    "rendimento_annuo": 0.12027249836353993,
+    "max_drawdown": -0.3141768970640203,
+    "sedute": 4106,
+    "dal": "2010-09-16",
+    "al": "2026-12-17"
+   },
+   "scarto_sharpe_eur": 0.001633754279151356
   },
   {
    "scheda": "2026-12-21-spy-volume-short-finra",
@@ -171,12 +350,12 @@
     "SPY": "SXR8.DE"
    },
    "usa": {
-    "sharpe": 0.8384328904652251,
-    "rendimento_annuo": 0.1299476591225055,
-    "max_drawdown": -0.291097505267233,
-    "sedute": 4327,
+    "sharpe": 0.8403396531938614,
+    "rendimento_annuo": 0.13028441770396681,
+    "max_drawdown": -0.2910972356702135,
+    "sedute": 4328,
     "dal": "2010-05-19",
-    "al": "2026-12-18"
+    "al": "2026-12-21"
    },
    "ucits": {
     "sharpe": 0.6960689999661865,
@@ -186,35 +365,29 @@
     "dal": "2010-05-20",
     "al": "2026-12-17"
    },
-   "scarto_sharpe": -0.14236389049903853,
+   "scarto_sharpe": -0.14427065322767485,
+   "valuta_ucits": [
+    "EUR"
+   ],
    "costo_usa_bps": 5.0,
-   "costo_ucits_bps": 14.5
-  },
-  {
-   "scheda": "2026-12-21-spy-volume-short-finra",
-   "gambe": 1,
-   "mappa": {
-    "SPY": "CSPX.L"
+   "costo_ucits_bps": 14.5,
+   "usa_eur": {
+    "sharpe": 0.7598523898086675,
+    "rendimento_annuo": 0.12717079038555745,
+    "max_drawdown": -0.3139717821202769,
+    "sedute": 4328,
+    "dal": "2010-05-19",
+    "al": "2026-12-21"
    },
-   "usa": {
-    "sharpe": 0.8483002524565552,
-    "rendimento_annuo": 0.13113321536150302,
-    "max_drawdown": -0.2910975052672332,
-    "sedute": 4242,
-    "dal": "2010-09-15",
-    "al": "2026-12-18"
-   },
-   "ucits": {
-    "sharpe": 0.8079666889712788,
-    "rendimento_annuo": 0.11331736668406056,
-    "max_drawdown": -0.3000507965330249,
-    "sedute": 4106,
-    "dal": "2010-09-16",
+   "ucits_eur": {
+    "sharpe": 0.6960689999661865,
+    "rendimento_annuo": 0.10438218382041264,
+    "max_drawdown": -0.3676476084836686,
+    "sedute": 4213,
+    "dal": "2010-05-20",
     "al": "2026-12-17"
    },
-   "scarto_sharpe": -0.04033356348527639,
-   "costo_usa_bps": 5.0,
-   "costo_ucits_bps": 14.5
+   "scarto_sharpe_eur": -0.063783389842481
   },
   {
    "scheda": "2026-12-20-settori-bassa-volatilita",
@@ -231,12 +404,12 @@
     "XLB": "ZPDM.DE"
    },
    "usa": {
-    "sharpe": 0.811979250310672,
-    "rendimento_annuo": 0.11391510788947845,
-    "max_drawdown": -0.29073590795131266,
-    "sedute": 2882,
+    "sharpe": 0.8115536664132799,
+    "rendimento_annuo": 0.11382732193383127,
+    "max_drawdown": -0.2907356988505353,
+    "sedute": 2883,
     "dal": "2015-07-07",
-    "al": "2026-12-18"
+    "al": "2026-12-21"
    },
    "ucits": {
     "sharpe": 0.6505978160814948,
@@ -246,9 +419,29 @@
     "dal": "2015-07-08",
     "al": "2026-12-17"
    },
-   "scarto_sharpe": -0.16138143422917717,
+   "scarto_sharpe": -0.16095585033178506,
+   "valuta_ucits": [
+    "EUR"
+   ],
    "costo_usa_bps": 10.0,
-   "costo_ucits_bps": 45.5
+   "costo_ucits_bps": 45.5,
+   "usa_eur": {
+    "sharpe": 0.7614454515006565,
+    "rendimento_annuo": 0.11665969645630914,
+    "max_drawdown": -0.2849852463310879,
+    "sedute": 2883,
+    "dal": "2015-07-07",
+    "al": "2026-12-21"
+   },
+   "ucits_eur": {
+    "sharpe": 0.6505978160814948,
+    "rendimento_annuo": 0.09189558068850223,
+    "max_drawdown": -0.28873662620391116,
+    "sedute": 2910,
+    "dal": "2015-07-08",
+    "al": "2026-12-17"
+   },
+   "scarto_sharpe_eur": -0.11084763541916165
   }
  ]
 }
