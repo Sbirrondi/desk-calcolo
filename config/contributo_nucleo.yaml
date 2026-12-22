@@ -1,0 +1,24 @@
+# Regola del nucleo (CEO 22/12, scritta prima di guardare i risultati): una strategia nuova si promuove solo se
+# aggiunge qualcosa al nucleo dopo le tasse. Nucleo = 70% S&P 500 e 30% Treasury 7-10 anni, in euro, ribilancio a
+# gennaio. Prova: il 20% del conto va alla strategia (curva fuori campione settimanale, convertita in euro) e l'80%
+# al nucleo. Confronti sullo stesso periodo, con le stesse tasse:
+#  - nucleo pieno (100%);
+#  - nucleo difeso: 80% nucleo e 20% Treasury in più, il modo gratuito di togliere drawdown.
+# Aggiunge se:
+#  (a) rende dopo le tasse almeno `resa_min_punti` più del nucleo pieno, con drawdown non peggiore di
+#      `dd_tolleranza_punti`; oppure
+#  (b) ha un drawdown migliore del nucleo difeso di almeno `dd_min_punti`, rendendo non meno di
+#      `resa_tolleranza_punti` sotto il nucleo difeso.
+# Tasse: 26% sulle azioni e sugli ETF della strategia, 12,5% sui Treasury; il nucleo paga al ribilancio e alla fine;
+# la strategia paga ogni anno sul guadagno dell'anno, le perdite non si recuperano (redditi diversi contro redditi di
+# capitale). Valuta: dollari salvo simboli europei (.DE .PA .MI .AS .MC .BR .F) o cripto in euro (-EUR).
+# Vale per le schede datate da `dal` in poi; per quelle prima è solo un'informazione.
+dal: 2026-12-22
+quota: 0.20
+anni_minimi: 5
+resa_min_punti: 0.30
+dd_tolleranza_punti: 1.0
+dd_min_punti: 1.0
+resa_tolleranza_punti: 0.10
+pesi_nucleo: {azioni: 0.70, treasury: 0.30}
+aliquote: {azioni: 0.26, treasury: 0.125, strategia: 0.26}

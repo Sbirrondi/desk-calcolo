@@ -737,6 +737,9 @@ def _cmd_backtest(args, config) -> int:
                           else bt.storico_yahoo(s.ticker, "Open"))
         bt.carica_segnale(s, Path(args.csv).parent if args.csv else None)
         esito = bt.esamina(storico, s, regimi=regimi)
+    from . import contributo_nucleo
+
+    esito = contributo_nucleo.applica(esito, percorso, config.radice, config.cartella_dati)
     oggi = date.today()
     bt.scrivi_nel_file(percorso, esito, oggi)
     uscita = config.cartella_dati / "backtest"
@@ -977,6 +980,16 @@ def _cmd_selezione(args, config) -> int:
     print(f"Col senno di poi ({', '.join(nomi)}): {sel.riassunto(poi[da:])}")
     for anno, s in scelte.items():
         print(anno, len(s), ", ".join(x[11:] for x in s))
+    return 0
+
+
+def _cmd_contributo_nucleo(args, config) -> int:
+    import json
+
+    from . import contributo_nucleo as cn
+
+    righe = cn.rileggi(config.cartella_dati / "backtest", config.radice, config.cartella_dati, args.schede or None)
+    print(json.dumps(righe, ensure_ascii=False, indent=1) if args.json else cn.tabella(righe), end="")
     return 0
 
 
@@ -1546,6 +1559,10 @@ def costruisci_parser() -> argparse.ArgumentParser:
     bk.add_argument("file"); bk.add_argument("--csv", help="storico locale (Date, Close) invece di Yahoo; per un universo, una cartella di <simbolo>.csv")
     bk.set_defaults(func=_cmd_backtest)
 
+    cn = sub.add_parser("contributo-nucleo", help="la strategia aggiunge al nucleo 70/30 dopo le tasse? (CEO 22/12)")
+    cn.add_argument("schede", nargs="*", help="nomi dei file in dati/backtest senza .json (vuoto: tutti)")
+    cn.add_argument("--json", action="store_true")
+    cn.set_defaults(func=_cmd_contributo_nucleo)
     rb = sub.add_parser("robustezza", help="parametri vicini, sottoperiodi e costi doppi delle promosse; registro varianti")
     rb.add_argument("file", nargs="*", help="file di idee/strategie/ (vuoto = tutte le promosse in paper trading)")
     rb.add_argument("--csv", help="cartella di <simbolo>.csv invece di Yahoo")

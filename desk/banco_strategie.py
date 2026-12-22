@@ -20,7 +20,7 @@ FREQUENZE = ("ora", "giorno", "settimana")
 # Regole che hanno senso solo su un paniere costruito apposta nella scheda (un ETF per ogni contratto CFTC): sul banco
 # un mercato alla volta non hanno un confronto, quindi restano fuori dalla matrice. La stagionalità sceglie tra più
 # simboli: su un mercato solo diventa un compra e tieni dopo 5 anni di storia.
-SOLO_SCHEDE = {"momento_ampiezza", "pressione_copertura", "quota_short_settori", "stagionalita", "momento_curva"}
+SOLO_SCHEDE = {"momento_ampiezza", "pressione_copertura", "quota_short_settori", "stagionalita", "momento_curva", "pendenza_curva"}
 REGOLE = tuple(sorted({*bt.REGOLE, *pf.REGOLE_MULTI, *("mix_" + x for x in cb.REGOLE)} - SOLO_SCHEDE))
 
 

@@ -707,6 +707,10 @@ def sezione(e: dict, oggi: date) -> str:
         if e.get("avviso_indice"):
             righe += ["", f"**Avviso: {e['avviso_indice']}.** Per la promozione conta anche questo confronto "
                           "(CEO, 22/12); il verdetto non cambia da solo."]
+        if e.get("contributo_nucleo"):
+            from . import contributo_nucleo
+
+            righe += ["", contributo_nucleo.riga(e["contributo_nucleo"])]
         if e.get("note"):
             righe += ["", e["note"]]
         if e.get("per_regime"):
