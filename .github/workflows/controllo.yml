@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: "ricalcolo, entrata, ucits, diagnosi, freschezza, nucleo o tutti"
+        description: "ricalcolo, entrata, ucits, diagnosi, freschezza, nucleo, satellite o tutti"
         required: false
         default: "tutti"
       simboli:
@@ -114,11 +114,38 @@ jobs:
           print("dati da", df.index[0].date(), "a", df.index[-1].date(), len(df), "giorni")
           df.round(6).to_csv("dati/backtest/nucleo_giornaliero.csv", index_label="data")  # SPY, IEF, EURUSD (Yahoo, rettificati)
           PY
+      - name: Serie per la verifica del satellite Nasdaq a leva (sola lettura, dati pubblici)
+        if: inputs.modo == 'satellite'
+        run: |
+          python - <<'PY'
+          import io, urllib.request, yfinance as yf, pandas as pd
+          def c(t, adj=True, start="1998-01-01"):
+              x = yf.download(t, start=start, auto_adjust=adj, progress=False)["Close"]
+              x = (x.iloc[:, 0] if isinstance(x, pd.DataFrame) else x).dropna()
+              print(t, len(x), x.index[0].date() if len(x) else "-", x.index[-1].date() if len(x) else "-", round(float(x.iloc[-1]), 2) if len(x) else "-")
+              return x
+          cols = {"ndx": c("^NDX", False), "qqq": c("QQQ"), "irx": c("^IRX", False), "spy": c("SPY"), "ief": c("IEF"),
+                  "vfitx": c("VFITX"), "fx": c("EURUSD=X"), "tqqq": c("TQQQ"), "qqq3l": c("QQQ3.L"), "qqq3mi": c("QQQ3.MI"),
+                  "lqq": c("LQQ.PA"), "xde": c("^XDE", False)}
+          try:
+              r = urllib.request.urlopen(urllib.request.Request("https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSEU", headers={"User-Agent": "Mozilla/5.0"}), timeout=60).read().decode()
+              f = pd.read_csv(io.StringIO(r), index_col=0, parse_dates=True, na_values=".").iloc[:, 0].dropna()
+              cols["fred_eur"] = f; print("DEXUSEU", len(f), f.index[0].date())
+          except Exception as e:
+              print("DEXUSEU errore", e)
+          for t in ("LQQ.PA", "QQQ3.MI", "QQQ3.L"):
+              try:
+                  fi = yf.Ticker(t).fast_info; print(t, "valuta", fi.get("currency"), "borsa", fi.get("exchange"), "ultimo", fi.get("lastPrice"))
+              except Exception as e:
+                  print(t, "info errore", e)
+          df = pd.concat(cols, axis=1).sort_index()
+          df.round(6).to_csv("dati/backtest/satellite_giornaliero.csv", index_label="data")
+          PY
       - name: Salva
         run: |
           git config user.name "ai-desk-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dati/backtest/controllo_indipendente.json dati/backtest/entrata_apertura.json dati/backtest/ucits.json dati/backtest/ucits_paper.json dati/backtest/ucits_diagnosi.json dati/backtest/nucleo_giornaliero.csv 2>/dev/null || true
+          git add dati/backtest/controllo_indipendente.json dati/backtest/entrata_apertura.json dati/backtest/ucits.json dati/backtest/ucits_paper.json dati/backtest/ucits_diagnosi.json dati/backtest/nucleo_giornaliero.csv dati/backtest/satellite_giornaliero.csv 2>/dev/null || true
           if git diff --cached --quiet; then echo "Niente da salvare."; exit 0; fi
           git commit -m "Controllo indipendente $(date -u +%Y-%m-%d)"
           ok=; for i in 1 2 3; do git pull --rebase -X theirs && git push && ok=1 && break; git rebase --abort || true; sleep 5; done; [ -n "$ok" ]  # corse incrociate: vince la più recente; senza push la corsa fallisce
