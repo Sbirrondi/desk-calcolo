@@ -59,7 +59,7 @@ jobs:
               try:
                   h = yf.download(t, period="5d", interval="60m", auto_adjust=True, progress=False)
                   c = h["Close"].iloc[:, 0] if isinstance(h["Close"], pd.DataFrame) else h["Close"]
-                  c = c.dropna(); print(t, "orarie:", {str(d.date()): round(float(v), 2) for d, v in c.groupby(c.index.date).last().items()} if len(c) else "vuote")
+                  c = c.dropna(); print(t, "orarie:", {d: round(float(v), 2) for d, v in c.groupby(c.index.strftime("%Y-%m-%d")).last().items()} if len(c) else "vuote")
               except Exception as e:
                   print(t, "orarie errore", e)
               for url in (f"https://stooq.com/q/d/l/?s={t.lower()}&i=d", f"https://query1.finance.yahoo.com/v8/finance/chart/{t}?range=10d&interval=1d"):
