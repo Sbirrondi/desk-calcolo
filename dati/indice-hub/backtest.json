@@ -2,9 +2,10 @@
  "flusso": "backtest.yml",
  "nome": "Backtest delle strategie",
  "data": "2026-12-22",
- "quando_utc": "2026-12-22T20:05:12Z",
+ "quando_utc": "2026-12-22T20:12:18Z",
  "esito": "success",
  "file": [
+  "dati/backtest/2026-12-13-regime-macro-azioni.json",
   "dati/backtest/2026-12-14-promosse-solide-rischio-pari.json"
  ],
  "ultimo_successo": "2026-12-22"
