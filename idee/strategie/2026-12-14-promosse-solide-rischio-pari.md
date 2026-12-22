@@ -34,25 +34,35 @@ Sharpe non migliore delle componenti a pesi uguali.
 
 | | Strategia (fuori campione) | Componenti a pesi uguali |
 |---|---:|---:|
-| Rendimento annuo | 12,6% | 22,8% |
-| Volatilità annua | 9,6% | 18,2% |
-| Sharpe | 1,29 | 1,22 |
-| Max drawdown | -10,9% | -17,7% |
-| Trade | 520 | 1 |
+| Rendimento annuo | 14,1% | 23,8% |
+| Volatilità annua | 10,5% | 18,7% |
+| Sharpe | 1,31 | 1,23 |
+| Max drawdown | -13,6% | -19,9% |
+| Trade | 501 | 1 |
 | Esposizione | 100,0% | 100,0% |
 
-Periodo fuori campione 2020-03-12 → 2026-12-21 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,98 su 259 tentativi. Costi 5 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 7,2 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+Periodo fuori campione 2020-03-12 → 2026-12-21 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,99 su 265 tentativi. Costi 5 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 7,2 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
 
-Componenti: rsi2-sp500, tendenza-cripto-cinque, filtro-200-giorni-nasdaq-leva, settori-europa-momento, regime-macro-azioni; rendimenti fuori campione delle loro walk-forward, in comune dal 2019-09-06. Pesi medi: rsi2-sp500 43,20%, tendenza-cripto-cinque 6,90%, filtro-200-giorni-nasdaq-leva 6,30%, settori-europa-momento 15,60%, regime-macro-azioni 28,00%. Correlazione media tra le componenti 0,24. Trade = somma dei trade delle componenti nell'intero fuori campione. Lo Sharpe deflazionato conta 259 tentativi (tutte le combinazioni esaminate dal desk). Il confronto sono le stesse componenti a pesi uguali.
+**Contributo al nucleo: non aggiunge** · dopo le tasse +0,2 punti contro il nucleo, drawdown -16,6% contro -16,3% (nucleo) e -14,5% (nucleo con più Treasury).
+
+| 2020-03-13 → 2026-12-22, in euro, dopo le tasse | Nucleo 70/30 | Nucleo + 20% Treasury | Nucleo + 20% strategia |
+|---|---:|---:|---:|
+| Rendimento annuo dopo le tasse | 10,0% | 7,8% | 10,2% |
+| Drawdown (settimanale) | -16,3% | -14,5% | -16,6% |
+| Mese peggiore | -8,4% | -7,6% | -7,7% |
+
+Regola del CEO (22/12) in `config/contributo_nucleo.yaml`: per le schede prima del 22/12 è solo informativa. Strategia in dollari, convertiti in euro.
+
+Componenti: rsi2-sp500, tendenza-cripto-cinque, filtro-200-giorni-nasdaq-leva, settori-europa-momento, regime-macro-azioni; rendimenti fuori campione delle loro walk-forward, in comune dal 2019-09-06. Pesi medi: rsi2-sp500 46,30%, tendenza-cripto-cinque 7,40%, filtro-200-giorni-nasdaq-leva 6,80%, settori-europa-momento 16,70%, regime-macro-azioni 22,70%. Correlazione media tra le componenti 0,28. Trade = somma dei trade delle componenti nell'intero fuori campione. Lo Sharpe deflazionato conta 265 tentativi (tutte le combinazioni esaminate dal desk). Il confronto sono le stesse componenti a pesi uguali.
 
 ### Regime del cockpit fuori campione
 
 | | Rialzo | Neutro | Stress |
 |---|---:|---:|---:|
 | Sedute | 807 | 538 | 334 |
-| Media netta per seduta (pb) | 6,31 | 4,99 | 1,37 |
-| Sharpe strategia | 1,60 | 1,25 | 0,45 |
-| Sharpe confronto | 1,36 | 1,23 | 0,75 |
+| Media netta per seduta (pb) | 6,75 | 5,16 | 2,79 |
+| Sharpe strategia | 1,61 | 1,20 | 0,71 |
+| Sharpe confronto | 1,36 | 1,21 | 0,89 |
 | Esito sullo Sharpe | favorevole | favorevole | debole |
 
 Storico settimanale ricostruito al 2026-12-21, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.

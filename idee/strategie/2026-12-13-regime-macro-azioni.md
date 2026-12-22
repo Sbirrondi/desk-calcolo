@@ -44,35 +44,45 @@ Sharpe non vicino a SPY+IEF a pesi uguali o drawdown non migliore.
 
 ## Backtest (2026-12-22, `desk backtest`)
 
-**Verdetto: PROMOSSA** · supera tutte le soglie.
+**Verdetto: DA RIVEDERE** · drawdown non migliore del confronto.
 
 | | Strategia (fuori campione) | Pesi uguali |
 |---|---:|---:|
-| Rendimento annuo | 8,8% | 7,2% |
-| Volatilità annua | 10,0% | 9,3% |
-| Sharpe | 0,89 | 0,79 |
-| Max drawdown | -20,2% | -24,8% |
-| Trade | 103 | 1 |
+| Rendimento annuo | 9,7% | 7,2% |
+| Volatilità annua | 12,2% | 8,6% |
+| Sharpe | 0,82 | 0,85 |
+| Max drawdown | -30,3% | -20,3% |
+| Trade | 84 | 1 |
 | Esposizione | 100,0% | 100,0% |
 
-Periodo fuori campione 2007-06-15 → 2026-12-21 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 1,00 su 8 tentativi. Costi 5 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 25,3 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+Periodo fuori campione 2014-06-03 → 2026-12-22 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,99 su 8 tentativi. Costi 5 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 16,2 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
 
-Pesi uguali a pari esposizione (100,0% investito, resto in liquidità a tasso zero). Rendimento annuo 7,2%, Sharpe 0,79, max drawdown -24,8%. Il drawdown della strategia è migliore. Il confronto è diagnostico e non cambia il verdetto.
+Pesi uguali a pari esposizione (100,0% investito, resto in liquidità a tasso zero). Rendimento annuo 7,2%, Sharpe 0,85, max drawdown -20,3%. Il drawdown della strategia è peggiore. Il confronto è diagnostico e non cambia il verdetto.
 
-Pesi medi fissi della strategia (100,0% investito, resto in liquidità a tasso zero). Rendimento annuo 6,8%, Sharpe 0,83, max drawdown -21,6%. Il drawdown della strategia è migliore. Il confronto è diagnostico e non cambia il verdetto.
+Pesi medi fissi della strategia (100,0% investito, resto in liquidità a tasso zero). Rendimento annuo 9,3%, Sharpe 0,83, max drawdown -22,5%. Il drawdown della strategia è peggiore. Il confronto è diagnostico e non cambia il verdetto.
 
-Universo SPY, IEF, fred:NFCI, fred:STLFSI4 (i simboli con ^ sono solo segnali); storia comune dal 2002-07-30. Esposizione lorda media 1,00, rotazione annua 10,10 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
+**Avviso: non batte l'indice tenuto alla stessa esposizione media: pesi uguali a pari esposizione (Sharpe 0,85 contro 0,82); pesi medi fissi della strategia (Sharpe 0,83 contro 0,82).** Per la promozione conta anche questo confronto (CEO, 22/12); il verdetto non cambia da solo.
+
+**Contributo al nucleo: non aggiunge** · dopo le tasse -0,3 punti contro il nucleo, drawdown -17,9% contro -19,5% (nucleo) e -14,8% (nucleo con più Treasury).
+
+| 2014-06-06 → 2026-12-22, in euro, dopo le tasse | Nucleo 70/30 | Nucleo + 20% Treasury | Nucleo + 20% strategia |
+|---|---:|---:|---:|
+| Rendimento annuo dopo le tasse | 9,6% | 8,2% | 9,3% |
+| Drawdown (settimanale) | -19,5% | -14,8% | -17,9% |
+| Mese peggiore | -8,7% | -7,6% | -8,8% |
+
+Regola del CEO (22/12) in `config/contributo_nucleo.yaml`: per le schede prima del 22/12 è solo informativa. Strategia in dollari, convertiti in euro.
+
+Universo SPY, IEF, fred:NFCI, fred:STLFSI4 (i simboli con ^ sono solo segnali); storia comune dal 2011-04-13. Esposizione lorda media 1,00, rotazione annua 12,77 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
 
 ### Regime del cockpit fuori campione
 
 | | Rialzo | Neutro | Stress |
 |---|---:|---:|---:|
-| Sedute | 2356 | 1360 | 1376 |
-| Media netta per seduta (pb) | 4,89 | 3,23 | 1,55 |
-| Sharpe strategia | 1,17 | 0,77 | 0,46 |
-| Sharpe confronto | 1,14 | 0,93 | 0,57 |
-| Esito sullo Sharpe | favorevole | debole | debole |
-
-**Sharpe favorevole solo in rialzo.**
+| Sedute | 1364 | 1120 | 792 |
+| Media netta per seduta (pb) | 5,02 | 3,78 | 2,47 |
+| Sharpe strategia | 1,18 | 0,72 | 0,47 |
+| Sharpe confronto | 1,09 | 0,61 | 0,96 |
+| Esito sullo Sharpe | favorevole | favorevole | debole |
 
 Storico settimanale ricostruito al 2026-12-21, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.
