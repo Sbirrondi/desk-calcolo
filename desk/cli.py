@@ -9,6 +9,8 @@ from __future__ import annotations
 import argparse
 import logging
 import sys
+
+import yaml
 from datetime import date
 from pathlib import Path
 
@@ -139,6 +141,14 @@ def _cmd_piano_paper(args, config) -> int:
         print("\n\n".join(pp.testo(e) for e in esiti))
         if len(esiti) > 1:
             print("\n" + pp.confronto(esiti))
+            regola = ((yaml.safe_load((radice / "config" / "desk.yaml").read_text(encoding="utf-8")) or {})
+                      .get("piano_paper") or {}).get("regola_marzo")
+            if regola:
+                sc = pp.scelta(esiti, regola)
+                print(f"\nRegola di marzo (misura al {regola['misura_al']}, scritta prima del 4/1): oggi direbbe "
+                      f"{sc['consigliata']}, perché {sc['perche']}."
+                      + (f" Solo confronto: {', '.join(sc['solo_confronto'])}." if sc["solo_confronto"] else "")
+                      + "".join(f" Esclusa {k}: {', '.join(m)}." for k, m in sc["escluse"].items()))
     return 0
 
 
