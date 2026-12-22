@@ -37,35 +37,35 @@ dal: 2018-03-01
 - Se il vantaggio viene tutto dal marzo 2020 (uscita prima del crollo), l'effetto è un solo episodio.
 - Con 8,8 anni di storia e 5 blocchi, il primo blocco è solo in campione: pochi trade attesi, possibile «dati insufficienti».
 
-## Backtest (2026-12-20, `desk backtest`)
+## Backtest (2026-12-22, `desk backtest`)
 
-**Verdetto: BOCCIATA** · solo 25 trade fuori campione (minimo 30); Sharpe fuori campione 0,18 sotto 0,50; Sharpe deflazionato 0,65 sotto 0,95 (può essere fortuna); Sharpe 0,18 sotto quello del confronto (0,34) meno 0,10.
+**Verdetto: BOCCIATA** · solo 25 trade fuori campione (minimo 30); Sharpe fuori campione 0,18 sotto 0,50; Sharpe deflazionato 0,66 sotto 0,95 (può essere fortuna); Sharpe 0,18 sotto quello del confronto (0,34) meno 0,10.
 
 | | Strategia (fuori campione) | Pesi uguali |
 |---|---:|---:|
-| Rendimento annuo | 3,5% | 8,6% |
+| Rendimento annuo | 3,6% | 8,8% |
 | Volatilità annua | 30,5% | 38,5% |
 | Sharpe | 0,18 | 0,34 |
 | Max drawdown | -43,9% | -62,2% |
 | Trade | 25 | 1 |
 | Esposizione | 85,9% | 100,0% |
 
-Periodo fuori campione 2019-12-03 → 2026-12-18 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,65 su 2 tentativi. Costi 15 bps per cambio. Liquidità remunerata al tasso dei T-bill USA a 3 mesi (fred:DTB3). Sharpe e Sharpe deflazionato sull'eccesso rispetto a DTB3. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 8,8 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+Periodo fuori campione 2019-12-03 → 2026-12-21 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,66 su 2 tentativi. Costi 15 bps per cambio. Liquidità remunerata al tasso dei T-bill USA a 3 mesi (fred:DTB3). Sharpe e Sharpe deflazionato sull'eccesso rispetto a DTB3. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 8,8 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
 
-Pesi uguali a pari esposizione (85,9% investito, resto in liquidità a tasso fred:DTB3). Rendimento annuo 8,8%, Sharpe 0,34, max drawdown -56,2%. Il drawdown della strategia è migliore. Il confronto è diagnostico e non cambia il verdetto.
+Pesi uguali a pari esposizione (85,9% investito, resto in liquidità a tasso fred:DTB3). Rendimento annuo 9,0%, Sharpe 0,34, max drawdown -56,2%. Il drawdown della strategia è migliore. Il confronto è diagnostico e non cambia il verdetto.
 
-Universo SVXY, ^VIX, ^VIX3M (i simboli con ^ sono solo segnali); storia comune dal 2018-03-01. Esposizione lorda media 0,86, rotazione annua 6,82 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
+Universo SVXY, ^VIX, ^VIX3M (i simboli con ^ sono solo segnali); storia comune dal 2018-03-01. Esposizione lorda media 0,86, rotazione annua 6,81 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
 
 ### Regime del cockpit fuori campione
 
 | | Rialzo | Neutro | Stress |
 |---|---:|---:|---:|
-| Sedute | 878 | 552 | 344 |
-| Media netta per seduta (pb) | 4,08 | -2,33 | 10,05 |
-| Sharpe strategia | 0,24 | -0,26 | 0,88 |
-| Sharpe confronto | 0,40 | 0,25 | 0,36 |
+| Sedute | 878 | 552 | 345 |
+| Media netta per seduta (pb) | 4,08 | -2,33 | 10,28 |
+| Sharpe strategia | 0,24 | -0,26 | 0,90 |
+| Sharpe confronto | 0,40 | 0,25 | 0,37 |
 | Esito sullo Sharpe | debole | debole | favorevole |
 
 **Sharpe favorevole solo in stress.**
 
-Storico settimanale ricostruito al 2026-12-18, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.
+Storico settimanale ricostruito al 2026-12-21, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.
