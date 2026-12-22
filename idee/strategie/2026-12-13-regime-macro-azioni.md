@@ -30,22 +30,6 @@ costi_bps: 5
 ## Cosa la smentirebbe
 Sharpe non vicino a SPY+IEF a pesi uguali o drawdown non migliore.
 
-## Backtest (2026-12-13, `desk backtest`)
-
-**Verdetto: PROMOSSA** · supera tutte le soglie.
-
-| | Strategia (fuori campione) | Pesi uguali |
-|---|---:|---:|
-| Rendimento annuo | 9,0% | 7,2% |
-| Volatilità annua | 10,0% | 9,3% |
-| Sharpe | 0,91 | 0,79 |
-| Max drawdown | -20,2% | -24,8% |
-| Trade | 103 | 1 |
-| Esposizione | 100,0% | 100,0% |
-
-Periodo fuori campione 2007-06-13 → 2026-12-11 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 1,00 su 8 tentativi. Costi 5 bps per cambio, tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 25,2 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
-
-Universo SPY, IEF, fred:NFCI, fred:STLFSI4 (i simboli con ^ sono solo segnali); storia comune dal 2002-07-30. Esposizione lorda media 1,00, rotazione annua 10,10 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi.
 
 ## Robustezza (2026-12-21, `desk robustezza`)
 
@@ -57,3 +41,38 @@ Universo SPY, IEF, fred:NFCI, fred:STLFSI4 (i simboli con ^ sono solo segnali); 
 - Costi doppi: Sharpe fuori campione 0,90 (con i costi normali 0,89).
 - Costo di pareggio: il rendimento composto fuori campione si azzera a 87,84 pb per unità scambiata (la scheda ne usa 5 pb, margine 17,6 volte); parametri scelti fissi, tasso zero, costi nella valuta del titolo (il cambio EUR non è incluso).
 - Sharpe deflazionato contando i 287 tentativi di tutto il desk: 0,92 (informativo: il verdetto usa i tentativi del file).
+
+## Backtest (2026-12-22, `desk backtest`)
+
+**Verdetto: PROMOSSA** · supera tutte le soglie.
+
+| | Strategia (fuori campione) | Pesi uguali |
+|---|---:|---:|
+| Rendimento annuo | 8,8% | 7,2% |
+| Volatilità annua | 10,0% | 9,3% |
+| Sharpe | 0,89 | 0,79 |
+| Max drawdown | -20,2% | -24,8% |
+| Trade | 103 | 1 |
+| Esposizione | 100,0% | 100,0% |
+
+Periodo fuori campione 2007-06-15 → 2026-12-21 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 1,00 su 8 tentativi. Costi 5 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 25,3 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+
+Pesi uguali a pari esposizione (100,0% investito, resto in liquidità a tasso zero). Rendimento annuo 7,2%, Sharpe 0,79, max drawdown -24,8%. Il drawdown della strategia è migliore. Il confronto è diagnostico e non cambia il verdetto.
+
+Pesi medi fissi della strategia (100,0% investito, resto in liquidità a tasso zero). Rendimento annuo 6,8%, Sharpe 0,83, max drawdown -21,6%. Il drawdown della strategia è migliore. Il confronto è diagnostico e non cambia il verdetto.
+
+Universo SPY, IEF, fred:NFCI, fred:STLFSI4 (i simboli con ^ sono solo segnali); storia comune dal 2002-07-30. Esposizione lorda media 1,00, rotazione annua 10,10 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
+
+### Regime del cockpit fuori campione
+
+| | Rialzo | Neutro | Stress |
+|---|---:|---:|---:|
+| Sedute | 2356 | 1360 | 1376 |
+| Media netta per seduta (pb) | 4,89 | 3,23 | 1,55 |
+| Sharpe strategia | 1,17 | 0,77 | 0,46 |
+| Sharpe confronto | 1,14 | 0,93 | 0,57 |
+| Esito sullo Sharpe | favorevole | debole | debole |
+
+**Sharpe favorevole solo in rialzo.**
+
+Storico settimanale ricostruito al 2026-12-21, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.

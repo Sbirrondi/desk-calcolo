@@ -26,22 +26,6 @@ dal: 2017-11-10
 ## Cosa la smentirebbe
 Sharpe non migliore della versione a due monete o drawdown oltre il 70%.
 
-## Backtest (2026-12-13, `desk backtest`)
-
-**Verdetto: PROMOSSA** · supera tutte le soglie.
-
-| | Strategia (fuori campione) | Pesi uguali |
-|---|---:|---:|
-| Rendimento annuo | 35,4% | 25,1% |
-| Volatilità annua | 47,8% | 70,4% |
-| Sharpe | 0,88 | 0,68 |
-| Max drawdown | -55,0% | -77,8% |
-| Trade | 82 | 1 |
-| Esposizione | 68,6% | 100,0% |
-
-Periodo fuori campione 2019-09-05 → 2026-12-11 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,99 su 3 tentativi. Costi 30 bps per cambio, tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 9,4 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
-
-Universo BTC-USD, ETH-USD, XRP-USD, LTC-USD, ADA-USD (i simboli con ^ sono solo segnali); storia comune dal 2017-11-10. Esposizione lorda media 0,47, rotazione annua 5,02 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi.
 
 ## Robustezza (2026-12-21, `desk robustezza`)
 
@@ -53,3 +37,36 @@ Universo BTC-USD, ETH-USD, XRP-USD, LTC-USD, ADA-USD (i simboli con ^ sono solo 
 - Costi doppi: Sharpe fuori campione 0,82 (con i costi normali 0,86).
 - Costo di pareggio: il rendimento composto fuori campione si azzera a 451,56 pb per unità scambiata (la scheda ne usa 30 pb, margine 15,1 volte); parametri scelti fissi, tasso zero, costi nella valuta del titolo (il cambio EUR non è incluso).
 - Sharpe deflazionato contando i 287 tentativi di tutto il desk: 0,98 (informativo: il verdetto usa i tentativi del file).
+
+## Backtest (2026-12-22, `desk backtest`)
+
+**Verdetto: PROMOSSA** · supera tutte le soglie.
+
+| | Strategia (fuori campione) | Pesi uguali |
+|---|---:|---:|
+| Rendimento annuo | 34,5% | 25,4% |
+| Volatilità annua | 47,7% | 70,4% |
+| Sharpe | 0,86 | 0,68 |
+| Max drawdown | -55,0% | -77,8% |
+| Trade | 82 | 1 |
+| Esposizione | 68,3% | 100,0% |
+
+Periodo fuori campione 2019-09-06 → 2026-12-21 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,99 su 3 tentativi. Costi 30 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 9,4 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+
+Pesi uguali a pari esposizione (47,2% investito, resto in liquidità a tasso zero). Rendimento annuo 18,6%, Sharpe 0,68, max drawdown -47,0%. Il drawdown della strategia è peggiore. Il confronto è diagnostico e non cambia il verdetto.
+
+Pesi medi fissi della strategia (47,2% investito, resto in liquidità a tasso zero). Rendimento annuo 18,5%, Sharpe 0,70, max drawdown -46,4%. Il drawdown della strategia è peggiore. Il confronto è diagnostico e non cambia il verdetto.
+
+Universo BTC-USD, ETH-USD, XRP-USD, LTC-USD, ADA-USD (i simboli con ^ sono solo segnali); storia comune dal 2017-11-10. Esposizione lorda media 0,47, rotazione annua 7,00 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
+
+### Regime del cockpit fuori campione
+
+| | Rialzo | Neutro | Stress |
+|---|---:|---:|---:|
+| Sedute | 915 | 590 | 397 |
+| Media netta per seduta (pb) | 29,25 | 10,69 | -5,06 |
+| Sharpe strategia | 1,25 | 0,81 | -0,37 |
+| Sharpe confronto | 1,24 | 0,16 | 0,05 |
+| Esito sullo Sharpe | favorevole | favorevole | debole |
+
+Storico settimanale ricostruito al 2026-12-21, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.

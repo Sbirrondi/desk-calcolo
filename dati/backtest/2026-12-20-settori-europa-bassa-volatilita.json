@@ -1,5 +1,5 @@
 {
- "data": "2026-12-20",
+ "data": "2026-12-22",
  "file": "idee/strategie/2026-12-20-settori-europa-bassa-volatilita.md",
  "ticker": "EXV1.DE+EXV3.DE+EXV4.DE+EXV6.DE+EXH1.DE+EXH3.DE+EXH4.DE+EXH9.DE+EXV2.DE+EXV5.DE+EXH5.DE+EXH7.DE",
  "universo": [
@@ -31,45 +31,68 @@
  "verdetto": "PROMOSSA",
  "motivo": "supera tutte le soglie",
  "fuori_campione": {
-  "rendimento_annuo": 0.09048833140769674,
-  "volatilita_annua": 0.1352394030120691,
-  "sharpe": 0.7085240801568511,
-  "max_drawdown": -0.2759959402318143,
+  "rendimento_annuo": 0.09158734456185957,
+  "volatilita_annua": 0.13522082483561362,
+  "sharpe": 0.7160546259315184,
+  "max_drawdown": -0.2759961500172069,
   "trade": 72,
   "esposizione": 1.0,
-  "giorni": 3853,
+  "giorni": 3856,
   "dal": "2011-10-12",
-  "al": "2026-12-17",
+  "al": "2026-12-22",
   "esposizione_lorda_media": 1.0,
-  "rotazione_annua": 3.864212697830674
+  "rotazione_annua": 3.86193776865597
  },
- "sharpe_deflazionato": 0.9955193733569236,
+ "sharpe_deflazionato": 0.995888708199786,
  "compra_e_tieni_stesso_periodo": {
-  "rendimento_annuo": 0.09684910421445392,
-  "volatilita_annua": 0.16199187550097383,
-  "sharpe": 0.6521715141431521,
-  "max_drawdown": -0.3688143039237983,
+  "rendimento_annuo": 0.09842101720274421,
+  "volatilita_annua": 0.1619686536541746,
+  "sharpe": 0.6610866908759865,
+  "max_drawdown": -0.368814262735758,
   "trade": 1,
   "esposizione": 1.0,
-  "giorni": 3853,
+  "giorni": 3856,
   "dal": "2011-10-12",
-  "al": "2026-12-17"
+  "al": "2026-12-22"
  },
  "nome_confronto": "Pesi uguali",
  "note": "Universo EXV1.DE, EXV3.DE, EXV4.DE, EXV6.DE, EXH1.DE, EXH3.DE, EXH4.DE, EXH9.DE, EXV2.DE, EXV5.DE, EXH5.DE, EXH7.DE (i simboli con ^ sono solo segnali); storia comune dal 2008-01-02. Esposizione lorda media 1,00, rotazione annua 3,86 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.",
  "esposizione_media": 1.0,
  "compra_e_tieni_pari_esposizione": {
-  "rendimento_annuo": 0.09684910421445392,
-  "volatilita_annua": 0.16199187550097383,
-  "sharpe": 0.6521715141431521,
-  "max_drawdown": -0.3688143039237983,
+  "rendimento_annuo": 0.09842101720274421,
+  "volatilita_annua": 0.1619686536541746,
+  "sharpe": 0.6610866908759865,
+  "max_drawdown": -0.368814262735758,
   "trade": 1,
   "esposizione": 1.0,
-  "giorni": 3853,
+  "giorni": 3856,
   "dal": "2011-10-12",
-  "al": "2026-12-17",
+  "al": "2026-12-22",
   "quota": 1.0
  },
+ "compra_e_tieni_pesi_medi": {
+  "rendimento_annuo": 0.08585124771551489,
+  "volatilita_annua": 0.13589146546541123,
+  "sharpe": 0.6744466375069923,
+  "max_drawdown": -0.3003413557217599,
+  "trade": 1,
+  "esposizione": 1.0,
+  "giorni": 3856,
+  "dal": "2011-10-12",
+  "al": "2026-12-22",
+  "quota": 1.0000000000000033,
+  "pesi": {
+   "EXV4.DE": 0.19458852005532903,
+   "EXH1.DE": 0.014522821576763517,
+   "EXH3.DE": 0.3053250345781496,
+   "EXH4.DE": 0.041753112033195074,
+   "EXH9.DE": 0.10606846473028896,
+   "EXV2.DE": 0.15283540802212925,
+   "EXH5.DE": 0.07702282157676363,
+   "EXH7.DE": 0.10788381742738429
+  }
+ },
+ "avviso_indice": null,
  "scelte_walk_forward": [
   {
    "blocco": 1,
@@ -79,42 +102,42 @@
     "ribilancio": 21,
     "finestra": 126
    },
-   "sharpe_blocco": 1.5504850450979977
+   "sharpe_blocco": 1.5680783521247599
   },
   {
    "blocco": 2,
-   "dal": "2015-08-05",
+   "dal": "2015-08-06",
    "parametri": {
     "primi": 3,
     "ribilancio": 21,
     "finestra": 126
    },
-   "sharpe_blocco": 0.17611240872831194
+   "sharpe_blocco": 0.16730423655538604
   },
   {
    "blocco": 3,
-   "dal": "2019-05-23",
+   "dal": "2019-05-27",
    "parametri": {
     "primi": 3,
     "ribilancio": 21,
     "finestra": 126
    },
-   "sharpe_blocco": 0.39679031345765786
+   "sharpe_blocco": 0.38322039165277527
   },
   {
    "blocco": 4,
-   "dal": "2023-03-03",
+   "dal": "2023-03-08",
    "parametri": {
     "primi": 3,
     "ribilancio": 21,
     "finestra": 126
    },
-   "sharpe_blocco": 0.902255787522655
+   "sharpe_blocco": 0.9463551847285998
   }
  ],
  "sharpe_in_campione_per_combinazione": {
-  "{\"finestra\": 63, \"primi\": 3, \"ribilancio\": 21}": 0.5156742202235091,
-  "{\"finestra\": 126, \"primi\": 3, \"ribilancio\": 21}": 0.5911158765634211
+  "{\"finestra\": 63, \"primi\": 3, \"ribilancio\": 21}": 0.5213691201211357,
+  "{\"finestra\": 126, \"primi\": 3, \"ribilancio\": 21}": 0.5968585504140205
  },
  "combinazioni": [
   {
@@ -123,7 +146,7 @@
     "ribilancio": 21,
     "finestra": 63
    },
-   "sharpe": 0.5156742202235091
+   "sharpe": 0.5213691201211357
   },
   {
    "parametri": {
@@ -131,32 +154,32 @@
     "ribilancio": 21,
     "finestra": 126
    },
-   "sharpe": 0.5911158765634211
+   "sharpe": 0.5968585504140205
   }
  ],
  "per_regime": {
-  "ultimo_dato": "2026-12-18",
+  "ultimo_dato": "2026-12-21",
   "gruppi": {
    "rialzo": {
     "giorni": 1815,
     "esito": "favorevole",
-    "media_bps": 2.704440297325466,
-    "sharpe": 0.6539975017382772,
-    "sharpe_confronto": 0.5079568173709036
+    "media_bps": 2.7044350687768324,
+    "sharpe": 0.6539963769752166,
+    "sharpe_confronto": 0.5079567875274702
    },
    "neutro": {
     "giorni": 1192,
     "esito": "favorevole",
-    "media_bps": 2.9936957140178713,
-    "sharpe": 0.5563394989482872,
-    "sharpe_confronto": 0.6441991256962184
+    "media_bps": 2.993700630380462,
+    "sharpe": 0.556340314350846,
+    "sharpe_confronto": 0.6441992201427432
    },
    "stress": {
-    "giorni": 846,
+    "giorni": 849,
     "esito": "favorevole",
-    "media_bps": 7.297383574579358,
-    "sharpe": 0.9957589072817747,
-    "sharpe_confronto": 0.8969562908572463
+    "media_bps": 7.4661921963717255,
+    "sharpe": 1.0200195160400254,
+    "sharpe_confronto": 0.9241018899970624
    }
   },
   "osservati": false,
@@ -957,7 +980,8 @@
    "2026-11-27",
    "2026-12-04",
    "2026-12-11",
-   "2026-12-18"
+   "2026-12-18",
+   "2026-12-25"
   ],
   "strategia": [
    1.0109,
@@ -974,7 +998,7 @@
    1.066,
    1.0743,
    1.0605,
-   1.0611,
+   1.061,
    1.0468,
    1.0668,
    1.0636,
@@ -1245,7 +1269,7 @@
    1.9783,
    2.0241,
    2.0185,
-   2.0403,
+   2.0404,
    2.0533,
    2.0721,
    2.0579,
@@ -1752,7 +1776,8 @@
    3.83,
    3.8886,
    3.8059,
-   3.7602
+   3.8032,
+   3.8226
   ],
   "confronto": [
    1.0184,
@@ -2547,7 +2572,8 @@
    4.1442,
    4.2268,
    4.1468,
-   4.1099
+   4.1623,
+   4.2056
   ]
  }
 }

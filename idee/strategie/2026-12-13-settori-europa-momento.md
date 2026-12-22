@@ -27,22 +27,6 @@ costi_bps: 15
 ## Cosa la smentirebbe
 Sharpe non vicino a quello dei 12 settori a pesi uguali o drawdown non migliore.
 
-## Backtest (2026-12-13, `desk backtest`)
-
-**Verdetto: PROMOSSA** · supera tutte le soglie.
-
-| | Strategia (fuori campione) | Pesi uguali |
-|---|---:|---:|
-| Rendimento annuo | 10,8% | 9,7% |
-| Volatilità annua | 17,3% | 16,2% |
-| Sharpe | 0,68 | 0,65 |
-| Max drawdown | -33,1% | -36,9% |
-| Trade | 116 | 1 |
-| Esposizione | 100,0% | 100,0% |
-
-Periodo fuori campione 2011-10-11 → 2026-12-11 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,98 su 2 tentativi. Costi 15 bps per cambio, tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 19,1 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
-
-Universo EXV1.DE, EXV3.DE, EXV4.DE, EXV6.DE, EXH1.DE, EXH3.DE, EXH4.DE, EXH9.DE, EXV2.DE, EXV5.DE, EXH5.DE, EXH7.DE (i simboli con ^ sono solo segnali); storia comune dal 2008-01-02. Esposizione lorda media 1,00, rotazione annua 4,93 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi.
 
 ## Robustezza (2026-12-21, `desk robustezza`)
 
@@ -54,3 +38,36 @@ Universo EXV1.DE, EXV3.DE, EXV4.DE, EXV6.DE, EXH1.DE, EXH3.DE, EXH4.DE, EXH9.DE,
 - Costi doppi: Sharpe fuori campione 0,62 (con i costi normali 0,67).
 - Costo di pareggio: il rendimento composto fuori campione si azzera a 180,49 pb per unità scambiata (la scheda ne usa 15 pb, margine 12,0 volte); parametri scelti fissi, tasso zero, costi nella valuta del titolo (il cambio EUR non è incluso).
 - Sharpe deflazionato contando i 287 tentativi di tutto il desk: 0,99 (informativo: il verdetto usa i tentativi del file).
+
+## Backtest (2026-12-22, `desk backtest`)
+
+**Verdetto: PROMOSSA** · supera tutte le soglie.
+
+| | Strategia (fuori campione) | Pesi uguali |
+|---|---:|---:|
+| Rendimento annuo | 10,8% | 9,8% |
+| Volatilità annua | 17,3% | 16,2% |
+| Sharpe | 0,68 | 0,66 |
+| Max drawdown | -33,2% | -36,9% |
+| Trade | 116 | 1 |
+| Esposizione | 100,0% | 100,0% |
+
+Periodo fuori campione 2011-10-12 → 2026-12-22 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,98 su 2 tentativi. Costi 15 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 19,1 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+
+Pesi uguali a pari esposizione (100,0% investito, resto in liquidità a tasso zero). Rendimento annuo 9,8%, Sharpe 0,66, max drawdown -36,9%. Il drawdown della strategia è migliore. Il confronto è diagnostico e non cambia il verdetto.
+
+Pesi medi fissi della strategia (100,0% investito, resto in liquidità a tasso zero). Rendimento annuo 10,2%, Sharpe 0,67, max drawdown -37,6%. Il drawdown della strategia è migliore. Il confronto è diagnostico e non cambia il verdetto.
+
+Universo EXV1.DE, EXV3.DE, EXV4.DE, EXV6.DE, EXH1.DE, EXH3.DE, EXH4.DE, EXH9.DE, EXV2.DE, EXV5.DE, EXH5.DE, EXH7.DE (i simboli con ^ sono solo segnali); storia comune dal 2008-01-02. Esposizione lorda media 1,00, rotazione annua 6,10 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
+
+### Regime del cockpit fuori campione
+
+| | Rialzo | Neutro | Stress |
+|---|---:|---:|---:|
+| Sedute | 1815 | 1192 | 849 |
+| Media netta per seduta (pb) | 3,83 | 3,22 | 8,44 |
+| Sharpe strategia | 0,66 | 0,47 | 0,95 |
+| Sharpe confronto | 0,51 | 0,64 | 0,92 |
+| Esito sullo Sharpe | favorevole | debole | favorevole |
+
+Storico settimanale ricostruito al 2026-12-21, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.

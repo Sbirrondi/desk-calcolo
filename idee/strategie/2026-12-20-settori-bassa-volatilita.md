@@ -36,36 +36,6 @@ Il confronto del motore sono i 9 settori a pesi uguali.
 
 
 
-## Backtest (2026-12-20, `desk backtest`)
-
-**Verdetto: PROMOSSA** · supera tutte le soglie.
-
-| | Strategia (fuori campione) | Pesi uguali |
-|---|---:|---:|
-| Rendimento annuo | 10,3% | 10,6% |
-| Volatilità annua | 14,5% | 18,2% |
-| Sharpe | 0,74 | 0,65 |
-| Max drawdown | -40,7% | -52,5% |
-| Trade | 64 | 1 |
-| Esposizione | 100,0% | 100,0% |
-
-Periodo fuori campione 2005-05-26 → 2026-12-18 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 1,00 su 2 tentativi. Costi 10 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 26,9 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
-
-Pesi uguali a pari esposizione (100,0% investito, resto in liquidità a tasso zero). Rendimento annuo 10,6%, Sharpe 0,65, max drawdown -52,5%. Il drawdown della strategia è migliore. Il confronto è diagnostico e non cambia il verdetto.
-
-Universo XLK, XLF, XLE, XLV, XLI, XLY, XLP, XLU, XLB (i simboli con ^ sono solo segnali); storia comune dal 2000-01-03. Esposizione lorda media 1,00, rotazione annua 2,78 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
-
-### Regime del cockpit fuori campione
-
-| | Rialzo | Neutro | Stress |
-|---|---:|---:|---:|
-| Sedute | 2590 | 1462 | 1374 |
-| Media netta per seduta (pb) | 4,03 | 5,19 | 3,83 |
-| Sharpe strategia | 1,01 | 1,02 | 0,45 |
-| Sharpe confronto | 0,90 | 0,86 | 0,45 |
-| Esito sullo Sharpe | favorevole | favorevole | debole |
-
-Storico settimanale ricostruito al 2026-12-18, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.
 
 ## Robustezza (2026-12-21, `desk robustezza`)
 
@@ -77,3 +47,36 @@ Storico settimanale ricostruito al 2026-12-18, soggetto a revisioni. Per ogni se
 - Costi doppi: Sharpe fuori campione 0,72 (con i costi normali 0,74).
 - Costo di pareggio: il rendimento composto fuori campione si azzera a 358,31 pb per unità scambiata (la scheda ne usa 10 pb, margine 35,8 volte); parametri scelti fissi, tasso zero, costi nella valuta del titolo (il cambio EUR non è incluso).
 - Sharpe deflazionato contando i 287 tentativi di tutto il desk: 1,00 (informativo: il verdetto usa i tentativi del file).
+
+## Backtest (2026-12-22, `desk backtest`)
+
+**Verdetto: PROMOSSA** · supera tutte le soglie.
+
+| | Strategia (fuori campione) | Pesi uguali |
+|---|---:|---:|
+| Rendimento annuo | 10,3% | 10,7% |
+| Volatilità annua | 14,5% | 18,2% |
+| Sharpe | 0,74 | 0,65 |
+| Max drawdown | -40,7% | -52,5% |
+| Trade | 64 | 1 |
+| Esposizione | 100,0% | 100,0% |
+
+Periodo fuori campione 2005-05-26 → 2026-12-21 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 1,00 su 2 tentativi. Costi 10 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 26,9 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+
+Pesi uguali a pari esposizione (100,0% investito, resto in liquidità a tasso zero). Rendimento annuo 10,7%, Sharpe 0,65, max drawdown -52,5%. Il drawdown della strategia è migliore. Il confronto è diagnostico e non cambia il verdetto.
+
+Pesi medi fissi della strategia (100,0% investito, resto in liquidità a tasso zero). Rendimento annuo 10,2%, Sharpe 0,73, max drawdown -42,7%. Il drawdown della strategia è migliore. Il confronto è diagnostico e non cambia il verdetto.
+
+Universo XLK, XLF, XLE, XLV, XLI, XLY, XLP, XLU, XLB (i simboli con ^ sono solo segnali); storia comune dal 2000-01-03. Esposizione lorda media 1,00, rotazione annua 2,78 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
+
+### Regime del cockpit fuori campione
+
+| | Rialzo | Neutro | Stress |
+|---|---:|---:|---:|
+| Sedute | 2590 | 1462 | 1375 |
+| Media netta per seduta (pb) | 4,03 | 5,19 | 3,83 |
+| Sharpe strategia | 1,01 | 1,02 | 0,45 |
+| Sharpe confronto | 0,90 | 0,86 | 0,45 |
+| Esito sullo Sharpe | favorevole | favorevole | debole |
+
+Storico settimanale ricostruito al 2026-12-21, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.

@@ -61,20 +61,6 @@ dal: 2010-03-01
 Verdetto del motore diverso da PROMOSSA, oppure un vantaggio che dipende solo dal 2022 (l'anno in cui il TQQQ ha perso
 quasi l'80%).
 
-## Backtest (2026-12-13, `desk backtest`)
-
-**Verdetto: PROMOSSA** · supera tutte le soglie.
-
-| | Strategia (fuori campione) | Compra e tieni |
-|---|---:|---:|
-| Rendimento annuo | 33,8% | 36,7% |
-| Volatilità annua | 44,6% | 63,2% |
-| Sharpe | 0,88 | 0,81 |
-| Max drawdown | -50,2% | -81,7% |
-| Trade | 34 | 1 |
-| Esposizione | 78,5% | 100,0% |
-
-Periodo fuori campione 2013-07-08 → 2026-12-11 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 1,00 su 3 tentativi. Costi 10 bps per cambio, tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 16,8 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
 
 ## Robustezza (2026-12-21, `desk robustezza`)
 
@@ -86,3 +72,32 @@ Periodo fuori campione 2013-07-08 → 2026-12-11 (walk-forward ancorata in 5 blo
 - Costi doppi: Sharpe fuori campione 0,87 (con i costi normali 0,88).
 - Costo di pareggio: il rendimento composto fuori campione si azzera a 576,85 pb per unità scambiata (la scheda ne usa 10 pb, margine 57,7 volte); parametri scelti fissi, tasso zero, costi nella valuta del titolo (il cambio EUR non è incluso).
 - Sharpe deflazionato contando i 287 tentativi di tutto il desk: 1,00 (informativo: il verdetto usa i tentativi del file).
+
+## Backtest (2026-12-22, `desk backtest`)
+
+**Verdetto: PROMOSSA** · supera tutte le soglie.
+
+| | Strategia (fuori campione) | Compra e tieni |
+|---|---:|---:|
+| Rendimento annuo | 33,5% | 38,1% |
+| Volatilità annua | 44,6% | 63,3% |
+| Sharpe | 0,88 | 0,83 |
+| Max drawdown | -50,2% | -81,7% |
+| Trade | 34 | 1 |
+| Esposizione | 78,4% | 100,0% |
+
+Periodo fuori campione 2013-07-10 → 2026-12-21 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 1,00 su 3 tentativi. Costi 10 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 16,8 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+
+Compra e tieni a pari esposizione (78,4% investito, resto in liquidità a tasso zero). Rendimento annuo 33,4%, Sharpe 0,83, max drawdown -71,2%. Il drawdown della strategia è migliore. Il confronto è diagnostico e non cambia il verdetto.
+
+### Regime del cockpit fuori campione
+
+| | Rialzo | Neutro | Stress |
+|---|---:|---:|---:|
+| Sedute | 1528 | 1095 | 761 |
+| Media netta per seduta (pb) | 18,05 | 12,67 | 14,34 |
+| Sharpe strategia | 0,98 | 0,64 | 1,14 |
+| Sharpe confronto | 1,07 | 0,52 | 0,97 |
+| Esito sullo Sharpe | favorevole | favorevole | favorevole |
+
+Storico settimanale ricostruito al 2026-12-21, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.
