@@ -1,5 +1,55 @@
 {
- "generato": "2026-12-22 05:07 UTC",
+ "generato": "2026-12-22 05:11 UTC",
+ "chiusure_stimate": {
+  "QQQ3.L": [
+   "2026-12-18",
+   "2026-12-21"
+  ],
+  "CSPX.L": [
+   "2026-12-18",
+   "2026-12-21"
+  ],
+  "IDTM.L": [
+   "2026-12-18",
+   "2026-12-21"
+  ],
+  "ZPDT.DE": [
+   "2026-12-18",
+   "2026-12-21"
+  ],
+  "ZPDF.DE": [
+   "2026-12-18",
+   "2026-12-21"
+  ],
+  "ZPDE.DE": [
+   "2026-12-18",
+   "2026-12-21"
+  ],
+  "ZPDH.DE": [
+   "2026-12-18",
+   "2026-12-21"
+  ],
+  "ZPDI.DE": [
+   "2026-12-18",
+   "2026-12-21"
+  ],
+  "ZPDD.DE": [
+   "2026-12-18",
+   "2026-12-21"
+  ],
+  "ZPDS.DE": [
+   "2026-12-18",
+   "2026-12-21"
+  ],
+  "ZPDU.DE": [
+   "2026-12-18",
+   "2026-12-21"
+  ],
+  "ZPDM.DE": [
+   "2026-12-18",
+   "2026-12-21"
+  ]
+ },
  "capitale_eur": 1000.0,
  "nota": "Versione UCITS delle promosse: pesi del motore eseguiti in Europa il giorno dopo, in euro. Separata dal campionato, che resta sugli ETF USA.",
  "strategie": {
