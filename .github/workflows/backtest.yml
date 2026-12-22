@@ -12,6 +12,10 @@ on:
         description: "Riesamina tutte le strategie"
         type: boolean
         default: false
+      schede:
+        description: "Solo queste schede (percorsi separati da spazi); vuoto = come prima"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -35,8 +39,12 @@ jobs:
       - name: Esame
         env:
           SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}  # dati XBRL della SEC per le regole sugli utili
+          SCHEDE: ${{ inputs.schede }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.tutte }}" = "true" ]; then
+          for f in $SCHEDE; do case "$f" in idee/strategie/*.md) [ -f "$f" ] || { echo "manca $f"; exit 1; } ;; *) echo "percorso non ammesso: $f"; exit 1 ;; esac; done
+          if [ -n "$SCHEDE" ]; then
+            FILES="$SCHEDE"
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.tutte }}" = "true" ]; then
             FILES=$(grep -l '```backtest' idee/strategie/*.md 2>/dev/null || true)
           elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             FILES=$(for f in idee/strategie/*.md; do grep -q '```backtest' "$f" && ! grep -q '^## Backtest' "$f" && echo "$f"; done 2>/dev/null || true)
