@@ -602,6 +602,19 @@ def quota_short_settori(c: pd.DataFrame, esclusi: int = 3, media: int = 5, fines
     return _ogni(pesi.reindex(columns=c.columns, fill_value=0.0), ribilancio)
 
 
+def momento_ampiezza(c: pd.DataFrame, finestra: int = 252, salto: int = 21, primi: int = 3, ribilancio: int = 21,
+                     soglia: float = 50.0) -> pd.DataFrame:
+    """B-178. `momento_relativo` con il filtro dell'ampiezza: a ogni ribilancio si tengono i `primi` solo se la serie
+    `ampiezza:<PANIERE>` (quota % dei titoli sopra la media a 200 sedute) è sopra `soglia`, altrimenti liquidità fino
+    al ribilancio dopo. Stesse date e stessi titoli della rotazione senza filtro."""
+    segnali = [x for x in c.columns if str(x).startswith("ampiezza:")]
+    if len(segnali) != 1 or not _negoziabili(c):
+        raise ValueError("momento_ampiezza: universo [negoziabili, una serie ampiezza:]")
+    pesi = momento_relativo(c, finestra=finestra, salto=salto, primi=primi, ribilancio=1)
+    aperto = (c[segnali[0]] > float(soglia)).astype(float)
+    return _ogni(pesi.mul(aperto, axis=0), ribilancio)
+
+
 def stagionalita(c: pd.DataFrame, primi: int = 1, anni_min: int = 5, anni_max: int = 0) -> pd.DataFrame:
     """Stagionalità dei rendimenti tra asset (Heston e Sadka 2008; Keloharju, Linnainmaa e Nyberg 2016): per il mese
     che sta per iniziare, media dei rendimenti di ogni simbolo nello stesso mese di calendario degli anni precedenti
@@ -629,7 +642,7 @@ def stagionalita(c: pd.DataFrame, primi: int = 1, anni_min: int = 5, anni_max: i
     return pesi.reindex(columns=c.columns, fill_value=0.0)
 
 
-REGOLE_MULTI = {"momento_curva": momento_curva, "stagionalita": stagionalita, "quota_short_settori": quota_short_settori, "pressione_copertura": pressione_copertura, "rapporto_regime": rapporto_regime, "picco_vix": picco_vix, "giorni_evento": giorni_evento, "prefestivi": prefestivi, "scambio_livello": scambio_livello, "ritorno_breve": ritorno_breve, "segnale_soglia": segnale_soglia, "insider_grappolo": insider_grappolo, "calendario": calendario, "premio_volatilita": premio_volatilita, "regime_macro": regime_macro,
+REGOLE_MULTI = {"momento_ampiezza": momento_ampiezza, "momento_curva": momento_curva, "stagionalita": stagionalita, "quota_short_settori": quota_short_settori, "pressione_copertura": pressione_copertura, "rapporto_regime": rapporto_regime, "picco_vix": picco_vix, "giorni_evento": giorni_evento, "prefestivi": prefestivi, "scambio_livello": scambio_livello, "ritorno_breve": ritorno_breve, "segnale_soglia": segnale_soglia, "insider_grappolo": insider_grappolo, "calendario": calendario, "premio_volatilita": premio_volatilita, "regime_macro": regime_macro,
                 "momento_relativo": momento_relativo, "momento_doppio": momento_doppio, "tendenza": tendenza,
                 "coppia": coppia, "svolta_mese": svolta_mese, "struttura_vix": struttura_vix,
                 "paniere_rsi": paniere_rsi, "carry": carry, "deriva_utili": deriva_utili,
