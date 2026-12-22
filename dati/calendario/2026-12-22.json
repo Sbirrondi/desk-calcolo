@@ -26,6 +26,14 @@
    "con_tesi": false
   },
   {
+   "ticker": "HDB",
+   "giorno": "2027-01-16",
+   "stima_eps": 0.415,
+   "stima_ricavi": 495461127500,
+   "nel_book": false,
+   "con_tesi": false
+  },
+  {
    "ticker": "MC.PA",
    "giorno": "2027-01-26",
    "stima_eps": null,
@@ -70,6 +78,14 @@
    "giorno": "2027-01-27",
    "stima_eps": 2.12654,
    "stima_ricavi": 1315356970,
+   "nel_book": false,
+   "con_tesi": false
+  },
+  {
+   "ticker": "RHHBY",
+   "giorno": "2027-01-28",
+   "stima_eps": null,
+   "stima_ricavi": 15726971430,
    "nel_book": false,
    "con_tesi": false
   },
@@ -294,6 +310,14 @@
    "giorno": "2027-02-10",
    "stima_eps": 0.125,
    "stima_ricavi": 116355500,
+   "nel_book": false,
+   "con_tesi": false
+  },
+  {
+   "ticker": "GMAB",
+   "giorno": "2027-02-10",
+   "stima_eps": null,
+   "stima_ricavi": 8535121330,
    "nel_book": false,
    "con_tesi": false
   },

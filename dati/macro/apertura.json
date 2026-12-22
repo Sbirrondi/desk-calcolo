@@ -1,6 +1,6 @@
 {
  "data": "2026-12-22",
- "creato": "2026-12-22T07:24Z",
+ "creato": "2026-12-22T12:59Z",
  "data_fred": "2026-12-22",
  "tassi": {
   "FED_BASSO": {
@@ -28,6 +28,15 @@
    "valore": 2.5,
    "var_5g": 0.0,
    "var_20g": 0.0,
+   "unita": "pp"
+  },
+  "ESTR": {
+   "nome": "€STR (%)",
+   "fonte": "BCE",
+   "data": "2026-12-21",
+   "valore": 2.445,
+   "var_5g": 0.002,
+   "var_20g": 0.002,
    "unita": "pp"
   },
   "USA_2A": {
@@ -60,19 +69,10 @@
   "EUR_2A": {
    "nome": "Curva euro AAA 2 anni (%)",
    "fonte": "BCE",
-   "data": "2026-12-18",
-   "valore": 2.9694,
-   "var_5g": 0.047,
-   "var_20g": -0.061,
-   "unita": "pp"
-  },
-  "EUR_30A": {
-   "nome": "Curva euro AAA 30 anni (%)",
-   "fonte": "BCE",
-   "data": "2026-12-18",
-   "valore": 3.6172,
-   "var_5g": 0.047,
-   "var_20g": -0.038,
+   "data": "2026-12-21",
+   "valore": 2.9809,
+   "var_5g": 0.042,
+   "var_20g": -0.046,
    "unita": "pp"
   },
   "USA_10_2": {
@@ -99,15 +99,6 @@
   }
  ],
  "cambi": {
-  "EURUSD": {
-   "nome": "Euro/dollaro",
-   "fonte": "BCE",
-   "data": "2026-12-21",
-   "valore": 1.0707,
-   "var_5g": -0.44,
-   "var_20g": -2.12,
-   "unita": "%"
-  },
   "EURCHF": {
    "nome": "Euro/franco",
    "fonte": "BCE",
@@ -115,15 +106,6 @@
    "valore": 0.9277,
    "var_5g": -0.31,
    "var_20g": 0.99,
-   "unita": "%"
-  },
-  "EURJPY": {
-   "nome": "Euro/yen",
-   "fonte": "BCE",
-   "data": "2026-12-21",
-   "valore": 173.05,
-   "var_5g": -0.59,
-   "var_20g": -0.55,
    "unita": "%"
   },
   "EURGBP": {
@@ -164,7 +146,7 @@
   {
    "tema": "dollaro",
    "direzione": "più forte",
-   "motivo": "dollaro ampio +1,8% in 20 giorni; euro/dollaro -2,1%"
+   "motivo": "dollaro ampio +1,8% in 20 giorni"
   }
  ],
  "riunioni": [
@@ -200,39 +182,39 @@
    "nota": null,
    "piu_probabile": {
     "esito": "tassi fermi",
-    "prob": 0.905,
-    "var_1g": null,
+    "prob": 0.935,
+    "var_1g": 0.03,
     "domanda": "Will the ECB make no change to the deposit facility rate at the February meeting?",
-    "volume_24h": 149
+    "volume_24h": 2983
    },
    "quote": [
     {
      "esito": "tassi fermi",
-     "prob": 0.905,
-     "var_1g": null,
+     "prob": 0.935,
+     "var_1g": 0.03,
      "domanda": "Will the ECB make no change to the deposit facility rate at the February meeting?",
-     "volume_24h": 149
+     "volume_24h": 2983
     },
     {
      "esito": "rialzo 25 pb",
-     "prob": 0.09,
-     "var_1g": 0.0015,
+     "prob": 0.048,
+     "var_1g": -0.042,
      "domanda": "Will the ECB increase the deposit facility rate by 25 bps at the February meeting?",
-     "volume_24h": 10
+     "volume_24h": 2730
+    },
+    {
+     "esito": "taglio 25 pb",
+     "prob": 0.005,
+     "var_1g": null,
+     "domanda": "Will the ECB decrease the deposit facility rate by 25 bps at the February meeting?",
+     "volume_24h": 2510
     },
     {
      "esito": "taglio 50+ pb",
      "prob": 0.004,
-     "var_1g": null,
+     "var_1g": -0.0005,
      "domanda": "Will the ECB decrease the deposit facility rate by 50+ bps at the February meeting?",
-     "volume_24h": 10
-    },
-    {
-     "esito": "taglio 25 pb",
-     "prob": 0.004,
-     "var_1g": null,
-     "domanda": "Will the ECB decrease the deposit facility rate by 25 bps at the February meeting?",
-     "volume_24h": 10
+     "volume_24h": 2095
     }
    ]
   },
@@ -269,6 +251,8 @@
  "giorni_riunioni": 14,
  "errori": {
   "EUR_10A": "TimeoutError: The read operation timed out",
-  "ESTR": "TimeoutError: The read operation timed out"
+  "EUR_30A": "TimeoutError: The read operation timed out",
+  "EURUSD": "TimeoutError: The read operation timed out",
+  "EURJPY": "TimeoutError: The read operation timed out"
  }
 }

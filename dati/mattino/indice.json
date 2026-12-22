@@ -23,7 +23,11 @@
   "dati/stime/ultimo.md",
   "dati/stime/2026-12-22.json",
   "dati/cuscinetto/ultimo.json",
-  "dati/cuscinetto/ultimo.md"
+  "dati/cuscinetto/ultimo.md",
+  "dati/ampiezza/ultimo.md",
+  "dati/ampiezza/2026-12-22.json",
+  "dati/crypto/ultimo.md",
+  "dati/crypto/2026-12-22.json"
  ],
  "errori": {}
 }

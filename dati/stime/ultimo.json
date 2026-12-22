@@ -1,6 +1,6 @@
 {
  "data": "2026-12-22",
- "creato": "2026-12-22T07:25Z",
+ "creato": "2026-12-22T13:01Z",
  "fonte": "Yahoo Finance, consenso degli analisti",
  "giorni_archivio": 2,
  "righe": [
@@ -47,7 +47,7 @@
     "90": null
    },
    "utili_valore_30g": -0.1772,
-   "prezzo_30g": 7.3,
+   "prezzo_30g": 7.2,
    "da_verificare": false
   },
   {
@@ -208,7 +208,7 @@
     "90": null
    },
    "utili_valore_30g": 0.0819,
-   "prezzo_30g": 6.9,
+   "prezzo_30g": 3.2,
    "da_verificare": false
   },
   {
@@ -254,7 +254,7 @@
     "90": null
    },
    "utili_valore_30g": 0.1892,
-   "prezzo_30g": 0.6,
+   "prezzo_30g": 3.8,
    "da_verificare": false
   },
   {
@@ -300,7 +300,7 @@
     "90": null
    },
    "utili_valore_30g": -0.0014,
-   "prezzo_30g": 0.1,
+   "prezzo_30g": 0.7,
    "da_verificare": false
   },
   {
@@ -323,7 +323,7 @@
     "90": null
    },
    "utili_valore_30g": -0.0057,
-   "prezzo_30g": -3.3,
+   "prezzo_30g": -3.0,
    "da_verificare": false
   },
   {
@@ -346,7 +346,7 @@
     "90": null
    },
    "utili_valore_30g": -0.0488,
-   "prezzo_30g": 2.8,
+   "prezzo_30g": 4.0,
    "da_verificare": false
   },
   {
@@ -415,7 +415,7 @@
     "90": null
    },
    "utili_valore_30g": -0.0428,
-   "prezzo_30g": 2.9,
+   "prezzo_30g": 3.2,
    "da_verificare": false
   },
   {
@@ -553,7 +553,7 @@
     "90": null
    },
    "utili_valore_30g": -0.0575,
-   "prezzo_30g": -2.3,
+   "prezzo_30g": -4.1,
    "da_verificare": false
   },
   {
@@ -737,7 +737,7 @@
     "90": null
    },
    "utili_valore_30g": 0.0375,
-   "prezzo_30g": 3.4,
+   "prezzo_30g": 4.4,
    "da_verificare": false
   },
   {
@@ -787,6 +787,29 @@
    "da_verificare": false
   },
   {
+   "ticker": "GMAB",
+   "eps": 1.67237,
+   "eps_30g": 1.72727,
+   "in_perdita": false,
+   "utili": {
+    "7": -0.9,
+    "30": -3.2,
+    "90": -5.3
+   },
+   "alzate": 2,
+   "tagliate": 3,
+   "ricavi_attesi": 37134712790.0,
+   "valuta": "DKK",
+   "ricavi": {
+    "7": null,
+    "30": null,
+    "90": null
+   },
+   "utili_valore_30g": -0.0549,
+   "prezzo_30g": -1.8,
+   "da_verificare": false
+  },
+  {
    "ticker": "GOOGL",
    "eps": 14.91558,
    "eps_30g": 14.89133,
@@ -810,6 +833,29 @@
    "da_verificare": false
   },
   {
+   "ticker": "HDB",
+   "eps": 1.44739,
+   "eps_30g": 1.38485,
+   "in_perdita": false,
+   "utili": {
+    "7": 0.7,
+    "30": 4.5,
+    "90": 4.0
+   },
+   "alzate": 2,
+   "tagliate": 0,
+   "ricavi_attesi": 2294820878660.0,
+   "valuta": "INR",
+   "ricavi": {
+    "7": null,
+    "30": null,
+    "90": null
+   },
+   "utili_valore_30g": 0.0625,
+   "prezzo_30g": 4.3,
+   "da_verificare": false
+  },
+  {
    "ticker": "ISP.MI",
    "eps": 0.65363,
    "eps_30g": 0.65318,
@@ -829,7 +875,7 @@
     "90": null
    },
    "utili_valore_30g": 0.0005,
-   "prezzo_30g": -2.3,
+   "prezzo_30g": -1.9,
    "da_verificare": false
   },
   {
@@ -990,7 +1036,7 @@
     "90": null
    },
    "utili_valore_30g": -0.6076,
-   "prezzo_30g": -4.8,
+   "prezzo_30g": -5.0,
    "da_verificare": false
   },
   {
@@ -1082,7 +1128,7 @@
     "90": null
    },
    "utili_valore_30g": 0.0074,
-   "prezzo_30g": 7.7,
+   "prezzo_30g": 8.8,
    "da_verificare": false
   },
   {
@@ -1151,7 +1197,7 @@
     "90": null
    },
    "utili_valore_30g": 0.1537,
-   "prezzo_30g": 0.4,
+   "prezzo_30g": 0.8,
    "da_verificare": false
   },
   {
@@ -1247,6 +1293,29 @@
    "da_verificare": false
   },
   {
+   "ticker": "RHHBY",
+   "eps": 3.33576,
+   "eps_30g": 3.33016,
+   "in_perdita": false,
+   "utili": {
+    "7": 0.5,
+    "30": 0.2,
+    "90": -1.1
+   },
+   "alzate": 0,
+   "tagliate": 1,
+   "ricavi_attesi": 66457915710.0,
+   "valuta": "CHF",
+   "ricavi": {
+    "7": null,
+    "30": null,
+    "90": null
+   },
+   "utili_valore_30g": 0.0056,
+   "prezzo_30g": -2.2,
+   "da_verificare": false
+  },
+  {
    "ticker": "RHM.DE",
    "eps": 46.24067,
    "eps_30g": 49.64586,
@@ -1266,7 +1335,7 @@
     "90": null
    },
    "utili_valore_30g": -3.4052,
-   "prezzo_30g": 10.4,
+   "prezzo_30g": 10.5,
    "da_verificare": false
   },
   {
@@ -1358,7 +1427,7 @@
     "90": null
    },
    "utili_valore_30g": 0.3367,
-   "prezzo_30g": 0.0,
+   "prezzo_30g": 0.3,
    "da_verificare": false
   },
   {
@@ -1542,7 +1611,7 @@
     "90": null
    },
    "utili_valore_30g": null,
-   "prezzo_30g": 16.1,
+   "prezzo_30g": 12.7,
    "da_verificare": false
   },
   {
@@ -1657,7 +1726,7 @@
     "90": null
    },
    "utili_valore_30g": 0.2859,
-   "prezzo_30g": 0.2,
+   "prezzo_30g": 1.8,
    "da_verificare": false
   },
   {
@@ -1680,7 +1749,7 @@
     "90": null
    },
    "utili_valore_30g": 0.2211,
-   "prezzo_30g": 4.4,
+   "prezzo_30g": 5.5,
    "da_verificare": false
   },
   {
@@ -1772,7 +1841,7 @@
     "90": null
    },
    "utili_valore_30g": -0.0242,
-   "prezzo_30g": 3.7,
+   "prezzo_30g": 5.0,
    "da_verificare": false
   },
   {
@@ -1795,7 +1864,7 @@
     "90": null
    },
    "utili_valore_30g": 0.0,
-   "prezzo_30g": 6.6,
+   "prezzo_30g": 8.3,
    "da_verificare": false
   },
   {
@@ -1948,8 +2017,8 @@
   {
    "ticker": "RHM.DE",
    "tipo": "prezzo_su_stime_giu",
-   "peso": 17.3,
-   "messaggio": "RHM.DE: prezzo +10.4% ma utile atteso del prossimo esercizio da 49.65 a 46.24 per azione (-6.9% in 30 giorni; stime alzate 2, tagliate 17)",
+   "peso": 17.4,
+   "messaggio": "RHM.DE: prezzo +10.5% ma utile atteso del prossimo esercizio da 49.65 a 46.24 per azione (-6.9% in 30 giorni; stime alzate 2, tagliate 17)",
    "nuovo": false
   },
   {
@@ -1996,6 +2065,11 @@
   }
  ],
  "senza_stime": [
+  "2B7A.DE",
+  "2B7B.DE",
+  "2B7C.DE",
+  "2B7D.DE",
+  "CSPX.L",
   "DIA",
   "EEM",
   "EFA",
@@ -2005,14 +2079,30 @@
   "EWJ",
   "EWU",
   "EWZ",
+  "EXH1.DE",
+  "EXH3.DE",
+  "EXH4.DE",
+  "EXH5.DE",
+  "EXH7.DE",
+  "EXH9.DE",
   "EXS1.DE",
+  "EXV1.DE",
+  "EXV2.DE",
+  "EXV3.DE",
+  "EXV4.DE",
+  "EXV5.DE",
+  "EXV6.DE",
   "FTSEMIB.MI",
   "GLD",
   "HYG",
+  "IBTM.MI",
+  "IDTM.L",
   "IEF",
   "IGV",
   "INDA",
   "ITA",
+  "IUCD.L",
+  "IUES.L",
   "IWD",
   "IWF",
   "IWM",
@@ -2020,17 +2110,23 @@
   "MCHI",
   "MDY",
   "MTUM",
+  "QDVE.DE",
+  "QDVG.DE",
+  "QDVH.DE",
   "QQQ",
+  "QQQ3.L",
   "QUAL",
   "SHY",
   "SMH",
   "SPY",
+  "SPYL.DE",
   "TIP",
   "TLT",
   "URA",
   "USMV",
   "UUP",
   "VT",
+  "VUAA.DE",
   "XBI",
   "XLE",
   "XLF",
@@ -2039,7 +2135,16 @@
   "XLP",
   "XLU",
   "XLV",
-  "XLY"
+  "XLY",
+  "ZPDD.DE",
+  "ZPDE.DE",
+  "ZPDF.DE",
+  "ZPDH.DE",
+  "ZPDI.DE",
+  "ZPDM.DE",
+  "ZPDS.DE",
+  "ZPDT.DE",
+  "ZPDU.DE"
  ],
  "errori": {}
 }
