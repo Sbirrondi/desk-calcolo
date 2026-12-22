@@ -1,6 +1,6 @@
 {
  "data": "2026-12-22",
- "creato": "2026-12-22T04:24Z",
+ "creato": "2026-12-22T05:16Z",
  "data_fred": "2026-12-22",
  "tassi": {
   "FED_BASSO": {
@@ -19,6 +19,15 @@
    "valore": 4.25,
    "var_5g": 0.0,
    "var_20g": 0.25,
+   "unita": "pp"
+  },
+  "BCE_DFR": {
+   "nome": "BCE, tasso sui depositi (%)",
+   "fonte": "BCE",
+   "data": "2026-12-22",
+   "valore": 2.5,
+   "var_5g": 0.0,
+   "var_20g": 0.0,
    "unita": "pp"
   },
   "ESTR": {
@@ -146,13 +155,13 @@
    "var_20g": -2.12,
    "unita": "%"
   },
-  "EURJPY": {
-   "nome": "Euro/yen",
+  "EURCHF": {
+   "nome": "Euro/franco",
    "fonte": "BCE",
    "data": "2026-12-21",
-   "valore": 173.05,
-   "var_5g": -0.59,
-   "var_20g": -0.55,
+   "valore": 0.9277,
+   "var_5g": -0.31,
+   "var_20g": 0.99,
    "unita": "%"
   },
   "EURGBP": {
@@ -245,7 +254,7 @@
     {
      "esito": "rialzo 25 pb",
      "prob": 0.09,
-     "var_1g": 0.002,
+     "var_1g": 0.0015,
      "domanda": "Will the ECB increase the deposit facility rate by 25 bps at the February meeting?",
      "volume_24h": 10
     },
@@ -297,7 +306,6 @@
  ],
  "giorni_riunioni": 14,
  "errori": {
-  "BCE_DFR": "TimeoutError: The read operation timed out",
-  "EURCHF": "TimeoutError: The read operation timed out"
+  "EURJPY": "TimeoutError: The read operation timed out"
  }
 }

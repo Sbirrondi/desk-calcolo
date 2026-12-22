@@ -13,7 +13,7 @@
   "dati/materie_prime/ultimo.md",
   "dati/materie/ultimo.json",
   "dati/materie/ultimo.md",
-  "dati/materie/2026-12-21.json",
+  "dati/materie/2026-12-22.json",
   "dati/calendario/ultimo.md",
   "dati/calendario/2026-12-22.json",
   "dati/aste/ultimo.json",
@@ -25,7 +25,5 @@
   "dati/cuscinetto/ultimo.json",
   "dati/cuscinetto/ultimo.md"
  ],
- "errori": {
-  "materie": "ModuleNotFoundError: No module named 'desk.prob_barriere'"
- }
+ "errori": {}
 }
