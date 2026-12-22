@@ -69,3 +69,17 @@ def test_rischio_pari_non_da_tutto_a_chi_e_stato_fermo():
     ferma[400:700] = 0.0  # a lungo in liquidità, poi rientra
     w = pesi(pd.DataFrame({"a": attiva, "b": ferma}, index=idx), "rischio_pari", vol_finestra=250, ribilancio=1)
     assert w["b"].iloc[690:710].max() < 0.7
+
+
+def test_i_rendimenti_del_fine_settimana_finiscono_nel_lunedi():
+    """Le cripto girano anche sabato e domenica: prima del 22/12 quei rendimenti si buttavano via."""
+    import pandas as pd
+
+    from desk import combinata as cb
+
+    giorni = pd.date_range("2024-01-05", "2024-01-09")  # ven, sab, dom, lun, mar
+    r = pd.Series([0.01, 0.10, -0.05, 0.02, 0.0], index=giorni)
+    f = cb.a_feriali(r)
+    assert list(f.index.strftime("%a")) == ["Fri", "Mon", "Tue"]
+    assert f.loc["2024-01-08"] == pytest.approx(1.10 * 0.95 * 1.02 - 1)
+    assert cb.a_feriali(r[r.index.day_of_week < 5]).equals(r[r.index.day_of_week < 5])

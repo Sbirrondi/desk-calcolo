@@ -80,6 +80,16 @@ def pesi(r: pd.DataFrame, regola: str, vol_finestra: int = 60, ribilancio: int =
     return w.where(pd.Series(tieni, index=w.index), np.nan).ffill()
 
 
+def a_feriali(r: pd.Series) -> pd.Series:
+    """Rendimenti sui soli giorni feriali: sabato e domenica (cripto) si compongono nel lunedì, non si buttano."""
+    r = r.astype(float)
+    dow = r.index.day_of_week
+    if (dow < 5).all():
+        return r
+    lunedi = r.index + pd.to_timedelta(np.where(dow >= 5, 7 - dow, 0), unit="D")
+    return (1 + r.fillna(0)).groupby(lunedi).prod() - 1
+
+
 def fuori_campione(s, storici) -> tuple[pd.Series, int, list[float]]:
     """(rendimenti fuori campione, trade fuori campione, Sharpe in campione di ogni combinazione) di una componente."""
     if isinstance(s, pf.StrategiaMulti):
@@ -94,7 +104,7 @@ def fuori_campione(s, storici) -> tuple[pd.Series, int, list[float]]:
         trade = bt._trade(pos)
         sh = [bt.sharpe(bt.rendimenti(c, s, p)[0]) for p in s.combinazioni()]
     r.index = pd.DatetimeIndex(r.index).normalize()
-    return r[r.index.day_of_week < 5], trade, sh
+    return a_feriali(r), trade, sh
 
 
 def esamina_combinata(s: StrategiaCombinata, flussi: dict[str, tuple[pd.Series, int, list[float]]],
