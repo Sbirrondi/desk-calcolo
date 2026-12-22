@@ -27,7 +27,10 @@
   "dati/ampiezza/ultimo.md",
   "dati/ampiezza/2026-12-22.json",
   "dati/crypto/ultimo.md",
-  "dati/crypto/2026-12-22.json"
+  "dati/crypto/2026-12-22.json",
+  "dati/flussi_etf/ultimo.json",
+  "dati/flussi_etf/ultimo.md",
+  "dati/flussi_etf/2026-12-22.json"
  ],
  "errori": {}
 }

@@ -1,6 +1,6 @@
 {
  "data": "2026-12-22",
- "creato": "2026-12-22T13:02Z",
+ "creato": "2026-12-22T19:09Z",
  "quadro": {
   "DGS3MO": {
    "nome": "Treasury 3 mesi (%)",
@@ -52,17 +52,17 @@
   },
   "BAMLH0A0HYM2": {
    "nome": "Spread high yield USA (pp)",
-   "data": "2026-12-18",
-   "valore": 3.65,
-   "var_5g": -0.15,
-   "var_20g": -0.11,
+   "data": "2026-12-21",
+   "valore": 3.57,
+   "var_5g": -0.28,
+   "var_20g": -0.06,
    "fonte": "FRED"
   },
   "BAMLC0A0CM": {
    "nome": "Spread investment grade USA (pp)",
-   "data": "2026-12-18",
-   "valore": 0.97,
-   "var_5g": -0.02,
+   "data": "2026-12-21",
+   "valore": 0.96,
+   "var_5g": -0.05,
    "var_20g": -0.01,
    "fonte": "FRED"
   },

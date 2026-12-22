@@ -3,7 +3,7 @@
  "trimestrali": [
   {
    "ticker": "DAL",
-   "giorno": "2027-01-13",
+   "giorno": "2027-01-12",
    "stima_eps": 1.393,
    "stima_ricavi": 19607743800,
    "nel_book": false,
@@ -61,7 +61,7 @@
    "ticker": "META",
    "giorno": "2027-01-27",
    "stima_eps": 8.71875,
-   "stima_ricavi": 75172731880,
+   "stima_ricavi": 75193859560,
    "nel_book": false,
    "con_tesi": false
   },
@@ -124,7 +124,7 @@
   {
    "ticker": "AMD",
    "giorno": "2027-02-02",
-   "stima_eps": 2.93236,
+   "stima_eps": 2.93762,
    "stima_ricavi": 17056738549,
    "nel_book": false,
    "con_tesi": false
@@ -173,7 +173,7 @@
    "ticker": "GOOGL",
    "giorno": "2027-02-03",
    "stima_eps": 3.24875,
-   "stima_ricavi": 142267911850,
+   "stima_ricavi": 142259825570,
    "nel_book": false,
    "con_tesi": false
   },
@@ -188,8 +188,8 @@
   {
    "ticker": "NOVO-B.CO",
    "giorno": "2027-02-03",
-   "stima_eps": 4.35307,
-   "stima_ricavi": 79904997850,
+   "stima_eps": 4.43707,
+   "stima_ricavi": 80436498060,
    "nel_book": false,
    "con_tesi": false
   },
@@ -197,7 +197,7 @@
    "ticker": "NVO",
    "giorno": "2027-02-03",
    "stima_eps": 4.90825,
-   "stima_ricavi": 79904997850,
+   "stima_ricavi": 80436498060,
    "nel_book": false,
    "con_tesi": false
   },
@@ -221,7 +221,7 @@
    "ticker": "CLSK",
    "giorno": "2027-02-04",
    "stima_eps": -0.43,
-   "stima_ricavi": 110778380,
+   "stima_ricavi": 108796570,
    "nel_book": false,
    "con_tesi": false
   },
@@ -252,8 +252,8 @@
   {
    "ticker": "GILD",
    "giorno": "2027-02-09",
-   "stima_eps": 1.08983,
-   "stima_ricavi": 8335763989,
+   "stima_eps": 1.0884,
+   "stima_ricavi": 8334706099,
    "nel_book": false,
    "con_tesi": false
   },
@@ -269,7 +269,7 @@
    "ticker": "SPCX",
    "giorno": "2027-02-09",
    "stima_eps": 0.36248,
-   "stima_ricavi": 22778662320,
+   "stima_ricavi": 22784265020,
    "nel_book": false,
    "con_tesi": false
   },
@@ -514,6 +514,14 @@
    "con_tesi": false
   },
   {
+   "ticker": "MMB.PA",
+   "giorno": "2027-02-25",
+   "stima_eps": null,
+   "stima_ricavi": null,
+   "nel_book": false,
+   "con_tesi": false
+  },
+  {
    "ticker": "SMR",
    "giorno": "2027-02-25",
    "stima_eps": -0.15426,
@@ -533,14 +541,14 @@
    "ticker": "WULF",
    "giorno": "2027-02-25",
    "stima_eps": -0.152,
-   "stima_ricavi": 91357200,
+   "stima_ricavi": 90822200,
    "nel_book": false,
    "con_tesi": false
   },
   {
    "ticker": "RIGL",
    "giorno": "2027-03-02",
-   "stima_eps": 1.07958,
+   "stima_eps": 1.06958,
    "stima_ricavi": 92726610,
    "nel_book": false,
    "con_tesi": false
@@ -570,6 +578,14 @@
    "con_tesi": false
   },
   {
+   "ticker": "BNJ.AS",
+   "giorno": "2027-03-04",
+   "stima_eps": null,
+   "stima_ricavi": null,
+   "nel_book": false,
+   "con_tesi": false
+  },
+  {
    "ticker": "KR",
    "giorno": "2027-03-04",
    "stima_eps": 1.36483,
@@ -582,6 +598,14 @@
    "giorno": "2027-03-04",
    "stima_eps": 0.0525,
    "stima_ricavi": 145675750,
+   "nel_book": false,
+   "con_tesi": false
+  },
+  {
+   "ticker": "UMG.AS",
+   "giorno": "2027-03-04",
+   "stima_eps": null,
+   "stima_ricavi": 3811508170,
    "nel_book": false,
    "con_tesi": false
   },
@@ -638,6 +662,14 @@
    "giorno": "2027-03-15",
    "stima_eps": null,
    "stima_ricavi": 12372000,
+   "nel_book": false,
+   "con_tesi": false
+  },
+  {
+   "ticker": "EXO.AS",
+   "giorno": "2027-03-22",
+   "stima_eps": null,
+   "stima_ricavi": null,
    "nel_book": false,
    "con_tesi": false
   },

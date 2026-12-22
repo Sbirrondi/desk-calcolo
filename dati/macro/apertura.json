@@ -1,6 +1,6 @@
 {
  "data": "2026-12-22",
- "creato": "2026-12-22T13:04Z",
+ "creato": "2026-12-22T19:10Z",
  "data_fred": "2026-12-22",
  "tassi": {
   "FED_BASSO": {
@@ -19,6 +19,15 @@
    "valore": 4.25,
    "var_5g": 0.0,
    "var_20g": 0.25,
+   "unita": "pp"
+  },
+  "ESTR": {
+   "nome": "€STR (%)",
+   "fonte": "BCE",
+   "data": "2026-12-21",
+   "valore": 2.445,
+   "var_5g": 0.002,
+   "var_20g": 0.002,
    "unita": "pp"
   },
   "USA_2A": {
@@ -57,6 +66,24 @@
    "var_20g": -0.046,
    "unita": "pp"
   },
+  "EUR_10A": {
+   "nome": "Curva euro AAA 10 anni (%)",
+   "fonte": "BCE",
+   "data": "2026-12-21",
+   "valore": 3.2558,
+   "var_5g": 0.1,
+   "var_20g": -0.065,
+   "unita": "pp"
+  },
+  "EUR_30A": {
+   "nome": "Curva euro AAA 30 anni (%)",
+   "fonte": "BCE",
+   "data": "2026-12-21",
+   "valore": 3.6432,
+   "var_5g": 0.095,
+   "var_20g": 0.028,
+   "unita": "pp"
+  },
   "USA_10_2": {
    "nome": "Inclinazione 10-2 anni (pp)",
    "fonte": "FRED",
@@ -64,6 +91,24 @@
    "valore": 0.16,
    "var_5g": 0.02,
    "var_20g": -0.13,
+   "unita": "pp"
+  },
+  "EUR_10_2": {
+   "nome": "Inclinazione euro 10-2 anni (pp)",
+   "fonte": "BCE",
+   "data": "2026-12-21",
+   "valore": 0.275,
+   "var_5g": 0.058,
+   "var_20g": -0.019,
+   "unita": "pp"
+  },
+  "DIFF_10A": {
+   "nome": "Differenziale 10 anni USA meno euro (pp)",
+   "fonte": "FRED e BCE",
+   "data": "2026-12-18",
+   "valore": 1.724,
+   "var_5g": 0.0,
+   "var_20g": 0.125,
    "unita": "pp"
   }
  },
@@ -78,9 +123,38 @@
    "var_20g": -0.13,
    "unita": "pp",
    "lettura": "positiva, ferma"
+  },
+  {
+   "area": "area euro",
+   "nome": "Inclinazione euro 10-2 anni (pp)",
+   "fonte": "BCE",
+   "data": "2026-12-21",
+   "valore": 0.275,
+   "var_5g": 0.058,
+   "var_20g": -0.019,
+   "unita": "pp",
+   "lettura": "positiva, ferma"
   }
  ],
  "cambi": {
+  "EURCHF": {
+   "nome": "Euro/franco",
+   "fonte": "BCE",
+   "data": "2026-12-22",
+   "valore": 0.9247,
+   "var_5g": -0.79,
+   "var_20g": 0.7,
+   "unita": "%"
+  },
+  "EURJPY": {
+   "nome": "Euro/yen",
+   "fonte": "BCE",
+   "data": "2026-12-22",
+   "valore": 172.84,
+   "var_5g": -0.62,
+   "var_20g": -0.89,
+   "unita": "%"
+  },
   "DOLLARO": {
    "nome": "Dollaro ampio pesato (indice)",
    "fonte": "FRED",
@@ -146,36 +220,36 @@
    "nota": null,
    "piu_probabile": {
     "esito": "tassi fermi",
-    "prob": 0.935,
-    "var_1g": 0.03,
+    "prob": 0.95,
+    "var_1g": 0.045,
     "domanda": "Will the ECB make no change to the deposit facility rate at the February meeting?",
-    "volume_24h": 2983
+    "volume_24h": 2883
    },
    "quote": [
     {
      "esito": "tassi fermi",
-     "prob": 0.935,
-     "var_1g": 0.03,
+     "prob": 0.95,
+     "var_1g": 0.045,
      "domanda": "Will the ECB make no change to the deposit facility rate at the February meeting?",
-     "volume_24h": 2983
+     "volume_24h": 2883
     },
     {
      "esito": "rialzo 25 pb",
-     "prob": 0.041,
-     "var_1g": -0.0485,
+     "prob": 0.035,
+     "var_1g": -0.0535,
      "domanda": "Will the ECB increase the deposit facility rate by 25 bps at the February meeting?",
-     "volume_24h": 2730
+     "volume_24h": 2769
     },
     {
      "esito": "taglio 25 pb",
      "prob": 0.005,
      "var_1g": null,
      "domanda": "Will the ECB decrease the deposit facility rate by 25 bps at the February meeting?",
-     "volume_24h": 2510
+     "volume_24h": 2500
     },
     {
      "esito": "taglio 50+ pb",
-     "prob": 0.004,
+     "prob": 0.003,
      "var_1g": -0.0005,
      "domanda": "Will the ECB decrease the deposit facility rate by 50+ bps at the February meeting?",
      "volume_24h": 2095
@@ -214,13 +288,8 @@
  ],
  "giorni_riunioni": 14,
  "errori": {
-  "EUR_10A": "TimeoutError: The read operation timed out",
-  "EUR_30A": "TimeoutError: The read operation timed out",
   "BCE_DFR": "TimeoutError: The read operation timed out",
-  "ESTR": "HTTPError: HTTP Error 504: Gateway Time-out",
-  "EURUSD": "HTTPError: HTTP Error 504: Gateway Time-out",
-  "EURCHF": "TimeoutError: The read operation timed out",
-  "EURJPY": "TimeoutError: The read operation timed out",
+  "EURUSD": "TimeoutError: The read operation timed out",
   "EURGBP": "TimeoutError: The read operation timed out"
  }
 }

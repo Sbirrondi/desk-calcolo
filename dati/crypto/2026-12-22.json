@@ -1,29 +1,29 @@
 {
  "data": "2026-12-22",
- "creato": "2026-12-22T13:06Z",
+ "creato": "2026-12-22T19:12Z",
  "derivati": {
   "BTC": {
    "fonte": "OKX",
-   "funding_8h_pct": 0.0066,
-   "funding_annuo_pct": 7.3,
-   "oi_usd": 1433069601
+   "funding_8h_pct": 0.0061,
+   "funding_annuo_pct": 6.7,
+   "oi_usd": 1419258246
   },
   "ETH": {
    "fonte": "OKX",
-   "funding_8h_pct": 0.0008,
-   "funding_annuo_pct": 0.9,
-   "oi_usd": 1013001763
+   "funding_8h_pct": 0.0026,
+   "funding_annuo_pct": 2.9,
+   "oi_usd": 1013373326
   }
  },
  "miner": {
-  "prezzo_btc": 45141.0,
-  "hashrate_ehs": 865.4,
-  "hashprice_usd_ph_giorno": 23.66,
+  "prezzo_btc": 45143.0,
+  "hashrate_ehs": 866.0,
+  "hashprice_usd_ph_giorno": 23.65,
   "commissioni_quota_pct": 0.8,
-  "prossimo_aggiustamento_pct": -5.15,
-  "blocchi_all_aggiustamento": 618,
-  "hashprice_20g": 26.71,
-  "var_hashprice_20g_pct": -11.4
+  "prossimo_aggiustamento_pct": -5.0,
+  "blocchi_all_aggiustamento": 581,
+  "hashprice_20g": 26.72,
+  "var_hashprice_20g_pct": -11.5
  },
  "fear_greed": {
   "oggi": 12,
@@ -42,25 +42,25 @@
    "ticker": "CLSK",
    "tipo": "difficolta_in_calo",
    "forza": "bassa",
-   "messaggio": "CLSK: prossimo aggiustamento di difficoltà stimato -5.2% tra 618 blocchi"
+   "messaggio": "CLSK: prossimo aggiustamento di difficoltà stimato -5.0% tra 581 blocchi"
   },
   {
    "ticker": "CIFR",
    "tipo": "difficolta_in_calo",
    "forza": "bassa",
-   "messaggio": "CIFR: prossimo aggiustamento di difficoltà stimato -5.2% tra 618 blocchi"
+   "messaggio": "CIFR: prossimo aggiustamento di difficoltà stimato -5.0% tra 581 blocchi"
   },
   {
    "ticker": "MARA",
    "tipo": "difficolta_in_calo",
    "forza": "bassa",
-   "messaggio": "MARA: prossimo aggiustamento di difficoltà stimato -5.2% tra 618 blocchi"
+   "messaggio": "MARA: prossimo aggiustamento di difficoltà stimato -5.0% tra 581 blocchi"
   },
   {
    "ticker": "WULF",
    "tipo": "difficolta_in_calo",
    "forza": "bassa",
-   "messaggio": "WULF: prossimo aggiustamento di difficoltà stimato -5.2% tra 618 blocchi"
+   "messaggio": "WULF: prossimo aggiustamento di difficoltà stimato -5.0% tra 581 blocchi"
   }
  ],
  "errori": {}

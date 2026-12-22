@@ -84,17 +84,17 @@
   },
   "20-Year": {
    "termine": "20-Year",
-   "data": "2026-11-18",
+   "data": "2026-12-22",
    "cusip": "912810UZ9",
-   "rendimento": 5.459,
-   "bid_to_cover": 2.63,
-   "quota_indiretti": 0.6037958701586873,
-   "quota_dealer": 0.12943746278672946,
-   "dispersione_pb": 4.499999999999993,
-   "z_bid_to_cover": 0.03,
-   "z_quota_indiretti": 0.23,
-   "z_quota_dealer": 0.66,
-   "z_dispersione_pb": -0.87,
+   "rendimento": 5.44,
+   "bid_to_cover": 2.8,
+   "quota_indiretti": 0.6162376571941807,
+   "quota_dealer": 0.06233771120874572,
+   "dispersione_pb": 5.000000000000071,
+   "z_bid_to_cover": 1.19,
+   "z_quota_indiretti": 0.35,
+   "z_quota_dealer": -1.39,
+   "z_dispersione_pb": -0.15,
    "giudizio": "normale",
    "aste_in_storia": 12
   },
@@ -120,8 +120,8 @@
  "controllo": {
   "fonte_usata": "TreasuryDirect + Fiscal Data",
   "errori_fonti": {},
-  "righe_scaricate": 545,
-  "aste_valide": 251,
+  "righe_scaricate": 546,
+  "aste_valide": 252,
   "campi_prima_riga": [
    "accruedInterest",
    "accruedInterestPerAmount",
@@ -164,8 +164,8 @@
    "cusip",
    "datedDate"
   ],
-  "ultima_data_scaricata": "2026-12-10",
-  "ultima_asta_valida": "2026-12-10",
+  "ultima_data_scaricata": "2026-12-22",
+  "ultima_asta_valida": "2026-12-22",
   "scartate_recenti": []
  },
  "fonte_indietro": false

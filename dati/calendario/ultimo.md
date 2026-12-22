@@ -1,7 +1,7 @@
 # Calendario della settimana (dal 2026-12-22)
 
 ## Trimestrali (book, tesi, watchlist)
-- 2027-01-13: DAL, EPS atteso 1.393
+- 2027-01-12: DAL, EPS atteso 1.393
 - 2027-01-14: TSM, EPS atteso 5.1641
 - 2027-01-15: UNH, EPS atteso 2.40127
 - 2027-01-16: HDB, EPS atteso 0.415
@@ -16,7 +16,7 @@
 - 2027-01-28: STM, EPS atteso 0.55856
 - 2027-01-28: STMMI.MI
 - 2027-01-28: TMUS, EPS atteso 2.585
-- 2027-02-02: AMD, EPS atteso 2.93236
+- 2027-02-02: AMD, EPS atteso 2.93762
 - 2027-02-02: BNP.PA, EPS atteso 2.53962
 - 2027-02-02: CB, EPS atteso 7.29238
 - 2027-02-02: ETN, EPS atteso 4.14426
@@ -24,7 +24,7 @@
 - 2027-02-03: CRNC, EPS atteso 0.0575
 - 2027-02-03: GOOGL, EPS atteso 3.24875
 - 2027-02-03: LLY, EPS atteso 11.26167
-- 2027-02-03: NOVO-B.CO, EPS atteso 4.35307
+- 2027-02-03: NOVO-B.CO, EPS atteso 4.43707
 - 2027-02-03: NVO, EPS atteso 4.90825
 - 2027-02-03: WM, EPS atteso 2.07889
 - 2027-02-04: AMZN, EPS atteso 2.49111
@@ -32,7 +32,7 @@
 - 2027-02-04: LION, EPS atteso 0.19784
 - 2027-02-09: AZN
 - 2027-02-09: BMPS.MI
-- 2027-02-09: GILD, EPS atteso 1.08983
+- 2027-02-09: GILD, EPS atteso 1.0884
 - 2027-02-09: MICC.AS
 - 2027-02-09: SPCX, EPS atteso 0.36248
 - 2027-02-09: SPGI, EPS atteso 3.97011
@@ -65,15 +65,18 @@
 - 2027-02-25: ARGX, EPS atteso 6.7425
 - 2027-02-25: MARA, EPS atteso -0.17667
 - 2027-02-25: MELI, EPS atteso 10.0266
+- 2027-02-25: MMB.PA
 - 2027-02-25: SMR, EPS atteso -0.15426
 - 2027-02-25: SOUN, EPS atteso -0.04
 - 2027-02-25: WULF, EPS atteso -0.152
-- 2027-03-02: RIGL, EPS atteso 1.07958
+- 2027-03-02: RIGL, EPS atteso 1.06958
 - 2027-03-03: AVGO, EPS atteso 3.82818
 - 2027-03-03: MDA, EPS atteso 0.31761
 - 2027-03-04: AZM.MI
+- 2027-03-04: BNJ.AS
 - 2027-03-04: KR, EPS atteso 1.36483
 - 2027-03-04: SSYS, EPS atteso 0.0525
+- 2027-03-04: UMG.AS
 - 2027-03-09: G.MI
 - 2027-03-10: CREX
 - 2027-03-10: RHM.DE, EPS atteso 16.08473
@@ -81,6 +84,7 @@
 - 2027-03-11: VIV.PA
 - 2027-03-15: CYPH
 - 2027-03-15: DFLI
+- 2027-03-22: EXO.AS
 - 2027-03-22: LAES
 
 ## Dati macro (USD ed EUR, impatto alto e medio; ora di New York)

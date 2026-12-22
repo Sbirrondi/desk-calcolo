@@ -1,6 +1,6 @@
 {
  "data": "2026-12-22",
- "creato": "2026-12-22T13:06Z",
+ "creato": "2026-12-22T19:11Z",
  "fonte": "Yahoo Finance, consenso degli analisti",
  "giorni_archivio": 2,
  "righe": [
@@ -52,24 +52,24 @@
   },
   {
    "ticker": "AMD",
-   "eps": 17.64064,
+   "eps": 17.65288,
    "eps_30g": 17.63825,
    "in_perdita": false,
    "utili": {
-    "7": 0.0,
-    "30": 0.0,
-    "90": 13.3
+    "7": 0.1,
+    "30": 0.1,
+    "90": 13.4
    },
    "alzate": 39,
    "tagliate": 4,
-   "ricavi_attesi": 95949102070.0,
+   "ricavi_attesi": 96002442070.0,
    "valuta": "USD",
    "ricavi": {
     "7": null,
     "30": null,
     "90": null
    },
-   "utili_valore_30g": 0.0024,
+   "utili_valore_30g": 0.0146,
    "prezzo_30g": 17.3,
    "da_verificare": false
   },
@@ -171,7 +171,7 @@
    "eps_30g": 56.94492,
    "in_perdita": false,
    "utili": {
-    "7": 0.1,
+    "7": -0.1,
     "30": 0.1,
     "90": 10.3
    },
@@ -194,7 +194,7 @@
    "eps_30g": 56.94492,
    "in_perdita": false,
    "utili": {
-    "7": 0.1,
+    "7": -0.1,
     "30": 0.1,
     "90": 10.3
    },
@@ -327,6 +327,29 @@
    "da_verificare": false
   },
   {
+   "ticker": "BNJ.AS",
+   "eps": 1.57333,
+   "eps_30g": 1.35271,
+   "in_perdita": false,
+   "utili": {
+    "7": 12.6,
+    "30": 16.3,
+    "90": 7.8
+   },
+   "alzate": 1,
+   "tagliate": 3,
+   "ricavi_attesi": 8087844590.0,
+   "valuta": "EUR",
+   "ricavi": {
+    "7": null,
+    "30": null,
+    "90": null
+   },
+   "utili_valore_30g": 0.2206,
+   "prezzo_30g": null,
+   "da_verificare": false
+  },
+  {
    "ticker": "BNP.PA",
    "eps": 12.95015,
    "eps_30g": 12.99891,
@@ -375,23 +398,23 @@
   {
    "ticker": "BWXT",
    "eps": 5.21355,
-   "eps_30g": 5.1838,
+   "eps_30g": 5.20558,
    "in_perdita": false,
    "utili": {
-    "7": 0.2,
-    "30": 0.6,
-    "90": -0.9
+    "7": 0.0,
+    "30": 0.2,
+    "90": -1.0
    },
    "alzate": 6,
    "tagliate": 6,
-   "ricavi_attesi": 4119805880.0,
+   "ricavi_attesi": 4116158820.0,
    "valuta": "USD",
    "ricavi": {
     "7": null,
     "30": null,
     "90": null
    },
-   "utili_valore_30g": 0.0297,
+   "utili_valore_30g": 0.008,
    "prezzo_30g": 22.8,
    "da_verificare": false
   },
@@ -499,7 +522,7 @@
    },
    "alzate": 1,
    "tagliate": 0,
-   "ricavi_attesi": 613412100.0,
+   "ricavi_attesi": 603602100.0,
    "valuta": "USD",
    "ricavi": {
     "7": null,
@@ -718,6 +741,29 @@
    "da_verificare": false
   },
   {
+   "ticker": "EXO.AS",
+   "eps": 1.19258,
+   "eps_30g": 1.26279,
+   "in_perdita": false,
+   "utili": {
+    "7": -6.5,
+    "30": -5.6,
+    "90": -5.6
+   },
+   "alzate": 1,
+   "tagliate": 0,
+   "ricavi_attesi": 0.0,
+   "valuta": null,
+   "ricavi": {
+    "7": null,
+    "30": null,
+    "90": null
+   },
+   "utili_valore_30g": -0.0702,
+   "prezzo_30g": null,
+   "da_verificare": false
+  },
+  {
    "ticker": "G.MI",
    "eps": 3.42816,
    "eps_30g": 3.39068,
@@ -752,7 +798,7 @@
    },
    "alzate": 20,
    "tagliate": 4,
-   "ricavi_attesi": 33576622199.0,
+   "ricavi_attesi": 33578375990.0,
    "valuta": "USD",
    "ricavi": {
     "7": null,
@@ -811,7 +857,7 @@
   },
   {
    "ticker": "GOOGL",
-   "eps": 14.91558,
+   "eps": 14.9155,
    "eps_30g": 14.89133,
    "in_perdita": false,
    "utili": {
@@ -821,14 +867,14 @@
    },
    "alzate": 4,
    "tagliate": 5,
-   "ricavi_attesi": 638976287750.0,
+   "ricavi_attesi": 638935310390.0,
    "valuta": "USD",
    "ricavi": {
     "7": null,
     "30": null,
     "90": null
    },
-   "utili_valore_30g": 0.0243,
+   "utili_valore_30g": 0.0242,
    "prezzo_30g": 5.3,
    "da_verificare": false
   },
@@ -1087,7 +1133,7 @@
   },
   {
    "ticker": "META",
-   "eps": 33.70931,
+   "eps": 33.68615,
    "eps_30g": 33.90065,
    "in_perdita": false,
    "utili": {
@@ -1097,38 +1143,61 @@
    },
    "alzate": 2,
    "tagliate": 5,
-   "ricavi_attesi": 313327846400.0,
+   "ricavi_attesi": 313419044920.0,
    "valuta": "USD",
    "ricavi": {
     "7": null,
     "30": null,
     "90": null
    },
-   "utili_valore_30g": -0.1913,
+   "utili_valore_30g": -0.2145,
    "prezzo_30g": 24.0,
    "da_verificare": false
   },
   {
    "ticker": "MICC.AS",
-   "eps": 0.91266,
+   "eps": 0.90972,
    "eps_30g": 0.90527,
    "in_perdita": false,
    "utili": {
-    "7": 0.6,
-    "30": 0.8,
-    "90": 3.4
+    "7": -0.2,
+    "30": 0.5,
+    "90": 3.0
    },
    "alzate": 10,
    "tagliate": 0,
-   "ricavi_attesi": 8864703390.0,
+   "ricavi_attesi": 8864783460.0,
    "valuta": "EUR",
    "ricavi": {
     "7": null,
     "30": null,
     "90": null
    },
-   "utili_valore_30g": 0.0074,
+   "utili_valore_30g": 0.0044,
    "prezzo_30g": 8.8,
+   "da_verificare": false
+  },
+  {
+   "ticker": "MMB.PA",
+   "eps": 2.3835,
+   "eps_30g": 2.329,
+   "in_perdita": false,
+   "utili": {
+    "7": 0.0,
+    "30": 2.3,
+    "90": 2.3
+   },
+   "alzate": 1,
+   "tagliate": 0,
+   "ricavi_attesi": 9934355000.0,
+   "valuta": "EUR",
+   "ricavi": {
+    "7": null,
+    "30": null,
+    "90": null
+   },
+   "utili_valore_30g": 0.0545,
+   "prezzo_30g": null,
    "da_verificare": false
   },
   {
@@ -1160,7 +1229,7 @@
    "eps_30g": 208.82883,
    "in_perdita": false,
    "utili": {
-    "7": 2.2,
+    "7": 1.3,
     "30": -1.2,
     "90": 15.8
    },
@@ -1179,24 +1248,24 @@
   },
   {
    "ticker": "NOVO-B.CO",
-   "eps": 22.74765,
+   "eps": 22.85902,
    "eps_30g": 22.59391,
    "in_perdita": false,
    "utili": {
-    "7": 0.0,
-    "30": 0.7,
-    "90": 4.1
+    "7": 0.5,
+    "30": 1.2,
+    "90": 4.6
    },
    "alzate": 13,
    "tagliate": 2,
-   "ricavi_attesi": 316144476350.0,
+   "ricavi_attesi": 316769839230.0,
    "valuta": "DKK",
    "ricavi": {
     "7": null,
     "30": null,
     "90": null
    },
-   "utili_valore_30g": 0.1537,
+   "utili_valore_30g": 0.2651,
    "prezzo_30g": 0.8,
    "da_verificare": false
   },
@@ -1235,7 +1304,7 @@
    },
    "alzate": 5,
    "tagliate": 0,
-   "ricavi_attesi": 316144476350.0,
+   "ricavi_attesi": 316769839230.0,
    "valuta": "DKK",
    "ricavi": {
     "7": null,
@@ -1340,24 +1409,24 @@
   },
   {
    "ticker": "RIGL",
-   "eps": 4.74876,
+   "eps": 4.99626,
    "eps_30g": 4.77626,
    "in_perdita": false,
    "utili": {
-    "7": -0.6,
-    "30": -0.6,
-    "90": -3.9
+    "7": 4.6,
+    "30": 4.6,
+    "90": 1.2
    },
    "alzate": 0,
    "tagliate": 1,
-   "ricavi_attesi": 384751000.0,
+   "ricavi_attesi": 392774200.0,
    "valuta": "USD",
    "ricavi": {
     "7": null,
     "30": null,
     "90": null
    },
-   "utili_valore_30g": -0.0275,
+   "utili_valore_30g": 0.22,
    "prezzo_30g": -10.9,
    "da_verificare": false
   },
@@ -1501,24 +1570,24 @@
   },
   {
    "ticker": "SPCX",
-   "eps": 4.22603,
+   "eps": 3.98278,
    "eps_30g": 4.20509,
    "in_perdita": false,
    "utili": {
-    "7": -0.6,
-    "30": 0.5,
-    "90": 127.1
+    "7": -6.3,
+    "30": -5.3,
+    "90": 114.0
    },
    "alzate": 6,
    "tagliate": 0,
-   "ricavi_attesi": 183169193780.0,
+   "ricavi_attesi": 183182968740.0,
    "valuta": "USD",
    "ricavi": {
     "7": null,
     "30": null,
     "90": null
    },
-   "utili_valore_30g": 0.0209,
+   "utili_valore_30g": -0.2223,
    "prezzo_30g": 17.7,
    "da_verificare": true
   },
@@ -1709,12 +1778,12 @@
   {
    "ticker": "TTE.PA",
    "eps": 11.73975,
-   "eps_30g": 11.45389,
+   "eps_30g": 11.59397,
    "in_perdita": false,
    "utili": {
-    "7": -0.5,
-    "30": 2.5,
-    "90": 17.2
+    "7": -0.1,
+    "30": 1.3,
+    "90": 16.2
    },
    "alzate": 5,
    "tagliate": 3,
@@ -1725,7 +1794,7 @@
     "30": null,
     "90": null
    },
-   "utili_valore_30g": 0.2859,
+   "utili_valore_30g": 0.1458,
    "prezzo_30g": 1.8,
    "da_verificare": false
   },
@@ -1750,6 +1819,29 @@
    },
    "utili_valore_30g": 0.2211,
    "prezzo_30g": 5.5,
+   "da_verificare": false
+  },
+  {
+   "ticker": "UMG.AS",
+   "eps": 1.10228,
+   "eps_30g": 1.10032,
+   "in_perdita": false,
+   "utili": {
+    "7": 0.3,
+    "30": 0.2,
+    "90": 0.7
+   },
+   "alzate": 1,
+   "tagliate": 3,
+   "ricavi_attesi": 14511848720.0,
+   "valuta": "EUR",
+   "ricavi": {
+    "7": null,
+    "30": null,
+    "90": null
+   },
+   "utili_valore_30g": 0.002,
+   "prezzo_30g": null,
    "da_verificare": false
   },
   {
@@ -1787,7 +1879,7 @@
    },
    "alzate": 1,
    "tagliate": 0,
-   "ricavi_attesi": 79375531280.0,
+   "ricavi_attesi": 79388819100.0,
    "valuta": "EUR",
    "ricavi": {
     "7": null,
@@ -1902,7 +1994,7 @@
    },
    "alzate": 5,
    "tagliate": 14,
-   "ricavi_attesi": 14662381010.0,
+   "ricavi_attesi": 14671867400.0,
    "valuta": "USD",
    "ricavi": {
     "7": null,
@@ -2125,6 +2217,7 @@
   "URA",
   "USMV",
   "UUP",
+  "VEGF.DE",
   "VT",
   "VUAA.DE",
   "XBI",

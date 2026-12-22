@@ -18,8 +18,8 @@ Fonte: FRED (St. Louis Fed), CSV pubblico; date per serie.
 | Treasury 30 anni (%) | 2026-12-18 | 5.37 | +0,11 | +0,06 |
 | Inclinazione 10-2 anni (pp) | 2026-12-21 | 0.16 | +0,02 | -0,13 |
 | Inclinazione 10 anni-3 mesi (pp) | 2026-12-21 | 0.57 | +0,10 | +0,02 |
-| Spread high yield USA (pp) | 2026-12-18 | 3.65 | -0,15 | -0,11 |
-| Spread investment grade USA (pp) | 2026-12-18 | 0.97 | -0,02 | -0,01 |
+| Spread high yield USA (pp) | 2026-12-21 | 3.57 | -0,28 | -0,06 |
+| Spread investment grade USA (pp) | 2026-12-21 | 0.96 | -0,05 | -0,01 |
 | Condizioni finanziarie Chicago Fed (NFCI) | 2026-12-11 | -0.433 | -0,00 | +0,00 |
 | Stress finanziario St. Louis Fed | 2026-12-11 | -0.224 | +0,23 | +0,64 |
 | Inflazione attesa 5 anni (%) | 2026-12-21 | 2.13 | +0,06 | -0,02 |
