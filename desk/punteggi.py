@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import logging
+import os
 import math
 import operator
 import re
@@ -12,8 +14,11 @@ from pathlib import Path
 from statistics import mean
 from zoneinfo import ZoneInfo
 
+from . import eventi_societari
 from .config import Config
 from .tesi import Registro, Stato, Tesi, VoceDiario
+
+log = logging.getLogger(__name__)
 
 _OPERATORI = {">": operator.gt, ">=": operator.ge, "<": operator.lt, "<=": operator.le,
               "sopra": operator.gt, "sotto": operator.lt}
@@ -34,6 +39,16 @@ _CONDIZIONE_FASCIA = re.compile(
     r"\S.*?\bchiude(?:\s+il\s+(\d{1,2})/(\d{1,2})/(\d{4}))?\s+tra\s+(\d[\d.]*(?:,\d+)?)\s*(?:\$|€|£|USD|EUR)?"
     r"\s+e\s+(\d[\d.]*(?:,\d+)?)\s*(?:\$|€|£|USD|EUR)?\s*(?:\([^)]*\))?",
     re.IGNORECASE,
+)
+
+# Confronto con la media mobile delle chiusure: «SPY chiude il 29/1/2027 sotto la media delle ultime 200 chiusure»,
+# oppure la forma lunga «la chiusura … di SPY del 29/1/2027 è sotto la media delle ultime 200 chiusure …». Si giudica
+# solo alla data di verifica, sulla chiusura di quel giorno e le N−1 sedute prima; serve la storia lunga
+# (`dati/mercato/chiusure.json`, chiusure non aggiustate del repo pubblico).
+_CONDIZIONE_MEDIA = re.compile(
+    r"\b(?:chiude|chiusura\b.*?\bdel)\s+(?:il\s+)?(\d{1,2})/(\d{1,2})/(\d{4})\s+(?:è\s+)?(sopra|sotto)\s+la\s+media"
+    r"\s+delle\s+ultime\s+(\d+)\s+chiusure",
+    re.IGNORECASE | re.DOTALL,
 )
 
 
@@ -63,7 +78,22 @@ def interpreta(condizione: str | None, data_verifica: date | None = None) -> tup
         if not (math.isfinite(basso) and math.isfinite(alto) and basso < alto):
             return None
         return "tra", (basso, alto), False
+    if m := _CONDIZIONE_MEDIA.search(testo):
+        giorno, mese, anno, op, n = m.groups()
+        if data_verifica and date(int(anno), int(mese), int(giorno)) != data_verifica:
+            return None
+        if int(n) < 2:
+            return None
+        return f"{op.lower()}_media", int(n), False
     return None
+
+
+def media_alla_seduta(prezzi: dict[date, float], seduta: date, n: int) -> float:
+    """Media delle ultime `n` chiusure fino a `seduta` inclusa."""
+    giorni = sorted(g for g in prezzi if g <= seduta)[-n:]
+    if len(giorni) < n:
+        raise ValueError(f"servono {n} chiusure fino al {seduta}, ce ne sono {len(giorni)}")
+    return sum(prezzi[g] for g in giorni) / n
 
 
 def _storico(cartella: Path, oggi: date, simboli: set[str]):
@@ -94,7 +124,42 @@ def _storico(cartella: Path, oggi: date, simboli: set[str]):
                 continue
             if seduta <= giorno:
                 prezzi[ticker][seduta] = valore
+    _aggiungi_storia_lunga(prezzi, cartella, oggi, simboli)
     return prezzi, regimi
+
+
+FILE_STORIA_LUNGA = Path("mercato") / "chiusure.json"
+
+
+def _aggiungi_storia_lunga(prezzi, cartella: Path, oggi: date, simboli: set[str], dati: dict | None = None) -> None:
+    """Riempie le sedute che l'archivio del mattino non ha con le chiusure non aggiustate del repo pubblico
+    (`dati/mercato/chiusure.json`, ~2 anni): servono alle condizioni sulla media mobile. Le chiusure del mattino
+    restano quelle che fanno fede dove ci sono. Senza file locale, con `DESK_FONTE=pubblica` (ponte nel container)
+    o `DESK_STORIA_LUNGA=pubblica` (workflow della pagella) si legge dal raw del repo pubblico."""
+    if dati is None:
+        percorso = cartella / FILE_STORIA_LUNGA
+        if percorso.is_file():
+            dati = json.loads(percorso.read_text(encoding="utf-8"))
+        elif "pubblica" in (os.environ.get("DESK_FONTE"), os.environ.get("DESK_STORIA_LUNGA")):  # pragma: no cover
+            from .mercato_pubblico import FontePubblica
+
+            try:
+                dati = FontePubblica().dati
+            except Exception as e:  # noqa: BLE001 - la pagella non si ferma per la storia lunga
+                log.warning("Storia lunga pubblica non disponibile: %s", e)
+                return
+        else:
+            return
+    for ticker in simboli:
+        serie = ((dati.get("simboli") or {}).get(ticker) or {}).get("chiusure") or {}
+        for g, v in serie.items():
+            try:
+                seduta = date.fromisoformat(g)
+            except ValueError:
+                continue
+            if seduta <= oggi and seduta not in prezzi[ticker] and isinstance(v, (int, float)) and v > 0 \
+                    and math.isfinite(v):
+                prezzi[ticker][seduta] = float(v)
 
 
 _CRYPTO = {"BTC-USD", "ETH-USD"}
@@ -148,8 +213,11 @@ def stop_toccato(t: Tesi, prezzi: dict[date, float], fino: date) -> date | None:
     return next((g for g in sorted(prezzi) if t.aperta_il < g <= fino and oltre(prezzi[g], stop)), None)
 
 
-def _valuta(t: Tesi, prezzi: dict[date, float]) -> tuple[date, int]:
-    """Restituisce la seduta decisiva e l'esito, oppure il motivo del rinvio."""
+def _valuta(t: Tesi, prezzi: dict[date, float], attesa: str | None = None,
+            netto: float = 1.0) -> tuple[date, int]:
+    """Restituisce la seduta decisiva e l'esito, oppure il motivo del rinvio. `prezzi` sono già nei termini
+    dell'apertura (B-185); `attesa` è un evento societario senza fattore; `netto` il fattore degli eventi già
+    compresi nella soglia."""
     fine = t.data_verifica
     if not fine or fine <= t.aperta_il:
         raise ValueError("verifica da fissare dopo l'apertura")
@@ -162,8 +230,21 @@ def _valuta(t: Tesi, prezzi: dict[date, float]) -> tuple[date, int]:
     if not letta:
         raise ValueError("condizione di successo non interpretabile")
     op, soglia, entro = letta
+    if op.endswith("_media"):
+        # La condizione stessa dice di valutarla alla data anche dopo lo stop (es. 2026-12-18-spy-sma200-gennaio):
+        # lo stop di queste tesi è una revisione della probabilità, non il punteggio. Il rapporto tra chiusura e
+        # media non cambia con gli eventi societari (stesso fattore su entrambi).
+        if attesa:
+            raise ValueError(attesa)
+        seduta = _seduta_di_verifica(t, fine, prezzi)
+        media = media_alla_seduta(prezzi, seduta, int(soglia))
+        return seduta, int(_OPERATORI[op.split("_")[0]](prezzi[seduta], media))
+    if netto != 1.0:  # soglia scritta nei termini dopo l'evento: si riporta a quelli dell'apertura
+        soglia = (soglia[0] / netto, soglia[1] / netto) if op == "tra" else soglia / netto
     if stop and not entro:
         return stop, 0
+    if attesa and not entro:
+        raise ValueError(attesa)
     if op == "tra":
         seduta = _seduta_di_verifica(t, fine, prezzi)
         basso, alto = soglia
@@ -185,6 +266,8 @@ def _valuta(t: Tesi, prezzi: dict[date, float]) -> tuple[date, int]:
             return giorno, 1
     if stop:
         return stop, 0
+    if attesa:
+        raise ValueError(attesa)
     giorno = t.aperta_il + timedelta(days=1)
     while giorno <= fine:
         if (giorno.weekday() < 5 or t.ticker in _CRYPTO) and giorno not in prezzi:
@@ -413,7 +496,12 @@ def aggiorna(config: Config, oggi: date | None = None) -> Path:
                 and t.probabilita is not None and t.data_verifica and t.data_verifica > oggi
                 and t.livelli.stop_tesi is not None]
     prezzi, regimi = _storico(config.cartella_dati, oggi, {t.ticker for t in scadute + in_corso})
-    scadute += [t for t in in_corso if stop_toccato(t, prezzi[t.ticker], oggi)]
+    eventi = eventi_societari.carica(config.radice / "config" / "eventi_societari.yaml")  # B-185
+
+    def rettificata(t: Tesi):
+        return eventi_societari.rettifica(prezzi[t.ticker], eventi.get(t.ticker, []), t.aperta_il)
+
+    scadute += [t for t in in_corso if stop_toccato(t, rettificata(t)[0], oggi)]
     for t in scadute:
         if Path(t.id).name != t.id or not registro.esiste(t.id) or registro.carica(t.id) != t:
             raise ValueError(f"File e ID della tesi non corrispondono: {t.id}")
@@ -422,9 +510,11 @@ def aggiorna(config: Config, oggi: date | None = None) -> Path:
         for t in scadute:
             # Una ripartenza dopo la scrittura nel ledger completa solo il diario.
             if t.id not in esiti:
-                serie = prezzi[t.ticker]
+                serie, _, attesa = rettificata(t)
+                netto = eventi_societari.nette(eventi.get(t.ticker, []), t.id, t.aperta_il,
+                                               t.data_verifica or oggi)
                 try:
-                    seduta, esito = _valuta(t, serie)
+                    seduta, esito = _valuta(t, serie, attesa, netto)
                 except ValueError as exc:
                     attese[t.id] = str(exc)
                     continue
@@ -435,9 +525,13 @@ def aggiorna(config: Config, oggi: date | None = None) -> Path:
                     "aperta_il": t.aperta_il.isoformat(), "data_verifica": t.data_verifica.isoformat(),
                     "condizione_successo": t.condizione_successo, "probabilita": t.probabilita,
                     "esito": esito, "brier": (t.probabilita - esito) ** 2,
-                    "prezzo": serie[seduta], "data_prezzo": seduta.isoformat(),
+                    "prezzo": prezzi[t.ticker][seduta], "data_prezzo": seduta.isoformat(),
                     "valutata_il": oggi.isoformat(),
                 }
+                f_seduta = eventi_societari.rettifica(prezzi[t.ticker], eventi.get(t.ticker, []), t.aperta_il,
+                                                      seduta)[1]
+                if f_seduta != 1.0:
+                    esiti[t.id]["fattore_eventi"] = round(f_seduta, 6)
                 esiti[t.id]["approvata"] = _approvata(t)
                 if t.obiettivo_consenso and t.livelli.obiettivo:  # controllo del bias del 20/12
                     esiti[t.id] |= {"obiettivo_desk": t.livelli.obiettivo, "obiettivo_consenso": t.obiettivo_consenso,

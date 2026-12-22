@@ -174,7 +174,11 @@ def _idea(c: dict, verso: int, tipo: str, motivi: list[str], p: dict, oggi: date
     stop, obiettivo = x * (1 - verso * stop_pct / 100), x * (1 + verso * ob_pct / 100)
     cifre = 4 if x < 10 else 2
     lato = "long" if verso > 0 else "short"
-    return {"id": f"{oggi.isoformat()}-fx-{c['coppia'].lower()}-{lato}", "coppia": c["coppia"], "ticker": c["ticker"],
+    from .prob_barriere import probabilita
+
+    pr = probabilita(x, stop, obiettivo, c["vol_3m"], round(p["orizzonte_giorni"] * 252 / 365)) or {}
+    return {"p_obiettivo": pr.get("p_obiettivo"), "p_successo": pr.get("p_successo"),
+            "id": f"{oggi.isoformat()}-fx-{c['coppia'].lower()}-{lato}", "coppia": c["coppia"], "ticker": c["ticker"],
             "tipo": tipo, "lato": lato, "verso": f"euro {'su' if verso > 0 else 'giù'} contro {c['nome'].split('/')[1]}",
             "ingresso": round(x, cifre), "data_prezzo": c["data"], "stop": round(stop, cifre), "stop_pct": stop_pct,
             "obiettivo": round(obiettivo, cifre), "obiettivo_pct": ob_pct,
@@ -366,7 +370,9 @@ def in_markdown(a: dict) -> str:
                  f"stop {_num(i['stop'], cif)} (−{_num(i['stop_pct'])}%), obiettivo {_num(i['obiettivo'], cif)} "
                  f"(+{_num(i['obiettivo_pct'])}%), entro il {i['scadenza']}; nozionale per perdere al massimo "
                  f"{a['parametri']['perdita_max_idea_eur']} € allo stop: {_migliaia(i['nozionale_eur'] or 0)} €. "
-                 f"Perché: {'; '.join(i['motivi'])}. Invalidazione: {i['invalidazione']}.")
+                 + (f"Obiettivo toccato entro la scadenza per caso: {_num(100 * i['p_obiettivo'], 0)}%; chiusa in guadagno "
+                    f"{_num(100 * i['p_successo'], 0)}%. " if i.get("p_obiettivo") is not None else "")
+                 + f"Perché: {'; '.join(i['motivi'])}. Invalidazione: {i['invalidazione']}.")
     if not a["idee"]:
         r.append("- Nessuna coppia passa le regole oggi.")
     r += ["", "## Scenari delle banche centrali", ""]

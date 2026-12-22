@@ -952,6 +952,12 @@ def _cmd_tesi(args, config) -> int:
     elif args.azione == "valida":
         tutte = reg.tutte()  # solleva un errore leggibile se un file è malformato
         print(f"Registro valido: {len(tutte)} tesi, {len([t for t in tutte if t.aperta])} aperte.")
+        from .punteggi import interpreta
+
+        for t in tutte:  # 22/12: una condizione che la pagella non legge resta senza esito per sempre
+            if t.aperta and t.probabilita is not None and not interpreta(t.condizione_successo, t.data_verifica):
+                print(f"Attenzione: {t.id} ha una condizione di successo non leggibile dalla pagella "
+                      f"(«chiusura >= N entro la data», «X chiude il GG/MM/AAAA sopra|sotto N», «... tra A e B»).")
     elif args.azione == "deriva":
         from . import tesi_deriva
 

@@ -148,7 +148,13 @@ def _idea(oggi: date, chiave: str, nome: str, ticker: str, verso: int, tipo: str
         obiettivo = valore * (1 + verso * p["obiettivo_volte_stop"] * stop_pct / 100)
         dist = None
     cifre = 3 if unita == "pp" else 4 if valore < 10 else 2
-    return {"id": f"{oggi.isoformat()}-materie-{chiave}-{lato}", "chiave": chiave, "nome": nome, "ticker": ticker,
+    pr = {}
+    if unita != "pp":
+        from .prob_barriere import probabilita
+
+        pr = probabilita(valore, stop, obiettivo, dev_pct * math.sqrt(12), round(p["orizzonte_giorni"] * 252 / 365)) or {}
+    return {"p_obiettivo": pr.get("p_obiettivo"), "p_successo": pr.get("p_successo"),
+            "id": f"{oggi.isoformat()}-materie-{chiave}-{lato}", "chiave": chiave, "nome": nome, "ticker": ticker,
             "tipo": tipo, "lato": lato, "unita": unita, "ingresso": round(valore, cifre), "stop": round(stop, cifre),
             "obiettivo": round(obiettivo, cifre), "stop_pct": stop_pct, "stop_pp": dist,
             "scadenza": (oggi + timedelta(days=p["orizzonte_giorni"])).isoformat(),
@@ -303,6 +309,8 @@ def in_markdown(a: dict) -> str:
                  f"entro il {i['scadenza']}"
                  + (f"; nozionale per perdere al massimo {a['parametri']['perdita_max_idea_eur']} € allo stop: "
                     f"{fx._migliaia(i['nozionale_eur'])} €" if i.get("nozionale_eur") else "")
+                 + (f"; obiettivo toccato entro la scadenza per caso {fx._num(100 * i['p_obiettivo'], 0)}%, chiusa in "
+                    f"guadagno {fx._num(100 * i['p_successo'], 0)}%" if i.get("p_obiettivo") is not None else "")
                  + f". Perché: {'; '.join(i['motivi'])}. Invalidazione: {i['invalidazione']}.")
     if not a["idee"]:
         r.append("- Nessuna idea passa le regole oggi.")
