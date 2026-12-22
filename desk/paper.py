@@ -337,6 +337,7 @@ def esegui(config: Config, oggi: date | None = None, csv_dir=None, leghe: tuple[
         if leghe and voce.get("lega", "promosse") not in leghe:
             continue
         inizio = time.monotonic()
+        bt.STIMATE_CORRENTI.clear()
         riga = {"nome": nome, "lega": voce.get("lega", "promosse"),
                 **{k: voce.get(k) for k in ("file", "dal", "parametri", "stato", "sospesa_il")}}
         if riga["lega"] != "trade":
@@ -362,6 +363,8 @@ def esegui(config: Config, oggi: date | None = None, csv_dir=None, leghe: tuple[
                 riga.update(simula(voce, s, _storici(s, csv_dir), oggi))
         except Exception as e:  # un concorrente rotto non ferma gli altri
             riga["errore"] = f"{type(e).__name__}: {e}"
+        if bt.STIMATE_CORRENTI:
+            riga["chiusure_stimate"] = dict(bt.STIMATE_CORRENTI)
         print(f"{nome}: {time.monotonic() - inizio:.0f} s" + (f" ({riga['errore'][:80]})" if riga.get("errore") else ""),
               file=sys.stderr, flush=True)  # nel log del workflow: chi rallenta il giro
         concorrenti.append(riga)
@@ -370,6 +373,7 @@ def esegui(config: Config, oggi: date | None = None, csv_dir=None, leghe: tuple[
     esito = {"data": oggi.isoformat(), "capitale_per_strategia": CAPITALE, "leghe": LEGHE,
              "regime": _regime_corrente(config, oggi),
              "nota": "Soldi virtuali, nessun ordine. Rendimenti nella valuta dello strumento, cambio escluso.",
+             "chiusure_stimate": dict(bt.STIMATE_TUTTE),
              "strategie": concorrenti}
     cartella = config.cartella_dati / "paper"
     cartella.mkdir(parents=True, exist_ok=True)
@@ -399,7 +403,11 @@ def _nota_regime(esito: dict) -> str:
 
 def _nota_strategia(x: dict) -> str:
     gruppo = x.get("favorevole_solo_in")
-    return f" (Sharpe del backtest favorevole solo in {gruppo})" if gruppo else ""
+    nota = f" (Sharpe del backtest favorevole solo in {gruppo})" if gruppo else ""
+    stimate = sorted({d for v in (x.get("chiusure_stimate") or {}).values() for d in v})
+    if stimate:
+        nota += f" (chiusura stimata dalla barra oraria: {', '.join(stimate)})"
+    return nota
 
 
 def testo(esito: dict) -> str:

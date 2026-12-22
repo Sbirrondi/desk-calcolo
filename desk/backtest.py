@@ -701,20 +701,28 @@ def scrivi_nel_file(percorso: Path, e: dict, oggi: date) -> None:
     percorso.write_text(testo + sezione(e, oggi), encoding="utf-8")
 
 
-def rammenda(giornaliere: pd.Series, orarie: pd.Series) -> pd.Series:
-    """Yahoo a volte non dà la chiusura giornaliera delle ultime sedute europee (Xetra 18/12/2026: riga vuota) ma ha
-    le barre orarie. Dopo l'ultima chiusura giornaliera valida si aggiunge, per ogni giorno con barre orarie, l'ultima
-    barra oraria (approssima la chiusura: manca l'asta finale). Le date già valide non si toccano."""
+# Chiusure stimate dall'ultima barra oraria (vedi `rammenda`): {ticker: [date]}. TUTTE = dall'inizio del processo,
+# CORRENTI = azzerato dal paper prima di ogni strategia, per segnarle nella sua riga. Il paper rifà le curve da capo
+# a ogni corsa, quindi appena Yahoo pubblica la chiusura ufficiale la stima sparisce da sola.
+STIMATE_TUTTE: dict[str, list[str]] = {}
+STIMATE_CORRENTI: dict[str, list[str]] = {}
+
+
+def rammenda(giornaliere: pd.Series, orarie: pd.Series, oggi: pd.Timestamp | None = None) -> pd.Series:
+    """Yahoo a volte non dà la chiusura giornaliera di una seduta recente (Xetra 18/12/2026: riga vuota; cripto 21/12)
+    ma ha le barre orarie. Per ogni giorno coperto dalle barre orarie che non ha una chiusura giornaliera valida si
+    usa l'ultima barra oraria del giorno (approssima la chiusura: manca l'asta finale). Le chiusure valide non si
+    toccano; con `oggi` si escludono il giorno in corso e i successivi (barra non finita)."""
     g = giornaliere.dropna()
     o = orarie.dropna()
     if not len(o):
         return g
     ultime = o.groupby(pd.DatetimeIndex(o.index).normalize()).last()
-    ultimo = g.index.max() if len(g) else pd.Timestamp.min
-    nuove = ultime[ultime.index > ultimo]
+    if oggi is not None:
+        ultime = ultime[ultime.index < pd.Timestamp(oggi).normalize()]
+    nuove = ultime[~ultime.index.isin(g.index)]
     if not len(nuove):
         return g
-    nuove.attrs = {}
     out = pd.concat([g, nuove]).sort_index()
     out.attrs["rammendate"] = [str(d.date()) for d in nuove.index]
     return out
@@ -722,6 +730,41 @@ def rammenda(giornaliere: pd.Series, orarie: pd.Series) -> pd.Series:
 
 def _europeo(ticker: str) -> bool:
     return "." in ticker and not ticker.startswith("^") and not ticker.endswith("=X")
+
+
+def _cripto(ticker: str) -> bool:
+    return ticker.endswith("-USD")
+
+
+def _segna_stimate(ticker: str, c: pd.Series) -> None:
+    date = c.attrs.get("rammendate") or []
+    if date:
+        STIMATE_TUTTE[ticker] = date
+        STIMATE_CORRENTI[ticker] = date
+
+
+def rammenda_yahoo(ticker: str, c: pd.Series) -> pd.Series:  # pragma: no cover - rete
+    """Per titoli europei e cripto: barre orarie degli ultimi 10 giorni; per le cripto si toglie anche la barra
+    giornaliera del giorno UTC in corso, che non è finita."""
+    if not (_europeo(ticker) or _cripto(ticker)):
+        return c
+    import yfinance as yf
+
+    oggi = pd.Timestamp.now(tz="UTC").tz_localize(None).normalize()
+    if _cripto(ticker):
+        c = c[c.index < oggi]
+    try:
+        h = yf.download(ticker, period="10d", interval="60m", auto_adjust=True, progress=False)
+        o = h["Close"].iloc[:, 0] if isinstance(h["Close"], pd.DataFrame) else h["Close"]
+        idx = pd.to_datetime(o.index)
+        if idx.tz is not None:
+            idx = (idx.tz_convert("UTC") if _cripto(ticker) else idx).tz_localize(None)
+        o.index = idx
+        c = rammenda(c, o, oggi)
+    except Exception:  # noqa: BLE001 - senza orarie resta la serie giornaliera
+        return c
+    _segna_stimate(ticker, c)
+    return c
 
 
 def storico_yahoo(ticker: str, colonna: str = "Close", barre: str = "giorno") -> pd.Series:  # pragma: no cover
@@ -741,14 +784,8 @@ def storico_yahoo(ticker: str, colonna: str = "Close", barre: str = "giorno") ->
         indice = indice.tz_convert("America/New_York" if barre == "ora" else indice.tz).tz_localize(None)
     c.index = indice
     c = c.dropna()
-    if barre == "giorno" and colonna == "Close" and _europeo(ticker):
-        try:
-            h = yf.download(ticker, period="10d", interval="60m", auto_adjust=True, progress=False)
-            o = h["Close"].iloc[:, 0] if isinstance(h["Close"], pd.DataFrame) else h["Close"]
-            o.index = pd.to_datetime(o.index).tz_localize(None) if o.index.tz is not None else pd.to_datetime(o.index)
-            c = rammenda(c, o)
-        except Exception:  # noqa: BLE001 - senza orarie resta la serie giornaliera
-            pass
+    if barre == "giorno" and colonna == "Close":
+        c = rammenda_yahoo(ticker, c)
     return c
 
 

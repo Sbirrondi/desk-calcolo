@@ -252,15 +252,8 @@ def _scarica(simbolo: str, grezza: bool = False) -> pd.Series | None:  # pragma:
     c.index = pd.to_datetime(c.index).tz_localize(None)
     c = c.dropna()
     if not grezza and "=" not in simbolo:
-        from .backtest import _europeo, rammenda
-        if _europeo(simbolo):
-            try:
-                h = yf.download(simbolo, period="10d", interval="60m", auto_adjust=True, progress=False)
-                o = h["Close"].iloc[:, 0] if isinstance(h["Close"], pd.DataFrame) else h["Close"]
-                o.index = pd.to_datetime(o.index).tz_localize(None) if o.index.tz is not None else pd.to_datetime(o.index)
-                c = rammenda(c, o)
-            except Exception:  # noqa: BLE001
-                pass
+        from .backtest import rammenda_yahoo
+        c = rammenda_yahoo(simbolo, c)
     if not grezza:
         c = pulisci(simbolo, c)
     return c if c is not None and len(c) > 500 else None
@@ -317,7 +310,9 @@ def esegui(capitale_eur: float = 1000.0) -> dict:  # pragma: no cover - rete
                 righe.append({"scheda": nome, "gambe": gambe, **esito})
         except Exception as e:  # noqa: BLE001 - una scheda che non gira non ferma le altre
             righe.append({"scheda": nome, "errore": str(e)[:200]})
+    from .backtest import STIMATE_TUTTE
     out = {"generato": pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d %H:%M UTC"), "capitale_eur": capitale_eur,
+           "chiusure_stimate": {k: v for k, v in STIMATE_TUTTE.items() if k in str(strategie)},
            "listini": LISTINI, "confronti": righe}
     FILE.write_text(json.dumps(out, indent=1, ensure_ascii=False, default=float))
     return out
