@@ -1,5 +1,5 @@
 # Stagionalità dei rendimenti sui settori USA
-Famiglia: strategia · 22/12/2026 · Claude (team quant, 26° giro) · Stato: ipotesi scritta prima della prova
+Famiglia: strategia · 22/12/2026 · Claude (team quant, 26° giro) · Stato: scartata (BOCCIATA come previsto: Sharpe 0,34 contro 0,67 dei pesi uguali, drawdown -63,8% contro -52,5%; una gamba 0,31, due gambe 0,37)
 
 ## In una riga
 Ogni mese si compra il settore SPDR (o i due settori) che in passato ha reso di più proprio in quel mese
