@@ -104,6 +104,28 @@ def _cmd_importi_bloccati(args, config) -> int:
     return 1
 
 
+def _cmd_freno_mensile(args, config) -> int:
+    import json
+
+    from . import freno_mensile as fm
+
+    d = fm.da_file(config, args.mese or fm.mese_di(date.today()))
+    fm.salva(config, d)
+    print(json.dumps(d, ensure_ascii=False, indent=1) if args.json else fm.testo(d), end="" if not args.json else "\n")
+    return 0
+
+
+def _cmd_ingressi(args, config) -> int:
+    from . import ingressi
+
+    try:
+        print(ingressi.in_markdown(ingressi.raccogli(config)), end="")
+    except OSError as e:
+        print(f"Lista d'attesa non controllata, chiusure pubbliche non raggiungibili: {e}", file=sys.stderr)
+        return 1
+    return 0
+
+
 def _cmd_catena_mattino(args, config) -> int:
     import json
 
@@ -732,6 +754,10 @@ def _cmd_rischio(args, config) -> int:
     regime = json.loads(ultimo.read_text(encoding="utf-8")).get("regime") if ultimo.exists() else None
     m["esposizione"] = rischio.esposizione(book, regime, impostazioni.get("capitale_eur"))
     m["freno"] = rischio.freno(m, impostazioni.get("budget", {}) or {})
+    from . import freno_mensile  # PM 22/12: perdita massima mensile; avviso vicino al tetto, freno oltre
+    mensile = freno_mensile.da_file(config, freno_mensile.mese_di(oggi))
+    freno_mensile.salva(config, mensile)
+    m["freno"] += freno_mensile.eventi(mensile)
     m["modello_fattori"] = fattori_book.calcola(book, rischio.carica_storici(config), impostazioni)  # B-083
     m["modello_fattori"]["riga_brief"] = fattori_book.riga_brief(m["modello_fattori"])
     rischio.salva(config, m)
@@ -1070,6 +1096,8 @@ def costruisci_parser() -> argparse.ArgumentParser:
 
     mpub = sub.add_parser("mattino-pubblico", help="repo pubblico: macro, banche centrali, FX, materie, calendario conti")
     mpub.set_defaults(func=_cmd_mattino_pubblico)
+    igr = sub.add_parser("ingressi", help="livelli d'ingresso delle liste d'attesa sulle chiusure pubbliche (B-196)")
+    igr.set_defaults(func=_cmd_ingressi)
     mimp = sub.add_parser("mattino-importa", help="riporta dal repo pubblico i dati macro, FX, materie e calendario")
     mimp.set_defaults(func=_cmd_mattino_importa)
     cat = sub.add_parser("catena-mattino", help="controllo unico della catena del mattino nel repo pubblico")
@@ -1078,6 +1106,10 @@ def costruisci_parser() -> argparse.ArgumentParser:
     cat.add_argument("--json", action="store_true")
     cat.add_argument("--riga", action="store_true", help="solo la riga per il brief (vuota se tutto c'è)")
     cat.set_defaults(func=_cmd_catena_mattino)
+    fmm = sub.add_parser("freno-mensile", help="perdita del mese contro il tetto mensile (PM 22/12: 500 €)")
+    fmm.add_argument("--mese", help="AAAA-MM (senza: il mese di oggi)")
+    fmm.add_argument("--json", action="store_true")
+    fmm.set_defaults(func=_cmd_freno_mensile)
     ibl = sub.add_parser("importi-bloccati", help="quali testi del desk il filtro degli importi ferma oggi (dati veri)")
     ibl.set_defaults(func=_cmd_importi_bloccati)
 
@@ -1112,7 +1144,7 @@ def costruisci_parser() -> argparse.ArgumentParser:
     book.set_defaults(func=_cmd_portafoglio)
     om = sub.add_parser("ombra", help="gemello ombra: quanto renderebbero le proposte del desk, seguite o no")
     om.set_defaults(func=_cmd_ombra)
-    es = sub.add_parser("eseguiti", help="registra gli eseguiti di Biro (JSON) e aggiorna il book")
+    es = sub.add_parser("eseguiti", help="registra gli eseguiti del PM (JSON) e aggiorna il book")
     es.add_argument("--json", required=True)
     es.set_defaults(func=_cmd_eseguiti)
 
@@ -1133,14 +1165,14 @@ def costruisci_parser() -> argparse.ArgumentParser:
     dc.add_argument("file", nargs="*", help="dossier in analisi/claude/")
     dc.add_argument("--attive", action="store_true", help="i dossier di tutte le tesi aperte, coi campi della tesi")
     dc.add_argument("--gravi", action="store_true", help="solo gli errori, non gli avvisi da guardare")
-    dc.add_argument("--rigida", action="store_true", help="esce con 1 se c'è un errore (tesi di Biro escluse)")
+    dc.add_argument("--rigida", action="store_true", help="esce con 1 se c'è un errore (tesi del PM escluse)")
     dc.set_defaults(func=_cmd_dossier_controlla)
     sc = sub.add_parser("sec-correnti", help="8-K e 6-K di tutta la borsa dal feed EDGAR, per il repo pubblico (B-101)")
     sc.set_defaults(func=_cmd_sec_correnti)
     pm = sub.add_parser("pagella-macro", help="pagella delle idee macro di scenario, FX e materie, in R multipli (B-123)")
     pm.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/")
     pm.set_defaults(func=_cmd_pagella_macro)
-    dd = sub.add_parser("decisioni", help="diario delle decisioni di Biro riletto alla data, per la pagella (B-117)")
+    dd = sub.add_parser("decisioni", help="diario delle decisioni del PM riletto alla data, per la pagella (B-117)")
     dd.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/")
     dd.set_defaults(func=_cmd_decisioni)
     ts = sub.add_parser("tassi-scomposti", help="10 anni USA in reale e inflazione attesa, forma della curva 2-10 (B-121)")

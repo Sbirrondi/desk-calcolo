@@ -419,7 +419,7 @@ def giudica(oos: dict, dsr: float, confronto: dict) -> tuple[str, str]:
         motivi.append(f"Sharpe fuori campione {_f(oos['sharpe'])} sotto {_f(SHARPE_OOS_MINIMO)}")
     if not (dsr >= DSR_MINIMO):
         motivi.append(f"Sharpe deflazionato {_f(dsr)} sotto {_f(DSR_MINIMO)} (può essere fortuna)")
-    # Biro 13/12: Sharpe almeno quello del confronto meno 0,1 E drawdown migliore (prima bastava uno dei due)
+    # PM 13/12: Sharpe almeno quello del confronto meno 0,1 E drawdown migliore (prima bastava uno dei due)
     if not (oos["sharpe"] >= confronto["sharpe"] - MARGINE_SHARPE):
         motivi.append(f"Sharpe {_f(oos['sharpe'])} sotto quello del confronto ({_f(confronto['sharpe'])}) "
                       f"meno {_f(MARGINE_SHARPE)}")

@@ -10,7 +10,7 @@ il backtest se la stessa regola, con i pesi del motore calcolati sui dati USA, s
   (Xetra: 0,05%, minimo 1,25 €; Londra, quote in dollari: 0,05%, minimo 1,70 $) sul capitale dato, più uno spread.
 
 Ogni risultato c'è due volte: nella valuta dello strumento (USA contro UCITS: pesa solo l'esecuzione) e in euro
-(il conto di Biro: pesa anche il cambio, uguale per chi compra la quota in dollari o in euro dello stesso fondo).
+(il conto del PM: pesa anche il cambio, uguale per chi compra la quota in dollari o in euro dello stesso fondo).
 
 `--paper` tiene il paper della versione UCITS, separato dal campionato: stessi pesi del motore, eseguiti in Europa
 il giorno dopo, curva in euro da 1.000 € dal primo giorno registrato in `dati/backtest/ucits_paper.json`.
