@@ -312,7 +312,7 @@ def esegui(capitale_eur: float = 1000.0) -> dict:  # pragma: no cover - rete
             righe.append({"scheda": nome, "errore": str(e)[:200]})
     from .backtest import STIMATE_TUTTE
     out = {"generato": pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d %H:%M UTC"), "capitale_eur": capitale_eur,
-           "chiusure_stimate": {k: v for k, v in STIMATE_TUTTE.items() if k in str(strategie)},
+           "chiusure_stimate": {k: v for k, v in STIMATE_TUTTE.items() if k in str(righe)},
            "listini": LISTINI, "confronti": righe}
     FILE.write_text(json.dumps(out, indent=1, ensure_ascii=False, default=float))
     return out
@@ -350,7 +350,10 @@ def esegui_paper(capitale_eur: float = 1000.0) -> dict:  # pragma: no cover - re
                                "costo_bps": round(costo, 2), "posizione_prossima": posizione(d, m)}
         except Exception as e:  # noqa: BLE001
             strategie[nome] = {"dal": dal, "errore": str(e)[:200]}
-    out = {"generato": pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d %H:%M UTC"), "capitale_eur": capitale_eur,
+    from .backtest import STIMATE_TUTTE
+    out = {"generato": pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d %H:%M UTC"),
+           "chiusure_stimate": {k: v for k, v in STIMATE_TUTTE.items() if k in str(strategie)},
+           "capitale_eur": capitale_eur,
            "nota": "Versione UCITS delle promosse: pesi del motore eseguiti in Europa il giorno dopo, in euro. "
                    "Separata dal campionato, che resta sugli ETF USA.", "strategie": strategie}
     FILE_PAPER.write_text(json.dumps(out, indent=1, ensure_ascii=False, default=float))
