@@ -18,10 +18,10 @@
  "verdetto": "PROMOSSA",
  "motivo": "supera tutte le soglie",
  "fuori_campione": {
-  "rendimento_annuo": 0.14099943341505816,
-  "volatilita_annua": 0.10524526122661988,
-  "sharpe": 1.3063546930354981,
-  "max_drawdown": -0.13580435916918143,
+  "rendimento_annuo": 0.14099936568909643,
+  "volatilita_annua": 0.10524522928211703,
+  "sharpe": 1.3063544929922644,
+  "max_drawdown": -0.13580411483204058,
   "trade": 501,
   "esposizione": 1.0,
   "giorni": 1679,
@@ -35,12 +35,12 @@
    "regime-macro-azioni": 0.227
   }
  },
- "sharpe_deflazionato": 0.9857273847738856,
+ "sharpe_deflazionato": 0.9857274798158522,
  "compra_e_tieni_stesso_periodo": {
-  "rendimento_annuo": 0.23760763338708624,
-  "volatilita_annua": 0.18731585235074713,
-  "sharpe": 1.2324923951250557,
-  "max_drawdown": -0.1990773332036081,
+  "rendimento_annuo": 0.2376076616413645,
+  "volatilita_annua": 0.1873158507780714,
+  "sharpe": 1.2324925252165224,
+  "max_drawdown": -0.19907727961428356,
   "trade": 1,
   "esposizione": 1.0,
   "giorni": 1679,
@@ -95,23 +95,23 @@
    "rialzo": {
     "giorni": 807,
     "esito": "favorevole",
-    "media_bps": 6.751730300318785,
-    "sharpe": 1.6080855972566181,
-    "sharpe_confronto": 1.3643505393630462
+    "media_bps": 6.751723883275843,
+    "sharpe": 1.6080843373459437,
+    "sharpe_confronto": 1.3643506155065148
    },
    "neutro": {
     "giorni": 538,
     "esito": "favorevole",
-    "media_bps": 5.164049982558024,
-    "sharpe": 1.2010818196862425,
-    "sharpe_confronto": 1.207280330135937
+    "media_bps": 5.164040189273668,
+    "sharpe": 1.201080130126915,
+    "sharpe_confronto": 1.2072791953708963
    },
    "stress": {
     "giorni": 334,
     "esito": "debole",
-    "media_bps": 2.794855169069417,
-    "sharpe": 0.7129057215170189,
-    "sharpe_confronto": 0.8929127127531591
+    "media_bps": 2.794873924166033,
+    "sharpe": 0.7129107232980365,
+    "sharpe_confronto": 0.8929161493454513
    }
   },
   "osservati": false,
@@ -759,7 +759,7 @@
    2.1244,
    2.1436,
    2.0895,
-   2.171,
+   2.1709,
    2.1934,
    2.202,
    2.1715,
@@ -793,7 +793,7 @@
    2.2613,
    2.2184,
    2.2011,
-   2.2541,
+   2.254,
    2.2724,
    2.3004,
    2.3123,
