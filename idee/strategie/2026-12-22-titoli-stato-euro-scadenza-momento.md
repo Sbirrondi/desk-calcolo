@@ -26,3 +26,38 @@ Il confronto del motore sono i tre ETF a pesi uguali.
 
 ## Cosa la smentirebbe
 - Verdetto diverso da PROMOSSA.
+
+## Backtest (2026-12-22, `desk backtest`)
+
+**Verdetto: DA RIVEDERE** · Sharpe fuori campione 0,41 sotto 0,50; Sharpe deflazionato 0,95 sotto 0,95 (può essere fortuna).
+
+| | Strategia (fuori campione) | Pesi uguali |
+|---|---:|---:|
+| Rendimento annuo | 2,7% | 1,5% |
+| Volatilità annua | 7,0% | 5,6% |
+| Sharpe | 0,41 | 0,30 |
+| Max drawdown | -17,7% | -25,0% |
+| Trade | 43 | 1 |
+| Esposizione | 100,0% | 100,0% |
+
+Periodo fuori campione 2011-10-14 → 2026-12-22 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,95 su 1 tentativi. Costi 10 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 19,3 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+
+Pesi uguali a pari esposizione (100,0% investito, resto in liquidità a tasso zero). Rendimento annuo 1,5%, Sharpe 0,30, max drawdown -25,0%. Il drawdown della strategia è migliore. Il confronto è diagnostico e non cambia il verdetto.
+
+Pesi medi fissi della strategia (100,0% investito, resto in liquidità a tasso zero). Rendimento annuo 1,6%, Sharpe 0,27, max drawdown -29,0%. Il drawdown della strategia è migliore. Il confronto è diagnostico e non cambia il verdetto.
+
+Universo IBGS.AS, IBGM.AS, IBGL.AS (i simboli con ^ sono solo segnali); storia comune dal 2008-01-02. Esposizione lorda media 1,00, rotazione annua 5,45 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
+
+### Regime del cockpit fuori campione
+
+| | Rialzo | Neutro | Stress |
+|---|---:|---:|---:|
+| Sedute | 1832 | 1200 | 853 |
+| Media netta per seduta (pb) | 0,53 | 2,23 | 0,92 |
+| Sharpe strategia | 0,22 | 0,79 | 0,27 |
+| Sharpe confronto | 0,56 | 0,10 | 0,19 |
+| Esito sullo Sharpe | debole | favorevole | debole |
+
+**Sharpe favorevole solo in neutro.**
+
+Storico settimanale ricostruito al 2026-12-21, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.
