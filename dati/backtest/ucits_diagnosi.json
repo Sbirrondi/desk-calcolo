@@ -1,0 +1,274 @@
+{
+ "generato": "2026-12-22 03:06 UTC",
+ "coppie": [
+  {
+   "coppia": [
+    "CSPX.L",
+    "SXR8.DE"
+   ],
+   "nota": "S&P 500, stesso fondo IE00B5BMR087: Londra $ contro Xetra €",
+   "dal": "2010-09-15",
+   "solo_a": 9,
+   "solo_b": 22,
+   "esempi_solo_a": [
+    "2024-12-31",
+    "2025-05-01",
+    "2025-12-24",
+    "2025-12-31",
+    "2026-05-01"
+   ],
+   "esempi_solo_b": [
+    "2025-05-26",
+    "2025-08-25",
+    "2026-05-04",
+    "2026-05-25",
+    "2026-08-31"
+   ],
+   "fermi_a": 1,
+   "fermi_b": 78,
+   "quota_fermi_a": 0.0002,
+   "quota_fermi_b": 0.0189,
+   "salti_a": [],
+   "salti_b": [
+    "2010-11-01"
+   ],
+   "correlazione_giornaliera": 0.7376789396889293,
+   "correlazione_settimanale": 0.8595263909608303,
+   "a": {
+    "sharpe": 0.9092596518086515,
+    "rendimento_annuo": 0.15084221245691487,
+    "max_drawdown": -0.3328065683647141,
+    "sedute": 4106,
+    "dal": "2010-09-16",
+    "al": "2026-12-17"
+   },
+   "b": {
+    "sharpe": 0.8134239232485979,
+    "rendimento_annuo": 0.1322562891349428,
+    "max_drawdown": -0.3378386970039122,
+    "sedute": 4128,
+    "dal": "2010-09-16",
+    "al": "2026-12-17"
+   },
+   "cambio": {
+    "stesso_giorno": {
+     "correlazione": 0.7321235287122061,
+     "scarto_giornaliero_bps": 78.98434452515387
+    },
+    "giorno_prima": {
+     "correlazione": 0.689014191584947,
+     "scarto_giornaliero_bps": 85.23028385029446
+    },
+    "giorno_dopo": {
+     "correlazione": 0.8194324806659352,
+     "scarto_giornaliero_bps": 64.53234345519168
+    }
+   }
+  },
+  {
+   "coppia": [
+    "IDTM.L",
+    "IBTM.MI"
+   ],
+   "nota": "Treasury 7-10 anni, stesso fondo IE00B1FZS798: Londra $ contro Milano €",
+   "dal": "2009-01-02",
+   "solo_a": 14,
+   "solo_b": 22,
+   "esempi_solo_a": [
+    "2025-08-15",
+    "2025-12-24",
+    "2025-12-31",
+    "2026-03-06",
+    "2026-05-01"
+   ],
+   "esempi_solo_b": [
+    "2025-05-26",
+    "2025-08-25",
+    "2026-05-04",
+    "2026-05-25",
+    "2026-08-31"
+   ],
+   "fermi_a": 0,
+   "fermi_b": 40,
+   "quota_fermi_a": 0.0,
+   "quota_fermi_b": 0.0088,
+   "salti_a": [],
+   "salti_b": [],
+   "correlazione_giornaliera": 0.4978460140193189,
+   "correlazione_settimanale": 0.8775527879172604,
+   "a": {
+    "sharpe": 0.32081086326691,
+    "rendimento_annuo": 0.028962803611481736,
+    "max_drawdown": -0.21303540840480872,
+    "sedute": 4537,
+    "dal": "2009-01-05",
+    "al": "2026-12-17"
+   },
+   "b": {
+    "sharpe": 0.314263986184711,
+    "rendimento_annuo": 0.027410904286400584,
+    "max_drawdown": -0.20984877844456606,
+    "sedute": 4562,
+    "dal": "2009-01-05",
+    "al": "2026-12-17"
+   },
+   "cambio": {
+    "stesso_giorno": {
+     "correlazione": 0.4890297350286436,
+     "scarto_giornaliero_bps": 66.9262122874114
+    },
+    "giorno_prima": {
+     "correlazione": 0.35390028646522476,
+     "scarto_giornaliero_bps": 76.10462826644039
+    },
+    "giorno_dopo": {
+     "correlazione": 0.698008242345542,
+     "scarto_giornaliero_bps": 51.392991452390056
+    }
+   }
+  },
+  {
+   "coppia": [
+    "QQQ3.L",
+    "QQQ3.MI"
+   ],
+   "nota": "Nasdaq 3x WisdomTree: Londra $ contro Milano €",
+   "dal": "2014-04-23",
+   "solo_a": 14,
+   "solo_b": 22,
+   "esempi_solo_a": [
+    "2025-08-15",
+    "2025-12-24",
+    "2025-12-31",
+    "2026-03-06",
+    "2026-05-01"
+   ],
+   "esempi_solo_b": [
+    "2025-05-26",
+    "2025-08-25",
+    "2026-05-04",
+    "2026-05-25",
+    "2026-08-31"
+   ],
+   "fermi_a": 0,
+   "fermi_b": 10,
+   "quota_fermi_a": 0.0,
+   "quota_fermi_b": 0.0032,
+   "salti_a": [
+    "2015-08-24",
+    "2015-08-27",
+    "2020-03-12",
+    "2020-03-24",
+    "2020-04-21",
+    "2022-01-24",
+    "2022-02-25",
+    "2022-06-10",
+    "2023-02-02",
+    "2025-04-04"
+   ],
+   "salti_b": [
+    "2015-08-24",
+    "2015-08-27",
+    "2020-03-12",
+    "2020-03-24",
+    "2020-04-21",
+    "2022-01-24",
+    "2022-06-10",
+    "2022-09-21",
+    "2023-02-02",
+    "2025-10-24"
+   ],
+   "correlazione_giornaliera": 0.9710547976098929,
+   "correlazione_settimanale": 0.975674283909831,
+   "a": {
+    "sharpe": 0.8315934278512633,
+    "rendimento_annuo": 0.3723586542538486,
+    "max_drawdown": -0.8022989295180344,
+    "sedute": 3199,
+    "dal": "2014-04-24",
+    "al": "2026-12-17"
+   },
+   "b": {
+    "sharpe": 0.8380805839123984,
+    "rendimento_annuo": 0.37829115897729815,
+    "max_drawdown": -0.8029538555519693,
+    "sedute": 3157,
+    "dal": "2014-04-24",
+    "al": "2026-12-17"
+   },
+   "cambio": {
+    "stesso_giorno": {
+     "correlazione": 0.9593738587804916,
+     "scarto_giornaliero_bps": 107.87178609751305
+    },
+    "giorno_prima": {
+     "correlazione": 0.9547365991710822,
+     "scarto_giornaliero_bps": 113.79473828158359
+    },
+    "giorno_dopo": {
+     "correlazione": 0.9665399749770976,
+     "scarto_giornaliero_bps": 97.82862527012648
+    }
+   }
+  }
+ ],
+ "lqq": {
+  "dal": "2009-01-02",
+  "sedute": 4474,
+  "salti_oltre_30": [
+   "2015-01-02"
+  ],
+  "giorni_scarto_oltre_10_punti": 23,
+  "peggiori": [
+   [
+    "2018-02-06",
+    0.1526
+   ],
+   [
+    "2020-03-17",
+    0.1542
+   ],
+   [
+    "2015-08-26",
+    0.1581
+   ],
+   [
+    "2020-03-13",
+    0.1658
+   ],
+   [
+    "2025-04-10",
+    0.1848
+   ],
+   [
+    "2020-03-16",
+    0.2022
+   ],
+   [
+    "2025-04-09",
+    0.3106
+   ],
+   [
+    "2015-01-02",
+    1.0011
+   ]
+  ],
+  "correlazione": 0.47618276965168504,
+  "lqq": {
+   "sharpe": 0.7094575704053968,
+   "rendimento_annuo": 0.006104822960655731,
+   "max_drawdown": -0.9957860951295673,
+   "sedute": 4596,
+   "dal": "2009-01-05",
+   "al": "2026-12-17"
+  },
+  "due_volte_qqq_eur": {
+   "sharpe": 0.974780053048933,
+   "rendimento_annuo": 0.39834709081466935,
+   "max_drawdown": -0.5812954947704502,
+   "sedute": 4474,
+   "dal": "2009-01-05",
+   "al": "2026-12-17"
+  }
+ }
+}
