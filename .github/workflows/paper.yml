@@ -45,7 +45,7 @@ jobs:
           git add dati/indice-hub/
           if git diff --cached --quiet; then echo "Niente da salvare."; exit 0; fi
           git commit -m "Campionato di paper trading $(date -u +%Y-%m-%d)"
-          for i in 1 2 3; do git pull --rebase && git push && break || sleep 5; done
+          ok=; for i in 1 2 3; do git pull --rebase -X theirs && git push && ok=1 && break; git rebase --abort || true; sleep 5; done; [ -n "$ok" ]  # corse incrociate: vince la più recente; senza push la corsa fallisce
       - name: Segna la corsa non riuscita per l'Hub (B-166)
         if: failure() || cancelled()
         run: |
@@ -54,4 +54,4 @@ jobs:
           git stash -u -q || true
           desk indice-corsa --flusso paper.yml --esito ${{ job.status }} || exit 0
           git add dati/indice-hub/ && git commit -q -m "Corsa non riuscita: paper.yml $(date -u +%Y-%m-%d)" || exit 0
-          for i in 1 2 3; do git pull --rebase && git push && break || sleep 5; done
+          ok=; for i in 1 2 3; do git pull --rebase -X theirs && git push && ok=1 && break; git rebase --abort || true; sleep 5; done; [ -n "$ok" ]  # corse incrociate: vince la più recente; senza push la corsa fallisce
