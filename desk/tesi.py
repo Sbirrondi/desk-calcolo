@@ -92,6 +92,9 @@ class Tesi(BaseModel):
     probabilita_caso: float | None = Field(default=None, ge=0, le=1)
     # 22/12: ogni punto sopra il caso con motivo e fonte datata, es. «+4: guida 2027 sopra il consenso (28/1/2026)»
     dal_caso: list[str] = Field(default_factory=list)
+    # 22/12: per le long, scritto da `desk tesi vantaggi --scrivi` (desk/valore_tesi.py): vantaggio sul caso e sulla
+    # long cieca a deriva 8%, valore atteso in euro al netto dei costi con la p del desk e con la long cieca
+    vantaggi: dict | None = None
     # B-058/B-081: la stessa probabilità con GJR-GARCH (volatilità di oggi e code vere), per la calibrazione
     probabilita_gjr: float | None = Field(default=None, ge=0, le=1)
     data_verifica: date | None = None

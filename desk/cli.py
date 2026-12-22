@@ -1124,6 +1124,36 @@ def _cmd_tesi(args, config) -> int:
         for riga in strumento_ue.avvisi([t for t in tutte if t.aperta], sorted(Path("idee").glob("*/*.md")),
                                         strumento_ue.carica()):
             print(riga)
+    elif args.azione == "vantaggi":  # 22/12: due vantaggi e valore atteso in euro per le tesi long del desk
+        from .analisi import carica_storici, esente_dalla_regola_del_caso
+        from .contro_consenso import volatilita_storica
+        from .valore_tesi import costi_eur, in_markdown, misura
+
+        storici = carica_storici(config.cartella_dati)
+        capitale = float((config.dati.get("ombra") or {}).get("taglia_eur", 1000))
+        righe = []
+        for t in reg.tutte():
+            if not t.aperta or esente_dalla_regola_del_caso(t) or t.direzione != Direzione.long:
+                continue
+            serie = storici.get(t.ticker)
+            if not serie:
+                continue
+            m = misura(t, serie[max(serie)], volatilita_storica(serie), date.today(), capitale,
+                       costi_eur(t.ticker, capitale, config.dati), args.percorsi)
+            if not m:
+                continue
+            righe.append((t.id, m))
+            if args.scrivi:
+                t.vantaggi = m
+                reg.salva(t)
+        righe.sort(key=lambda r: -(r[1]["va_eur_desk"] or -1e9))
+        testo = (f"# Vantaggi delle tesi long del desk ({date.today():%d/%m/%Y})\n\nTaglia {capitale:.0f} €; "
+                 "valori attesi da simulazione (`desk/valore_tesi.py`), senza dividendi. Long cieca = deriva 8% "
+                 "l'anno.\n\n" + in_markdown(righe))
+        cartella = config.cartella_dati / "tesi_vantaggi"
+        cartella.mkdir(parents=True, exist_ok=True)
+        (cartella / "ultimo.md").write_text(testo, encoding="utf-8")
+        print(testo, end="")
     elif args.azione == "deriva":
         from . import tesi_deriva
 
@@ -1505,6 +1535,9 @@ def costruisci_parser() -> argparse.ArgumentParser:
     ts.add_parser("valida", help="controlla che tutti i file del registro siano validi")
     ts.add_parser("punteggi", help="chiude le previsioni verificabili e aggiorna la pagella")
     ts.add_parser("controlla", help="confronta le tesi con i prezzi di oggi (serve la rete)")
+    tv = ts.add_parser("vantaggi", help="tesi long: vantaggio sul caso e sulla long cieca, valore atteso in euro")
+    tv.add_argument("--scrivi", action="store_true", help="scrive il blocco `vantaggi` nelle tesi")
+    tv.add_argument("--percorsi", type=int, default=20_000)
     ts.add_parser("deriva", help="tesi con il prezzo lontano dal riferimento o senza nota (B-079, dati/tesi_deriva/)")
     t.set_defaults(func=_cmd_tesi)
     return p
