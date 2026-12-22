@@ -587,7 +587,34 @@ def quota_short_settori(c: pd.DataFrame, esclusi: int = 3, media: int = 5, fines
     return _ogni(pesi.reindex(columns=c.columns, fill_value=0.0), ribilancio)
 
 
-REGOLE_MULTI = {"quota_short_settori": quota_short_settori, "pressione_copertura": pressione_copertura, "rapporto_regime": rapporto_regime, "picco_vix": picco_vix, "giorni_evento": giorni_evento, "prefestivi": prefestivi, "scambio_livello": scambio_livello, "ritorno_breve": ritorno_breve, "segnale_soglia": segnale_soglia, "insider_grappolo": insider_grappolo, "calendario": calendario, "premio_volatilita": premio_volatilita, "regime_macro": regime_macro,
+def stagionalita(c: pd.DataFrame, primi: int = 1, anni_min: int = 5, anni_max: int = 0) -> pd.DataFrame:
+    """Stagionalità dei rendimenti tra asset (Heston e Sadka 2008; Keloharju, Linnainmaa e Nyberg 2016): per il mese
+    che sta per iniziare, media dei rendimenti di ogni simbolo nello stesso mese di calendario degli anni precedenti
+    (almeno `anni_min`, al più `anni_max` se > 0); si comprano i `primi` con la media più alta, a pesi uguali, dalla
+    chiusura dell'ultimo giorno del mese alla chiusura dell'ultimo giorno del mese dopo."""
+    cols = _negoziabili(c)
+    idx = c.index
+    periodo = idx.to_period("M")
+    fine = c[cols].groupby(periodo).last()
+    rm = fine.pct_change(fill_method=None)
+    punteggio = pd.DataFrame(np.nan, index=rm.index, columns=cols)
+    for m in range(1, 13):
+        stesso = rm[rm.index.month == m].shift(1)  # solo gli anni prima
+        media = (stesso.rolling(int(anni_max), min_periods=int(anni_min)).mean() if anni_max
+                 else stesso.expanding(min_periods=int(anni_min)).mean())
+        punteggio.loc[media.index] = media
+    rango = punteggio.rank(axis=1, ascending=False, method="first")
+    k = max(1, min(int(primi), len(cols)))
+    mensili = ((rango <= k).astype(float) / k).where(punteggio.notna().all(axis=1), np.nan)
+    # il peso del giorno t vale per la seduta t+1: conta il mese di domani
+    domani = pd.Series(periodo, index=idx).shift(-1)
+    domani.iloc[-1] = periodo[-1]
+    pesi = mensili.reindex(pd.PeriodIndex(domani.to_numpy(), freq="M"))
+    pesi.index = idx
+    return pesi.reindex(columns=c.columns, fill_value=0.0)
+
+
+REGOLE_MULTI = {"stagionalita": stagionalita, "quota_short_settori": quota_short_settori, "pressione_copertura": pressione_copertura, "rapporto_regime": rapporto_regime, "picco_vix": picco_vix, "giorni_evento": giorni_evento, "prefestivi": prefestivi, "scambio_livello": scambio_livello, "ritorno_breve": ritorno_breve, "segnale_soglia": segnale_soglia, "insider_grappolo": insider_grappolo, "calendario": calendario, "premio_volatilita": premio_volatilita, "regime_macro": regime_macro,
                 "momento_relativo": momento_relativo, "momento_doppio": momento_doppio, "tendenza": tendenza,
                 "coppia": coppia, "svolta_mese": svolta_mese, "struttura_vix": struttura_vix,
                 "paniere_rsi": paniere_rsi, "carry": carry, "deriva_utili": deriva_utili,

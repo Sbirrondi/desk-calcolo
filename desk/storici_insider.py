@@ -22,6 +22,9 @@ import numpy as np
 import pandas as pd
 
 URL = "https://www.sec.gov/files/structureddata/data/insider-transactions-data-sets/{anno}q{trimestre}_form345.zip"
+# Il 13/12/2026 l'indirizzo fisso dava HTTPError per 2026q2 e 2026q3: si leggono prima i link della pagina della SEC,
+# poi l'indirizzo fisso e quelli di riserva (come `desk vendite-insider`).
+PAGINE = ("https://www.sec.gov/data-research/sec-markets-data/insider-transactions-data-sets",)
 PRIMO = (2006, 1)
 FILE = "insider_acquisti.csv.gz"
 FATTI = "insider_trimestri.json"
@@ -71,15 +74,31 @@ def aggiorna(cartella: Path, scarica, oggi: date | None = None) -> dict:
     fatti = json.loads(fatti_p.read_text()) if fatti_p.is_file() else {"fatti": [], "mancanti": []}
     vecchi = pd.read_csv(percorso, parse_dates=["data"], dtype={"insider": str}) if percorso.is_file() else None
     nuovi, mancanti = [], []
+    from .vendite_insider import RISERVE, collegamenti
+
+    elenco: dict[str, str] = {}
+    for pagina in PAGINE:
+        try:
+            elenco.update(collegamenti(scarica(pagina).decode("utf-8", "replace")))
+        except Exception:  # noqa: BLE001 - senza pagina restano gli indirizzi fissi
+            pass
     for a, q in trimestri(oggi or date.today()):
         chiave = f"{a}q{q}"
         if chiave in fatti["fatti"]:
             continue
-        try:
-            nuovi.append(acquisti_da_zip(scarica(URL.format(anno=a, trimestre=q))))
-            fatti["fatti"].append(chiave)
-        except Exception as e:  # un trimestre che manca non ferma gli altri
-            mancanti.append(f"{chiave}: {type(e).__name__}")
+        candidati = ([elenco[chiave]] if chiave in elenco else []) + [URL.format(anno=a, trimestre=q)] + [
+            r.format(nome=chiave) for r in RISERVE]
+        errore = None
+        for url in dict.fromkeys(candidati):
+            try:
+                nuovi.append(acquisti_da_zip(scarica(url)))
+                fatti["fatti"].append(chiave)
+                errore = None
+                break
+            except Exception as e:  # noqa: BLE001 - un trimestre che manca non ferma gli altri
+                errore = e
+        if errore is not None:
+            mancanti.append(f"{chiave}: {type(errore).__name__}")
     parti = ([vecchi] if vecchi is not None else []) + nuovi
     if parti:
         tutto = pd.concat(parti).drop_duplicates(["data", "ticker", "insider"]).sort_values(["data", "ticker"])

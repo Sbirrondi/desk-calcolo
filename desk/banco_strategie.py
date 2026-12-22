@@ -18,8 +18,9 @@ from .banco_segnali import AZIONI, TASSI
 COSTI_PB = 10
 FREQUENZE = ("ora", "giorno", "settimana")
 # Regole che hanno senso solo su un paniere costruito apposta nella scheda (un ETF per ogni contratto CFTC): sul banco
-# un mercato alla volta non hanno un confronto, quindi restano fuori dalla matrice.
-SOLO_SCHEDE = {"pressione_copertura", "quota_short_settori"}
+# un mercato alla volta non hanno un confronto, quindi restano fuori dalla matrice. La stagionalità sceglie tra più
+# simboli: su un mercato solo diventa un compra e tieni dopo 5 anni di storia.
+SOLO_SCHEDE = {"pressione_copertura", "quota_short_settori", "stagionalita"}
 REGOLE = tuple(sorted({*bt.REGOLE, *pf.REGOLE_MULTI, *("mix_" + x for x in cb.REGOLE)} - SOLO_SCHEDE))
 
 

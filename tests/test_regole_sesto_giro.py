@@ -209,3 +209,33 @@ def test_giorni_evento_prende_il_giorno_della_riunione():
     w2 = pf.giorni_evento(c, prima=2, dopo=0)
     t2 = w2["SPY"].shift(1).fillna(0)
     assert list(t2[t2 > 0].index.strftime("%m-%d")) == ["01-07", "01-08"]
+
+
+def test_archivio_insider_segue_i_link_della_pagina_sec(tmp_path):
+    """Il 13/12 2026q2 e 2026q3 davano HTTPError all'indirizzo fisso: l'archivio prova anche i link della pagina
+    della SEC e gli indirizzi di riserva, come `desk vendite-insider`."""
+    import io
+    import zipfile
+    from datetime import date
+
+    from desk import storici_insider as si
+
+    b = io.BytesIO()
+    with zipfile.ZipFile(b, "w") as z:
+        z.writestr("SUBMISSION.tsv", "ACCESSION_NUMBER\tFILING_DATE\tISSUERTRADINGSYMBOL\na1\t02-APR-2006\tAAA\n")
+        z.writestr("REPORTINGOWNER.tsv", "ACCESSION_NUMBER\tRPTOWNERCIK\na1\t1\n")
+        z.writestr("NONDERIV_TRANS.tsv", "ACCESSION_NUMBER\tTRANS_CODE\tTRANS_SHARES\tTRANS_PRICEPERSHARE\n"
+                   "a1\tP\t100\t10\n")
+    chiesti = []
+
+    def scarica(url):
+        chiesti.append(url)
+        if url in si.PAGINE:
+            return b'<a href="/files/nuovo/2006q1_form345.zip">2006 Q1</a>'
+        if url == "https://www.sec.gov/files/nuovo/2006q1_form345.zip":
+            return b.getvalue()
+        raise OSError("404")
+
+    fatti = si.aggiorna(tmp_path, scarica, oggi=date(2006, 4, 15))
+    assert fatti["fatti"] == ["2006q1"] and not fatti["mancanti"]
+    assert si.URL.format(anno=2006, trimestre=1) not in chiesti  # il link della pagina viene prima

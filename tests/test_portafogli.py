@@ -208,3 +208,40 @@ def test_indice_dichiarato_negoziabile_si_compra_e_fa_da_confronto():
     assert pos["^PUT"].max() == 1 and (pos["^VIX"] == 0).all()
     with pytest.raises(ValueError):
         pf.StrategiaMulti(universo=["SPY"], regola="pesi_uguali", negoziabili=["^PUT"])
+
+
+def _stagioni(anni: int = 8) -> pd.DataFrame:
+    """A sale solo a gennaio, B sale solo a luglio, C piatto: prezzi giornalieri feriali."""
+    idx = pd.bdate_range("2000-01-03", periods=anni * 261)
+    mese = idx.month
+    ra = np.where(mese == 1, 0.004, 0.0)
+    rb = np.where(mese == 7, 0.004, 0.0)
+    return pd.DataFrame({"A": 100 * np.cumprod(1 + ra), "B": 100 * np.cumprod(1 + rb),
+                         "C": np.full(len(idx), 100.0)}, index=idx)
+
+
+def test_stagionalita_sceglie_chi_rende_di_piu_nello_stesso_mese():
+    c = _stagioni()
+    p = pf.stagionalita(c, primi=1, anni_min=5)
+    # l'ultimo giorno di dicembre del 2006 si decide gennaio 2007: A
+    fine_dic = c.index[(c.index.year == 2006) & (c.index.month == 12)][-1]
+    assert p.loc[fine_dic, "A"] == 1.0 and p.loc[fine_dic, ["B", "C"]].sum() == 0.0
+    # dentro luglio 2007 si tiene B
+    luglio = c.index[(c.index.year == 2007) & (c.index.month == 7)][5]
+    assert p.loc[luglio, "B"] == 1.0
+    # due gambe: pesi a metà
+    p2 = pf.stagionalita(c, primi=2, anni_min=5)
+    assert p2.loc[luglio].sum() == pytest.approx(1.0) and p2.loc[luglio, "B"] == 0.5
+
+
+def test_stagionalita_non_guarda_avanti_e_aspetta_gli_anni_minimi():
+    c = _stagioni()
+    p = pf.stagionalita(c, primi=1, anni_min=5)
+    # nei primi 5 anni non c'è abbastanza storia: niente pesi
+    assert p.loc[:"2004-12-01"].fillna(0).abs().sum().sum() == 0
+    # cambiare il futuro non cambia i pesi del passato
+    c2 = c.copy()
+    c2.loc["2006-06-01":, "C"] = c2.loc["2006-06-01":, "C"] * np.linspace(1, 5, len(c2.loc["2006-06-01":]))
+    p2 = pf.stagionalita(c2, primi=1, anni_min=5)
+    pd.testing.assert_frame_equal(p.loc[:"2006-05-30"], p2.loc[:"2006-05-30"])
+    assert "stagionalita" in pf.REGOLE_MULTI
