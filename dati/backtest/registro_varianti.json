@@ -388,6 +388,10 @@
    "combinazioni": 4,
    "vicini": 10
   },
+  "2026-12-22-settori-europa-ampiezza": {
+   "combinazioni": 2,
+   "vicini": 0
+  },
   "2026-12-22-stagionalita-settori": {
    "combinazioni": 2,
    "vicini": 0
@@ -416,8 +420,8 @@
   },
   {
    "data": "2026-12-22",
-   "totale": 369
+   "totale": 371
   }
  ],
- "totale": 369
+ "totale": 371
 }

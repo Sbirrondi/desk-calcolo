@@ -35,3 +35,38 @@ costi_bps: 15
 Il confronto che conta è con la rotazione senza filtro (Sharpe 0,68, drawdown −33,2% nella corsa del 22/12). Il filtro
 serve solo se lo Sharpe resta almeno pari e il drawdown migliora; se il drawdown migliora soltanto perché si è meno
 investiti, non serve.
+
+## Backtest (2026-12-22, `desk backtest`)
+
+**Verdetto: BOCCIATA** · Sharpe fuori campione 0,18 sotto 0,50; Sharpe deflazionato 0,73 sotto 0,95 (può essere fortuna); Sharpe 0,18 sotto quello del confronto (0,65) meno 0,10; drawdown non migliore del confronto.
+
+| | Strategia (fuori campione) | Pesi uguali |
+|---|---:|---:|
+| Rendimento annuo | 1,5% | 9,6% |
+| Volatilità annua | 14,7% | 16,1% |
+| Sharpe | 0,18 | 0,65 |
+| Max drawdown | -42,8% | -36,9% |
+| Trade | 185 | 1 |
+| Esposizione | 78,5% | 100,0% |
+
+Periodo fuori campione 2011-10-17 → 2026-12-22 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,73 su 2 tentativi. Costi 15 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 19,3 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+
+Pesi uguali a pari esposizione (78,5% investito, resto in liquidità a tasso zero). Rendimento annuo 7,7%, Sharpe 0,65, max drawdown -30,1%. Il drawdown della strategia è peggiore. Il confronto è diagnostico e non cambia il verdetto.
+
+Pesi medi fissi della strategia (78,5% investito, resto in liquidità a tasso zero). Rendimento annuo 8,0%, Sharpe 0,64, max drawdown -31,2%. Il drawdown della strategia è peggiore. Il confronto è diagnostico e non cambia il verdetto.
+
+**Avviso: non batte l'indice tenuto alla stessa esposizione media: pesi uguali a pari esposizione (Sharpe 0,65 contro 0,18); pesi medi fissi della strategia (Sharpe 0,64 contro 0,18).** Per la promozione conta anche questo confronto (CEO, 22/12); il verdetto non cambia da solo.
+
+Universo EXV1.DE, EXV3.DE, EXV4.DE, EXV6.DE, EXH1.DE, EXH3.DE, EXH4.DE, EXH9.DE, EXV2.DE, EXV5.DE, EXH5.DE, EXH7.DE, ampiezza:EUROZONA (i simboli con ^ sono solo segnali); storia comune dal 2008-01-02. Esposizione lorda media 0,79, rotazione annua 8,83 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
+
+### Regime del cockpit fuori campione
+
+| | Rialzo | Neutro | Stress |
+|---|---:|---:|---:|
+| Sedute | 1834 | 1201 | 854 |
+| Media netta per seduta (pb) | 1,89 | 1,53 | -1,50 |
+| Sharpe strategia | 0,33 | 0,27 | -0,24 |
+| Sharpe confronto | 0,51 | 0,64 | 0,90 |
+| Esito sullo Sharpe | debole | debole | debole |
+
+Storico settimanale ricostruito al 2026-12-21, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.
