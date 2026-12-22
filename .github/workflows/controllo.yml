@@ -7,6 +7,10 @@ on:
         description: "ricalcolo, entrata, ucits, diagnosi, freschezza o tutti"
         required: false
         default: "tutti"
+      simboli:
+        description: "solo per freschezza: simboli Yahoo separati da spazi"
+        required: false
+        default: "COPN.SW NOVN.SW ROG.SW NESN.SW NOVO-B.CO"
 
 permissions:
   contents: write
@@ -41,10 +45,12 @@ jobs:
         run: python -m desk.ucits --diagnosi
       - name: Freschezza delle serie europee su Yahoo (sola lettura)
         if: inputs.modo == 'freschezza'
+        env:
+          SIMBOLI: ${{ inputs.simboli }}
         run: |
           python - <<'PY'
-          import yfinance as yf, pandas as pd
-          tt = "COPN.SW NOVN.SW ROG.SW NESN.SW NOVO-B.CO".split()
+          import os, yfinance as yf, pandas as pd
+          tt = os.environ["SIMBOLI"].split()
           for t in tt:
               try:
                   a = yf.download(t, period="10d", auto_adjust=True, progress=False)
@@ -52,6 +58,8 @@ jobs:
                   ca = a["Close"].iloc[:, 0] if isinstance(a["Close"], pd.DataFrame) else a["Close"]
                   print(t, "download:", [f"{d.date()}={v:.2f}" if v == v else f"{d.date()}=NaN" for d, v in ca.tail(4).items()],
                         "| history:", [f"{d.date()}={v:.2f}" for d, v in h["Close"].tail(3).items()])
+                  fi = yf.Ticker(t).fast_info
+                  print(t, "valuta:", fi.get("currency"), "| borsa:", fi.get("exchange"), "| ultimo:", fi.get("lastPrice"))
               except Exception as e:
                   print(t, "errore", e)
           import urllib.request, io
