@@ -1,6 +1,6 @@
 {
  "data": "2026-12-22",
- "creato": "2026-12-22T10:51Z",
+ "creato": "2026-12-22T10:56Z",
  "coppie": {
   "USD": {
    "coppia": "EURUSD",
@@ -6614,7 +6614,7 @@
    "prob_prezzato": 0.93,
    "sorpresa": {
     "esito": "rialzo 25 pb",
-    "prob": 0.052,
+    "prob": 0.051,
     "tono": "falco",
     "effetto": "euro su contro tutte",
     "mossa_tipica": {
