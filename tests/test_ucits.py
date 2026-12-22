@@ -83,3 +83,21 @@ def test_diagnosi_coppia_trova_sedute_fermi_e_salti():
     assert d["fermi_b"] >= 1
     assert str(idx[200].date()) in d["salti_b"]
     assert d["correlazione_settimanale"] > 0.5
+
+
+def test_diagnosi_coppia_per_anno():
+    from desk.ucits import diagnosi_coppia
+    idx = pd.bdate_range("2020-01-01", "2021-12-31")
+    a = pd.Series(range(100, 100 + len(idx)), idx, dtype=float)
+    d = diagnosi_coppia(a, a * 2)
+    assert set(d["per_anno"]) == {"2020", "2021"}
+    assert d["per_anno"]["2020"][0] == d["per_anno"]["2020"][1]
+
+
+def test_pulisci_esclude_e_taglia():
+    from desk.ucits import pulisci
+    idx = pd.bdate_range("2010-06-01", "2011-03-01")
+    s = pd.Series(1.0, idx)
+    assert pulisci("LQQ.PA", s) is None
+    assert pulisci("SXR8.DE", s).index[0] >= pd.Timestamp("2011-01-01")
+    assert len(pulisci("CSPX.L", s)) == len(s)

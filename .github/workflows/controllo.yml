@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: "ricalcolo, entrata, ucits, diagnosi o tutti"
+        description: "ricalcolo, entrata, ucits, diagnosi, freschezza o tutti"
         required: false
         default: "tutti"
 
@@ -39,6 +39,22 @@ jobs:
       - name: Diagnosi serie UCITS
         if: inputs.modo == 'diagnosi'
         run: python -m desk.ucits --diagnosi
+      - name: Freschezza delle serie europee su Yahoo (sola lettura)
+        if: inputs.modo == 'freschezza'
+        run: |
+          python - <<'PY'
+          import yfinance as yf, pandas as pd
+          tt = "EXV1.DE EXV3.DE EXV4.DE EXV6.DE EXH1.DE EXH3.DE EXH4.DE EXH9.DE EXV2.DE EXV5.DE EXH5.DE EXH7.DE EXS1.DE SXR8.DE ZPDF.DE SIE.DE ISP.MI EWG".split()
+          for t in tt:
+              try:
+                  a = yf.download(t, period="10d", auto_adjust=True, progress=False)
+                  h = yf.Ticker(t).history(period="10d", auto_adjust=True)
+                  ca = a["Close"].iloc[:, 0] if isinstance(a["Close"], pd.DataFrame) else a["Close"]
+                  print(t, "download:", [f"{d.date()}={v:.2f}" if v == v else f"{d.date()}=NaN" for d, v in ca.tail(4).items()],
+                        "| history:", [f"{d.date()}={v:.2f}" for d, v in h["Close"].tail(3).items()])
+              except Exception as e:
+                  print(t, "errore", e)
+          PY
       - name: Salva
         run: |
           git config user.name "ai-desk-bot"
