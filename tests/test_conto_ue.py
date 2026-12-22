@@ -13,7 +13,7 @@ CONTO = {"capitale_eur": 15000, "leva_max": 2.0, "spread_prestito_pp": 1.5, "spr
 
 def test_future_limitato_dalla_leva_e_contratti_interi():
     d = cu.dimensiona({"ticker": "EURUSD=X", "lato": "long", "ingresso": 1.0670, "stop": 1.0590}, CONTO, 500, 1.07)
-    # 5 contratti starebbero nei 500 € ma valgono 62.500 €: la leva 2× ne lascia 2
+    # 5 contratti starebbero nel tetto per idea ma valgono 62.500 €: la leva 2× ne lascia 2
     assert d["quantita"] == 2 and d["leva"] <= 2 and 180 < d["perdita_stop_eur"] < 190
 
 

@@ -115,6 +115,25 @@ def _cmd_freno_mensile(args, config) -> int:
     return 0
 
 
+def _cmd_piano_paper(args, config) -> int:
+    import json
+
+    from . import catena_mattino as cm
+    from . import piano_paper as pp
+
+    radice = Path(config.radice)
+    leggi = cm.lettore_locale(Path(args.radice)) if args.radice else cm.lettore_rete()
+    piano = pp.carica(radice / pp.FILE)
+    uscita = radice / pp.USCITA
+    f = uscita / f"{piano['id']}.json"
+    prima = json.loads(f.read_text(encoding="utf-8")) if f.is_file() else None
+    e = pp.esegui(piano, leggi, date.fromisoformat(args.oggi) if args.oggi else date.today(), prima,
+                   radice)
+    pp.salva(e, uscita)
+    print(json.dumps(e, ensure_ascii=False, indent=1, default=str) if args.json else pp.testo(e))
+    return 0
+
+
 def _cmd_ingressi(args, config) -> int:
     from . import ingressi
 
@@ -323,6 +342,13 @@ def _cmd_mosse_macro(args, config) -> int:
 
 def _cmd_reazione_eventi(args, config) -> int:
     from .reazione_eventi import esegui, in_markdown
+
+    print(in_markdown(esegui(config, scrivi=not args.prova)), end="")
+    return 0
+
+
+def _cmd_scenari(args, config) -> int:
+    from .scenari_trimestre import esegui, in_markdown
 
     print(in_markdown(esegui(config, scrivi=not args.prova)), end="")
     return 0
@@ -1106,10 +1132,15 @@ def costruisci_parser() -> argparse.ArgumentParser:
     cat.add_argument("--json", action="store_true")
     cat.add_argument("--riga", action="store_true", help="solo la riga per il brief (vuota se tutto c'è)")
     cat.set_defaults(func=_cmd_catena_mattino)
-    fmm = sub.add_parser("freno-mensile", help="perdita del mese contro il tetto mensile (PM 22/12: 500 €)")
+    fmm = sub.add_parser("freno-mensile", help="perdita del mese contro il tetto mensile (rischio.budget in config/desk.yaml)")
     fmm.add_argument("--mese", help="AAAA-MM (senza: il mese di oggi)")
     fmm.add_argument("--json", action="store_true")
     fmm.set_defaults(func=_cmd_freno_mensile)
+    ppp = sub.add_parser("piano-paper", help="il piano unico di gennaio in paper (piani/gennaio-2027.yaml)")
+    ppp.add_argument("--radice", help="cartella locale di desk-calcolo invece del raw di GitHub")
+    ppp.add_argument("--oggi", help="AAAA-MM-GG")
+    ppp.add_argument("--json", action="store_true")
+    ppp.set_defaults(func=_cmd_piano_paper)
     ibl = sub.add_parser("importi-bloccati", help="quali testi del desk il filtro degli importi ferma oggi (dati veri)")
     ibl.set_defaults(func=_cmd_importi_bloccati)
 
@@ -1191,6 +1222,9 @@ def costruisci_parser() -> argparse.ArgumentParser:
     re_ = sub.add_parser("reazione-eventi", help="reazione storica a CPI, lavoro USA, Fed e BCE in sigma e mossa attesa (B-122)")
     re_.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/")
     re_.set_defaults(func=_cmd_reazione_eventi)
+    sc_ = sub.add_parser("scenari", help="cruscotto degli scenari macro del trimestre: soglie e stato dei segnali")
+    sc_.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/")
+    sc_.set_defaults(func=_cmd_scenari)
     si = sub.add_parser("short-interest", help="short interest FINRA su book, tesi e watchlist USA (B-103)")
     si.add_argument("--pubblica", action="store_true",
                     help="nel repo pubblico: scarica il file FINRA intero in dati/finra/short_interest/")
