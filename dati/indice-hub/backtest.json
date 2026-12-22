@@ -2,14 +2,11 @@
  "flusso": "backtest.yml",
  "nome": "Backtest delle strategie",
  "data": "2026-12-22",
- "quando_utc": "2026-12-22T15:37:13Z",
+ "quando_utc": "2026-12-22T15:41:43Z",
  "esito": "success",
  "file": [
   "dati/backtest/2026-12-22-carry-curva-euro.json",
-  "dati/backtest/2026-12-22-tendenza-fuori-dalle-azioni.json",
-  "dati/backtest/fred/IR3TIB01DEM156N.csv",
-  "dati/backtest/fred/IRLTLT01DEM156N.csv",
-  "dati/backtest/registro_varianti.json"
+  "dati/backtest/2026-12-22-tendenza-fuori-dalle-azioni.json"
  ],
  "ultimo_successo": "2026-12-22"
 }

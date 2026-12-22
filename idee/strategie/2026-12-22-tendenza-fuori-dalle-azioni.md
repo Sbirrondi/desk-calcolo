@@ -57,7 +57,7 @@ Pesi medi fissi della strategia (58,2% investito, resto in liquidità a tasso fr
 
 **Contributo al nucleo: non aggiunge** · dopo le tasse -1,4 punti contro il nucleo, drawdown -15,1% contro -19,5% (nucleo) e -14,7% (nucleo con più Treasury).
 
-| 2011-02-11 → 2026-12-25, in euro, dopo le tasse | Nucleo 70/30 | Nucleo + 20% Treasury | Nucleo + 20% strategia |
+| 2011-02-11 → 2026-12-22, in euro, dopo le tasse | Nucleo 70/30 | Nucleo + 20% Treasury | Nucleo + 20% strategia |
 |---|---:|---:|---:|
 | Rendimento annuo dopo le tasse | 10,1% | 8,7% | 8,7% |
 | Drawdown (settimanale) | -19,5% | -14,7% | -15,1% |
@@ -74,7 +74,7 @@ Universo GLD, TLT, IEF, DBC (i simboli con ^ sono solo segnali); storia comune d
 | Sedute | 1915 | 1191 | 883 |
 | Media netta per seduta (pb) | 1,16 | 2,11 | 1,02 |
 | Sharpe strategia | 0,28 | 0,66 | 0,16 |
-| Sharpe confronto | 0,33 | 0,63 | -0,22 |
+| Sharpe confronto | 0,33 | 0,63 | -0,23 |
 | Esito sullo Sharpe | debole | favorevole | debole |
 
 **Sharpe favorevole solo in neutro.**

@@ -58,7 +58,7 @@ Pesi medi fissi della strategia (100,0% investito, resto in liquidità a tasso z
 
 **Contributo al nucleo: non aggiunge** · dopo le tasse -2,3 punti contro il nucleo, drawdown -16,5% contro -19,5% (nucleo) e -14,7% (nucleo con più Treasury).
 
-| 2011-10-21 → 2026-12-25, in euro, dopo le tasse | Nucleo 70/30 | Nucleo + 20% Treasury | Nucleo + 20% strategia |
+| 2011-10-21 → 2026-12-22, in euro, dopo le tasse | Nucleo 70/30 | Nucleo + 20% Treasury | Nucleo + 20% strategia |
 |---|---:|---:|---:|
 | Rendimento annuo dopo le tasse | 10,6% | 9,0% | 8,3% |
 | Drawdown (settimanale) | -19,5% | -14,7% | -16,5% |
