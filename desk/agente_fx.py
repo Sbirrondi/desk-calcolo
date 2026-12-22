@@ -74,7 +74,9 @@ PREDEFINITI: dict[str, Any] = {
 
 
 def parametri(config: Config) -> dict[str, Any]:
-    return {**PREDEFINITI, **(config.dati.get("agente_fx") or {})}
+    from .conto_ue import parametri as conto
+
+    return {**PREDEFINITI, **(config.dati.get("agente_fx") or {}), "conto_ue": conto(config)}
 
 
 # ---------------------------------------------------------------- lettura delle fonti
@@ -276,8 +278,12 @@ def componi(oggi: date, cambi: dict, tassi: dict, cftc_settimane: dict[str, list
     """Tutto il quadro FX da dati già scaricati: funzione pura, la provano i test."""
     cftc = {v: posizionamento(s, p) for v, s in cftc_settimane.items()}
     quadro = coppie(cambi, tassi, cftc, p)
+    from .conto_ue import arricchisci
+
+    lista = arricchisci(idee(quadro, p, oggi), p.get("conto_ue"), p["perdita_max_idea_eur"],
+                        (quadro.get("USD") or {}).get("valore"), quadro, p["orizzonte_giorni"])
     return {"data": oggi.isoformat(), "creato": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
-            "coppie": quadro, "differenziale_2a": diff_2a, "cftc": cftc, "idee": idee(quadro, p, oggi),
+            "coppie": quadro, "differenziale_2a": diff_2a, "cftc": cftc, "idee": lista,
             "scenari": scenari(riunioni, quadro, reazione_bce, p), "book": impatto_book(book, quadro, p),
             "parametri": {k: p[k] for k in ("stop_deviazioni_mensili", "obiettivo_volte_stop", "perdita_max_idea_eur",
                                             "percentile_affollato")},
@@ -285,6 +291,21 @@ def componi(oggi: date, cambi: dict, tassi: dict, cftc_settimane: dict[str, list
 
 
 # ---------------------------------------------------------------- testo
+
+def riga_ue(i: dict) -> str:
+    """« Da un conto UE: …» per le idee nuove arricchite da `conto_ue` (vuota per le vecchie)."""
+    u = i.get("ue") or {}
+    if not u or u.get("realizzabile") is None:
+        return ""
+    if not u["realizzabile"]:
+        return " **Da un conto UE: " + "; ".join(u.get("avvisi") or []) + ".**"
+    r = (f" Da un conto UE: {i['strumento_ue']}, perdita allo stop ~{u['perdita_stop_eur']} €, leva "
+         f"{_num(u['leva'], 1)}×")
+    if u.get("carry_broker_pp") is not None:
+        r += (f", carry col broker {u['carry_broker_pp']:+.2f} pp annui (benchmark {u['carry_benchmark_pp']:+.2f}), "
+              f"{u['mantenimento_eur']:+d} € sull'orizzonte").replace(".", ",")
+    return r + "." + ("".join(f" Attenzione: {a}." for a in u.get("avvisi") or []))
+
 
 def _num(x, cifre=2) -> str:
     return "n.d." if x is None else f"{x:.{cifre}f}".replace(".", ",")
@@ -372,7 +393,7 @@ def in_markdown(a: dict) -> str:
                  f"{a['parametri']['perdita_max_idea_eur']} € allo stop: {_migliaia(i['nozionale_eur'] or 0)} €. "
                  + (f"Obiettivo toccato entro la scadenza per caso: {_num(100 * i['p_obiettivo'], 0)}%; chiusa in guadagno "
                     f"{_num(100 * i['p_successo'], 0)}%. " if i.get("p_obiettivo") is not None else "")
-                 + f"Perché: {'; '.join(i['motivi'])}. Invalidazione: {i['invalidazione']}.")
+                 + f"Perché: {'; '.join(i['motivi'])}. Invalidazione: {i['invalidazione']}." + riga_ue(i))
     if not a["idee"]:
         r.append("- Nessuna coppia passa le regole oggi.")
     r += ["", "## Scenari delle banche centrali", ""]

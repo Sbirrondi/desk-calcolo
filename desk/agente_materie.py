@@ -27,6 +27,7 @@ from typing import Any, Callable
 from . import agente_fx as fx
 from . import macro_sensori as ms
 from .config import Config
+from .conto_ue import arricchisci
 
 MATERIE = {
     "GC=F": {"nome": "oro", "unita": "$/oncia", "cftc": "088691"},
@@ -55,7 +56,17 @@ PREDEFINITI: dict[str, Any] = {
 
 
 def parametri(config: Config) -> dict[str, Any]:
-    return {**PREDEFINITI, **(config.dati.get("agente_materie") or {})}
+    from .conto_ue import parametri as conto
+
+    c = conto(config)
+    if c:  # cambio euro/dollaro dall'ultimo `desk fx` (gira prima nel workflow), per i future in dollari
+        try:
+            usd = (json.loads((config.cartella_dati / "fx" / "ultimo.json").read_text(encoding="utf-8"))
+                   .get("coppie") or {}).get("USD") or {}
+            c["eurusd"] = usd.get("valore")
+        except (OSError, ValueError):
+            c["eurusd"] = None
+    return {**PREDEFINITI, **(config.dati.get("agente_materie") or {}), "conto_ue": c}
 
 
 # ---------------------------------------------------------------- calcoli
@@ -233,7 +244,8 @@ def componi(oggi: date, prezzi: dict[str, dict[date, float]], cftc: dict[str, li
             "materie": materie, "rapporti": {k: v for k, v in rapporti.items() if v},
             "curve": {k: v for k, v in curve_.items() if v}, "tassi": livelli,
             "legami": {k: v for k, v in legami.items() if v},
-            "idee": idee(oggi, materie, rapporti, curve_, p),
+            "idee": arricchisci(idee(oggi, materie, rapporti, curve_, p), p.get("conto_ue"), p["perdita_max_idea_eur"],
+                                (p.get("conto_ue") or {}).get("eurusd"), None, p["orizzonte_giorni"]),
             "parametri": {k: p[k] for k in ("stop_deviazioni_mensili", "obiettivo_volte_stop", "perdita_max_idea_eur",
                                             "percentile_affollato", "percentile_rapporto")},
             "errori": errori or {}}
@@ -311,7 +323,7 @@ def in_markdown(a: dict) -> str:
                     f"{fx._migliaia(i['nozionale_eur'])} €" if i.get("nozionale_eur") else "")
                  + (f"; obiettivo toccato entro la scadenza per caso {fx._num(100 * i['p_obiettivo'], 0)}%, chiusa in "
                     f"guadagno {fx._num(100 * i['p_successo'], 0)}%" if i.get("p_obiettivo") is not None else "")
-                 + f". Perché: {'; '.join(i['motivi'])}. Invalidazione: {i['invalidazione']}.")
+                 + f". Perché: {'; '.join(i['motivi'])}. Invalidazione: {i['invalidazione']}." + fx.riga_ue(i))
     if not a["idee"]:
         r.append("- Nessuna idea passa le regole oggi.")
     if a["errori"]:
