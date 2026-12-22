@@ -8,7 +8,7 @@ Per ogni valuta contro l'euro (dollaro, yen, sterlina, franco, dollaro australia
   e il rapporto carry/volatilità; per il dollaro anche il differenziale a 2 anni (Treasury meno curva euro AAA);
 - **posizionamento**: CFTC Traders in Financial Futures (API pubblica Socrata), posizione netta dei fondi a leva in %
   dell'open interest e percentile su 3 anni; «affollato» oltre i percentili scritti nei parametri;
-- **book**: quanto vale per il book di Biro (in euro) un −5% di ogni valuta estera, dal pacchetto di `desk dati`;
+- **book**: quanto vale per il book del PM (in euro) un −5% di ogni valuta estera, dal pacchetto di `desk dati`;
 - **idee**: regole fisse, non opinioni. «Tendenza con carry» quando carry e tendenza a 60 sedute vanno nello stesso
   verso e il posizionamento non è già affollato da quella parte; «inversione» quando il posizionamento è estremo nel
   verso della tendenza e le ultime 20 sedute vanno contro. Ogni idea ha ingresso, stop a 1,5 deviazioni mensili,
@@ -69,7 +69,7 @@ PREDEFINITI: dict[str, Any] = {
     "stop_deviazioni_mensili": 1.5,
     "obiettivo_volte_stop": 2.0,
     "orizzonte_giorni": 60,
-    "perdita_max_idea_eur": 500,    # regola di Biro del 13/12: perdita massima 500 € per idea
+    "perdita_max_idea_eur": 500,    # regola del PM del 13/12: perdita massima 500 € per idea
     "shock_book_pct": 5.0,
     "giorni_scenari": 45,
     "prob_min_sorpresa": 0.05,

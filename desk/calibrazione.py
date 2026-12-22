@@ -2,7 +2,7 @@
 
 Metodi: `analista` (la probabilità dichiarata nella tesi), `codice` (`desk livelli` a volatilità costante con i gap,
 B-041b) e `gjr` (GJR-GARCH, B-058). Le probabilità del codice misurano «obiettivo prima dello stop»: con la regola
-dello stop (Biro 20/12) l'evento è vicino a quello della pagella ma non identico; il confronto è indicativo finché il
+dello stop (PM 20/12) l'evento è vicino a quello della pagella ma non identico; il confronto è indicativo finché il
 campione non è grande.
 """
 

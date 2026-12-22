@@ -1,9 +1,9 @@
-"""Gemello ombra: quanto avrebbe reso seguire le proposte del desk, seguite o no da Biro.
+"""Gemello ombra: quanto avrebbe reso seguire le proposte del desk, seguite o no dal PM.
 
 Ogni proposta degli agenti (autore diverso da `biro` e dalle fonti `fonte:*` e `stima:*`) vale una taglia fissa in euro,
 aperta al `prezzo_riferimento` del giorno di apertura e valutata all'ultima chiusura archiviata dal desk
 (o a quella del giorno di chiusura della tesi). Il rendimento è nella valuta del titolo: il cambio è escluso
-e lo si dichiara. «Seguita» vuol dire che il book di Biro ha il titolo nella stessa direzione.
+e lo si dichiara. «Seguita» vuol dire che il book del PM ha il titolo nella stessa direzione.
 """
 
 from __future__ import annotations
@@ -87,7 +87,7 @@ def testo(g: dict) -> str:
         righe.append("Nessuna proposta del desk con prezzi sufficienti.")
     else:
         righe.extend(["| Gruppo | Proposte | Vincenti | P&L |", "|---|---:|---:|---:|"])
-        for nome, etichetta in (("seguite", "Seguite da Biro"), ("non_seguite", "Non seguite")):
+        for nome, etichetta in (("seguite", "Seguite dal PM"), ("non_seguite", "Non seguite")):
             tot = g["totali"][nome]
             righe.append(f"| {etichetta} | {tot['n']} | {tot['vincenti']} | {_eur(tot['pnl_eur'])} |")
         righe.extend(["", "| Tesi | Autore | Stato | Da | A | Rendimento | P&L | Seguita |",

@@ -1,4 +1,4 @@
-"""Campionato di paper trading del desk (B-005, esteso su richiesta di Biro il 13/12).
+"""Campionato di paper trading del desk (B-005, esteso su richiesta del PM il 13/12).
 
 Tre leghe, 1.000 € virtuali per concorrente, nessun ordine vero:
 - **promosse**: strategie con verdetto PROMOSSA del motore e «paper trading» nella riga dello stato (decisione del

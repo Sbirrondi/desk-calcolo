@@ -199,12 +199,12 @@ _APPROVATA = re.compile(r"Stato: \w+ -> (attiva|in_revisione)\b")
 
 
 def _approvata(t: Tesi) -> bool:
-    """Biro l'ha approvata: è stata attiva o in revisione, oggi o in passato."""
+    """PM l'ha approvata: è stata attiva o in revisione, oggi o in passato."""
     return t.stato in (Stato.attiva, Stato.in_revisione) or any(_APPROVATA.match(v.nota or "") for v in t.diario)
 
 
 def stop_toccato(t: Tesi, prezzi: dict[date, float], fino: date) -> date | None:
-    """Prima chiusura oltre lo stop dopo l'apertura (sotto per le long, sopra per le short). Scelta di Biro 20/12:
+    """Prima chiusura oltre lo stop dopo l'apertura (sotto per le long, sopra per le short). Scelta del PM 20/12:
     come in un trade vero, la tesi è persa da quel giorno. Le neutrali hanno già la fascia nella condizione."""
     stop = t.livelli.stop_tesi
     if stop is None or t.direzione.value not in ("long", "short"):
@@ -231,7 +231,7 @@ def _valuta(t: Tesi, prezzi: dict[date, float], attesa: str | None = None,
         raise ValueError("condizione di successo non interpretabile")
     op, soglia, entro = letta
     if op.endswith("_media"):
-        # Regola di Biro del 20/12, per tutte le tesi: una chiusura oltre lo stop la chiude persa, anche quando la
+        # Regola del PM del 20/12, per tutte le tesi: una chiusura oltre lo stop la chiude persa, anche quando la
         # condizione dice di valutarla alla data. Il rapporto tra chiusura e media non cambia con gli eventi
         # societari (stesso fattore su entrambi).
         if stop:
@@ -315,7 +315,7 @@ def _pagella(oggi: date, esiti: list[dict], attese: dict[str, str]) -> str:
             for chiave, nome in (("autore", "Autore"), ("asset_class", "Asset class"), ("regime", "Regime")):
                 gruppi[f"{nome} · {e[chiave]}"].append(e)
             if "approvata" in e:  # le righe prima del 13/12 non lo dicono
-                gruppi["Approvate da Biro" if e["approvata"] else "Solo proposte del desk"].append(e)
+                gruppi["Approvate dal PM" if e["approvata"] else "Solo proposte del desk"].append(e)
         for gruppo, campione in gruppi.items():
             hit = mean(r["esito"] for r in campione)
             brier = mean(r["brier"] for r in campione)
@@ -483,7 +483,7 @@ def aggiorna(config: Config, oggi: date | None = None) -> Path:
 
     # Anche le tesi chiuse o invalidate prima della data restano valutate alla loro data (B-007): l'esito non
     # dipende dal momento in cui si è usciti.
-    # Scelta di Biro 13/12: anche le bozze con probabilità entrano in pagella (misurano il desk, non solo le idee
+    # Scelta del PM 13/12: anche le bozze con probabilità entrano in pagella (misurano il desk, non solo le idee
     # approvate); nella classifica restano separate.
     aperte = (Stato.bozza, Stato.attiva, Stato.in_revisione)
     tutte = registro.tutte()
@@ -520,13 +520,14 @@ def aggiorna(config: Config, oggi: date | None = None) -> Path:
                 except ValueError as exc:
                     attese[t.id] = str(exc)
                     continue
+                p_giudicata = t.probabilita_iniziale if t.probabilita_iniziale is not None else t.probabilita
                 esiti[t.id] = {
                     "id_tesi": t.id, "ticker": t.ticker, "autore": (t.autore or "").strip() or t.fonte,
                     "asset_class": (t.asset_class or "").strip() or "n.d.",
                     "regime": regimi.get(t.aperta_il, "n.d."),
                     "aperta_il": t.aperta_il.isoformat(), "data_verifica": t.data_verifica.isoformat(),
-                    "condizione_successo": t.condizione_successo, "probabilita": t.probabilita,
-                    "esito": esito, "brier": (t.probabilita - esito) ** 2,
+                    "condizione_successo": t.condizione_successo, "probabilita": p_giudicata,
+                    "esito": esito, "brier": (p_giudicata - esito) ** 2,
                     "prezzo": prezzi[t.ticker][seduta], "data_prezzo": seduta.isoformat(),
                     "valutata_il": oggi.isoformat(),
                 }

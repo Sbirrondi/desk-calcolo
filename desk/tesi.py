@@ -78,6 +78,9 @@ class Tesi(BaseModel):
     fonte: str = "manuale"
     diario: list[VoceDiario] = Field(default_factory=list)
     probabilita: float | None = Field(default=None, ge=0, le=1, strict=True)
+    # 22/12: probabilità scritta prima di una correzione (es. dopo una notizia contro la tesi). La pagella giudica
+    # su questa, così abbassare la p dopo i fatti non migliora il Brier. Il motivo va nel diario.
+    probabilita_iniziale: float | None = Field(default=None, ge=0, le=1)
     # B-041b: probabilità di toccare prima l'obiettivo calcolata da `desk livelli` sul blocco ```paper``` della nota
     # (volatilità con i gap, spinta zero); sta accanto a `probabilita` dell'analista e non la sostituisce
     probabilita_codice: float | None = Field(default=None, ge=0, le=1)
