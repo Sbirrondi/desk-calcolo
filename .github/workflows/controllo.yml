@@ -103,7 +103,7 @@ jobs:
               v = curva(dal); anni = (v.index[-1] - v.index[0]).days / 365.25
               m = v.resample("ME").last(); w_ = v.resample("W-FRI").last()
               mr = m.pct_change().dropna()
-              base = m.shift(1).reindex(v.index, method="ffill")
+              base = pd.Series(m.shift(1).values, m.index.to_period("M")).reindex(v.index.to_period("M")).set_axis(v.index)
               intra = (v / base - 1).groupby(v.index.to_period("M")).min().dropna()
               print(dal, "anni", round(anni, 1), "CAGR", round(((v.iloc[-1] / v.iloc[0]) ** (1 / anni) - 1) * 100, 2),
                     "| DD giorno", round(dd(v) * 100, 1), "sett", round(dd(w_) * 100, 1), "mese", round(dd(m) * 100, 1),
