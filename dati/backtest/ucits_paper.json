@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-22 10:14 UTC",
+ "generato": "2026-12-22 11:51 UTC",
  "chiusure_stimate": {
   "QQQ3.L": [
    "2026-12-18",
@@ -75,7 +75,7 @@
     "SPY": "SPYL.DE",
     "IEF": "IBTM.MI"
    },
-   "costo_bps": 20.5,
+   "costo_bps": 31.2,
    "posizione_prossima": "lungo IBTM.MI 100%"
   },
   "2026-12-21-spy-volume-short-finra": {
@@ -87,7 +87,7 @@
    "mappa": {
     "SPY": "SPYL.DE"
    },
-   "costo_bps": 20.5,
+   "costo_bps": 29.9,
    "posizione_prossima": "lungo SPYL.DE 100%"
   },
   "2026-12-20-settori-bassa-volatilita": {
@@ -107,7 +107,7 @@
     "XLU": "2B7A.DE",
     "XLB": "2B7B.DE"
    },
-   "costo_bps": 51.59,
+   "costo_bps": 73.7,
    "posizione_prossima": "lungo QDVH.DE 33%, lungo 2B7D.DE 33%, lungo 2B7A.DE 33%"
   }
  }
