@@ -56,3 +56,33 @@ Il confronto del motore sono i 9 settori a pesi uguali.
 - Sharpe fuori campione sotto 0,5 o sotto quello dei pesi uguali meno 0,1; drawdown peggiore del paniere.
 - Un risultato che regge solo con `primi` 1 o solo in un sottoperiodo.
 
+## Backtest (2026-12-22, `desk backtest`)
+
+**Verdetto: BOCCIATA** · Sharpe fuori campione 0,34 sotto 0,50; Sharpe deflazionato 0,93 sotto 0,95 (può essere fortuna); Sharpe 0,34 sotto quello del confronto (0,67) meno 0,10; drawdown non migliore del confronto.
+
+| | Strategia (fuori campione) | Pesi uguali |
+|---|---:|---:|
+| Rendimento annuo | 5,2% | 11,0% |
+| Volatilità annua | 21,9% | 18,0% |
+| Sharpe | 0,34 | 0,67 |
+| Max drawdown | -63,8% | -52,5% |
+| Trade | 309 | 1 |
+| Esposizione | 100,0% | 100,0% |
+
+Periodo fuori campione 2004-08-09 → 2026-12-18 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,93 su 2 tentativi. Costi 10 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 27,9 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+
+Pesi uguali a pari esposizione (100,0% investito, resto in liquidità a tasso zero). Rendimento annuo 11,0%, Sharpe 0,67, max drawdown -52,5%. Il drawdown della strategia è peggiore. Il confronto è diagnostico e non cambia il verdetto.
+
+Universo XLK, XLF, XLE, XLV, XLI, XLY, XLP, XLU, XLB (i simboli con ^ sono solo segnali); storia comune dal 1999-01-04. Esposizione lorda media 1,00, rotazione annua 19,41 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
+
+### Regime del cockpit fuori campione
+
+| | Rialzo | Neutro | Stress |
+|---|---:|---:|---:|
+| Sedute | 2700 | 1554 | 1374 |
+| Media netta per seduta (pb) | 2,76 | 3,28 | 2,97 |
+| Sharpe strategia | 0,44 | 0,46 | 0,22 |
+| Sharpe confronto | 0,86 | 0,99 | 0,45 |
+| Esito sullo Sharpe | debole | debole | debole |
+
+Storico settimanale ricostruito al 2026-12-21, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.

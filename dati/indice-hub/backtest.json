@@ -1,12 +1,12 @@
 {
  "flusso": "backtest.yml",
  "nome": "Backtest delle strategie",
- "data": "2026-12-21",
- "quando_utc": "2026-12-21T22:30:07Z",
+ "data": "2026-12-22",
+ "quando_utc": "2026-12-22T01:07:46Z",
  "esito": "success",
  "file": [
-  "dati/backtest/2026-12-21-credito-guida-azioni.json",
-  "dati/backtest/2026-12-21-credito-guida-settori.json"
+  "dati/backtest/2026-12-22-stagionalita-settori.json",
+  "dati/backtest/registro_varianti.json"
  ],
- "ultimo_successo": "2026-12-21"
+ "ultimo_successo": "2026-12-22"
 }
