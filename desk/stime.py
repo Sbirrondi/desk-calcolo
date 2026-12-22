@@ -210,6 +210,7 @@ def _scrivi(cartella: Path, esito: dict) -> None:
 
 def raccogli(config, oggi: date | None = None, simboli: list[str] | None = None,
              scarica: Callable[[str], dict] = scarica_titolo) -> dict:
+    from .guida_ricavi import fuori_guida, leggi as leggi_guide
     from .mercato_pubblico import FILE_CHIUSURE, FILE_SIMBOLI, leggi_simboli
 
     oggi = oggi or date.today()
@@ -231,6 +232,9 @@ def raccogli(config, oggi: date | None = None, simboli: list[str] | None = None,
     prezzi = config.radice / FILE_CHIUSURE
     chiusure = (json.loads(prezzi.read_text(encoding="utf-8")).get("simboli") or {}) if prezzi.is_file() else {}
     righe = [riga(t, f, archivio, (chiusure.get(t) or {}).get("chiusure") or {}, oggi) for t, f in sorted(foto.items())]
+    guide = leggi_guide(config)  # B-206: consenso dei ricavi fuori dalla forchetta della società
+    for r in righe:
+        r["fuori_guida"] = fuori_guida(guide.get(r["ticker"]), foto[r["ticker"]], oggi)
     prima = _segnali_di_prima(cartella, oggi) if archivio else set()
     esito = {"data": oggi.isoformat(), "creato": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
              "fonte": "Yahoo Finance, consenso degli analisti", "giorni_archivio": len(archivio) + 1, "righe": righe,
@@ -279,6 +283,13 @@ def in_markdown(e: dict) -> str:
         out.append(f"- {s['messaggio']}{dove}{' (nuovo)' if s['nuovo'] else ''}")
     if not e["segnali"]:
         out.append("- Nessuna revisione o divergenza oltre le soglie.")
+    fuori = [(r["ticker"], f) for r in e["righe"] for f in r.get("fuori_guida") or []]
+    if fuori:
+        from .guida_ricavi import messaggio
+
+        out += ["", "## Fuori dalla guida", "", "Consenso dei ricavi oltre il 5% fuori dalla forchetta della società: "
+                "capire perché prima di usarlo in un multiplo (acquisizioni non contate, esercizi diversi).", ""]
+        out += [f"- {messaggio(t, f)} ([SEC]({f['url']}))" for t, f in fuori]
     out += ["", "## Tavola", "",
             "| Titolo | Utile atteso | 7 g | 30 g | 90 g | Alzano / tagliano | Ricavi 30 g | Prezzo 30 g |",
             "|---|---:|---:|---:|---:|---:|---:|---:|"]
