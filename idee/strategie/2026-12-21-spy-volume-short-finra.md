@@ -61,35 +61,35 @@ Il confronto del motore è SPY comprato e tenuto.
 
 ## Backtest (2026-12-22, `desk backtest`)
 
-**Verdetto: DA RIVEDERE** · Sharpe 0,59 sotto quello del confronto (0,85) meno 0,10.
+**Verdetto: PROMOSSA** · supera tutte le soglie.
 
 | | Strategia (fuori campione) | Pesi uguali |
 |---|---:|---:|
-| Rendimento annuo | 7,4% | 13,5% |
-| Volatilità annua | 13,9% | 16,6% |
-| Sharpe | 0,59 | 0,85 |
-| Max drawdown | -29,4% | -33,7% |
+| Rendimento annuo | 10,2% | 13,5% |
+| Volatilità annua | 12,9% | 16,6% |
+| Sharpe | 0,82 | 0,85 |
+| Max drawdown | -21,5% | -33,7% |
 | Trade | 49 | 1 |
-| Esposizione | 70,8% | 100,0% |
+| Esposizione | 71,9% | 100,0% |
 
-Periodo fuori campione 2013-01-24 → 2026-12-21 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,96 su 4 tentativi. Costi 5 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 18 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+Periodo fuori campione 2013-01-24 → 2026-12-21 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,99 su 4 tentativi. Costi 5 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 18 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
 
-Pesi uguali a pari esposizione (70,8% investito, resto in liquidità a tasso zero). Rendimento annuo 9,7%, Sharpe 0,85, max drawdown -24,8%. Il drawdown della strategia è peggiore. Il confronto è diagnostico e non cambia il verdetto.
+Pesi uguali a pari esposizione (71,9% investito, resto in liquidità a tasso zero). Rendimento annuo 9,9%, Sharpe 0,85, max drawdown -25,1%. Il drawdown della strategia è migliore. Il confronto è diagnostico e non cambia il verdetto.
 
-Pesi medi fissi della strategia (70,8% investito, resto in liquidità a tasso zero). Rendimento annuo 9,7%, Sharpe 0,85, max drawdown -24,8%. Il drawdown della strategia è peggiore. Il confronto è diagnostico e non cambia il verdetto.
+Pesi medi fissi della strategia (71,9% investito, resto in liquidità a tasso zero). Rendimento annuo 9,9%, Sharpe 0,85, max drawdown -25,1%. Il drawdown della strategia è migliore. Il confronto è diagnostico e non cambia il verdetto.
 
-**Avviso: non batte l'indice tenuto alla stessa esposizione media: pesi uguali a pari esposizione (Sharpe 0,85 contro 0,59); pesi medi fissi della strategia (Sharpe 0,85 contro 0,59).** Per la promozione conta anche questo confronto (CEO, 22/12); il verdetto non cambia da solo.
+**Avviso: non batte l'indice tenuto alla stessa esposizione media: pesi uguali a pari esposizione (Sharpe 0,85 contro 0,82); pesi medi fissi della strategia (Sharpe 0,85 contro 0,82).** Per la promozione conta anche questo confronto (CEO, 22/12); il verdetto non cambia da solo.
 
-Universo SPY, finra:SPY (i simboli con ^ sono solo segnali); storia comune dal 2009-08-04. Esposizione lorda media 0,71, rotazione annua 6,67 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
+Universo SPY, finra:SPY (i simboli con ^ sono solo segnali); storia comune dal 2009-08-04. Esposizione lorda media 0,72, rotazione annua 6,67 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
 
 ### Regime del cockpit fuori campione
 
 | | Rialzo | Neutro | Stress |
 |---|---:|---:|---:|
 | Sedute | 1702 | 1135 | 791 |
-| Media netta per seduta (pb) | 4,09 | 1,44 | 3,92 |
-| Sharpe strategia | 1,00 | 0,28 | 0,49 |
+| Media netta per seduta (pb) | 4,82 | 1,43 | 6,77 |
+| Sharpe strategia | 1,14 | 0,28 | 1,02 |
 | Sharpe confronto | 1,16 | 0,56 | 0,94 |
-| Esito sullo Sharpe | debole | debole | debole |
+| Esito sullo Sharpe | favorevole | debole | favorevole |
 
 Storico settimanale ricostruito al 2026-12-21, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.
