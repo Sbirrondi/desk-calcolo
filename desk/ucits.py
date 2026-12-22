@@ -206,7 +206,9 @@ def diagnosi_coppia(a: pd.Series, b: pd.Series, anni: int = 5) -> dict:
             "fermi_a": fermi(ra), "fermi_b": fermi(rb), "quota_fermi_a": round(fermi(ra) / max(len(ra), 1), 4),
             "quota_fermi_b": round(fermi(rb) / max(len(rb), 1), 4), "salti_a": salti(ra), "salti_b": salti(rb),
             "correlazione_giornaliera": float(rc_a.corr(rc_b)), "correlazione_settimanale": float(w.iloc[:, 0].corr(w.iloc[:, 1])),
-            "a": riassunto(ra), "b": riassunto(rb)}
+            "a": riassunto(ra), "b": riassunto(rb),
+            "per_anno": {str(y): [round(float(g.iloc[-1, 0] / g.iloc[0, 0] - 1), 4), round(float(g.iloc[-1, 1] / g.iloc[0, 1] - 1), 4)]
+                         for y, g in pd.concat([a, b], axis=1, join="inner").groupby(lambda d: d.year) if len(g) > 20}}
 
 
 def diagnosi_cambio(usd_line: pd.Series, eur_line: pd.Series, fx: pd.Series) -> dict:
