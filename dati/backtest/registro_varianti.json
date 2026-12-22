@@ -391,6 +391,14 @@
   "2026-12-22-stagionalita-settori": {
    "combinazioni": 2,
    "vicini": 0
+  },
+  "2026-12-22-titoli-stato-euro-scadenza-momento": {
+   "combinazioni": 1,
+   "vicini": 0
+  },
+  "2026-12-22-treasury-scadenza-momento-curva": {
+   "combinazioni": 1,
+   "vicini": 0
   }
  },
  "storia": [
@@ -408,8 +416,8 @@
   },
   {
    "data": "2026-12-22",
-   "totale": 367
+   "totale": 369
   }
  ],
- "totale": 367
+ "totale": 369
 }
