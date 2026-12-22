@@ -54,6 +54,20 @@ jobs:
                         "| history:", [f"{d.date()}={v:.2f}" for d, v in h["Close"].tail(3).items()])
               except Exception as e:
                   print(t, "errore", e)
+          import urllib.request, io
+          for t in ["EXV1.DE", "EXH7.DE", "SXR8.DE"]:
+              try:
+                  h = yf.download(t, period="5d", interval="60m", auto_adjust=True, progress=False)
+                  c = h["Close"].iloc[:, 0] if isinstance(h["Close"], pd.DataFrame) else h["Close"]
+                  c = c.dropna(); print(t, "orarie:", {str(d.date()): round(float(v), 2) for d, v in c.groupby(c.index.date).last().items()} if len(c) else "vuote")
+              except Exception as e:
+                  print(t, "orarie errore", e)
+              for url in (f"https://stooq.com/q/d/l/?s={t.lower()}&i=d", f"https://query1.finance.yahoo.com/v8/finance/chart/{t}?range=10d&interval=1d"):
+                  try:
+                      r = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=20).read().decode()[-600:]
+                      print(t, url.split("/")[2], r.replace("\n", " | ")[-400:])
+                  except Exception as e:
+                      print(t, url.split("/")[2], "errore", e)
           PY
       - name: Salva
         run: |
