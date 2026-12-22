@@ -152,6 +152,17 @@ def _cmd_piano_paper(args, config) -> int:
     return 0
 
 
+def _cmd_sconto_holding(args, config) -> int:
+    from . import sconto_holding as sh
+
+    try:
+        print(sh.in_markdown(sh.raccogli(config)), end="")
+    except (OSError, ValueError) as e:
+        print(f"Sconto delle holding non calcolato: {e}", file=sys.stderr)
+        return 1
+    return 0
+
+
 def _cmd_ingressi(args, config) -> int:
     from . import ingressi
 
@@ -1280,6 +1291,8 @@ def costruisci_parser() -> argparse.ArgumentParser:
 
     mpub = sub.add_parser("mattino-pubblico", help="repo pubblico: macro, banche centrali, FX, materie, calendario conti")
     mpub.set_defaults(func=_cmd_mattino_pubblico)
+    sho = sub.add_parser("sconto-holding", help="sconto delle società di partecipazioni contro la loro fascia solita (B-212)")
+    sho.set_defaults(func=_cmd_sconto_holding)
     igr = sub.add_parser("ingressi", help="livelli d'ingresso delle liste d'attesa sulle chiusure pubbliche (B-196)")
     igr.set_defaults(func=_cmd_ingressi)
     mimp = sub.add_parser("mattino-importa", help="riporta dal repo pubblico i dati macro, FX, materie e calendario")
