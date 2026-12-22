@@ -87,6 +87,22 @@ def _cmd_mattino_pubblico(args, config) -> int:
     return 0 if esito["file"] else 1
 
 
+def _cmd_catena_mattino(args, config) -> int:
+    import json
+
+    from . import catena_mattino as cm
+
+    leggi = cm.lettore_locale(Path(args.radice)) if args.radice else cm.lettore_rete()
+    esito = cm.controlla(leggi, date.fromisoformat(args.oggi) if args.oggi else date.today())
+    if args.json:
+        print(json.dumps(esito, ensure_ascii=False, indent=1))
+    elif args.riga:
+        print(cm.riga(esito))
+    else:
+        print(cm.testo(esito))
+    return 0
+
+
 def _cmd_mattino_importa(args, config) -> int:
     from .mattino_pubblico import importa
 
@@ -1016,6 +1032,12 @@ def costruisci_parser() -> argparse.ArgumentParser:
     mpub.set_defaults(func=_cmd_mattino_pubblico)
     mimp = sub.add_parser("mattino-importa", help="riporta dal repo pubblico i dati macro, FX, materie e calendario")
     mimp.set_defaults(func=_cmd_mattino_importa)
+    cat = sub.add_parser("catena-mattino", help="controllo unico della catena del mattino nel repo pubblico")
+    cat.add_argument("--radice", help="cartella locale del repo pubblico (senza: raw di GitHub)")
+    cat.add_argument("--oggi", help="AAAA-MM-GG")
+    cat.add_argument("--json", action="store_true")
+    cat.add_argument("--riga", action="store_true", help="solo la riga per il brief (vuota se tutto c'è)")
+    cat.set_defaults(func=_cmd_catena_mattino)
 
     ixc = sub.add_parser("indice-corsa", help="B-166: segna la corsa di un workflow del repo pubblico per l'Hub")
     ixc.add_argument("--flusso", required=True, help="file del workflow, es. mattino.yml")

@@ -91,7 +91,17 @@ def _storia_yahoo(ticker: str, dal: date) -> dict[str, Any]:  # pragma: no cover
                for g, h, lo in zip(storia.index, storia["High"], storia["Low"])
                if g.date().isoformat() in chiusure and h == h and lo == lo}
     valuta = (getattr(tk, "history_metadata", None) or {}).get("currency")
-    return {"chiusure": chiusure, "estremi": estremi, "valuta": valuta if isinstance(valuta, str) and valuta else None}
+    out = {"chiusure": chiusure, "estremi": estremi, "valuta": valuta if isinstance(valuta, str) and valuta else None}
+    from . import backtest as bt  # 22/12: Yahoo lascia vuote alcune chiusure europee recenti, le orarie ci sono
+    if bt._europeo(ticker) and chiusure:
+        import pandas as pd
+
+        s = bt.rammenda_yahoo(ticker, pd.Series({pd.Timestamp(k): v for k, v in chiusure.items()}))
+        stimate = s.attrs.get("rammendate") or []
+        if stimate:
+            out["chiusure"] = {d.date().isoformat(): round(float(v), 6) for d, v in s.items()}
+            out["stimate"] = stimate
+    return out
 
 
 def scarica(elenco: list[str], oggi: date | None = None, storia: Callable[[str, date], dict] | None = None,
