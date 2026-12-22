@@ -1,6 +1,6 @@
 {
  "data": "2026-12-22",
- "creato": "2026-12-22T05:16Z",
+ "creato": "2026-12-22T07:24Z",
  "data_fred": "2026-12-22",
  "tassi": {
   "FED_BASSO": {
@@ -28,15 +28,6 @@
    "valore": 2.5,
    "var_5g": 0.0,
    "var_20g": 0.0,
-   "unita": "pp"
-  },
-  "ESTR": {
-   "nome": "€STR (%)",
-   "fonte": "BCE",
-   "data": "2026-12-18",
-   "valore": 2.447,
-   "var_5g": 0.005,
-   "var_20g": 0.003,
    "unita": "pp"
   },
   "USA_2A": {
@@ -75,15 +66,6 @@
    "var_20g": -0.061,
    "unita": "pp"
   },
-  "EUR_10A": {
-   "nome": "Curva euro AAA 10 anni (%)",
-   "fonte": "BCE",
-   "data": "2026-12-18",
-   "valore": 3.2354,
-   "var_5g": 0.069,
-   "var_20g": -0.125,
-   "unita": "pp"
-  },
   "EUR_30A": {
    "nome": "Curva euro AAA 30 anni (%)",
    "fonte": "BCE",
@@ -101,24 +83,6 @@
    "var_5g": 0.02,
    "var_20g": -0.13,
    "unita": "pp"
-  },
-  "EUR_10_2": {
-   "nome": "Inclinazione euro 10-2 anni (pp)",
-   "fonte": "BCE",
-   "data": "2026-12-18",
-   "valore": 0.266,
-   "var_5g": 0.022,
-   "var_20g": -0.064,
-   "unita": "pp"
-  },
-  "DIFF_10A": {
-   "nome": "Differenziale 10 anni USA meno euro (pp)",
-   "fonte": "FRED e BCE",
-   "data": "2026-12-18",
-   "valore": 1.745,
-   "var_5g": 0.031,
-   "var_20g": 0.185,
-   "unita": "pp"
   }
  },
  "curve": [
@@ -130,17 +94,6 @@
    "valore": 0.16,
    "var_5g": 0.02,
    "var_20g": -0.13,
-   "unita": "pp",
-   "lettura": "positiva, ferma"
-  },
-  {
-   "area": "area euro",
-   "nome": "Inclinazione euro 10-2 anni (pp)",
-   "fonte": "BCE",
-   "data": "2026-12-18",
-   "valore": 0.266,
-   "var_5g": 0.022,
-   "var_20g": -0.064,
    "unita": "pp",
    "lettura": "positiva, ferma"
   }
@@ -162,6 +115,15 @@
    "valore": 0.9277,
    "var_5g": -0.31,
    "var_20g": 0.99,
+   "unita": "%"
+  },
+  "EURJPY": {
+   "nome": "Euro/yen",
+   "fonte": "BCE",
+   "data": "2026-12-21",
+   "valore": 173.05,
+   "var_5g": -0.59,
+   "var_20g": -0.55,
    "unita": "%"
   },
   "EURGBP": {
@@ -306,6 +268,7 @@
  ],
  "giorni_riunioni": 14,
  "errori": {
-  "EURJPY": "TimeoutError: The read operation timed out"
+  "EUR_10A": "TimeoutError: The read operation timed out",
+  "ESTR": "TimeoutError: The read operation timed out"
  }
 }

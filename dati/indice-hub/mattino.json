@@ -2,10 +2,11 @@
  "flusso": "mattino.yml",
  "nome": "Dati macro del mattino",
  "data": "2026-12-22",
- "quando_utc": "2026-12-22T05:17:27Z",
+ "quando_utc": "2026-12-22T07:25:48Z",
  "esito": "success",
  "file": [
   "dati/banche_centrali/2026-12-22.json",
+  "dati/banche_centrali/ultimo.md",
   "dati/cuscinetto/ultimo.json",
   "dati/fx/2026-12-22.json",
   "dati/fx/ultimo.json",
@@ -16,10 +17,9 @@
   "dati/materie/2026-12-22.json",
   "dati/materie/ultimo.json",
   "dati/materie/ultimo.md",
-  "dati/materie_prime/ultimo.md",
-  "dati/mattino/indice.json",
   "dati/stime/2026-12-22.json",
-  "dati/stime/ultimo.json"
+  "dati/stime/ultimo.json",
+  "dati/stime/ultimo.md"
  ],
  "ultimo_successo": "2026-12-22"
 }

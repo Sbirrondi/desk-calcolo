@@ -10,7 +10,7 @@ Prossima riunione BCE: **2027-02-04** (annuncio 14:15 CET, conferenza 14:45).
 - Will the ECB increase the deposit facility rate by 50+ bps at the March meeting?: 2% (volume 24h 30 $, scadenza 2027-03-18)
 - Will the ECB decrease the deposit facility rate by 50+ bps at the April meeting?: 4% (volume 24h 0 $, scadenza 2027-04-29)
 - Will the ECB decrease the deposit facility rate by 25 bps at the April meeting?: 5% (volume 24h 0 $, scadenza 2027-04-29)
-- Will the ECB make no change to the deposit facility rate at the April meeting?: 72% (volume 24h 2.038 $, scadenza 2027-04-29)
+- Will the ECB make no change to the deposit facility rate at the April meeting?: 72% (volume 24h 2.041 $, scadenza 2027-04-29)
 
 ## Reazione storica nel giorno della BCE (dal 2022)
 
