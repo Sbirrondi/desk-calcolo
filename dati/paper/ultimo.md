@@ -10,8 +10,8 @@ Regime del cockpit non disponibile alla data del resoconto.
 
 | # | Concorrente | Oggi | Da inizio | Contro C&T | Drawdown | Sharpe | Posizione |
 |---:|---|---:|---:|---:|---:|---:|---|
-| 1 | 2026-12-13-settori-europa-momento (chiusura stimata dalla barra oraria: 2026-12-18, 2026-12-21) | +0,9% | +2,2% | +0,6% | -2,4% | n.d. | lungo EXV1.DE 33%, lungo EXH1.DE 33%, lungo EXH9.DE 33% |
-| 2 | 2026-12-20-settori-europa-bassa-volatilita (chiusura stimata dalla barra oraria: 2026-12-18, 2026-12-21) | +0,8% | +0,8% | +0,1% | 0,0% | n.d. | lungo EXH9.DE 33%, lungo EXH5.DE 33%, lungo EXH7.DE 33% |
+| 1 | 2026-12-13-settori-europa-momento (chiusura stimata dalla barra oraria: 2026-12-18, 2026-12-21) | +1,1% | +2,3% | +0,7% | -2,4% | n.d. | lungo EXV1.DE 33%, lungo EXH1.DE 33%, lungo EXH9.DE 33% |
+| 2 | 2026-12-20-settori-europa-bassa-volatilita (chiusura stimata dalla barra oraria: 2026-12-18, 2026-12-21) | +0,7% | +0,7% | -0,0% | 0,0% | n.d. | lungo EXH9.DE 33%, lungo EXH5.DE 33%, lungo EXH7.DE 33% |
 | 3 | 2026-12-13-filtro-200-giorni-nasdaq-leva | 0,0% | 0,0% | -18,0% | 0,0% | n.d. | liquidità |
 | 4 | 2026-12-13-rsi2-sp500 | 0,0% | 0,0% | -4,1% | 0,0% | n.d. | liquidità |
 | 5 | 2026-12-13-tendenza-cripto-cinque | 0,0% | 0,0% | -0,9% | 0,0% | n.d. | liquidità |

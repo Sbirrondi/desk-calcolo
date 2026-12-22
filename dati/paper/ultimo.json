@@ -79,13 +79,13 @@
    "regola": "momento_relativo",
    "esecuzione": "chiusura",
    "giorni": 7,
-   "valore": 1021.76,
-   "rendimento": 0.021764438524988883,
-   "rendimento_oggi": 0.009496219771395649,
+   "valore": 1023.25,
+   "rendimento": 0.0232492855277755,
+   "rendimento_oggi": 0.010963238371510316,
    "max_drawdown": -0.02409794366684348,
    "sharpe": null,
-   "compra_e_tieni": 0.015557316184060976,
-   "contro_compra_e_tieni": 0.006207122340927981,
+   "compra_e_tieni": 0.0160289602732393,
+   "contro_compra_e_tieni": 0.007220325254536306,
    "curva": {
     "2026-12-14": 999.05,
     "2026-12-15": 983.73,
@@ -93,7 +93,7 @@
     "2026-12-17": 993.8,
     "2026-12-18": 1006.6,
     "2026-12-21": 1012.15,
-    "2026-12-22": 1021.76
+    "2026-12-22": 1023.25
    },
    "trade": 3,
    "ultimo_prezzo_del": "2026-12-22",
@@ -168,15 +168,15 @@
    "regola": "bassa_volatilita",
    "esecuzione": "chiusura",
    "giorni": 1,
-   "valore": 1007.57,
-   "rendimento": 0.007572010984103983,
-   "rendimento_oggi": 0.0075720109841039395,
+   "valore": 1007.4,
+   "rendimento": 0.007397195480159047,
+   "rendimento_oggi": 0.007397195480159152,
    "max_drawdown": 0.0,
    "sharpe": null,
-   "compra_e_tieni": 0.007035389910347911,
-   "contro_compra_e_tieni": 0.0005366210737560096,
+   "compra_e_tieni": 0.0074106073433122255,
+   "contro_compra_e_tieni": -1.3411863153123704e-05,
    "curva": {
-    "2026-12-22": 1007.57
+    "2026-12-22": 1007.4
    },
    "trade": 3,
    "ultimo_prezzo_del": "2026-12-22",
@@ -460,12 +460,12 @@
    "esecuzione": "chiusura",
    "giorni": 5,
    "valore": 998.27,
-   "rendimento": -0.001732682698799004,
-   "rendimento_oggi": -4.0045437326616706e-05,
-   "max_drawdown": -0.004668618962581861,
+   "rendimento": -0.0017326849464540661,
+   "rendimento_oggi": -4.004600996353853e-05,
+   "max_drawdown": -0.004668619088561643,
    "sharpe": null,
    "compra_e_tieni": 0.0005489599371510945,
-   "contro_compra_e_tieni": -0.0022816426359499927,
+   "contro_compra_e_tieni": -0.002281644883605054,
    "curva": {
     "2026-12-15": 998.1,
     "2026-12-16": 995.33,
@@ -703,20 +703,20 @@
    "regola": "momento_relativo",
    "esecuzione": "chiusura",
    "giorni": 6,
-   "valore": 1029.65,
-   "rendimento": 0.029645173276178438,
-   "rendimento_oggi": 0.0071691816393139865,
+   "valore": 1029.92,
+   "rendimento": 0.029919497782859406,
+   "rendimento_oggi": 0.007437517951733412,
    "max_drawdown": -0.0142638698078833,
    "sharpe": null,
-   "compra_e_tieni": 0.013626897623271184,
-   "contro_compra_e_tieni": 0.01601827565290728,
+   "compra_e_tieni": 0.013866468850900482,
+   "contro_compra_e_tieni": 0.016053028931959035,
    "curva": {
     "2026-12-15": 988.19,
     "2026-12-16": 985.74,
     "2026-12-17": 1001.19,
     "2026-12-18": 1016.79,
     "2026-12-21": 1022.32,
-    "2026-12-22": 1029.65
+    "2026-12-22": 1029.92
    },
    "trade": 5,
    "ultimo_prezzo_del": "2026-12-22",
@@ -1105,12 +1105,12 @@
    "esecuzione": "chiusura",
    "giorni": 6,
    "valore": 1001.52,
-   "rendimento": 0.00151792255427452,
-   "rendimento_oggi": 0.0011035921465150603,
+   "rendimento": 0.0015179226905959187,
+   "rendimento_oggi": 0.0011035922190965716,
    "max_drawdown": 0.0,
    "sharpe": null,
    "compra_e_tieni": 0.0011071762092993431,
-   "contro_compra_e_tieni": 0.00041074634497510943,
+   "contro_compra_e_tieni": 0.00041074648129654177,
    "curva": {
     "2026-12-14": 1000.0,
     "2026-12-15": 1000.0,
@@ -1297,8 +1297,8 @@
    "rendimento_oggi": 0.0,
    "max_drawdown": 0.0,
    "sharpe": null,
-   "compra_e_tieni": 0.017913919538156797,
-   "contro_compra_e_tieni": -0.017913919538156846,
+   "compra_e_tieni": 0.017781411494463217,
+   "contro_compra_e_tieni": -0.017781411494463214,
    "curva": {
     "2026-12-22": 1000.0
    },
@@ -1551,48 +1551,6 @@
    "cambia": false
   },
   {
-   "nome": "2026-12-20-coppia-banche-francia",
-   "lega": "da_rivedere",
-   "file": "idee/strategie/2026-12-20-coppia-banche-francia.md",
-   "dal": "2026-12-21",
-   "parametri": {
-    "arresto": 4,
-    "entrata": 1.5,
-    "finestra": 60,
-    "uscita": 0.5
-   },
-   "stato": "attiva",
-   "sospesa_il": null,
-   "favorevole_solo_in": "rialzo",
-   "ticker": "BNP.PA+GLE.PA",
-   "regola": "coppia",
-   "esecuzione": "chiusura",
-   "giorni": 1,
-   "valore": 999.47,
-   "rendimento": -0.0005335889971708196,
-   "rendimento_oggi": -0.0005335889971707997,
-   "max_drawdown": -0.0005335889971708196,
-   "sharpe": null,
-   "compra_e_tieni": 0.022269536754704555,
-   "contro_compra_e_tieni": -0.022803125751875312,
-   "curva": {
-    "2026-12-22": 999.47
-   },
-   "trade": 2,
-   "ultimo_prezzo_del": "2026-12-22",
-   "posizione_attuale": "lungo BNP.PA 55%, corto GLE.PA 45%",
-   "prossima_seduta": "lungo BNP.PA 55%, corto GLE.PA 45%",
-   "cambia": false,
-   "chiusure_stimate": {
-    "BNP.PA": [
-     "2026-12-21"
-    ],
-    "GLE.PA": [
-     "2026-12-21"
-    ]
-   }
-  },
-  {
    "nome": "2026-12-14-promosse-solide-piu-prefestivi",
    "lega": "da_rivedere",
    "file": "idee/strategie/2026-12-14-promosse-solide-piu-prefestivi.md",
@@ -1643,12 +1601,12 @@
    "esecuzione": "chiusura",
    "giorni": 5,
    "valore": 999.02,
-   "rendimento": -0.0009752998585919048,
-   "rendimento_oggi": -2.2583553733470057e-05,
-   "max_drawdown": -0.00263410573064482,
+   "rendimento": -0.000975299672638319,
+   "rendimento_oggi": -2.258345700634288e-05,
+   "max_drawdown": -0.0026341062827349715,
    "sharpe": null,
    "compra_e_tieni": 0.0004593348761190441,
-   "contro_compra_e_tieni": -0.0014346347347110396,
+   "contro_compra_e_tieni": -0.001434634548757458,
    "curva": {
     "2026-12-15": 998.93,
     "2026-12-16": 997.37,
