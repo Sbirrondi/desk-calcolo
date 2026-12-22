@@ -1,30 +1,30 @@
-# Calendario della settimana (dal 2026-12-21)
+# Calendario della settimana (dal 2026-12-22)
 
 ## Trimestrali (book, tesi, watchlist)
-- 2027-01-12: UNH, EPS atteso 2.39308
-- 2027-01-13: DAL, EPS atteso 1.4009
+- 2027-01-13: DAL, EPS atteso 1.393
 - 2027-01-14: TSM, EPS atteso 5.1641
+- 2027-01-15: UNH, EPS atteso 2.40127
 - 2027-01-26: MC.PA
 - 2027-01-27: ASML, EPS atteso 15.38838
 - 2027-01-27: ASML.AS, EPS atteso 15.38838
 - 2027-01-27: META, EPS atteso 8.71875
 - 2027-01-27: MSFT, EPS atteso 4.85089
 - 2027-01-27: TER, EPS atteso 2.12654
-- 2027-01-27: WM, EPS atteso 2.07889
 - 2027-01-28: SNY, EPS atteso 0.86131
 - 2027-01-28: STM, EPS atteso 0.55856
 - 2027-01-28: STMMI.MI
 - 2027-01-28: TMUS, EPS atteso 2.585
 - 2027-02-02: AMD, EPS atteso 2.93236
 - 2027-02-02: BNP.PA, EPS atteso 2.53962
-- 2027-02-02: CB, EPS atteso 7.31088
+- 2027-02-02: CB, EPS atteso 7.29238
 - 2027-02-02: ETN, EPS atteso 4.14426
 - 2027-02-02: ISP.MI, EPS atteso 0.12581
 - 2027-02-03: CRNC, EPS atteso 0.0575
 - 2027-02-03: GOOGL, EPS atteso 3.24875
-- 2027-02-03: LLY, EPS atteso 11.25324
-- 2027-02-03: NOVO-B.CO, EPS atteso 4.4559
+- 2027-02-03: LLY, EPS atteso 11.26167
+- 2027-02-03: NOVO-B.CO, EPS atteso 4.35307
 - 2027-02-03: NVO, EPS atteso 4.90825
+- 2027-02-03: WM, EPS atteso 2.07889
 - 2027-02-04: AMZN, EPS atteso 2.49111
 - 2027-02-04: CLSK, EPS atteso -0.43
 - 2027-02-04: LION, EPS atteso 0.19784
@@ -37,7 +37,7 @@
 - 2027-02-09: UCG.MI, EPS atteso 1.5342
 - 2027-02-10: APP, EPS atteso 5.07164
 - 2027-02-10: BSX, EPS atteso 0.77516
-- 2027-02-10: GILT, EPS atteso 0.12333
+- 2027-02-10: GILT, EPS atteso 0.125
 - 2027-02-10: PEP, EPS atteso 2.2383
 - 2027-02-10: TTE.PA, EPS atteso 4.02833
 - 2027-02-10: VCISY
@@ -55,29 +55,30 @@
 - 2027-02-23: CIFR, EPS atteso -0.125
 - 2027-02-23: KTOS, EPS atteso 0.22506
 - 2027-02-24: BN.PA
-- 2027-02-24: CEG, EPS atteso 2.42904
+- 2027-02-24: CEG, EPS atteso 2.39003
 - 2027-02-24: NVDA, EPS atteso 2.86706
 - 2027-02-24: VICI, EPS atteso 0.73
 - 2027-02-25: AAOI, EPS atteso 0.50857
-- 2027-02-25: ARGX, EPS atteso 6.62
+- 2027-02-25: ARGX, EPS atteso 6.7425
 - 2027-02-25: MARA, EPS atteso -0.17667
 - 2027-02-25: MELI, EPS atteso 10.0266
 - 2027-02-25: SMR, EPS atteso -0.15426
 - 2027-02-25: SOUN, EPS atteso -0.04
-- 2027-02-25: WULF, EPS atteso -0.17
+- 2027-02-25: WULF, EPS atteso -0.152
 - 2027-03-02: RIGL, EPS atteso 1.07958
 - 2027-03-03: AVGO, EPS atteso 3.82818
-- 2027-03-03: MDA, EPS atteso 0.31677
+- 2027-03-03: MDA, EPS atteso 0.31761
 - 2027-03-04: AZM.MI
 - 2027-03-04: KR, EPS atteso 1.36483
 - 2027-03-04: SSYS, EPS atteso 0.0525
 - 2027-03-09: G.MI
 - 2027-03-10: CREX
 - 2027-03-10: RHM.DE, EPS atteso 16.08473
-- 2027-03-11: ORCL, EPS atteso 2.06944
+- 2027-03-11: ORCL, EPS atteso 2.06946
 - 2027-03-11: VIV.PA
 - 2027-03-15: CYPH
 - 2027-03-15: DFLI
+- 2027-03-22: LAES
 
 ## Dati macro (USD ed EUR, impatto alto e medio; ora di New York)
 - 2026-12-22 10:00 USD CB Consumer Confidence (medio; previsto 101.6, precedente 103.3)

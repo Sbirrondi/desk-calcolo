@@ -1,0 +1,133 @@
+{
+ "data": "2026-12-22",
+ "creato": "2026-12-22T04:23Z",
+ "quadro": {
+  "DGS3MO": {
+   "nome": "Treasury 3 mesi (%)",
+   "data": "2026-12-18",
+   "valore": 4.42,
+   "var_5g": 0.05,
+   "var_20g": 0.1,
+   "fonte": "FRED"
+  },
+  "DGS2": {
+   "nome": "Treasury 2 anni (%)",
+   "data": "2026-12-18",
+   "valore": 4.81,
+   "var_5g": 0.07,
+   "var_20g": 0.18,
+   "fonte": "FRED"
+  },
+  "DGS10": {
+   "nome": "Treasury 10 anni (%)",
+   "data": "2026-12-18",
+   "valore": 4.98,
+   "var_5g": 0.1,
+   "var_20g": 0.06,
+   "fonte": "FRED"
+  },
+  "DGS30": {
+   "nome": "Treasury 30 anni (%)",
+   "data": "2026-12-18",
+   "valore": 5.37,
+   "var_5g": 0.11,
+   "var_20g": 0.06,
+   "fonte": "FRED"
+  },
+  "T10Y2Y": {
+   "nome": "Inclinazione 10-2 anni (pp)",
+   "data": "2026-12-21",
+   "valore": 0.16,
+   "var_5g": 0.02,
+   "var_20g": -0.13,
+   "fonte": "FRED"
+  },
+  "T10Y3M": {
+   "nome": "Inclinazione 10 anni-3 mesi (pp)",
+   "data": "2026-12-21",
+   "valore": 0.57,
+   "var_5g": 0.1,
+   "var_20g": 0.02,
+   "fonte": "FRED"
+  },
+  "BAMLH0A0HYM2": {
+   "nome": "Spread high yield USA (pp)",
+   "data": "2026-12-18",
+   "valore": 3.65,
+   "var_5g": -0.15,
+   "var_20g": -0.11,
+   "fonte": "FRED"
+  },
+  "BAMLC0A0CM": {
+   "nome": "Spread investment grade USA (pp)",
+   "data": "2026-12-18",
+   "valore": 0.97,
+   "var_5g": -0.02,
+   "var_20g": -0.01,
+   "fonte": "FRED"
+  },
+  "NFCI": {
+   "nome": "Condizioni finanziarie Chicago Fed (NFCI)",
+   "data": "2026-12-11",
+   "valore": -0.433,
+   "var_5g": -0.004,
+   "var_20g": 0.0,
+   "fonte": "FRED"
+  },
+  "STLFSI4": {
+   "nome": "Stress finanziario St. Louis Fed",
+   "data": "2026-12-11",
+   "valore": -0.224,
+   "var_5g": 0.2272,
+   "var_20g": 0.6415,
+   "fonte": "FRED"
+  },
+  "T5YIE": {
+   "nome": "Inflazione attesa 5 anni (%)",
+   "data": "2026-12-21",
+   "valore": 2.13,
+   "var_5g": 0.06,
+   "var_20g": -0.02,
+   "fonte": "FRED"
+  },
+  "T10YIE": {
+   "nome": "Inflazione attesa 10 anni (%)",
+   "data": "2026-12-21",
+   "valore": 2.15,
+   "var_5g": 0.07,
+   "var_20g": 0.02,
+   "fonte": "FRED"
+  },
+  "DFII10": {
+   "nome": "Rendimento reale 10 anni (%)",
+   "data": "2026-12-18",
+   "valore": 2.84,
+   "var_5g": 0.05,
+   "var_20g": 0.07,
+   "fonte": "FRED"
+  },
+  "DTWEXBGS": {
+   "nome": "Dollaro ampio pesato (indice)",
+   "data": "2026-12-18",
+   "valore": 125.88,
+   "var_5g": 0.7197,
+   "var_20g": 2.2821,
+   "fonte": "FRED"
+  }
+ },
+ "semaforo": {
+  "stato": "distensione",
+  "punteggio": 1,
+  "motivi": [
+   "condizioni finanziarie larghe (NFCI -0.43)"
+  ]
+ },
+ "segnali": [],
+ "sorprese": {
+  "eventi": [],
+  "indice": 0,
+  "n": 0
+ },
+ "fonti_ricambio": {},
+ "errori": {}
+}

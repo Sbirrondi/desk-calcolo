@@ -1,12 +1,12 @@
 {
- "data": "2026-12-21",
- "creato": "2026-12-21T20:09Z",
- "data_fred": "2026-12-21",
+ "data": "2026-12-22",
+ "creato": "2026-12-22T04:24Z",
+ "data_fred": "2026-12-22",
  "tassi": {
   "FED_BASSO": {
    "nome": "Fed funds, limite basso (%)",
-   "fonte": "Fed di New York",
-   "data": "2026-12-18",
+   "fonte": "FRED",
+   "data": "2026-12-21",
    "valore": 4.0,
    "var_5g": 0.0,
    "var_20g": 0.25,
@@ -14,20 +14,11 @@
   },
   "FED_ALTO": {
    "nome": "Fed funds, limite alto (%)",
-   "fonte": "Fed di New York",
-   "data": "2026-12-18",
+   "fonte": "FRED",
+   "data": "2026-12-21",
    "valore": 4.25,
    "var_5g": 0.0,
    "var_20g": 0.25,
-   "unita": "pp"
-  },
-  "BCE_DFR": {
-   "nome": "BCE, tasso sui depositi (%)",
-   "fonte": "BCE",
-   "data": "2026-12-21",
-   "valore": 2.5,
-   "var_5g": 0.0,
-   "var_20g": 0.0,
    "unita": "pp"
   },
   "ESTR": {
@@ -41,7 +32,7 @@
   },
   "USA_2A": {
    "nome": "Treasury 2 anni (%)",
-   "fonte": "Tesoro USA",
+   "fonte": "FRED",
    "data": "2026-12-18",
    "valore": 4.81,
    "var_5g": 0.07,
@@ -50,7 +41,7 @@
   },
   "USA_10A": {
    "nome": "Treasury 10 anni (%)",
-   "fonte": "Tesoro USA",
+   "fonte": "FRED",
    "data": "2026-12-18",
    "valore": 4.98,
    "var_5g": 0.1,
@@ -59,7 +50,7 @@
   },
   "USA_30A": {
    "nome": "Treasury 30 anni (%)",
-   "fonte": "Tesoro USA",
+   "fonte": "FRED",
    "data": "2026-12-18",
    "valore": 5.37,
    "var_5g": 0.11,
@@ -95,11 +86,11 @@
   },
   "USA_10_2": {
    "nome": "Inclinazione 10-2 anni (pp)",
-   "fonte": "Tesoro USA",
-   "data": "2026-12-18",
-   "valore": 0.17,
-   "var_5g": 0.03,
-   "var_20g": -0.12,
+   "fonte": "FRED",
+   "data": "2026-12-21",
+   "valore": 0.16,
+   "var_5g": 0.02,
+   "var_20g": -0.13,
    "unita": "pp"
   },
   "EUR_10_2": {
@@ -113,7 +104,7 @@
   },
   "DIFF_10A": {
    "nome": "Differenziale 10 anni USA meno euro (pp)",
-   "fonte": "Tesoro USA e BCE",
+   "fonte": "FRED e BCE",
    "data": "2026-12-18",
    "valore": 1.745,
    "var_5g": 0.031,
@@ -125,11 +116,11 @@
   {
    "area": "USA",
    "nome": "Inclinazione 10-2 anni (pp)",
-   "fonte": "Tesoro USA",
-   "data": "2026-12-18",
-   "valore": 0.17,
-   "var_5g": 0.03,
-   "var_20g": -0.12,
+   "fonte": "FRED",
+   "data": "2026-12-21",
+   "valore": 0.16,
+   "var_5g": 0.02,
+   "var_20g": -0.13,
    "unita": "pp",
    "lettura": "positiva, ferma"
   },
@@ -155,15 +146,6 @@
    "var_20g": -2.12,
    "unita": "%"
   },
-  "EURCHF": {
-   "nome": "Euro/franco",
-   "fonte": "BCE",
-   "data": "2026-12-21",
-   "valore": 0.9277,
-   "var_5g": -0.31,
-   "var_20g": 0.99,
-   "unita": "%"
-  },
   "EURJPY": {
    "nome": "Euro/yen",
    "fonte": "BCE",
@@ -181,28 +163,37 @@
    "var_5g": 0.25,
    "var_20g": 0.08,
    "unita": "%"
+  },
+  "DOLLARO": {
+   "nome": "Dollaro ampio pesato (indice)",
+   "fonte": "FRED",
+   "data": "2026-12-18",
+   "valore": 125.88,
+   "var_5g": 0.7197,
+   "var_20g": 2.2821,
+   "unita": "punti"
   }
  },
  "mappa": [
   {
    "tema": "crescita",
    "direzione": "da leggere",
-   "motivo": "nessuna sorpresa archiviata; curva 10 anni-3 mesi -0,04 pp in 20 giorni"
+   "motivo": "nessuna sorpresa archiviata; curva 10 anni-3 mesi +0,02 pp in 20 giorni"
   },
   {
    "tema": "inflazione attesa",
    "direzione": "stabile",
-   "motivo": "breakeven 5 anni 2,13% (-0,05 pp in 20 giorni)"
+   "motivo": "breakeven 5 anni 2,13% (-0,02 pp in 20 giorni)"
   },
   {
    "tema": "condizioni finanziarie",
-   "direzione": "neutre",
-   "motivo": "semaforo neutro: nessun punto oltre le soglie"
+   "direzione": "larghe",
+   "motivo": "semaforo distensione: condizioni finanziarie larghe (NFCI -0.43)"
   },
   {
    "tema": "dollaro",
    "direzione": "più forte",
-   "motivo": "euro/dollaro -2,1% in 20 giorni (dollaro ampio non disponibile)"
+   "motivo": "dollaro ampio +1,8% in 20 giorni; euro/dollaro -2,1%"
   }
  ],
  "riunioni": [
@@ -211,7 +202,7 @@
    "nome": "Banca del Giappone",
    "giorno": "2027-01-22",
    "ora": "mattina (ora non fissa)",
-   "tra_giorni": 32,
+   "tra_giorni": 31,
    "fonte": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
    "nota": null,
    "piu_probabile": null,
@@ -222,7 +213,7 @@
    "nome": "Fed",
    "giorno": "2027-01-27",
    "ora": "20:00",
-   "tra_giorni": 37,
+   "tra_giorni": 36,
    "fonte": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm",
    "nota": null,
    "piu_probabile": null,
@@ -233,44 +224,44 @@
    "nome": "BCE",
    "giorno": "2027-02-04",
    "ora": "14:15",
-   "tra_giorni": 45,
+   "tra_giorni": 44,
    "fonte": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
    "nota": null,
    "piu_probabile": {
     "esito": "tassi fermi",
     "prob": 0.905,
-    "var_1g": -0.005,
+    "var_1g": null,
     "domanda": "Will the ECB make no change to the deposit facility rate at the February meeting?",
-    "volume_24h": 968
+    "volume_24h": 149
    },
    "quote": [
     {
      "esito": "tassi fermi",
      "prob": 0.905,
-     "var_1g": -0.005,
+     "var_1g": null,
      "domanda": "Will the ECB make no change to the deposit facility rate at the February meeting?",
-     "volume_24h": 968
+     "volume_24h": 149
     },
     {
      "esito": "rialzo 25 pb",
-     "prob": 0.089,
+     "prob": 0.09,
      "var_1g": 0.002,
      "domanda": "Will the ECB increase the deposit facility rate by 25 bps at the February meeting?",
-     "volume_24h": 343
+     "volume_24h": 10
     },
     {
      "esito": "taglio 50+ pb",
      "prob": 0.004,
      "var_1g": null,
      "domanda": "Will the ECB decrease the deposit facility rate by 50+ bps at the February meeting?",
-     "volume_24h": 313
+     "volume_24h": 10
     },
     {
      "esito": "taglio 25 pb",
      "prob": 0.004,
      "var_1g": null,
      "domanda": "Will the ECB decrease the deposit facility rate by 25 bps at the February meeting?",
-     "volume_24h": 313
+     "volume_24h": 10
     }
    ]
   },
@@ -279,7 +270,7 @@
    "nome": "Banca d'Inghilterra",
    "giorno": "2027-02-04",
    "ora": "13:00",
-   "tra_giorni": 45,
+   "tra_giorni": 44,
    "fonte": "https://www.bankofengland.co.uk/news/2026/september/monetary-policy-committee-dates-for-2027",
    "nota": null,
    "piu_probabile": null,
@@ -305,5 +296,8 @@
   }
  ],
  "giorni_riunioni": 14,
- "errori": {}
+ "errori": {
+  "BCE_DFR": "TimeoutError: The read operation timed out",
+  "EURCHF": "TimeoutError: The read operation timed out"
+ }
 }

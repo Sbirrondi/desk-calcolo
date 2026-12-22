@@ -1,8 +1,8 @@
 {
- "data": "2026-12-21",
- "creato": "2026-12-21T20:10Z",
+ "data": "2026-12-22",
+ "creato": "2026-12-22T04:26Z",
  "fonte": "Yahoo Finance, consenso degli analisti",
- "giorni_archivio": 1,
+ "giorni_archivio": 2,
  "righe": [
   {
    "ticker": "AAOI",
@@ -23,7 +23,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 3.6,
+   "utili_valore_30g": 0.1367,
+   "prezzo_30g": -6.2,
    "da_verificare": false
   },
   {
@@ -45,7 +46,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 9.1,
+   "utili_valore_30g": -0.1772,
+   "prezzo_30g": 3.3,
    "da_verificare": false
   },
   {
@@ -67,7 +69,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 17.5,
+   "utili_valore_30g": 0.0024,
+   "prezzo_30g": 17.3,
    "da_verificare": false
   },
   {
@@ -76,9 +79,9 @@
    "eps_30g": 10.67043,
    "in_perdita": false,
    "utili": {
-    "7": 0.0,
+    "7": 0.1,
     "30": 0.2,
-    "90": 1.8
+    "90": 1.7
    },
    "alzate": 4,
    "tagliate": 2,
@@ -89,29 +92,31 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 8.9,
+   "utili_valore_30g": 0.0257,
+   "prezzo_30g": 7.2,
    "da_verificare": false
   },
   {
    "ticker": "ANT",
-   "eps": -0.40964,
+   "eps": -0.41695,
    "eps_30g": 0.14444,
    "in_perdita": true,
    "utili": {
-    "7": -206.4,
-    "30": -383.6,
+    "7": -208.3,
+    "30": -388.7,
     "90": null
    },
    "alzate": 0,
    "tagliate": 0,
-   "ricavi_attesi": 133420111400.0,
+   "ricavi_attesi": 133587909179.0,
    "valuta": "USD",
    "ricavi": {
     "7": null,
     "30": null,
     "90": null
    },
-   "prezzo_30g": 64.4,
+   "utili_valore_30g": -0.5614,
+   "prezzo_30g": 72.4,
    "da_verificare": true
   },
   {
@@ -133,29 +138,31 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 42.4,
+   "utili_valore_30g": 0.1099,
+   "prezzo_30g": 34.9,
    "da_verificare": false
   },
   {
    "ticker": "ARGX",
-   "eps": 34.848,
+   "eps": 35.37167,
    "eps_30g": 33.3125,
    "in_perdita": false,
    "utili": {
-    "7": 1.3,
-    "30": 4.6,
-    "90": 1.0
+    "7": 1.5,
+    "30": 6.2,
+    "90": 1.9
    },
    "alzate": 2,
    "tagliate": 0,
-   "ricavi_attesi": 8278455200.0,
+   "ricavi_attesi": 8226736680.0,
    "valuta": "USD",
    "ricavi": {
     "7": null,
     "30": null,
     "90": null
    },
-   "prezzo_30g": 22.3,
+   "utili_valore_30g": 2.0592,
+   "prezzo_30g": 18.9,
    "da_verificare": false
   },
   {
@@ -177,7 +184,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 10.0,
+   "utili_valore_30g": 0.0819,
+   "prezzo_30g": 6.0,
    "da_verificare": false
   },
   {
@@ -199,18 +207,19 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 10.9,
+   "utili_valore_30g": 0.0819,
+   "prezzo_30g": 9.0,
    "da_verificare": false
   },
   {
    "ticker": "AVGO",
-   "eps": 30.68706,
+   "eps": 30.80855,
    "eps_30g": 30.50431,
    "in_perdita": false,
    "utili": {
-    "7": 1.8,
-    "30": 0.6,
-    "90": 1.3
+    "7": 0.4,
+    "30": 1.0,
+    "90": 1.7
    },
    "alzate": 2,
    "tagliate": 3,
@@ -221,7 +230,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 29.3,
+   "utili_valore_30g": 0.3042,
+   "prezzo_30g": 30.5,
    "da_verificare": false
   },
   {
@@ -243,7 +253,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 1.8,
+   "utili_valore_30g": 0.1892,
+   "prezzo_30g": 0.1,
    "da_verificare": false
   },
   {
@@ -265,17 +276,18 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": -0.3,
+   "utili_valore_30g": -0.0633,
+   "prezzo_30g": -2.4,
    "da_verificare": false
   },
   {
    "ticker": "BMPS.MI",
    "eps": 0.88642,
-   "eps_30g": 0.88672,
+   "eps_30g": 0.88785,
    "in_perdita": false,
    "utili": {
     "7": 0.0,
-    "30": -0.0,
+    "30": -0.2,
     "90": 2.3
    },
    "alzate": 4,
@@ -287,7 +299,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 0.6,
+   "utili_valore_30g": -0.0014,
+   "prezzo_30g": -1.1,
    "da_verificare": false
   },
   {
@@ -309,7 +322,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": -3.5,
+   "utili_valore_30g": -0.0057,
+   "prezzo_30g": -3.9,
    "da_verificare": false
   },
   {
@@ -331,7 +345,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 4.2,
+   "utili_valore_30g": -0.0488,
+   "prezzo_30g": 2.0,
    "da_verificare": false
   },
   {
@@ -353,7 +368,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 9.0,
+   "utili_valore_30g": 0.001,
+   "prezzo_30g": 6.4,
    "da_verificare": false
   },
   {
@@ -375,7 +391,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 27.6,
+   "utili_valore_30g": 0.0297,
+   "prezzo_30g": 22.8,
    "da_verificare": false
   },
   {
@@ -397,18 +414,19 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 3.6,
+   "utili_valore_30g": -0.0428,
+   "prezzo_30g": 1.1,
    "da_verificare": false
   },
   {
    "ticker": "CB",
-   "eps": 29.46071,
+   "eps": 29.47391,
    "eps_30g": 29.47139,
    "in_perdita": false,
    "utili": {
-    "7": -0.0,
-    "30": -0.0,
-    "90": 1.2
+    "7": 0.0,
+    "30": 0.0,
+    "90": 1.3
    },
    "alzate": 19,
    "tagliate": 3,
@@ -419,29 +437,31 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": -4.5,
+   "utili_valore_30g": 0.0025,
+   "prezzo_30g": -4.4,
    "da_verificare": false
   },
   {
    "ticker": "CEG",
-   "eps": 13.37191,
+   "eps": 13.38232,
    "eps_30g": 13.38236,
    "in_perdita": false,
    "utili": {
-    "7": -0.1,
-    "30": -0.1,
-    "90": 0.6
+    "7": 0.0,
+    "30": -0.0,
+    "90": 0.7
    },
    "alzate": 10,
    "tagliate": 3,
-   "ricavi_attesi": 36209379460.0,
+   "ricavi_attesi": 36227963030.0,
    "valuta": "USD",
    "ricavi": {
     "7": null,
     "30": null,
     "90": null
    },
-   "prezzo_30g": 18.7,
+   "utili_valore_30g": -0.0,
+   "prezzo_30g": 14.7,
    "da_verificare": false
   },
   {
@@ -450,20 +470,21 @@
    "eps_30g": 0.082,
    "in_perdita": false,
    "utili": {
-    "7": -71.5,
-    "30": -71.5,
+    "7": null,
+    "30": null,
     "90": -92.0
    },
    "alzate": 1,
    "tagliate": 3,
-   "ricavi_attesi": 819281670.0,
+   "ricavi_attesi": 813824920.0,
    "valuta": "USD",
    "ricavi": {
     "7": null,
     "30": null,
     "90": null
    },
-   "prezzo_30g": 38.6,
+   "utili_valore_30g": -0.0587,
+   "prezzo_30g": 28.5,
    "da_verificare": false
   },
   {
@@ -485,29 +506,31 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 8.3,
+   "utili_valore_30g": 0.63,
+   "prezzo_30g": -1.3,
    "da_verificare": false
   },
   {
    "ticker": "COIN",
-   "eps": 2.2787,
-   "eps_30g": 2.59942,
+   "eps": 2.2341,
+   "eps_30g": 2.54709,
    "in_perdita": false,
    "utili": {
-    "7": -4.2,
+    "7": -6.1,
     "30": -12.3,
-    "90": -24.1
+    "90": -25.7
    },
    "alzate": 2,
    "tagliate": 3,
-   "ricavi_attesi": 6359309260.0,
+   "ricavi_attesi": 6359103370.0,
    "valuta": "USD",
    "ricavi": {
     "7": null,
     "30": null,
     "90": null
    },
-   "prezzo_30g": -4.5,
+   "utili_valore_30g": -0.313,
+   "prezzo_30g": -7.2,
    "da_verificare": false
   },
   {
@@ -529,7 +552,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": -0.9,
+   "utili_valore_30g": -0.0575,
+   "prezzo_30g": -2.3,
    "da_verificare": false
   },
   {
@@ -551,7 +575,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": -14.8,
+   "utili_valore_30g": -0.07,
+   "prezzo_30g": -9.5,
    "da_verificare": false
   },
   {
@@ -573,7 +598,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 41.9,
+   "utili_valore_30g": 0.15,
+   "prezzo_30g": 34.5,
    "da_verificare": false
   },
   {
@@ -595,7 +621,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": -37.4,
+   "utili_valore_30g": -1.1,
+   "prezzo_30g": -39.1,
    "da_verificare": false
   },
   {
@@ -617,7 +644,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 2.3,
+   "utili_valore_30g": 0.0033,
+   "prezzo_30g": -0.9,
    "da_verificare": false
   },
   {
@@ -639,7 +667,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": -2.6,
+   "utili_valore_30g": -3.475,
+   "prezzo_30g": -6.5,
    "da_verificare": true
   },
   {
@@ -661,29 +690,31 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": -2.6,
+   "utili_valore_30g": -0.0149,
+   "prezzo_30g": -4.0,
    "da_verificare": false
   },
   {
    "ticker": "ETN",
    "eps": 16.36016,
-   "eps_30g": 16.51672,
+   "eps_30g": 16.54222,
    "in_perdita": false,
    "utili": {
     "7": -1.0,
-    "30": -0.9,
+    "30": -1.1,
     "90": 1.4
    },
    "alzate": 13,
    "tagliate": 3,
-   "ricavi_attesi": 37422224350.0,
+   "ricavi_attesi": 37361678860.0,
    "valuta": "USD",
    "ricavi": {
     "7": null,
     "30": null,
     "90": null
    },
-   "prezzo_30g": 7.9,
+   "utili_valore_30g": -0.1821,
+   "prezzo_30g": 4.6,
    "da_verificare": false
   },
   {
@@ -705,7 +736,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 3.4,
+   "utili_valore_30g": 0.0375,
+   "prezzo_30g": 2.9,
    "da_verificare": false
   },
   {
@@ -727,51 +759,54 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": -6.7,
+   "utili_valore_30g": -0.0222,
+   "prezzo_30g": -9.4,
    "da_verificare": false
   },
   {
    "ticker": "GILT",
-   "eps": 0.67,
-   "eps_30g": 0.76667,
+   "eps": 0.6675,
+   "eps_30g": 0.67,
    "in_perdita": false,
    "utili": {
-    "7": -12.6,
-    "30": -12.6,
-    "90": -12.6
+    "7": -0.4,
+    "30": -0.4,
+    "90": -12.9
    },
    "alzate": 0,
    "tagliate": 3,
-   "ricavi_attesi": 523774500.0,
+   "ricavi_attesi": 547119600.0,
    "valuta": "USD",
    "ricavi": {
     "7": null,
     "30": null,
     "90": null
    },
-   "prezzo_30g": 10.3,
+   "utili_valore_30g": -0.0025,
+   "prezzo_30g": 7.4,
    "da_verificare": false
   },
   {
    "ticker": "GOOGL",
-   "eps": 14.8835,
-   "eps_30g": 14.90722,
+   "eps": 14.91558,
+   "eps_30g": 14.89133,
    "in_perdita": false,
    "utili": {
-    "7": -0.0,
-    "30": -0.2,
-    "90": -0.3
+    "7": 0.2,
+    "30": 0.2,
+    "90": -0.0
    },
    "alzate": 4,
    "tagliate": 5,
-   "ricavi_attesi": 638170834920.0,
+   "ricavi_attesi": 638976287750.0,
    "valuta": "USD",
    "ricavi": {
     "7": null,
     "30": null,
     "90": null
    },
-   "prezzo_30g": 9.0,
+   "utili_valore_30g": 0.0243,
+   "prezzo_30g": 5.3,
    "da_verificare": false
   },
   {
@@ -793,7 +828,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": -4.1,
+   "utili_valore_30g": 0.0005,
+   "prezzo_30g": -3.4,
    "da_verificare": false
   },
   {
@@ -815,7 +851,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": -0.6,
+   "utili_valore_30g": 0.0194,
+   "prezzo_30g": -1.7,
    "da_verificare": false
   },
   {
@@ -837,7 +874,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 29.5,
+   "utili_valore_30g": -0.0047,
+   "prezzo_30g": 24.8,
    "da_verificare": false
   },
   {
@@ -859,7 +897,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 217.0,
+   "utili_valore_30g": 0.0,
+   "prezzo_30g": 199.9,
    "da_verificare": false
   },
   {
@@ -881,29 +920,31 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": -0.5,
+   "utili_valore_30g": -0.0356,
+   "prezzo_30g": -2.5,
    "da_verificare": false
   },
   {
    "ticker": "LLY",
-   "eps": 51.1055,
-   "eps_30g": 50.79721,
+   "eps": 50.88963,
+   "eps_30g": 50.87043,
    "in_perdita": false,
    "utili": {
-    "7": 0.3,
-    "30": 0.6,
-    "90": 7.9
+    "7": -0.1,
+    "30": 0.0,
+    "90": 7.0
    },
    "alzate": 5,
    "tagliate": 1,
-   "ricavi_attesi": 107197011490.0,
+   "ricavi_attesi": 106971978160.0,
    "valuta": "USD",
    "ricavi": {
     "7": null,
     "30": null,
     "90": null
    },
-   "prezzo_30g": -2.9,
+   "utili_valore_30g": 0.0192,
+   "prezzo_30g": -4.3,
    "da_verificare": false
   },
   {
@@ -918,14 +959,15 @@
    },
    "alzate": 0,
    "tagliate": 0,
-   "ricavi_attesi": 738239070.0,
+   "ricavi_attesi": 704272400.0,
    "valuta": "USD",
    "ricavi": {
     "7": null,
     "30": null,
     "90": null
    },
-   "prezzo_30g": -7.5,
+   "utili_valore_30g": -0.2042,
+   "prezzo_30g": -14.7,
    "da_verificare": true
   },
   {
@@ -947,29 +989,31 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": -3.2,
+   "utili_valore_30g": -0.6076,
+   "prezzo_30g": -5.3,
    "da_verificare": false
   },
   {
    "ticker": "MDA",
-   "eps": 1.83363,
+   "eps": 1.82908,
    "eps_30g": 1.84622,
    "in_perdita": false,
    "utili": {
-    "7": -0.8,
-    "30": -0.7,
-    "90": -3.1
+    "7": -1.1,
+    "30": -0.9,
+    "90": -3.2
    },
    "alzate": 4,
    "tagliate": 8,
-   "ricavi_attesi": 2863085980.0,
+   "ricavi_attesi": 2864136980.0,
    "valuta": "CAD",
    "ricavi": {
     "7": null,
     "30": null,
     "90": null
    },
-   "prezzo_30g": 30.5,
+   "utili_valore_30g": -0.0171,
+   "prezzo_30g": 26.8,
    "da_verificare": false
   },
   {
@@ -991,7 +1035,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 9.3,
+   "utili_valore_30g": -0.9531,
+   "prezzo_30g": 5.6,
    "da_verificare": false
   },
   {
@@ -1013,7 +1058,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 28.8,
+   "utili_valore_30g": -0.1913,
+   "prezzo_30g": 24.0,
    "da_verificare": false
   },
   {
@@ -1035,7 +1081,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 7.4,
+   "utili_valore_30g": 0.0074,
+   "prezzo_30g": 8.3,
    "da_verificare": false
   },
   {
@@ -1057,18 +1104,19 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": -5.3,
+   "utili_valore_30g": 0.0216,
+   "prezzo_30g": -6.6,
    "da_verificare": false
   },
   {
    "ticker": "MU",
-   "eps": 206.0443,
-   "eps_30g": 207.76048,
+   "eps": 206.31323,
+   "eps_30g": 208.82883,
    "in_perdita": false,
    "utili": {
-    "7": 1.4,
-    "30": -0.8,
-    "90": 15.6
+    "7": 2.2,
+    "30": -1.2,
+    "90": 15.8
    },
    "alzate": 1,
    "tagliate": 4,
@@ -1079,18 +1127,19 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 33.5,
+   "utili_valore_30g": -2.5156,
+   "prezzo_30g": 24.2,
    "da_verificare": false
   },
   {
    "ticker": "NOVO-B.CO",
-   "eps": 22.67863,
-   "eps_30g": 22.56891,
+   "eps": 22.74765,
+   "eps_30g": 22.59391,
    "in_perdita": false,
    "utili": {
-    "7": -0.3,
-    "30": 0.5,
-    "90": 4.0
+    "7": 0.0,
+    "30": 0.7,
+    "90": 4.1
    },
    "alzate": 13,
    "tagliate": 2,
@@ -1101,7 +1150,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 1.9,
+   "utili_valore_30g": 0.1537,
+   "prezzo_30g": 1.7,
    "da_verificare": false
   },
   {
@@ -1123,7 +1173,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 12.1,
+   "utili_valore_30g": 0.7873,
+   "prezzo_30g": -4.9,
    "da_verificare": false
   },
   {
@@ -1145,29 +1196,31 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 1.2,
+   "utili_valore_30g": -0.1576,
+   "prezzo_30g": -2.4,
    "da_verificare": false
   },
   {
    "ticker": "ORCL",
-   "eps": 10.85351,
+   "eps": 10.86842,
    "eps_30g": 11.05881,
    "in_perdita": false,
    "utili": {
-    "7": -1.7,
-    "30": -1.9,
-    "90": -1.3
+    "7": -1.6,
+    "30": -1.7,
+    "90": -1.2
    },
    "alzate": 8,
    "tagliate": 7,
-   "ricavi_attesi": 131940574720.0,
+   "ricavi_attesi": 132110008700.0,
    "valuta": "USD",
    "ricavi": {
     "7": null,
     "30": null,
     "90": null
    },
-   "prezzo_30g": 19.6,
+   "utili_valore_30g": -0.1904,
+   "prezzo_30g": 11.9,
    "da_verificare": false
   },
   {
@@ -1189,7 +1242,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": -1.9,
+   "utili_valore_30g": -0.0392,
+   "prezzo_30g": -3.1,
    "da_verificare": false
   },
   {
@@ -1211,7 +1265,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 14.1,
+   "utili_valore_30g": -3.4052,
+   "prezzo_30g": 8.2,
    "da_verificare": false
   },
   {
@@ -1233,7 +1288,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": -6.4,
+   "utili_valore_30g": -0.0275,
+   "prezzo_30g": -10.9,
    "da_verificare": false
   },
   {
@@ -1248,14 +1304,15 @@
    },
    "alzate": 0,
    "tagliate": 1,
-   "ricavi_attesi": 62102856600.0,
+   "ricavi_attesi": 61902792500.0,
    "valuta": "USD",
    "ricavi": {
     "7": null,
     "30": null,
     "90": null
    },
-   "prezzo_30g": 7.2,
+   "utili_valore_30g": -0.4395,
+   "prezzo_30g": 6.0,
    "da_verificare": false
   },
   {
@@ -1277,7 +1334,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 7.1,
+   "utili_valore_30g": null,
+   "prezzo_30g": -3.7,
    "da_verificare": false
   },
   {
@@ -1299,7 +1357,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 1.3,
+   "utili_valore_30g": 0.3367,
+   "prezzo_30g": -0.9,
    "da_verificare": false
   },
   {
@@ -1321,7 +1380,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": -10.0,
+   "utili_valore_30g": 0.09,
+   "prezzo_30g": -11.4,
    "da_verificare": false
   },
   {
@@ -1343,7 +1403,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 12.3,
+   "utili_valore_30g": null,
+   "prezzo_30g": 8.0,
    "da_verificare": false
   },
   {
@@ -1365,29 +1426,31 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 7.9,
-   "da_verificare": false
+   "utili_valore_30g": 0.0367,
+   "prezzo_30g": 4.4,
+   "da_verificare": true
   },
   {
    "ticker": "SPCX",
-   "eps": 4.24953,
-   "eps_30g": 4.16831,
+   "eps": 4.22603,
+   "eps_30g": 4.20509,
    "in_perdita": false,
    "utili": {
-    "7": -1.8,
-    "30": 1.9,
-    "90": 128.4
+    "7": -0.6,
+    "30": 0.5,
+    "90": 127.1
    },
    "alzate": 6,
    "tagliate": 0,
-   "ricavi_attesi": 183643098620.0,
+   "ricavi_attesi": 183169193780.0,
    "valuta": "USD",
    "ricavi": {
     "7": null,
     "30": null,
     "90": null
    },
-   "prezzo_30g": 19.2,
+   "utili_valore_30g": 0.0209,
+   "prezzo_30g": 17.7,
    "da_verificare": true
   },
   {
@@ -1409,7 +1472,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 6.0,
+   "utili_valore_30g": -0.0949,
+   "prezzo_30g": 3.7,
    "da_verificare": false
   },
   {
@@ -1431,7 +1495,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 6.7,
+   "utili_valore_30g": -0.0675,
+   "prezzo_30g": 5.0,
    "da_verificare": false
   },
   {
@@ -1446,14 +1511,15 @@
    },
    "alzate": 5,
    "tagliate": 3,
-   "ricavi_attesi": 17514922930.0,
+   "ricavi_attesi": 17514947630.0,
    "valuta": "USD",
    "ricavi": {
     "7": null,
     "30": null,
     "90": null
    },
-   "prezzo_30g": 19.5,
+   "utili_valore_30g": 0.0048,
+   "prezzo_30g": 15.6,
    "da_verificare": false
   },
   {
@@ -1468,14 +1534,15 @@
    },
    "alzate": 0,
    "tagliate": 0,
-   "ricavi_attesi": 17514922930.0,
+   "ricavi_attesi": 17514947630.0,
    "valuta": "USD",
    "ricavi": {
     "7": null,
     "30": null,
     "90": null
    },
-   "prezzo_30g": 18.3,
+   "utili_valore_30g": null,
+   "prezzo_30g": 15.6,
    "da_verificare": false
   },
   {
@@ -1497,7 +1564,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 17.4,
+   "utili_valore_30g": -0.0161,
+   "prezzo_30g": 12.5,
    "da_verificare": false
   },
   {
@@ -1519,7 +1587,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 4.5,
+   "utili_valore_30g": -0.0292,
+   "prezzo_30g": 4.1,
    "da_verificare": false
   },
   {
@@ -1541,7 +1610,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 2.5,
+   "utili_valore_30g": -0.0284,
+   "prezzo_30g": 1.3,
    "da_verificare": false
   },
   {
@@ -1563,7 +1633,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 11.3,
+   "utili_valore_30g": 0.0392,
+   "prezzo_30g": 4.1,
    "da_verificare": false
   },
   {
@@ -1585,7 +1656,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": -0.3,
+   "utili_valore_30g": 0.2859,
+   "prezzo_30g": -1.6,
    "da_verificare": false
   },
   {
@@ -1607,29 +1679,31 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 2.4,
+   "utili_valore_30g": 0.2211,
+   "prezzo_30g": 3.0,
    "da_verificare": false
   },
   {
    "ticker": "UNH",
-   "eps": 23.64618,
+   "eps": 23.63418,
    "eps_30g": 23.4635,
    "in_perdita": false,
    "utili": {
-    "7": 0.8,
-    "30": 0.8,
-    "90": 4.6
+    "7": 0.7,
+    "30": 0.7,
+    "90": 4.5
    },
    "alzate": 5,
    "tagliate": 1,
-   "ricavi_attesi": 459128732870.0,
+   "ricavi_attesi": 459365689390.0,
    "valuta": "USD",
    "ricavi": {
     "7": null,
     "30": null,
     "90": null
    },
-   "prezzo_30g": 2.2,
+   "utili_valore_30g": 0.1707,
+   "prezzo_30g": 2.8,
    "da_verificare": false
   },
   {
@@ -1644,15 +1718,16 @@
    },
    "alzate": 1,
    "tagliate": 0,
-   "ricavi_attesi": 79358840190.0,
+   "ricavi_attesi": 79375531280.0,
    "valuta": "EUR",
    "ricavi": {
     "7": null,
     "30": null,
     "90": null
    },
-   "prezzo_30g": 0.1,
-   "da_verificare": false
+   "utili_valore_30g": -0.379,
+   "prezzo_30g": -1.1,
+   "da_verificare": true
   },
   {
    "ticker": "VICI",
@@ -1666,14 +1741,15 @@
    },
    "alzate": 0,
    "tagliate": 0,
-   "ricavi_attesi": 4356276730.0,
+   "ricavi_attesi": 4354922420.0,
    "valuta": "USD",
    "ricavi": {
     "7": null,
     "30": null,
     "90": null
    },
-   "prezzo_30g": -2.5,
+   "utili_valore_30g": -0.02,
+   "prezzo_30g": -3.5,
    "da_verificare": false
   },
   {
@@ -1695,7 +1771,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 4.4,
+   "utili_valore_30g": -0.0242,
+   "prezzo_30g": 5.4,
    "da_verificare": false
   },
   {
@@ -1717,7 +1794,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 8.1,
+   "utili_valore_30g": 0.0,
+   "prezzo_30g": 5.8,
    "da_verificare": false
   },
   {
@@ -1739,7 +1817,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 17.3,
+   "utili_valore_30g": 0.0547,
+   "prezzo_30g": 11.2,
    "da_verificare": false
   },
   {
@@ -1748,9 +1827,9 @@
    "eps_30g": 19.91716,
    "in_perdita": false,
    "utili": {
-    "7": -0.0,
+    "7": -0.1,
     "30": -0.1,
-    "90": -1.2
+    "90": -1.0
    },
    "alzate": 5,
    "tagliate": 14,
@@ -1761,7 +1840,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 2.2,
+   "utili_valore_30g": -0.0168,
+   "prezzo_30g": -2.8,
    "da_verificare": false
   },
   {
@@ -1783,7 +1863,8 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": -1.5,
+   "utili_valore_30g": 0.0022,
+   "prezzo_30g": -2.6,
    "da_verificare": false
   },
   {
@@ -1805,8 +1886,9 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 48.4,
-   "da_verificare": false
+   "utili_valore_30g": -0.52,
+   "prezzo_30g": 43.2,
+   "da_verificare": true
   },
   {
    "ticker": "WULF",
@@ -1820,14 +1902,15 @@
    },
    "alzate": 3,
    "tagliate": 1,
-   "ricavi_attesi": 858117190.0,
+   "ricavi_attesi": 859709630.0,
    "valuta": "USD",
    "ricavi": {
     "7": null,
     "30": null,
     "90": null
    },
-   "prezzo_30g": 7.7,
+   "utili_valore_30g": -0.0239,
+   "prezzo_30g": 1.2,
    "da_verificare": false
   },
   {
@@ -1849,98 +1932,73 @@
     "30": null,
     "90": null
    },
-   "prezzo_30g": 3.5,
+   "utili_valore_30g": -0.0948,
+   "prezzo_30g": 1.9,
    "da_verificare": false
   }
  ],
  "segnali": [
   {
-   "ticker": "CIFR",
-   "tipo": "prezzo_su_stime_giu",
-   "peso": 110.1,
-   "messaggio": "CIFR: prezzo +38.6% ma utile atteso del prossimo esercizio da 0.08 a 0.02 per azione (-71.5% in 30 giorni; stime alzate 1, tagliate 3)",
-   "nuovo": true
-  },
-  {
-   "ticker": "GILT",
-   "tipo": "prezzo_su_stime_giu",
-   "peso": 22.9,
-   "messaggio": "GILT: prezzo +10.3% ma utile atteso del prossimo esercizio da 0.77 a 0.67 per azione (-12.6% in 30 giorni; stime alzate 0, tagliate 3)",
-   "nuovo": true
-  },
-  {
    "ticker": "SMR",
    "tipo": "prezzo_giu_stime_su",
-   "peso": 22.7,
-   "messaggio": "SMR: prezzo -10.0% ma utile atteso del prossimo esercizio da -0.71 a -0.62 per azione (+12.7% in 30 giorni; stime alzate 6, tagliate 2)",
-   "nuovo": true
+   "peso": 24.1,
+   "messaggio": "SMR: prezzo -11.4% ma utile atteso del prossimo esercizio da -0.71 a -0.62 per azione (+12.7% in 30 giorni; stime alzate 6, tagliate 2)",
+   "nuovo": false
   },
   {
    "ticker": "RHM.DE",
    "tipo": "prezzo_su_stime_giu",
-   "peso": 21.0,
-   "messaggio": "RHM.DE: prezzo +14.1% ma utile atteso del prossimo esercizio da 49.65 a 46.24 per azione (-6.9% in 30 giorni; stime alzate 2, tagliate 17)",
-   "nuovo": true
-  },
-  {
-   "ticker": "CIFR",
-   "tipo": "revisione_giu",
-   "peso": 71.5,
-   "messaggio": "CIFR: utile atteso del prossimo esercizio da 0.08 a 0.02 per azione (-71.5% in 30 giorni; stime alzate 1, tagliate 3)",
-   "nuovo": true
+   "peso": 15.1,
+   "messaggio": "RHM.DE: prezzo +8.2% ma utile atteso del prossimo esercizio da 49.65 a 46.24 per azione (-6.9% in 30 giorni; stime alzate 2, tagliate 17)",
+   "nuovo": false
   },
   {
    "ticker": "SSYS",
    "tipo": "revisione_giu",
    "peso": 36.0,
    "messaggio": "SSYS: utile atteso del prossimo esercizio da 0.19 a 0.12 per azione (-36.0% in 30 giorni; stime alzate 0, tagliate 3)",
-   "nuovo": true
+   "nuovo": false
   },
   {
    "ticker": "SMR",
    "tipo": "revisione_su",
    "peso": 12.7,
    "messaggio": "SMR: utile atteso del prossimo esercizio da -0.71 a -0.62 per azione (+12.7% in 30 giorni; stime alzate 6, tagliate 2)",
-   "nuovo": true
-  },
-  {
-   "ticker": "GILT",
-   "tipo": "revisione_giu",
-   "peso": 12.6,
-   "messaggio": "GILT: utile atteso del prossimo esercizio da 0.77 a 0.67 per azione (-12.6% in 30 giorni; stime alzate 0, tagliate 3)",
-   "nuovo": true
+   "nuovo": false
   },
   {
    "ticker": "COIN",
    "tipo": "revisione_giu",
    "peso": 12.3,
-   "messaggio": "COIN: utile atteso del prossimo esercizio da 2.60 a 2.28 per azione (-12.3% in 30 giorni; stime alzate 2, tagliate 3)",
-   "nuovo": true
+   "messaggio": "COIN: utile atteso del prossimo esercizio da 2.55 a 2.23 per azione (-12.3% in 30 giorni; stime alzate 2, tagliate 3)",
+   "nuovo": false
   },
   {
    "ticker": "RHM.DE",
    "tipo": "revisione_giu",
    "peso": 6.9,
    "messaggio": "RHM.DE: utile atteso del prossimo esercizio da 49.65 a 46.24 per azione (-6.9% in 30 giorni; stime alzate 2, tagliate 17)",
-   "nuovo": true
+   "nuovo": false
   },
   {
    "ticker": "AZM.MI",
    "tipo": "revisione_su",
    "peso": 5.2,
    "messaggio": "AZM.MI: utile atteso del prossimo esercizio da 3.66 a 3.85 per azione (+5.2% in 30 giorni; stime alzate 6, tagliate 0)",
-   "nuovo": true
+   "nuovo": false
   },
   {
    "ticker": "NVDA",
    "tipo": "revisione_su",
    "peso": 5.0,
    "messaggio": "NVDA: utile atteso del prossimo esercizio da 15.84 a 16.62 per azione (+5.0% in 30 giorni; stime alzate 41, tagliate 4)",
-   "nuovo": true
+   "nuovo": false
   }
  ],
  "senza_stime": [
+  "DIA",
   "EEM",
+  "EFA",
   "ETHW.AS",
   "EUFN",
   "EWG",
