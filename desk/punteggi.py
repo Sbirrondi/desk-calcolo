@@ -231,9 +231,11 @@ def _valuta(t: Tesi, prezzi: dict[date, float], attesa: str | None = None,
         raise ValueError("condizione di successo non interpretabile")
     op, soglia, entro = letta
     if op.endswith("_media"):
-        # La condizione stessa dice di valutarla alla data anche dopo lo stop (es. 2026-12-18-spy-sma200-gennaio):
-        # lo stop di queste tesi è una revisione della probabilità, non il punteggio. Il rapporto tra chiusura e
-        # media non cambia con gli eventi societari (stesso fattore su entrambi).
+        # Regola di Biro del 20/12, per tutte le tesi: una chiusura oltre lo stop la chiude persa, anche quando la
+        # condizione dice di valutarla alla data. Il rapporto tra chiusura e media non cambia con gli eventi
+        # societari (stesso fattore su entrambi).
+        if stop:
+            return stop, 0
         if attesa:
             raise ValueError(attesa)
         seduta = _seduta_di_verifica(t, fine, prezzi)
