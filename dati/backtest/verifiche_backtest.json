@@ -1,0 +1,449 @@
+{
+ "generato": "2026-12-22 20:02 UTC",
+ "soglia_salto": 0.15,
+ "salti": {
+  "2026-12-13-filtro-200-giorni-nasdaq-leva": [
+   {
+    "simbolo": "TQQQ",
+    "data": "2011-08-08",
+    "salto": -0.1757,
+    "dopo": 0.137
+   },
+   {
+    "simbolo": "TQQQ",
+    "data": "2020-03-09",
+    "salto": -0.2031,
+    "dopo": 0.1556
+   },
+   {
+    "simbolo": "TQQQ",
+    "data": "2020-03-10",
+    "salto": 0.1556,
+    "dopo": -0.1286
+   },
+   {
+    "simbolo": "TQQQ",
+    "data": "2020-03-12",
+    "salto": -0.2741,
+    "dopo": 0.2699
+   },
+   {
+    "simbolo": "TQQQ",
+    "data": "2020-03-13",
+    "salto": 0.2699,
+    "dopo": -0.3447
+   },
+   {
+    "simbolo": "TQQQ",
+    "data": "2020-03-16",
+    "salto": -0.3447,
+    "dopo": 0.163
+   },
+   {
+    "simbolo": "TQQQ",
+    "data": "2020-03-17",
+    "salto": 0.163,
+    "dopo": -0.0926
+   },
+   {
+    "simbolo": "TQQQ",
+    "data": "2020-03-26",
+    "salto": 0.1629,
+    "dopo": -0.1039
+   },
+   {
+    "simbolo": "TQQQ",
+    "data": "2025-04-09",
+    "salto": 0.3524,
+    "dopo": -0.123
+   },
+   {
+    "simbolo": "TQQQ",
+    "data": "2026-11-20",
+    "salto": -0.1594,
+    "dopo": 0.1917
+   }
+  ],
+  "2026-12-13-regime-macro-azioni": [],
+  "2026-12-13-rsi2-sp500": [],
+  "2026-12-13-settori-europa-momento": [
+   {
+    "simbolo": "EXV5.DE",
+    "data": "2008-10-28",
+    "salto": 0.5039,
+    "dopo": -0.2981
+   }
+  ],
+  "2026-12-13-tendenza-cripto-cinque": [
+   {
+    "simbolo": "BTC-USD",
+    "data": "2015-01-14",
+    "salto": -0.2114,
+    "dopo": 0.1782
+   },
+   {
+    "simbolo": "BTC-USD",
+    "data": "2017-09-14",
+    "salto": -0.1874,
+    "dopo": 0.153
+   },
+   {
+    "simbolo": "BTC-USD",
+    "data": "2018-02-05",
+    "salto": -0.1597,
+    "dopo": 0.1148
+   },
+   {
+    "simbolo": "BTC-USD",
+    "data": "2020-03-12",
+    "salto": -0.3717,
+    "dopo": 0.1193
+   },
+   {
+    "simbolo": "ETH-USD",
+    "data": "2018-02-05",
+    "salto": -0.1638,
+    "dopo": 0.1364
+   },
+   {
+    "simbolo": "ETH-USD",
+    "data": "2020-03-12",
+    "salto": -0.4235,
+    "dopo": 0.1856
+   },
+   {
+    "simbolo": "ETH-USD",
+    "data": "2021-01-21",
+    "salto": -0.1886,
+    "dopo": 0.1025
+   },
+   {
+    "simbolo": "ETH-USD",
+    "data": "2021-05-19",
+    "salto": -0.272,
+    "dopo": 0.1315
+   },
+   {
+    "simbolo": "ETH-USD",
+    "data": "2022-11-09",
+    "salto": -0.1746,
+    "dopo": 0.1811
+   },
+   {
+    "simbolo": "ETH-USD",
+    "data": "2026-02-05",
+    "salto": -0.1501,
+    "dopo": 0.1327
+   },
+   {
+    "simbolo": "XRP-USD",
+    "data": "2017-11-28",
+    "salto": 0.1781,
+    "dopo": -0.1875
+   },
+   {
+    "simbolo": "XRP-USD",
+    "data": "2017-12-14",
+    "salto": 0.8347,
+    "dopo": -0.1251
+   },
+   {
+    "simbolo": "XRP-USD",
+    "data": "2018-01-16",
+    "salto": -0.2967,
+    "dopo": 0.1078
+   },
+   {
+    "simbolo": "XRP-USD",
+    "data": "2018-02-05",
+    "salto": -0.1519,
+    "dopo": 0.1223
+   },
+   {
+    "simbolo": "XRP-USD",
+    "data": "2018-08-17",
+    "salto": 0.2539,
+    "dopo": -0.1079
+   },
+   {
+    "simbolo": "XRP-USD",
+    "data": "2018-10-11",
+    "salto": -0.1714,
+    "dopo": 0.0939
+   },
+   {
+    "simbolo": "XRP-USD",
+    "data": "2020-03-12",
+    "salto": -0.329,
+    "dopo": 0.1412
+   },
+   {
+    "simbolo": "XRP-USD",
+    "data": "2020-12-23",
+    "salto": -0.4233,
+    "dopo": 0.3063
+   },
+   {
+    "simbolo": "XRP-USD",
+    "data": "2021-04-06",
+    "salto": 0.191,
+    "dopo": -0.163
+   },
+   {
+    "simbolo": "XRP-USD",
+    "data": "2021-04-07",
+    "salto": -0.163,
+    "dopo": 0.1473
+   },
+   {
+    "simbolo": "XRP-USD",
+    "data": "2021-05-12",
+    "salto": -0.1555,
+    "dopo": 0.089
+   },
+   {
+    "simbolo": "XRP-USD",
+    "data": "2021-05-19",
+    "salto": -0.3272,
+    "dopo": 0.1077
+   },
+   {
+    "simbolo": "XRP-USD",
+    "data": "2022-11-09",
+    "salto": -0.1798,
+    "dopo": 0.1877
+   },
+   {
+    "simbolo": "XRP-USD",
+    "data": "2023-03-21",
+    "salto": 0.2538,
+    "dopo": -0.1006
+   },
+   {
+    "simbolo": "XRP-USD",
+    "data": "2023-07-13",
+    "salto": 0.7308,
+    "dopo": -0.118
+   },
+   {
+    "simbolo": "XRP-USD",
+    "data": "2025-03-02",
+    "salto": 0.3407,
+    "dopo": -0.1877
+   },
+   {
+    "simbolo": "XRP-USD",
+    "data": "2026-02-05",
+    "salto": -0.1966,
+    "dopo": 0.2126
+   },
+   {
+    "simbolo": "LTC-USD",
+    "data": "2015-01-14",
+    "salto": -0.2492,
+    "dopo": 0.1087
+   },
+   {
+    "simbolo": "LTC-USD",
+    "data": "2015-07-09",
+    "salto": 0.1848,
+    "dopo": -0.4022
+   },
+   {
+    "simbolo": "LTC-USD",
+    "data": "2015-07-12",
+    "salto": 0.2088,
+    "dopo": -0.1149
+   },
+   {
+    "simbolo": "LTC-USD",
+    "data": "2017-04-05",
+    "salto": 0.3383,
+    "dopo": -0.0759
+   },
+   {
+    "simbolo": "LTC-USD",
+    "data": "2017-09-01",
+    "salto": 0.2109,
+    "dopo": -0.0815
+   },
+   {
+    "simbolo": "LTC-USD",
+    "data": "2017-09-04",
+    "salto": -0.1514,
+    "dopo": 0.0934
+   },
+   {
+    "simbolo": "LTC-USD",
+    "data": "2017-09-14",
+    "salto": -0.3263,
+    "dopo": 0.1594
+   },
+   {
+    "simbolo": "LTC-USD",
+    "data": "2017-12-22",
+    "salto": -0.1655,
+    "dopo": 0.0881
+   },
+   {
+    "simbolo": "LTC-USD",
+    "data": "2018-02-03",
+    "salto": 0.2198,
+    "dopo": -0.0763
+   },
+   {
+    "simbolo": "LTC-USD",
+    "data": "2018-02-05",
+    "salto": -0.1533,
+    "dopo": 0.1409
+   },
+   {
+    "simbolo": "LTC-USD",
+    "data": "2020-03-12",
+    "salto": -0.3618,
+    "dopo": 0.2104
+   },
+   {
+    "simbolo": "LTC-USD",
+    "data": "2020-03-13",
+    "salto": 0.2104,
+    "dopo": -0.0812
+   },
+   {
+    "simbolo": "LTC-USD",
+    "data": "2021-05-19",
+    "salto": -0.3567,
+    "dopo": 0.1201
+   },
+   {
+    "simbolo": "LTC-USD",
+    "data": "2021-05-23",
+    "salto": -0.1538,
+    "dopo": 0.282
+   },
+   {
+    "simbolo": "ADA-USD",
+    "data": "2017-11-28",
+    "salto": 1.3668,
+    "dopo": -0.2508
+   },
+   {
+    "simbolo": "ADA-USD",
+    "data": "2017-11-29",
+    "salto": -0.2508,
+    "dopo": 0.3362
+   },
+   {
+    "simbolo": "ADA-USD",
+    "data": "2017-12-14",
+    "salto": 0.7929,
+    "dopo": -0.1133
+   },
+   {
+    "simbolo": "ADA-USD",
+    "data": "2018-08-17",
+    "salto": 0.1527,
+    "dopo": -0.0919
+   },
+   {
+    "simbolo": "ADA-USD",
+    "data": "2020-03-12",
+    "salto": -0.3957,
+    "dopo": 0.1868
+   },
+   {
+    "simbolo": "ADA-USD",
+    "data": "2020-03-13",
+    "salto": 0.1868,
+    "dopo": -0.0854
+   },
+   {
+    "simbolo": "ADA-USD",
+    "data": "2021-01-06",
+    "salto": 0.2849,
+    "dopo": -0.0962
+   },
+   {
+    "simbolo": "ADA-USD",
+    "data": "2021-01-21",
+    "salto": -0.1736,
+    "dopo": 0.1269
+   },
+   {
+    "simbolo": "ADA-USD",
+    "data": "2021-05-19",
+    "salto": -0.2601,
+    "dopo": 0.2212
+   },
+   {
+    "simbolo": "ADA-USD",
+    "data": "2021-05-20",
+    "salto": 0.2212,
+    "dopo": -0.1426
+   },
+   {
+    "simbolo": "ADA-USD",
+    "data": "2022-05-04",
+    "salto": 0.1631,
+    "dopo": -0.1179
+   },
+   {
+    "simbolo": "ADA-USD",
+    "data": "2023-07-13",
+    "salto": 0.2386,
+    "dopo": -0.0807
+   },
+   {
+    "simbolo": "ADA-USD",
+    "data": "2025-03-02",
+    "salto": 0.7133,
+    "dopo": -0.2428
+   },
+   {
+    "simbolo": "ADA-USD",
+    "data": "2025-03-03",
+    "salto": -0.2428,
+    "dopo": 0.1006
+   }
+  ],
+  "2026-12-20-settori-bassa-volatilita": [
+   {
+    "simbolo": "XLF",
+    "data": "2008-12-01",
+    "salto": -0.1667,
+    "dopo": 0.0815
+   },
+   {
+    "simbolo": "XLF",
+    "data": "2009-01-20",
+    "salto": -0.1653,
+    "dopo": 0.1473
+   }
+  ],
+  "2026-12-20-settori-europa-bassa-volatilita": [
+   {
+    "simbolo": "EXV5.DE",
+    "data": "2008-10-28",
+    "salto": 0.5039,
+    "dopo": -0.2981
+   }
+  ],
+  "2026-12-21-spy-volume-short-finra": []
+ },
+ "errori": {},
+ "cripto_universo_2017": {
+  "universo": [
+   "BTC-USD",
+   "ETH-USD",
+   "BCH-USD",
+   "XRP-USD",
+   "LTC-USD"
+  ],
+  "sharpe": 0.76,
+  "confronto": 0.62,
+  "max_drawdown": -0.547,
+  "drawdown_confronto": -0.816,
+  "scarto_dal_motore": -0.1,
+  "regge": true
+ }
+}
