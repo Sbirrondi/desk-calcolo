@@ -135,4 +135,4 @@ jobs:
           git stash -u -q || true
           desk indice-corsa --flusso banco.yml --esito ${{ job.status }} || exit 0
           git add dati/indice-hub/ && git commit -q -m "Corsa non riuscita: banco.yml $(date -u +%Y-%m-%d)" || exit 0
-          for i in 1 2 3; do git pull --rebase && git push && break || sleep 5; done
+          ok=; for i in 1 2 3; do git pull --rebase -X theirs && git push && ok=1 && break; git rebase --abort || true; sleep 5; done; [ -n "$ok" ]  # corse incrociate: vince la più recente; senza push la corsa fallisce

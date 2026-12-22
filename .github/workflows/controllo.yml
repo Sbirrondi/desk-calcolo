@@ -76,4 +76,4 @@ jobs:
           git add dati/backtest/controllo_indipendente.json dati/backtest/entrata_apertura.json dati/backtest/ucits.json dati/backtest/ucits_paper.json dati/backtest/ucits_diagnosi.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "Niente da salvare."; exit 0; fi
           git commit -m "Controllo indipendente $(date -u +%Y-%m-%d)"
-          for i in 1 2 3; do git pull --rebase && git push && break || sleep 5; done
+          ok=; for i in 1 2 3; do git pull --rebase -X theirs && git push && ok=1 && break; git rebase --abort || true; sleep 5; done; [ -n "$ok" ]  # corse incrociate: vince la più recente; senza push la corsa fallisce

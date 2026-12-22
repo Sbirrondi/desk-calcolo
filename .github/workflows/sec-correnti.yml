@@ -38,7 +38,7 @@ jobs:
           desk indice-corsa --flusso sec-correnti.yml --esito success --file "$(git diff --cached --name-only | head -1)"  # B-166
           git add dati/indice-hub/
           git commit -m "Depositi SEC $(date -u +%Y-%m-%d\ %H:%M) UTC"
-          for i in 1 2 3; do git pull --rebase && git push && break || sleep 5; done
+          ok=; for i in 1 2 3; do git pull --rebase -X theirs && git push && ok=1 && break; git rebase --abort || true; sleep 5; done; [ -n "$ok" ]  # corse incrociate: vince la più recente; senza push la corsa fallisce
       - name: Segna la corsa non riuscita per l'Hub (B-166)
         if: failure() || cancelled()
         run: |
@@ -47,4 +47,4 @@ jobs:
           git stash -u -q || true
           desk indice-corsa --flusso sec-correnti.yml --esito ${{ job.status }} || exit 0
           git add dati/indice-hub/ && git commit -q -m "Corsa non riuscita: sec-correnti.yml $(date -u +%Y-%m-%d)" || exit 0
-          for i in 1 2 3; do git pull --rebase && git push && break || sleep 5; done
+          ok=; for i in 1 2 3; do git pull --rebase -X theirs && git push && ok=1 && break; git rebase --abort || true; sleep 5; done; [ -n "$ok" ]  # corse incrociate: vince la più recente; senza push la corsa fallisce
