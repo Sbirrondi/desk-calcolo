@@ -1,12 +1,12 @@
 {
  "data": "2026-12-22",
- "creato": "2026-12-22T12:59Z",
+ "creato": "2026-12-22T13:04Z",
  "data_fred": "2026-12-22",
  "tassi": {
   "FED_BASSO": {
    "nome": "Fed funds, limite basso (%)",
    "fonte": "FRED",
-   "data": "2026-12-21",
+   "data": "2026-12-22",
    "valore": 4.0,
    "var_5g": 0.0,
    "var_20g": 0.25,
@@ -15,28 +15,10 @@
   "FED_ALTO": {
    "nome": "Fed funds, limite alto (%)",
    "fonte": "FRED",
-   "data": "2026-12-21",
+   "data": "2026-12-22",
    "valore": 4.25,
    "var_5g": 0.0,
    "var_20g": 0.25,
-   "unita": "pp"
-  },
-  "BCE_DFR": {
-   "nome": "BCE, tasso sui depositi (%)",
-   "fonte": "BCE",
-   "data": "2026-12-22",
-   "valore": 2.5,
-   "var_5g": 0.0,
-   "var_20g": 0.0,
-   "unita": "pp"
-  },
-  "ESTR": {
-   "nome": "€STR (%)",
-   "fonte": "BCE",
-   "data": "2026-12-21",
-   "valore": 2.445,
-   "var_5g": 0.002,
-   "var_20g": 0.002,
    "unita": "pp"
   },
   "USA_2A": {
@@ -99,24 +81,6 @@
   }
  ],
  "cambi": {
-  "EURCHF": {
-   "nome": "Euro/franco",
-   "fonte": "BCE",
-   "data": "2026-12-21",
-   "valore": 0.9277,
-   "var_5g": -0.31,
-   "var_20g": 0.99,
-   "unita": "%"
-  },
-  "EURGBP": {
-   "nome": "Euro/sterlina",
-   "fonte": "BCE",
-   "data": "2026-12-21",
-   "valore": 0.8374,
-   "var_5g": 0.25,
-   "var_20g": 0.08,
-   "unita": "%"
-  },
   "DOLLARO": {
    "nome": "Dollaro ampio pesato (indice)",
    "fonte": "FRED",
@@ -197,8 +161,8 @@
     },
     {
      "esito": "rialzo 25 pb",
-     "prob": 0.048,
-     "var_1g": -0.042,
+     "prob": 0.041,
+     "var_1g": -0.0485,
      "domanda": "Will the ECB increase the deposit facility rate by 25 bps at the February meeting?",
      "volume_24h": 2730
     },
@@ -252,7 +216,11 @@
  "errori": {
   "EUR_10A": "TimeoutError: The read operation timed out",
   "EUR_30A": "TimeoutError: The read operation timed out",
-  "EURUSD": "TimeoutError: The read operation timed out",
-  "EURJPY": "TimeoutError: The read operation timed out"
+  "BCE_DFR": "TimeoutError: The read operation timed out",
+  "ESTR": "HTTPError: HTTP Error 504: Gateway Time-out",
+  "EURUSD": "HTTPError: HTTP Error 504: Gateway Time-out",
+  "EURCHF": "TimeoutError: The read operation timed out",
+  "EURJPY": "TimeoutError: The read operation timed out",
+  "EURGBP": "TimeoutError: The read operation timed out"
  }
 }

@@ -6,7 +6,7 @@ Prossima riunione BCE: **2027-02-04** (annuncio 14:15 CET, conferenza 14:45).
 - Will the ECB decrease the deposit facility rate by 50+ bps at the February meeting?: 0% (volume 24h 2.095 $, scadenza 2027-02-04)
 - Will the ECB decrease the deposit facility rate by 25 bps at the February meeting?: 0% (volume 24h 2.510 $, scadenza 2027-02-04)
 - Will the ECB make no change to the deposit facility rate at the February meeting?: 94% (volume 24h 2.983 $, scadenza 2027-02-04)
-- Will the ECB increase the deposit facility rate by 25 bps at the February meeting?: 5% (volume 24h 2.730 $, scadenza 2027-02-04)
+- Will the ECB increase the deposit facility rate by 25 bps at the February meeting?: 4% (volume 24h 2.730 $, scadenza 2027-02-04)
 - Will the ECB increase the deposit facility rate by 50+ bps at the February meeting?: 0% (volume 24h 3.336 $, scadenza 2027-02-04)
 - Will the ECB decrease the deposit facility rate by 50+ bps at the March meeting?: 1% (volume 24h 97 $, scadenza 2027-03-18)
 - Will the ECB decrease the deposit facility rate by 25 bps at the March meeting?: 3% (volume 24h 17 $, scadenza 2027-03-18)

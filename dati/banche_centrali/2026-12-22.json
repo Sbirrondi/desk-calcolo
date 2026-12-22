@@ -1,6 +1,6 @@
 {
  "data": "2026-12-22",
- "creato": "2026-12-22T12:58Z",
+ "creato": "2026-12-22T13:02Z",
  "prossima_bce": "2027-02-04",
  "errori": {},
  "polymarket": [
@@ -42,9 +42,9 @@
    "evento": "ECB Interest Rates: February 2027",
    "domanda": "Will the ECB increase the deposit facility rate by 25 bps at the February meeting?",
    "slug": "will-the-ecb-increase-the-deposit-facility-rate-by-25-bps-at-the-february-2027-meeting",
-   "prob_si": 0.048,
-   "var_1g": -0.042,
-   "var_1s": 0.0005,
+   "prob_si": 0.041,
+   "var_1g": -0.0485,
+   "var_1s": -0.006,
    "volume_24h": 2730,
    "scadenza": "2027-02-04"
   },
@@ -65,7 +65,7 @@
    "domanda": "Will the ECB decrease the deposit facility rate by 50+ bps at the March meeting?",
    "slug": "will-the-ecb-decrease-the-deposit-facility-rate-by-50-bps-at-the-march-2027-meeting",
    "prob_si": 0.01,
-   "var_1g": -0.0075,
+   "var_1g": -0.0065,
    "var_1s": -0.01,
    "volume_24h": 97,
    "scadenza": "2027-03-18"
@@ -98,7 +98,7 @@
    "domanda": "Will the ECB increase the deposit facility rate by 25 bps at the March meeting?",
    "slug": "will-the-ecb-increase-the-deposit-facility-rate-by-25-bps-at-the-march-2027-meeting",
    "prob_si": 0.445,
-   "var_1g": -0.005,
+   "var_1g": -0.01,
    "var_1s": 0.03,
    "volume_24h": 36,
    "scadenza": "2027-03-18"
@@ -120,7 +120,7 @@
    "domanda": "Will the ECB decrease the deposit facility rate by 50+ bps at the April meeting?",
    "slug": "will-the-ecb-decrease-the-deposit-facility-rate-by-50-bps-at-the-april-2027-meeting",
    "prob_si": 0.036,
-   "var_1g": -0.002,
+   "var_1g": -0.0005,
    "var_1s": -0.024,
    "volume_24h": 0,
    "scadenza": "2027-04-29"
@@ -131,7 +131,7 @@
    "domanda": "Will the ECB decrease the deposit facility rate by 25 bps at the April meeting?",
    "slug": "will-the-ecb-decrease-the-deposit-facility-rate-by-25-bps-at-the-april-2027-meeting",
    "prob_si": 0.053,
-   "var_1g": -0.0005,
+   "var_1g": -0.001,
    "var_1s": -0.0075,
    "volume_24h": 0,
    "scadenza": "2027-04-29"
@@ -142,7 +142,7 @@
    "domanda": "Will the ECB make no change to the deposit facility rate at the April meeting?",
    "slug": "will-the-ecb-make-no-change-to-the-deposit-facility-rate-at-the-april-2027-meeting",
    "prob_si": 0.71,
-   "var_1g": null,
+   "var_1g": -0.005,
    "var_1s": null,
    "volume_24h": 309,
    "scadenza": "2027-04-29"

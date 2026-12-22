@@ -1,0 +1,67 @@
+{
+ "data": "2026-12-22",
+ "creato": "2026-12-22T13:06Z",
+ "derivati": {
+  "BTC": {
+   "fonte": "OKX",
+   "funding_8h_pct": 0.0066,
+   "funding_annuo_pct": 7.3,
+   "oi_usd": 1433069601
+  },
+  "ETH": {
+   "fonte": "OKX",
+   "funding_8h_pct": 0.0008,
+   "funding_annuo_pct": 0.9,
+   "oi_usd": 1013001763
+  }
+ },
+ "miner": {
+  "prezzo_btc": 45141.0,
+  "hashrate_ehs": 865.4,
+  "hashprice_usd_ph_giorno": 23.66,
+  "commissioni_quota_pct": 0.8,
+  "prossimo_aggiustamento_pct": -5.15,
+  "blocchi_all_aggiustamento": 618,
+  "hashprice_20g": 26.71,
+  "var_hashprice_20g_pct": -11.4
+ },
+ "fear_greed": {
+  "oggi": 12,
+  "7g_fa": 5,
+  "30g_fa": 11,
+  "etichetta": "Extreme Fear"
+ },
+ "semaforo": {
+  "stato": "neutro",
+  "motivi": [
+   "Fear & Greed 12 (Extreme Fear)"
+  ]
+ },
+ "segnali": [
+  {
+   "ticker": "CLSK",
+   "tipo": "difficolta_in_calo",
+   "forza": "bassa",
+   "messaggio": "CLSK: prossimo aggiustamento di difficoltà stimato -5.2% tra 618 blocchi"
+  },
+  {
+   "ticker": "CIFR",
+   "tipo": "difficolta_in_calo",
+   "forza": "bassa",
+   "messaggio": "CIFR: prossimo aggiustamento di difficoltà stimato -5.2% tra 618 blocchi"
+  },
+  {
+   "ticker": "MARA",
+   "tipo": "difficolta_in_calo",
+   "forza": "bassa",
+   "messaggio": "MARA: prossimo aggiustamento di difficoltà stimato -5.2% tra 618 blocchi"
+  },
+  {
+   "ticker": "WULF",
+   "tipo": "difficolta_in_calo",
+   "forza": "bassa",
+   "messaggio": "WULF: prossimo aggiustamento di difficoltà stimato -5.2% tra 618 blocchi"
+  }
+ ],
+ "errori": {}
+}

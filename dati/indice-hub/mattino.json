@@ -2,7 +2,7 @@
  "flusso": "mattino.yml",
  "nome": "Dati macro del mattino",
  "data": "2026-12-22",
- "quando_utc": "2026-12-22T13:02:21Z",
+ "quando_utc": "2026-12-22T13:07:06Z",
  "esito": "success",
  "file": [
   "dati/ampiezza/2026-12-22.json",

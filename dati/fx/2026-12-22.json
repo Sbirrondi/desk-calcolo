@@ -1,6 +1,6 @@
 {
  "data": "2026-12-22",
- "creato": "2026-12-22T13:01Z",
+ "creato": "2026-12-22T13:05Z",
  "coppie": {
   "USD": {
    "coppia": "EURUSD",
@@ -227,8 +227,8 @@
     "fonte": "BCE"
    },
    "tasso_valuta": {
-    "data": "2026-12-18",
-    "valore": 4.18,
+    "data": "2026-12-21",
+    "valore": 4.17,
     "vecchio": false,
     "fonte": "FRED"
    },
@@ -3981,15 +3981,7 @@
    "affollamento": null
   }
  },
- "differenziale_2a": {
-  "nome": "Differenziale 2 anni USA meno euro",
-  "fonte": "FRED e BCE",
-  "data": "2026-12-18",
-  "valore": 1.829,
-  "var_5g": 0.028,
-  "var_20g": 0.226,
-  "unita": "pp"
- },
+ "differenziale_2a": null,
  "cftc": {
   "EUR": {
    "giorno": "2026-12-16",
@@ -7221,7 +7213,9 @@
   "obiettivo_volte_stop": 2.0,
   "percentile_affollato": 90
  },
- "errori": {},
+ "errori": {
+  "tassi BCE": "TimeoutError: The read operation timed out"
+ },
  "fonte_cambi": "BCE",
  "avvisi_cambi": [
   "BCE riuscito al tentativo 2"

@@ -4,14 +4,14 @@ Numeri dal codice (`desk fx`): cambi di riferimento BCE, tassi €STR (BCE), SOF
 
 ## Per il brief
 
-- **FX**: euro/dollaro 1,0707 (-2,1% in 20 s., carry -1,73 pp); euro/yen 173,05 (-0,6% in 20 s., carry +1,19 pp); euro/franco 0,9277 (+1,0% in 20 s., carry +2,44 pp); euro/sterlina 0,8374 (+0,1% in 20 s., carry -1,56 pp); differenziale 2a USA-euro 1,83 pp (+0,23 pp in 20 g).
+- **FX**: euro/dollaro 1,0707 (-2,1% in 20 s., carry -1,73 pp); euro/yen 173,05 (-0,6% in 20 s., carry +1,19 pp); euro/franco 0,9277 (+1,0% in 20 s., carry +2,44 pp); euro/sterlina 0,8374 (+0,1% in 20 s., carry -1,56 pp).
 - **Idee e scenari FX** (da vagliare): EURGBP short (tendenza con carry, stop 0,8476, a pronti persa per il carry: meglio il micro future M6E + M6B).
 
 ## Coppie contro euro
 
 | Coppia | Data | Cambio | 20 sedute | 60 sedute | Range 1 anno | Vol 3m | Tasso euro | Tasso valuta | Carry euro−valuta | Carry/vol |
 |---|---|---:|---:|---:|---|---:|---:|---:|---:|---:|
-| EURUSD | 2026-12-21 | 1,0707 | -2,1% | -5,9% | 1,0704–1,1974 (0%) | 5,3% | 2,44% | 4,18% (FRED 2026-12-18) | -1,73 pp | -0,33 |
+| EURUSD | 2026-12-21 | 1,0707 | -2,1% | -5,9% | 1,0704–1,1974 (0%) | 5,3% | 2,44% | 4,17% (FRED 2026-12-21) | -1,73 pp | -0,33 |
 | EURJPY | 2026-12-21 | 173,05 | -0,6% | -3,0% | 172,65–187,72 (3%) | 6,1% | 2,44% | 1,25% (BRI 2026-12-15) | +1,19 pp | 0,20 |
 | EURGBP | 2026-12-21 | 0,8374 | +0,1% | -2,4% | 0,8329–0,8763 (10%) | 2,8% | 2,44% | 4,00% (BRI 2026-12-14) | -1,56 pp | -0,56 |
 | EURCHF | 2026-12-21 | 0,9277 | +1,0% | -2,0% | 0,9008–0,9478 (57%) | 6,0% | 2,44% | 0,00% (BRI 2026-12-15) | +2,44 pp | 0,41 |
@@ -19,8 +19,6 @@ Numeri dal codice (`desk fx`): cambi di riferimento BCE, tassi €STR (BCE), SOF
 | EURCAD | 2026-12-21 | 1,5431 | -1,8% | -4,3% | 1,5412–1,6316 (2%) | 4,7% | 2,44% | 2,75% (BRI 2026-12-11) | -0,31 pp | -0,07 |
 
 Fonte dei cambi: BCE (BCE riuscito al tentativo 2).
-
-Differenziale a 2 anni USA meno euro AAA: **1,83 pp** al 2026-12-18 (+0,23 pp in 20 giorni; fonte FRED e BCE).
 
 ## Posizionamento CFTC (fondi a leva, futures contro dollaro)
 
@@ -80,3 +78,6 @@ Pacchetto minimo di micro future CME per coppia (per gli incroci 1 M6E più l'al
 | EURCAD | 1 M6E + 2 MCD | 12.500 € | +461 € | 418 € | 123 € | 259 € |
 
 Margini di mantenimento CME da una tabella di un broker letta il 22/12/2026 (senza data): verificarli su IBKR prima di usarli. Il pezzo non pareggiato degli incroci è esposto a euro/dollaro.
+
+## Fonti non disponibili oggi
+- tassi BCE: TimeoutError: The read operation timed out
