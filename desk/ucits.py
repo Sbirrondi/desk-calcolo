@@ -61,6 +61,11 @@ LISTINI = {"xetra": {"bps": 5.0, "minimo": 1.25, "valuta": "EUR"},
 EURUSD = 1.17
 SPREAD_BPS = {"SXR8.DE": 2.0, "CSPX.L": 2.0, "IDTM.L": 4.0, "IBTM.MI": 4.0}
 SPREAD_BPS_ALTRI = 8.0
+# Serie Yahoo con difetti trovati dalla diagnosi del 22/12 (dati/backtest/ucits_diagnosi.json), fissati prima di
+# rifare i conti: SXR8.DE ha un salto falso il 1/11/2010 (2010: -14% contro +11% di CSPX, stesso fondo) e parte
+# dal 2011; LQQ.PA ha un raddoppio falso il 2/1/2015 e correlazione 0,48 con due volte il Nasdaq-100: esclusa.
+SERIE_DAL = {"SXR8.DE": "2011-01-01"}
+SERIE_ESCLUSE = {"LQQ.PA"}
 USA = set(EQUIVALENTI)
 
 
@@ -226,7 +231,16 @@ def diagnosi_cambio(usd_line: pd.Series, eur_line: pd.Series, fx: pd.Series) -> 
 
 # --- rete (solo nelle Actions del repo pubblico) ------------------------------------------------------------------
 
-def _scarica(simbolo: str) -> pd.Series | None:  # pragma: no cover - rete
+def pulisci(simbolo: str, c: pd.Series | None) -> pd.Series | None:
+    """Applica SERIE_ESCLUSE e SERIE_DAL a una serie scaricata."""
+    if c is None or simbolo in SERIE_ESCLUSE:
+        return None
+    if simbolo in SERIE_DAL:
+        c = c[c.index >= pd.Timestamp(SERIE_DAL[simbolo])]
+    return c
+
+
+def _scarica(simbolo: str, grezza: bool = False) -> pd.Series | None:  # pragma: no cover - rete
     import yfinance as yf
 
     df = yf.download(simbolo, period="max", auto_adjust=True, progress=False)
@@ -237,7 +251,9 @@ def _scarica(simbolo: str) -> pd.Series | None:  # pragma: no cover - rete
         c = c.iloc[:, 0]
     c.index = pd.to_datetime(c.index).tz_localize(None)
     c = c.dropna()
-    return c if len(c) > 500 else None
+    if not grezza:
+        c = pulisci(simbolo, c)
+    return c if c is not None and len(c) > 500 else None
 
 
 def _tenuti(nome: str, parametri: dict):  # pragma: no cover - rete
@@ -348,7 +364,7 @@ def esegui_diagnosi() -> dict:  # pragma: no cover - rete
 
     def prezzi(s):
         if s not in cache:
-            cache[s] = _scarica(s)
+            cache[s] = _scarica(s, grezza=True)
         return cache[s]
 
     righe = []
