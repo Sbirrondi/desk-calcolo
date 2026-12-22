@@ -58,123 +58,6 @@
   "EXH7.DE": [
    "2026-12-18",
    "2026-12-21"
-  ],
-  "ASML.AS": [
-   "2026-12-21"
-  ],
-  "SAP.DE": [
-   "2026-12-21"
-  ],
-  "MC.PA": [
-   "2026-12-21"
-  ],
-  "SIE.DE": [
-   "2026-12-21"
-  ],
-  "TTE.PA": [
-   "2026-12-21"
-  ],
-  "ALV.DE": [
-   "2026-12-21"
-  ],
-  "SAN.PA": [
-   "2026-12-21"
-  ],
-  "OR.PA": [
-   "2026-12-21"
-  ],
-  "AIR.PA": [
-   "2026-12-21"
-  ],
-  "SU.PA": [
-   "2026-12-21"
-  ],
-  "DTE.DE": [
-   "2026-12-21"
-  ],
-  "BNP.PA": [
-   "2026-12-21"
-  ],
-  "ENEL.MI": [
-   "2026-12-21"
-  ],
-  "ISP.MI": [
-   "2026-12-21"
-  ],
-  "BBVA.MC": [
-   "2026-12-21"
-  ],
-  "AI.PA": [
-   "2026-12-21"
-  ],
-  "CS.PA": [
-   "2026-12-21"
-  ],
-  "MUV2.DE": [
-   "2026-12-21"
-  ],
-  "ITX.MC": [
-   "2026-12-21"
-  ],
-  "EL.PA": [
-   "2026-12-21"
-  ],
-  "RMS.PA": [
-   "2026-12-21"
-  ],
-  "DG.PA": [
-   "2026-12-21"
-  ],
-  "SAF.PA": [
-   "2026-12-21"
-  ],
-  "BAS.DE": [
-   "2026-12-21"
-  ],
-  "BAYN.DE": [
-   "2026-12-21"
-  ],
-  "BMW.DE": [
-   "2026-12-21"
-  ],
-  "MBG.DE": [
-   "2026-12-21"
-  ],
-  "VOW3.DE": [
-   "2026-12-21"
-  ],
-  "ADS.DE": [
-   "2026-12-21"
-  ],
-  "DB1.DE": [
-   "2026-12-21"
-  ],
-  "IFX.DE": [
-   "2026-12-21"
-  ],
-  "ENI.MI": [
-   "2026-12-21"
-  ],
-  "UCG.MI": [
-   "2026-12-21"
-  ],
-  "INGA.AS": [
-   "2026-12-21"
-  ],
-  "AD.AS": [
-   "2026-12-21"
-  ],
-  "KER.PA": [
-   "2026-12-21"
-  ],
-  "RI.PA": [
-   "2026-12-21"
-  ],
-  "BN.PA": [
-   "2026-12-21"
-  ],
-  "GLE.PA": [
-   "2026-12-21"
   ]
  },
  "strategie": [
@@ -196,13 +79,13 @@
    "regola": "momento_relativo",
    "esecuzione": "chiusura",
    "giorni": 7,
-   "valore": 1022.86,
-   "rendimento": 0.02286421789083426,
-   "rendimento_oggi": 0.01058279420141438,
+   "valore": 1021.76,
+   "rendimento": 0.021764438524988883,
+   "rendimento_oggi": 0.009496219771395649,
    "max_drawdown": -0.02409794366684348,
    "sharpe": null,
-   "compra_e_tieni": 0.015953998165742833,
-   "contro_compra_e_tieni": 0.006910219725091452,
+   "compra_e_tieni": 0.015557316184060976,
+   "contro_compra_e_tieni": 0.006207122340927981,
    "curva": {
     "2026-12-14": 999.05,
     "2026-12-15": 983.73,
@@ -210,7 +93,7 @@
     "2026-12-17": 993.8,
     "2026-12-18": 1006.6,
     "2026-12-21": 1012.15,
-    "2026-12-22": 1022.86
+    "2026-12-22": 1021.76
    },
    "trade": 3,
    "ultimo_prezzo_del": "2026-12-22",
@@ -285,15 +168,15 @@
    "regola": "bassa_volatilita",
    "esecuzione": "chiusura",
    "giorni": 1,
-   "valore": 1008.02,
-   "rendimento": 0.008017483840444983,
-   "rendimento_oggi": 0.008017483840445015,
+   "valore": 1007.57,
+   "rendimento": 0.007572010984103983,
+   "rendimento_oggi": 0.0075720109841039395,
    "max_drawdown": 0.0,
    "sharpe": null,
-   "compra_e_tieni": 0.007339362338515176,
-   "contro_compra_e_tieni": 0.0006781215019298088,
+   "compra_e_tieni": 0.007035389910347911,
+   "contro_compra_e_tieni": 0.0005366210737560096,
    "curva": {
-    "2026-12-22": 1008.02
+    "2026-12-22": 1007.57
    },
    "trade": 3,
    "ultimo_prezzo_del": "2026-12-22",
@@ -577,12 +460,12 @@
    "esecuzione": "chiusura",
    "giorni": 5,
    "valore": 998.27,
-   "rendimento": -0.001732681500656752,
-   "rendimento_oggi": -4.004507323502487e-05,
-   "max_drawdown": -0.004668619561589926,
+   "rendimento": -0.001732682698799004,
+   "rendimento_oggi": -4.0045437326616706e-05,
+   "max_drawdown": -0.004668618962581861,
    "sharpe": null,
    "compra_e_tieni": 0.0005489599371510945,
-   "contro_compra_e_tieni": -0.002281641437807821,
+   "contro_compra_e_tieni": -0.0022816426359499927,
    "curva": {
     "2026-12-15": 998.1,
     "2026-12-16": 995.33,
@@ -803,6 +686,45 @@
    "cambia": true
   },
   {
+   "nome": "2026-12-14-momento-azioni-eurozona",
+   "lega": "da_rivedere",
+   "file": "idee/strategie/2026-12-14-momento-azioni-eurozona.md",
+   "dal": "2026-12-14",
+   "parametri": {
+    "finestra": 252,
+    "primi": 5,
+    "ribilancio": 21,
+    "salto": 21
+   },
+   "stato": "attiva",
+   "sospesa_il": null,
+   "favorevole_solo_in": "neutro",
+   "ticker": "ASML.AS+SAP.DE+MC.PA+SIE.DE+TTE.PA+ALV.DE+SAN.PA+OR.PA+AIR.PA+SU.PA+DTE.DE+IBE.MC+BNP.PA+ENEL.MI+ISP.MI+SAN.MC+BBVA.MC+AI.PA+CS.PA+MUV2.DE+ITX.MC+EL.PA+RMS.PA+DG.PA+SAF.PA+BAS.DE+BAYN.DE+BMW.DE+MBG.DE+VOW3.DE+ADS.DE+DB1.DE+IFX.DE+ENI.MI+UCG.MI+INGA.AS+AD.AS+KER.PA+RI.PA+BN.PA",
+   "regola": "momento_relativo",
+   "esecuzione": "chiusura",
+   "giorni": 6,
+   "valore": 1029.65,
+   "rendimento": 0.029645173276178438,
+   "rendimento_oggi": 0.0071691816393139865,
+   "max_drawdown": -0.0142638698078833,
+   "sharpe": null,
+   "compra_e_tieni": 0.013626897623271184,
+   "contro_compra_e_tieni": 0.01601827565290728,
+   "curva": {
+    "2026-12-15": 988.19,
+    "2026-12-16": 985.74,
+    "2026-12-17": 1001.19,
+    "2026-12-18": 1016.79,
+    "2026-12-21": 1022.32,
+    "2026-12-22": 1029.65
+   },
+   "trade": 5,
+   "ultimo_prezzo_del": "2026-12-22",
+   "posizione_attuale": "lungo ASML.AS 20%, lungo TTE.PA 20%, lungo BAYN.DE 20%, lungo DB1.DE 20%, lungo ENI.MI 20%",
+   "prossima_seduta": "lungo ASML.AS 20%, lungo TTE.PA 20%, lungo BAYN.DE 20%, lungo DB1.DE 20%, lungo ENI.MI 20%",
+   "cambia": false
+  },
+  {
    "nome": "2026-12-13-semestre-invernale",
    "lega": "da_rivedere",
    "file": "idee/strategie/2026-12-13-semestre-invernale.md",
@@ -838,161 +760,6 @@
    "posizione_attuale": "lungo SPY 20%, lungo QQQ 20%, lungo DIA 20%, lungo IWM 20%, lungo EFA 20%",
    "prossima_seduta": "lungo SPY 20%, lungo QQQ 20%, lungo DIA 20%, lungo IWM 20%, lungo EFA 20%",
    "cambia": false
-  },
-  {
-   "nome": "2026-12-14-momento-azioni-eurozona",
-   "lega": "da_rivedere",
-   "file": "idee/strategie/2026-12-14-momento-azioni-eurozona.md",
-   "dal": "2026-12-14",
-   "parametri": {
-    "finestra": 252,
-    "primi": 5,
-    "ribilancio": 21,
-    "salto": 21
-   },
-   "stato": "attiva",
-   "sospesa_il": null,
-   "favorevole_solo_in": "neutro",
-   "ticker": "ASML.AS+SAP.DE+MC.PA+SIE.DE+TTE.PA+ALV.DE+SAN.PA+OR.PA+AIR.PA+SU.PA+DTE.DE+IBE.MC+BNP.PA+ENEL.MI+ISP.MI+SAN.MC+BBVA.MC+AI.PA+CS.PA+MUV2.DE+ITX.MC+EL.PA+RMS.PA+DG.PA+SAF.PA+BAS.DE+BAYN.DE+BMW.DE+MBG.DE+VOW3.DE+ADS.DE+DB1.DE+IFX.DE+ENI.MI+UCG.MI+INGA.AS+AD.AS+KER.PA+RI.PA+BN.PA",
-   "regola": "momento_relativo",
-   "esecuzione": "chiusura",
-   "giorni": 6,
-   "valore": 1029.13,
-   "rendimento": 0.029130853192440576,
-   "rendimento_oggi": 0.006981244642075543,
-   "max_drawdown": -0.0142638698078833,
-   "sharpe": null,
-   "compra_e_tieni": 0.014187700643795598,
-   "contro_compra_e_tieni": 0.014943152548645002,
-   "curva": {
-    "2026-12-15": 988.19,
-    "2026-12-16": 985.74,
-    "2026-12-17": 1001.19,
-    "2026-12-18": 1016.79,
-    "2026-12-21": 1022.0,
-    "2026-12-22": 1029.13
-   },
-   "trade": 5,
-   "ultimo_prezzo_del": "2026-12-22",
-   "posizione_attuale": "lungo ASML.AS 20%, lungo TTE.PA 20%, lungo BAYN.DE 20%, lungo DB1.DE 20%, lungo ENI.MI 20%",
-   "prossima_seduta": "lungo ASML.AS 20%, lungo TTE.PA 20%, lungo BAYN.DE 20%, lungo DB1.DE 20%, lungo ENI.MI 20%",
-   "cambia": false,
-   "chiusure_stimate": {
-    "ASML.AS": [
-     "2026-12-21"
-    ],
-    "SAP.DE": [
-     "2026-12-21"
-    ],
-    "MC.PA": [
-     "2026-12-21"
-    ],
-    "SIE.DE": [
-     "2026-12-21"
-    ],
-    "TTE.PA": [
-     "2026-12-21"
-    ],
-    "ALV.DE": [
-     "2026-12-21"
-    ],
-    "SAN.PA": [
-     "2026-12-21"
-    ],
-    "OR.PA": [
-     "2026-12-21"
-    ],
-    "AIR.PA": [
-     "2026-12-21"
-    ],
-    "SU.PA": [
-     "2026-12-21"
-    ],
-    "DTE.DE": [
-     "2026-12-21"
-    ],
-    "BNP.PA": [
-     "2026-12-21"
-    ],
-    "ENEL.MI": [
-     "2026-12-21"
-    ],
-    "ISP.MI": [
-     "2026-12-21"
-    ],
-    "BBVA.MC": [
-     "2026-12-21"
-    ],
-    "AI.PA": [
-     "2026-12-21"
-    ],
-    "CS.PA": [
-     "2026-12-21"
-    ],
-    "MUV2.DE": [
-     "2026-12-21"
-    ],
-    "ITX.MC": [
-     "2026-12-21"
-    ],
-    "EL.PA": [
-     "2026-12-21"
-    ],
-    "RMS.PA": [
-     "2026-12-21"
-    ],
-    "DG.PA": [
-     "2026-12-21"
-    ],
-    "SAF.PA": [
-     "2026-12-21"
-    ],
-    "BAS.DE": [
-     "2026-12-21"
-    ],
-    "BAYN.DE": [
-     "2026-12-21"
-    ],
-    "BMW.DE": [
-     "2026-12-21"
-    ],
-    "MBG.DE": [
-     "2026-12-21"
-    ],
-    "VOW3.DE": [
-     "2026-12-21"
-    ],
-    "ADS.DE": [
-     "2026-12-21"
-    ],
-    "DB1.DE": [
-     "2026-12-21"
-    ],
-    "IFX.DE": [
-     "2026-12-21"
-    ],
-    "ENI.MI": [
-     "2026-12-21"
-    ],
-    "UCG.MI": [
-     "2026-12-21"
-    ],
-    "INGA.AS": [
-     "2026-12-21"
-    ],
-    "AD.AS": [
-     "2026-12-21"
-    ],
-    "KER.PA": [
-     "2026-12-21"
-    ],
-    "RI.PA": [
-     "2026-12-21"
-    ],
-    "BN.PA": [
-     "2026-12-21"
-    ]
-   }
   },
   {
    "nome": "2026-12-13-premio-volatilita-azioni",
@@ -1339,7 +1106,7 @@
    "giorni": 6,
    "valore": 1001.52,
    "rendimento": 0.00151792255427452,
-   "rendimento_oggi": 0.0011035921465150607,
+   "rendimento_oggi": 0.0011035921465150603,
    "max_drawdown": 0.0,
    "sharpe": null,
    "compra_e_tieni": 0.0011071762092993431,
@@ -1503,6 +1270,40 @@
    },
    "trade": 0,
    "ultimo_prezzo_del": "2026-12-21",
+   "posizione_attuale": "liquidità",
+   "prossima_seduta": "liquidità",
+   "cambia": false
+  },
+  {
+   "nome": "2026-12-20-coppia-banche-francia",
+   "lega": "da_rivedere",
+   "file": "idee/strategie/2026-12-20-coppia-banche-francia.md",
+   "dal": "2026-12-21",
+   "parametri": {
+    "arresto": 4,
+    "entrata": 1.5,
+    "finestra": 60,
+    "uscita": 0.5
+   },
+   "stato": "attiva",
+   "sospesa_il": null,
+   "favorevole_solo_in": "rialzo",
+   "ticker": "BNP.PA+GLE.PA",
+   "regola": "coppia",
+   "esecuzione": "chiusura",
+   "giorni": 1,
+   "valore": 1000.0,
+   "rendimento": 0.0,
+   "rendimento_oggi": 0.0,
+   "max_drawdown": 0.0,
+   "sharpe": null,
+   "compra_e_tieni": 0.017913919538156797,
+   "contro_compra_e_tieni": -0.017913919538156846,
+   "curva": {
+    "2026-12-22": 1000.0
+   },
+   "trade": 0,
+   "ultimo_prezzo_del": "2026-12-22",
    "posizione_attuale": "liquidità",
    "prossima_seduta": "liquidità",
    "cambia": false
@@ -1842,12 +1643,12 @@
    "esecuzione": "chiusura",
    "giorni": 5,
    "valore": 999.02,
-   "rendimento": -0.0009752963501223899,
-   "rendimento_oggi": -2.2582790070921495e-05,
-   "max_drawdown": -0.002634104058768183,
+   "rendimento": -0.0009752998585919048,
+   "rendimento_oggi": -2.2583553733470057e-05,
+   "max_drawdown": -0.00263410573064482,
    "sharpe": null,
    "compra_e_tieni": 0.0004593348761190441,
-   "contro_compra_e_tieni": -0.0014346312262414358,
+   "contro_compra_e_tieni": -0.0014346347347110396,
    "curva": {
     "2026-12-15": 998.93,
     "2026-12-16": 997.37,
