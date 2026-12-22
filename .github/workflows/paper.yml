@@ -33,6 +33,9 @@ jobs:
         env:
           SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
         run: desk paper
+      - name: Paper della versione UCITS delle promosse (separato dal campionato)
+        continue-on-error: true
+        run: python -m desk.ucits --paper
       - name: Salva
         run: |
           git config user.name "ai-desk-bot"

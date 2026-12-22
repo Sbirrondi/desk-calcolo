@@ -5,13 +5,34 @@ import pytest
 from desk import ucits
 
 
-def test_costo_con_il_minimo_di_xetra():
-    # 1.000 € su una gamba: 1,25 € = 12,5 pb, più lo spread
-    assert ucits.costo_bps(1000, 1, 2.0) == pytest.approx(14.5)
-    # 3 gambe: ordini da 333 €, 37,5 pb
-    assert ucits.costo_bps(1000, 3, 0.0) == pytest.approx(37.5)
+def test_costo_con_il_minimo_della_borsa():
+    # Xetra, 1.000 € su una gamba: 1,25 € = 12,5 pb, più lo spread stimato
+    assert ucits.costo_bps(1000, 1, "ZPDF.DE") == pytest.approx(12.5 + ucits.SPREAD_BPS_ALTRI)
+    # 3 gambe su Xetra: ordini da 333 €, 37,5 pb
+    assert ucits.costo_bps(1000, 3, "ZPDF.DE") - ucits.SPREAD_BPS_ALTRI == pytest.approx(37.5)
+    # Londra in dollari: minimo 1,70 $ = 1,45 € a 1,17
+    assert ucits.costo_bps(1000, 1, "CSPX.L", eurusd=1.17) == pytest.approx(1.70 / 1.17 * 10 + 2.0)
     # ordini grandi: vale lo 0,05%
-    assert ucits.costo_bps(30000, 1, 0.0) == pytest.approx(5.0)
+    assert ucits.costo_bps(30000, 1, "SXR8.DE") == pytest.approx(5.0 + 2.0)
+
+
+def test_in_euro_converte_solo_le_quote_in_dollari():
+    g = pd.bdate_range("2026-01-05", periods=3)
+    p = pd.DataFrame({"CSPX.L": [100.0, 101, 102], "ZPDF.DE": [50.0, 50, 50]}, index=g)
+    fx = pd.Series([1.0, 1.25, 1.25], index=g)
+    e = ucits.in_euro(p, fx)
+    assert e["CSPX.L"].tolist() == pytest.approx([100.0, 80.8, 81.6]) and e["ZPDF.DE"].tolist() == [50.0] * 3
+
+
+def test_curva_paper_parte_dopo_il_giorno_registrato():
+    g = pd.bdate_range("2026-12-21", periods=5)
+    p = pd.DataFrame({"CSPX.L": [100.0, 101, 102, 103, 104]}, index=g)
+    t = pd.DataFrame({"CSPX.L": [1.0] * 5}, index=g)
+    c = ucits.curva_paper(t, p, "2026-12-22", costo=0.0)
+    assert c["curva"][0][0] == "2026-12-23" and c["trade"] == 1
+    assert c["rendimento"] == pytest.approx(104 / 101 - 1)  # dalla chiusura del giorno registrato
+    d = pd.DataFrame({"SPY": [0.0, 1.0]}, index=g[:2])
+    assert ucits.posizione(d, {"SPY": "CSPX.L"}) == "lungo CSPX.L 100%"
 
 
 def test_la_decisione_usa_si_esegue_in_europa_il_giorno_dopo():
@@ -31,7 +52,10 @@ def test_confronta_stessi_prezzi_poca_differenza():
     p = pd.Series(100 * np.cumprod(1 + rng.normal(0.0004, 0.01, len(giorni))), index=giorni)
     sopra = (p > p.rolling(50).mean()).astype(float)
     tenuti = sopra.shift(1).to_frame("SPY")
-    esito = ucits.confronta(tenuti, p.to_frame("SPY"), p.to_frame("SXR8.DE"), {"SPY": "SXR8.DE"}, 5, 5)
+    fx = pd.Series(1.1, index=giorni)
+    esito = ucits.confronta(tenuti, p.to_frame("SPY"), p.to_frame("SXR8.DE"), {"SPY": "SXR8.DE"}, 5, 5, fx)
     assert esito["mappa"] == {"SPY": "SXR8.DE"}
     assert esito["usa"]["sedute"] > 1000 and esito["ucits"]["sharpe"] is not None
     assert abs(esito["scarto_sharpe"]) < 1.0
+    # cambio fisso: in euro lo Sharpe USA non cambia
+    assert esito["usa_eur"]["sharpe"] == pytest.approx(esito["usa"]["sharpe"])
