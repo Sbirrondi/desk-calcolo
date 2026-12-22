@@ -1,4 +1,8 @@
 # Simboli delle chiusure del mattino (copiato dal repo privato, ordine alfabetico)
+2B7A.DE
+2B7B.DE
+2B7C.DE
+2B7D.DE
 AAOI
 AIR.PA
 AMD
@@ -84,6 +88,8 @@ IGV
 INDA
 ISP.MI
 ITA
+IUCD.L
+IUES.L
 IWD
 IWF
 IWM
@@ -110,6 +116,9 @@ NVDA
 NVO
 ORCL
 PEP
+QDVE.DE
+QDVG.DE
+QDVH.DE
 QQQ
 QQQ3.L
 QUAL
@@ -128,6 +137,7 @@ SOUN
 SPCX
 SPGI
 SPY
+SPYL.DE
 SSYS
 STM
 STMMI.MI
@@ -151,6 +161,7 @@ VIV.PA
 VRT
 VRTX
 VT
+VUAA.DE
 WM
 WQEY
 WULF

@@ -194,7 +194,7 @@ def _chiusa_in_anticipo(t: Tesi) -> date | None:
     return None
 
 
-_CAMBIO_IN_ANTICIPO = re.compile(r"Stato: (bozza|attiva|in_revisione) -> (chiusa|invalidata)\b")
+_CAMBIO_IN_ANTICIPO = re.compile(r"Stato: (bozza|attiva|in_revisione|osservazione) -> (chiusa|invalidata)\b")
 _APPROVATA = re.compile(r"Stato: \w+ -> (attiva|in_revisione)\b")
 
 
@@ -485,7 +485,7 @@ def aggiorna(config: Config, oggi: date | None = None) -> Path:
     # dipende dal momento in cui si è usciti.
     # Scelta del PM 13/12: anche le bozze con probabilità entrano in pagella (misurano il desk, non solo le idee
     # approvate); nella classifica restano separate.
-    aperte = (Stato.bozza, Stato.attiva, Stato.in_revisione)
+    aperte = (Stato.bozza, Stato.attiva, Stato.in_revisione, Stato.osservazione)
     tutte = registro.tutte()
     eseguiti = _eseguiti(ledger.with_name("eseguiti.jsonl"), oggi)
     if len({t.id for t in tutte}) != len(tutte):

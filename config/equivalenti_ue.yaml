@@ -14,6 +14,13 @@ equivalenti:
     - {ticker: SXR8.DE, isin: IE00B5BMR087, valuta: EUR, nome: "iShares Core S&P 500 UCITS ETF (Acc), Xetra in EUR",
        fonte: "https://www.ishares.com/it/investitori-privati/it/prodotti/253743/ishares-sp-500-b-ucits-etf-acc-fund"}
     - {ticker: CSPX.L, isin: IE00B5BMR087, valuta: USD, nome: "stesso fondo, Londra in USD (anche CSSPX a Milano in EUR)"}
+    # quote piccole per il conto piccolo (B-201, 22/12): una quota di CSPX costa ~740 €, più del capitale di una promossa
+    - {ticker: SPYL.DE, isin: IE000XZSV718, valuta: EUR, paper: true, ter: 0.03, quota_eur: 17,
+       nome: "State Street SPDR S&P 500 UCITS ETF (Acc), Xetra in EUR (anche SP5A a Milano); dal 1/11/2023; KID sul sito",
+       fonte: "https://www.ssga.com/fi/en_gb/institutional/etfs/state-street-spdr-sp-500-ucits-etf-acc-spyl-gy"}
+    - {ticker: VUAA.DE, isin: IE00BFMXXD54, valuta: EUR, ter: 0.07, quota_eur: 133,
+       nome: "Vanguard S&P 500 UCITS ETF (USD) Acc, Xetra in EUR (anche VUAA a Milano); KID sul sito",
+       fonte: "https://www.nl.vanguard/professional/product/etf/equity/9694/sp-500-ucits-etf-usd-accumulating"}
   QQQ:
     - {ticker: SXRV.DE, isin: IE00B53SZB19, valuta: EUR, nome: "iShares Nasdaq 100 UCITS ETF (Acc), Xetra in EUR",
        fonte: "https://www.blackrock.com/uk/individual/products/253741/ishares-nasdaq-100-ucits-etf"}
@@ -26,6 +33,8 @@ equivalenti:
     - {ticker: IBTM.MI, isin: IE00B1FZS798, valuta: EUR, nome: "iShares $ Treasury Bond 7-10yr UCITS ETF (Dist), Milano in EUR",
        fonte: "https://www.blackrock.com/uk/individual/products/251716/ishares-treasury-bond-710yr-ucits-etf"}
     - {ticker: IDTM.L, isin: IE00B1FZS798, valuta: USD, nome: "stesso fondo, Londra in USD"}
+  # `paper: true` = la quota piccola che il paper UCITS usa per prima (B-201: con 250 € per idea una quota da
+  # 50-750 € lascia fuori gran parte del capitale). Settori iShares: indice S&P 500 di settore, non Select Sector.
   # aggiunti il 22/12 (scheda di gennaio delle promosse; `desk/ucits.py` legge questa lista)
   TQQQ:
     - {ticker: QQQ3.L, isin: IE00BLRPRL42, valuta: USD,
@@ -35,11 +44,46 @@ equivalenti:
   XLF:
     - {ticker: ZPDF.DE, isin: IE00BWBXM500, valuta: EUR, nome: "SPDR S&P U.S. Financials Select Sector UCITS (Acc), Xetra",
        fonte: "https://www.justetf.com/en-be/etf-profile.html?isin=IE00BWBXM500"}
-  XLK: [{ticker: ZPDT.DE, isin: "n.d.", valuta: EUR, nome: "SPDR S&P U.S. Technology Select Sector UCITS (Acc), Xetra"}]
-  XLE: [{ticker: ZPDE.DE, isin: "n.d.", valuta: EUR, nome: "SPDR S&P U.S. Energy Select Sector UCITS (Acc), Xetra"}]
-  XLV: [{ticker: ZPDH.DE, isin: "n.d.", valuta: EUR, nome: "SPDR S&P U.S. Health Care Select Sector UCITS (Acc), Xetra"}]
-  XLI: [{ticker: ZPDI.DE, isin: "n.d.", valuta: EUR, nome: "SPDR S&P U.S. Industrials Select Sector UCITS (Acc), Xetra"}]
-  XLY: [{ticker: ZPDD.DE, isin: "n.d.", valuta: EUR, nome: "SPDR S&P U.S. Consumer Discretionary Select Sector UCITS (Acc), Xetra"}]
-  XLP: [{ticker: ZPDS.DE, isin: "n.d.", valuta: EUR, nome: "SPDR S&P U.S. Consumer Staples Select Sector UCITS (Acc), Xetra"}]
-  XLU: [{ticker: ZPDU.DE, isin: "n.d.", valuta: EUR, nome: "SPDR S&P U.S. Utilities Select Sector UCITS (Acc), Xetra"}]
-  XLB: [{ticker: ZPDM.DE, isin: "n.d.", valuta: EUR, nome: "SPDR S&P U.S. Materials Select Sector UCITS (Acc), Xetra"}]
+    - {ticker: QDVH.DE, isin: IE00B4JNQZ49, valuta: EUR, paper: true, ter: 0.15,
+       nome: "iShares S&P 500 Financials Sector UCITS ETF (Acc), Xetra in EUR; quota ~10-50 $",
+       fonte: "https://www.blackrock.com/uk/individual/products/280523/ishares-sp-500-financials-sector-ucits-etf"}
+  XLK:
+    - {ticker: ZPDT.DE, isin: "n.d.", valuta: EUR, nome: "SPDR S&P U.S. Technology Select Sector UCITS (Acc), Xetra"}
+    - {ticker: QDVE.DE, isin: IE00B3WJKG14, valuta: EUR, paper: true, ter: 0.15,
+       nome: "iShares S&P 500 Information Technology Sector UCITS ETF (Acc), Xetra in EUR; quota ~10-50 $",
+       fonte: "https://www.ishares.com/uk/individual/en/products/280510/ishares-s-p-500-information-technology-sector-ucits-etf"}
+  XLE:
+    - {ticker: ZPDE.DE, isin: "n.d.", valuta: EUR, nome: "SPDR S&P U.S. Energy Select Sector UCITS (Acc), Xetra"}
+    - {ticker: IUES.L, isin: IE00B42NKQ00, valuta: USD, paper: true, ter: 0.15,
+       nome: "iShares S&P 500 Energy Sector UCITS ETF (Acc), Londra in USD (ticker Xetra non sulla pagina dell'emittente); quota ~10-50 $",
+       fonte: "https://www.blackrock.com/uk/intermediaries/products/280503/ishares-sp-500-energy-sector-ucits-etf"}
+  XLV:
+    - {ticker: ZPDH.DE, isin: "n.d.", valuta: EUR, nome: "SPDR S&P U.S. Health Care Select Sector UCITS (Acc), Xetra"}
+    - {ticker: QDVG.DE, isin: IE00B43HR379, valuta: EUR, paper: true, ter: 0.15,
+       nome: "iShares S&P 500 Health Care Sector UCITS ETF (Acc), Xetra in EUR; quota ~10-50 $",
+       fonte: "https://www.ishares.com/ch/professionals/en/products/280507/ishares-sp-500-health-care-sector-ucits-etf"}
+  XLI:
+    - {ticker: ZPDI.DE, isin: "n.d.", valuta: EUR, nome: "SPDR S&P U.S. Industrials Select Sector UCITS (Acc), Xetra"}
+    - {ticker: 2B7C.DE, isin: IE00B4LN9N13, valuta: EUR, paper: true, ter: 0.15,
+       nome: "iShares S&P 500 Industrials Sector UCITS ETF (Acc), Xetra in EUR; quota ~10-50 $",
+       fonte: "https://www.blackrock.com/uk/individual/products/287109/ishares-s-p-500-industrials-sector-ucits-etf"}
+  XLY:
+    - {ticker: ZPDD.DE, isin: "n.d.", valuta: EUR, nome: "SPDR S&P U.S. Consumer Discretionary Select Sector UCITS (Acc), Xetra"}
+    - {ticker: IUCD.L, isin: IE00B4MCHD36, valuta: USD, paper: true, ter: 0.15,
+       nome: "iShares S&P 500 Consumer Discretionary Sector UCITS ETF (Acc), Londra in USD (ticker Xetra non sulla pagina dell'emittente); quota ~10-50 $",
+       fonte: "https://www.blackrock.com/uk/individual/products/280526/ishares-sp-500-consumer-discretionary-sector-ucits-etf"}
+  XLP:
+    - {ticker: ZPDS.DE, isin: "n.d.", valuta: EUR, nome: "SPDR S&P U.S. Consumer Staples Select Sector UCITS (Acc), Xetra"}
+    - {ticker: 2B7D.DE, isin: IE00B40B8R38, valuta: EUR, paper: true, ter: 0.15,
+       nome: "iShares S&P 500 Consumer Staples Sector UCITS ETF (Acc), Xetra in EUR; quota ~10-50 $",
+       fonte: "https://www.blackrock.com/uk/individual/products/287102/ishares-s-p-500-consumer-staples-sector-ucits-etf"}
+  XLU:
+    - {ticker: ZPDU.DE, isin: "n.d.", valuta: EUR, nome: "SPDR S&P U.S. Utilities Select Sector UCITS (Acc), Xetra"}
+    - {ticker: 2B7A.DE, isin: IE00B4KBBD01, valuta: EUR, paper: true, ter: 0.15,
+       nome: "iShares S&P 500 Utilities Sector UCITS ETF (Acc), Xetra in EUR; quota ~10-50 $",
+       fonte: "https://www.ishares.com/uk/individual/en/products/287115/ishares-s-p-500-utilities-sector-ucits-etf"}
+  XLB:
+    - {ticker: ZPDM.DE, isin: "n.d.", valuta: EUR, nome: "SPDR S&P U.S. Materials Select Sector UCITS (Acc), Xetra"}
+    - {ticker: 2B7B.DE, isin: IE00B4MKCJ84, valuta: EUR, paper: true, ter: 0.15,
+       nome: "iShares S&P 500 Materials Sector UCITS ETF (Acc), Xetra in EUR; quota ~10-50 $",
+       fonte: "https://www.ishares.com/uk/individual/en/products/287104/ishares-s-p-500-materials-sector-ucits-etf"}

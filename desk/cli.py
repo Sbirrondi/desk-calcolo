@@ -1064,13 +1064,42 @@ def _cmd_tesi(args, config) -> int:
                 raise SystemExit(1)
         t, percorso = importa(Path(args.file), reg, fonte=args.fonte, storico=storico)
         print(f"Tesi in bozza {t.id} salvata in {percorso}")
+        from .analisi import SOGLIA_VANTAGGIO_CASO, avviso_caso, esente_dalla_regola_del_caso, vantaggio_sul_caso
+
+        calcolo = None if esente_dalla_regola_del_caso(t) else vantaggio_sul_caso(t, storici)
+        if calcolo:  # 22/12: la p del caso si scrive nella tesi; sotto +0,03 nasce in osservazione
+            t = reg.carica(t.id)
+            t.probabilita_caso = calcolo[0]
+            reg.salva(t)
+            if calcolo[1] < SOGLIA_VANTAGGIO_CASO - 1e-9:
+                print(avviso_caso(t, *calcolo))
+                t = reg.cambia_stato(t.id, Stato.osservazione, "Regola del caso: vantaggio "
+                                     f"{calcolo[1]:+.3f}".replace(".", ",") + " sotto +0,03.")
+                print(f"{t.id}: ora {t.stato.value}")
+        else:
+            print("Probabilità del caso non calcolabile (storia o condizione mancanti): calcolala con "
+                  "`prob_condizione` prima del critico.")
         if t.probabilita_codice is not None:
             print(t.diario[-1].nota)
     elif args.azione == "nota":
         reg.aggiungi_nota(args.id, args.testo, args.prezzo)
         print("Nota aggiunta al diario.")
     elif args.azione == "stato":
-        t = reg.cambia_stato(args.id, Stato(args.stato), args.motivo or "")
+        from .analisi import SOGLIA_VANTAGGIO_CASO, avviso_caso, carica_storici, esente_dalla_regola_del_caso, \
+            vantaggio_sul_caso
+
+        nuovo, motivo = Stato(args.stato), args.motivo or ""
+        if nuovo in (Stato.attiva, Stato.in_revisione):  # 22/12: senza vantaggio sul caso la tesi resta in osservazione
+            t0 = reg.carica(args.id)
+            calcolo = None if esente_dalla_regola_del_caso(t0) else \
+                vantaggio_sul_caso(t0, carica_storici(config.cartella_dati))
+            if calcolo and calcolo[1] < SOGLIA_VANTAGGIO_CASO - 1e-9:
+                if not args.deroga:
+                    print(avviso_caso(t0, *calcolo) + f" Usa `desk tesi stato {t0.id} osservazione`, "
+                          "oppure --deroga «motivo» se PM decide altrimenti.")
+                    raise SystemExit(1)
+                motivo = f"{motivo} Deroga alla regola del caso ({calcolo[1]:+.3f}): {args.deroga}".strip()
+        t = reg.cambia_stato(args.id, nuovo, motivo)
         print(f"{t.id}: ora {t.stato.value}")
     elif args.azione == "valida":
         tutte = reg.tutte()  # solleva un errore leggibile se un file è malformato
@@ -1081,6 +1110,15 @@ def _cmd_tesi(args, config) -> int:
             if t.aperta and t.probabilita is not None and not interpreta(t.condizione_successo, t.data_verifica):
                 print(f"Attenzione: {t.id} ha una condizione di successo non leggibile dalla pagella "
                       f"(«chiusura >= N entro la data», «X chiude il GG/MM/AAAA sopra|sotto N», «... tra A e B»).")
+        from .analisi import (SOGLIA_VANTAGGIO_CASO, avviso_caso, carica_storici, esente_dalla_regola_del_caso,
+                              vantaggio_sul_caso)
+
+        storici = carica_storici(config.cartella_dati)
+        for t in tutte:  # 22/12: tesi aperte del desk che non battono il caso di 3 punti e non sono in osservazione
+            if t.aperta and t.stato != Stato.osservazione and not esente_dalla_regola_del_caso(t):
+                calcolo = vantaggio_sul_caso(t, storici)
+                if calcolo and calcolo[1] < SOGLIA_VANTAGGIO_CASO - 1e-9:
+                    print("Attenzione: " + avviso_caso(t, *calcolo))
         from . import strumento_ue
 
         for riga in strumento_ue.avvisi([t for t in tutte if t.aperta], sorted(Path("idee").glob("*/*.md")),
@@ -1463,6 +1501,7 @@ def costruisci_parser() -> argparse.ArgumentParser:
     to.add_argument("--prezzo", type=float)
     tt = ts.add_parser("stato"); tt.add_argument("id")
     tt.add_argument("stato", choices=[s.value for s in Stato]); tt.add_argument("--motivo")
+    tt.add_argument("--deroga", help="attiva anche senza vantaggio sul caso, col motivo (solo se PM lo decide)")
     ts.add_parser("valida", help="controlla che tutti i file del registro siano validi")
     ts.add_parser("punteggi", help="chiude le previsioni verificabili e aggiorna la pagella")
     ts.add_parser("controlla", help="confronta le tesi con i prezzi di oggi (serve la rete)")

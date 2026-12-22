@@ -24,9 +24,12 @@ class Stato(str, Enum):
     in_revisione = "in_revisione"
     chiusa = "chiusa"          # chiusa per scelta (obiettivo raggiunto, cambio idea...)
     invalidata = "invalidata"  # è scattata una condizione di invalidazione
+    # 22/12: tesi del desk che non batte il caso di almeno 3 punti (dopo il critico). Resta aperta e la pagella la
+    # giudica alla data, ma non è un'idea da eseguire né da mettere in vetrina.
+    osservazione = "osservazione"
 
 
-STATI_APERTI = {Stato.bozza, Stato.attiva, Stato.in_revisione}
+STATI_APERTI = {Stato.bozza, Stato.attiva, Stato.in_revisione, Stato.osservazione}
 
 
 class Catalizzatore(BaseModel):
@@ -84,6 +87,11 @@ class Tesi(BaseModel):
     # B-041b: probabilità di toccare prima l'obiettivo calcolata da `desk livelli` sul blocco ```paper``` della nota
     # (volatilità con i gap, spinta zero); sta accanto a `probabilita` dell'analista e non la sostituisce
     probabilita_codice: float | None = Field(default=None, ge=0, le=1)
+    # 22/12: probabilità della condizione per una passeggiata casuale senza deriva (volatilità storica 250 sedute,
+    # stop compreso), calcolata dal codice: la p della tesi deve superarla di almeno 0,03 (`desk tesi stato`)
+    probabilita_caso: float | None = Field(default=None, ge=0, le=1)
+    # 22/12: ogni punto sopra il caso con motivo e fonte datata, es. «+4: guida 2027 sopra il consenso (28/1/2026)»
+    dal_caso: list[str] = Field(default_factory=list)
     # B-058/B-081: la stessa probabilità con GJR-GARCH (volatilità di oggi e code vere), per la calibrazione
     probabilita_gjr: float | None = Field(default=None, ge=0, le=1)
     data_verifica: date | None = None

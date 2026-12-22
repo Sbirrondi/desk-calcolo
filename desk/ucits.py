@@ -46,10 +46,22 @@ def carica_equivalenti(percorso: Path = FILE_EQUIVALENTI) -> tuple[dict[str, lis
     return mappa, valute
 
 
+def per_il_paper(percorso: Path = FILE_EQUIVALENTI) -> dict[str, list[str]]:
+    """Per il paper UCITS prima la voce con `paper: true` (quota piccola, comprabile con poche centinaia di euro:
+    B-201 del 22/12), poi le altre nell'ordine del file. Il confronto storico resta su `carica_equivalenti`."""
+    import yaml
+
+    d = yaml.safe_load(percorso.read_text(encoding="utf-8")) or {}
+    return {str(usa).upper(): [v["ticker"] for v in sorted(voci, key=lambda v: not v.get("paper"))]
+            for usa, voci in (d.get("equivalenti") or {}).items()}
+
+
 try:
     EQUIVALENTI, VALUTE = carica_equivalenti()
+    PAPER = per_il_paper()
 except FileNotFoundError:  # pragma: no cover - fuori dalla radice del repo
     EQUIVALENTI, VALUTE = {}, {}
+    PAPER = {}
 SCHEDE = ["2026-12-13-rsi2-sp500", "2026-12-13-filtro-200-giorni-nasdaq-leva", "2026-12-13-regime-macro-azioni",
           "2026-12-21-spy-volume-short-finra", "2026-12-20-settori-bassa-volatilita"]
 SCHEDE_PAPER = SCHEDE[1:]   # RSI2 non regge l'esecuzione il giorno dopo (scheda di gennaio, 22/12)
@@ -336,7 +348,7 @@ def esegui_paper(capitale_eur: float = 1000.0) -> dict:  # pragma: no cover - re
             negoziabili = [c for c in tenuti.columns if c in EQUIVALENTI]
             m = {}
             for c in negoziabili:
-                for a in EQUIVALENTI[c]:
+                for a in PAPER.get(c) or EQUIVALENTI[c]:  # quota piccola prima (B-201)
                     if a not in cache:
                         cache[a] = _scarica(a)
                     if cache[a] is not None:

@@ -101,3 +101,18 @@ def test_pulisci_esclude_e_taglia():
     assert pulisci("LQQ.PA", s) is None
     assert pulisci("SXR8.DE", s).index[0] >= pd.Timestamp("2011-01-01")
     assert len(pulisci("CSPX.L", s)) == len(s)
+
+
+def test_il_paper_preferisce_la_quota_piccola(tmp_path):
+    f = tmp_path / "eq.yaml"
+    f.write_text("equivalenti:\n  SPY:\n    - {ticker: CSPX.L, valuta: USD}\n"
+                 "    - {ticker: SPYL.DE, valuta: EUR, paper: true}\n  IEF:\n    - {ticker: IDTM.L, valuta: USD}\n")
+    assert ucits.per_il_paper(f) == {"SPY": ["SPYL.DE", "CSPX.L"], "IEF": ["IDTM.L"]}
+    eq, val = ucits.carica_equivalenti(f)
+    assert eq["SPY"][0] == "CSPX.L" and val["SPYL.DE"] == "EUR"  # il confronto storico resta sulla quota in dollari
+
+
+def test_la_mappa_vera_ha_una_quota_piccola_per_spy_e_i_settori():
+    p = ucits.per_il_paper()
+    assert p["SPY"][0] == "SPYL.DE"
+    assert all(not p[s][0].startswith("ZPD") for s in ("XLK", "XLF", "XLE", "XLV", "XLI", "XLY", "XLP", "XLU", "XLB"))
