@@ -127,12 +127,21 @@ jobs:
           cols = {"ndx": c("^NDX", False), "qqq": c("QQQ"), "irx": c("^IRX", False), "spy": c("SPY"), "ief": c("IEF"),
                   "vfitx": c("VFITX"), "fx": c("EURUSD=X"), "tqqq": c("TQQQ"), "qqq3l": c("QQQ3.L"), "qqq3mi": c("QQQ3.MI"),
                   "lqq": c("LQQ.PA"), "xde": c("^XDE", False)}
-          try:
-              r = urllib.request.urlopen(urllib.request.Request("https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSEU", headers={"User-Agent": "Mozilla/5.0"}), timeout=60).read().decode()
-              f = pd.read_csv(io.StringIO(r), index_col=0, parse_dates=True, na_values=".").iloc[:, 0].dropna()
-              cols["fred_eur"] = f; print("DEXUSEU", len(f), f.index[0].date())
-          except Exception as e:
-              print("DEXUSEU errore", e)
+          import time
+          for tentativo in range(4):
+              try:
+                  r = urllib.request.urlopen(urllib.request.Request("https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXUSEU&cosd=1999-01-04&coed=2004-06-30", headers={"User-Agent": "Mozilla/5.0"}), timeout=180).read().decode()
+                  f = pd.read_csv(io.StringIO(r), index_col=0, parse_dates=True, na_values=".").iloc[:, 0].dropna()
+                  cols["fred_eur"] = f; print("DEXUSEU", len(f), f.index[0].date()); break
+              except Exception as e:
+                  print("DEXUSEU errore", e); time.sleep(20)
+          if "fred_eur" not in cols:
+              try:  # riserva: BCE, cambio di riferimento giornaliero
+                  r = urllib.request.urlopen("https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?startPeriod=1999-01-01&endPeriod=2004-06-30&format=csvdata", timeout=120).read().decode()
+                  f = pd.read_csv(io.StringIO(r)); f = pd.Series(f["OBS_VALUE"].values, pd.to_datetime(f["TIME_PERIOD"])).dropna()
+                  cols["fred_eur"] = f; print("BCE EXR", len(f), f.index[0].date())
+              except Exception as e:
+                  print("BCE errore", e)
           for t in ("LQQ.PA", "QQQ3.MI", "QQQ3.L"):
               try:
                   fi = yf.Ticker(t).fast_info; print(t, "valuta", fi.get("currency"), "borsa", fi.get("exchange"), "ultimo", fi.get("lastPrice"))
