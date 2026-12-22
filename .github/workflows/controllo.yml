@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: "ricalcolo, entrata, ucits, diagnosi, freschezza o tutti"
+        description: "ricalcolo, entrata, ucits, diagnosi, freschezza, nucleo o tutti"
         required: false
         default: "tutti"
       simboli:
@@ -76,6 +76,42 @@ jobs:
                       print(t, url.split("/")[2], r.replace("\n", " | ")[-400:])
                   except Exception as e:
                       print(t, url.split("/")[2], "errore", e)
+          PY
+      - name: Nucleo 70/30 in euro su prezzi giornalieri (verifica, sola lettura)
+        if: inputs.modo == 'nucleo'
+        run: |
+          python - <<'PY'
+          import yfinance as yf, pandas as pd
+          def c(t):
+              x = yf.download(t, start="2003-12-01", auto_adjust=True, progress=False)["Close"]
+              return (x.iloc[:, 0] if isinstance(x, pd.DataFrame) else x).dropna()
+          s, i, fx = c("SPY"), c("IEF"), c("EURUSD=X")
+          df = pd.concat({"s": s, "i": i, "fx": fx}, axis=1).sort_index().ffill().dropna()
+          df = df[df.index.dayofweek < 5]
+          re = (df["s"] / df["fx"]).pct_change().fillna(0); rb = (df["i"] / df["fx"]).pct_change().fillna(0)
+          def curva(dal, w=.7, cap=3172.0, comm=2.19):
+              d = df.index[df.index >= dal]; E, B, out, anno = cap * w, cap * (1 - w), [], d[0].year
+              for g in d:
+                  if g != d[0]:
+                      E *= 1 + re[g]; B *= 1 + rb[g]
+                      if g.year != anno:
+                          anno = g.year; t = E + B - 2 * comm; E, B = t * w, t * (1 - w)
+                  out.append(E + B)
+              return pd.Series(out, d)
+          def dd(v): return float((v / v.cummax() - 1).min())
+          for dal in ("2004-01-02", "2007-06-01", "2013-07-01", "2022-01-03"):
+              v = curva(dal); anni = (v.index[-1] - v.index[0]).days / 365.25
+              m = v.resample("ME").last(); w_ = v.resample("W-FRI").last()
+              mr = m.pct_change().dropna()
+              base = m.shift(1).reindex(v.index, method="ffill")
+              intra = (v / base - 1).groupby(v.index.to_period("M")).min().dropna()
+              print(dal, "anni", round(anni, 1), "CAGR", round(((v.iloc[-1] / v.iloc[0]) ** (1 / anni) - 1) * 100, 2),
+                    "| DD giorno", round(dd(v) * 100, 1), "sett", round(dd(w_) * 100, 1), "mese", round(dd(m) * 100, 1),
+                    "| mese peggiore chiusura", round(mr.min() * 100, 1), mr.idxmin().date(),
+                    "| peggior minimo dal 1° del mese", round(intra.min() * 100, 1), intra.idxmin(),
+                    "= su 3.172 €", round(intra.min() * 3172))
+          v = curva("2004-01-02"); print("2008 in euro", round((v["2008"].iloc[-1] / v["2007"].iloc[-1] - 1) * 100, 1))
+          print("dati da", df.index[0].date(), "a", df.index[-1].date(), len(df), "giorni")
           PY
       - name: Salva
         run: |
