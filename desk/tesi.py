@@ -88,6 +88,9 @@ class Tesi(BaseModel):
     autore: str | None = None
     condizione_successo: str | None = None
     asset_class: str | None = None
+    # 22/12: con che cosa la si eseguirebbe da un conto UE quando il ticker è un ETF USA (UCITS, opzioni, micro
+    # future); i livelli restano sul ticker. Mappa in config/equivalenti_ue.yaml.
+    strumento_ue: str | None = None
     # facoltativi, per la scheda «Società» del cruscotto
     caso_toro: list[str] = Field(default_factory=list)   # 2-4 frasi brevi, ciascuna con un numero o un fatto
     caso_orso: list[str] = Field(default_factory=list)   # il miglior caso contrario

@@ -28,33 +28,49 @@ ANNO = 252
 FILE = Path("dati/backtest/ucits.json")
 FILE_PAPER = Path("dati/backtest/ucits_paper.json")
 
-# Equivalenti UCITS (o ETP europei con KID): il primo è quello del paper, gli altri si confrontano nel backtest.
-EQUIVALENTI = {
-    "SPY": ["CSPX.L", "SXR8.DE"],                 # iShares Core S&P 500 UCITS (Acc): Londra in $, Xetra in €
-    "IEF": ["IBTM.L", "SXRM.DE"],                 # iShares $ Treasury Bond 7-10yr UCITS
-    "TQQQ": ["QQQ3.L", "LQQ.PA"],                 # WisdomTree Nasdaq-100 3x (ETP); Amundi Nasdaq-100 2x UCITS
-    "XLK": ["ZPDT.DE"], "XLF": ["ZPDF.DE"], "XLE": ["ZPDE.DE"], "XLV": ["ZPDH.DE"], "XLI": ["ZPDI.DE"],
-    "XLY": ["ZPDD.DE"], "XLP": ["ZPDS.DE"], "XLU": ["ZPDU.DE"], "XLB": ["ZPDM.DE"],   # SPDR S&P US Select Sector UCITS
-}
+# Equivalenti UCITS (o ETP europei con KID): una lista sola, `config/equivalenti_ue.yaml` (ticker, ISIN, valuta).
+# Per ogni simbolo USA prima la quota in dollari (stessa valuta dell'ETF USA: si misura solo l'esecuzione), poi le
+# altre; il paper usa la prima.
+FILE_EQUIVALENTI = Path("config/equivalenti_ue.yaml")
+
+
+def carica_equivalenti(percorso: Path = FILE_EQUIVALENTI) -> tuple[dict[str, list[str]], dict[str, str]]:
+    import yaml
+
+    d = yaml.safe_load(percorso.read_text(encoding="utf-8")) or {}
+    mappa, valute = {}, {}
+    for usa, voci in (d.get("equivalenti") or {}).items():
+        voci = sorted(voci, key=lambda v: v.get("valuta") != "USD")
+        mappa[str(usa).upper()] = [v["ticker"] for v in voci]
+        valute.update({v["ticker"]: v.get("valuta") or "EUR" for v in voci})
+    return mappa, valute
+
+
+try:
+    EQUIVALENTI, VALUTE = carica_equivalenti()
+except FileNotFoundError:  # pragma: no cover - fuori dalla radice del repo
+    EQUIVALENTI, VALUTE = {}, {}
 SCHEDE = ["2026-12-13-rsi2-sp500", "2026-12-13-filtro-200-giorni-nasdaq-leva", "2026-12-13-regime-macro-azioni",
           "2026-12-21-spy-volume-short-finra", "2026-12-20-settori-bassa-volatilita"]
 SCHEDE_PAPER = SCHEDE[1:]   # RSI2 non regge l'esecuzione il giorno dopo (scheda di gennaio, 22/12)
 # Listino IBKR Pro a scaglioni, letto il 22/12/2026 (interactivebrokers.co.uk, commissions-stocks-europe).
 LISTINI = {"xetra": {"bps": 5.0, "minimo": 1.25, "valuta": "EUR"},
            "londra_usd": {"bps": 5.0, "minimo": 1.70, "valuta": "USD"},
-           "parigi": {"bps": 5.0, "minimo": 1.25, "valuta": "EUR"}}   # Euronext: stesso schema, da verificare
+           "parigi": {"bps": 5.0, "minimo": 1.25, "valuta": "EUR"},    # Euronext: stesso schema, da verificare
+           "milano": {"bps": 5.0, "minimo": 1.25, "valuta": "EUR"}}    # Borsa Italiana: stesso schema, da verificare
 EURUSD = 1.17
-SPREAD_BPS = {"SXR8.DE": 2.0, "CSPX.L": 2.0, "IBTM.L": 4.0}
+SPREAD_BPS = {"SXR8.DE": 2.0, "CSPX.L": 2.0, "IDTM.L": 4.0, "IBTM.MI": 4.0}
 SPREAD_BPS_ALTRI = 8.0
-USA = {"SPY", "IEF", "TQQQ", *[k for k in EQUIVALENTI if k.startswith("XL")]}
+USA = set(EQUIVALENTI)
 
 
 def borsa(simbolo: str) -> str:
-    return "londra_usd" if simbolo.endswith(".L") else "parigi" if simbolo.endswith(".PA") else "xetra"
+    return ("londra_usd" if simbolo.endswith(".L") else "parigi" if simbolo.endswith(".PA")
+            else "milano" if simbolo.endswith(".MI") else "xetra")
 
 
 def valuta(simbolo: str) -> str:
-    return "USD" if simbolo in USA else LISTINI[borsa(simbolo)]["valuta"]
+    return "USD" if simbolo in USA else VALUTE.get(simbolo) or LISTINI[borsa(simbolo)]["valuta"]
 
 
 def costo_bps(capitale_eur: float, gambe: int, simbolo: str, eurusd: float = EURUSD) -> float:

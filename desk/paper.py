@@ -77,7 +77,7 @@ def leggi_trade(testo: str) -> dict:
         raise ValueError("Manca il blocco ```paper```")
     d = yaml.safe_load(m.group(1)) or {}
     ammessi = {"ticker", "lato", "entrata", "valida_giorni", "stop", "obiettivo", "scadenza", "costi_bps",
-               "coppia", "beta"}
+               "coppia", "beta", "strumento_ue"}
     extra = set(d) - ammessi
     if extra:
         raise ValueError(f"Campi non ammessi nel blocco paper: {', '.join(sorted(extra))}")

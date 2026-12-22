@@ -973,6 +973,11 @@ def _cmd_tesi(args, config) -> int:
             if t.aperta and t.probabilita is not None and not interpreta(t.condizione_successo, t.data_verifica):
                 print(f"Attenzione: {t.id} ha una condizione di successo non leggibile dalla pagella "
                       f"(«chiusura >= N entro la data», «X chiude il GG/MM/AAAA sopra|sotto N», «... tra A e B»).")
+        from . import strumento_ue
+
+        for riga in strumento_ue.avvisi([t for t in tutte if t.aperta], sorted(Path("idee").glob("*/*.md")),
+                                        strumento_ue.carica()):
+            print(riga)
     elif args.azione == "deriva":
         from . import tesi_deriva
 

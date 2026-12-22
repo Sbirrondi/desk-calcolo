@@ -1,0 +1,45 @@
+# Strumenti acquistabili da un residente UE cliente al dettaglio di IBKR al posto degli ETF quotati negli USA.
+# IBKR blocca l'acquisto in apertura degli ETF USA senza KID (regole PRIIPs):
+# https://www.interactivebrokers.co.uk/support/faq/content/options-eea-uk-retail-clients-691845113
+# Le alternative: ETF UCITS equivalenti, opzioni quotate sugli ETF USA, micro future CME.
+# Dati UCITS dalle pagine di iShares/BlackRock, lette il 22/12/2026. Nessun livello delle tesi cambia: stop,
+# obiettivo e p restano sul simbolo USA, che è quello che la pagella misura.
+
+# ETF USA riconosciuti: una tesi o un blocco paper su questi simboli deve dire `strumento_ue`.
+etf_usa: [SPY, IVV, VOO, QQQ, TQQQ, SQQQ, TLT, IEF, SHY, IWM, DIA, GLD, SLV, USO, UUP, EEM, EFA, HYG, LQD,
+          SOXL, SMH, XLK, XLF, XLE, XLV, XLI, XLY, XLP, XLU, XLB, XLRE, XLC, KRE, XBI, ARKK, EWA, EWC]
+
+equivalenti:
+  SPY:
+    - {ticker: SXR8.DE, isin: IE00B5BMR087, valuta: EUR, nome: "iShares Core S&P 500 UCITS ETF (Acc), Xetra in EUR",
+       fonte: "https://www.ishares.com/it/investitori-privati/it/prodotti/253743/ishares-sp-500-b-ucits-etf-acc-fund"}
+    - {ticker: CSPX.L, isin: IE00B5BMR087, valuta: USD, nome: "stesso fondo, Londra in USD (anche CSSPX a Milano in EUR)"}
+  QQQ:
+    - {ticker: SXRV.DE, isin: IE00B53SZB19, valuta: EUR, nome: "iShares Nasdaq 100 UCITS ETF (Acc), Xetra in EUR",
+       fonte: "https://www.blackrock.com/uk/individual/products/253741/ishares-nasdaq-100-ucits-etf"}
+    - {ticker: CNDX.L, isin: IE00B53SZB19, valuta: USD, nome: "stesso fondo, Londra in USD (anche CSNDX a Milano in EUR)"}
+  TLT:
+    - {ticker: IS04.DE, isin: IE00BSKRJZ44, valuta: EUR, nome: "iShares $ Treasury Bond 20+yr UCITS ETF (Dist), Xetra in EUR",
+       fonte: "https://www.blackrock.com/lu/individual/products/272124/ishares-usd-treasury-bond-20-yr-ucits-etf"}
+    - {ticker: IDTL.L, isin: IE00BSKRJZ44, valuta: USD, nome: "stesso fondo, Londra in USD"}
+  IEF:
+    - {ticker: IBTM.MI, isin: IE00B1FZS798, valuta: EUR, nome: "iShares $ Treasury Bond 7-10yr UCITS ETF (Dist), Milano in EUR",
+       fonte: "https://www.blackrock.com/uk/individual/products/251716/ishares-treasury-bond-710yr-ucits-etf"}
+    - {ticker: IDTM.L, isin: IE00B1FZS798, valuta: USD, nome: "stesso fondo, Londra in USD"}
+  # aggiunti il 22/12 (scheda di gennaio delle promosse; `desk/ucits.py` legge questa lista)
+  TQQQ:
+    - {ticker: QQQ3.L, isin: IE00BLRPRL42, valuta: USD,
+       nome: "WisdomTree NASDAQ 100 3x Daily Leveraged, Londra in USD (ETN, non UCITS, con KID; anche QQQ3 a Milano in EUR)",
+       fonte: "https://www.justetf.com/en/etf-profile.html?isin=IE00BLRPRL42"}
+    - {ticker: LQQ.PA, isin: "n.d.", valuta: EUR, nome: "Amundi Nasdaq-100 Daily (2x) Leveraged UCITS, Parigi (serie Yahoo sospetta)"}
+  XLF:
+    - {ticker: ZPDF.DE, isin: IE00BWBXM500, valuta: EUR, nome: "SPDR S&P U.S. Financials Select Sector UCITS (Acc), Xetra",
+       fonte: "https://www.justetf.com/en-be/etf-profile.html?isin=IE00BWBXM500"}
+  XLK: [{ticker: ZPDT.DE, isin: "n.d.", valuta: EUR, nome: "SPDR S&P U.S. Technology Select Sector UCITS (Acc), Xetra"}]
+  XLE: [{ticker: ZPDE.DE, isin: "n.d.", valuta: EUR, nome: "SPDR S&P U.S. Energy Select Sector UCITS (Acc), Xetra"}]
+  XLV: [{ticker: ZPDH.DE, isin: "n.d.", valuta: EUR, nome: "SPDR S&P U.S. Health Care Select Sector UCITS (Acc), Xetra"}]
+  XLI: [{ticker: ZPDI.DE, isin: "n.d.", valuta: EUR, nome: "SPDR S&P U.S. Industrials Select Sector UCITS (Acc), Xetra"}]
+  XLY: [{ticker: ZPDD.DE, isin: "n.d.", valuta: EUR, nome: "SPDR S&P U.S. Consumer Discretionary Select Sector UCITS (Acc), Xetra"}]
+  XLP: [{ticker: ZPDS.DE, isin: "n.d.", valuta: EUR, nome: "SPDR S&P U.S. Consumer Staples Select Sector UCITS (Acc), Xetra"}]
+  XLU: [{ticker: ZPDU.DE, isin: "n.d.", valuta: EUR, nome: "SPDR S&P U.S. Utilities Select Sector UCITS (Acc), Xetra"}]
+  XLB: [{ticker: ZPDM.DE, isin: "n.d.", valuta: EUR, nome: "SPDR S&P U.S. Materials Select Sector UCITS (Acc), Xetra"}]

@@ -59,3 +59,11 @@ def test_confronta_stessi_prezzi_poca_differenza():
     assert abs(esito["scarto_sharpe"]) < 1.0
     # cambio fisso: in euro lo Sharpe USA non cambia
     assert esito["usa_eur"]["sharpe"] == pytest.approx(esito["usa"]["sharpe"])
+
+
+def test_lista_unica_con_la_valuta():
+    eq, val = ucits.carica_equivalenti()
+    assert eq["IEF"][0] == "IDTM.L" and val["IDTM.L"] == "USD"   # IBTM a Londra è in sterline: non si usa
+    assert eq["SPY"][0] == "CSPX.L" and "SXR8.DE" in eq["SPY"]
+    assert ucits.valuta("IBTM.MI") == "EUR" and ucits.valuta("SPY") == "USD"
+    assert all(eq.get(x) for x in ("TQQQ", "XLF", "XLU", "XLP"))
