@@ -178,6 +178,9 @@ def rifinisci(config: Config) -> list[str]:
             esito["book"] = fx.impatto_book(book, esito.get("coppie") or {}, p)
             cambiato = True
             fatti.append("cambi sul book")
+        if fx.aggiungi_taglia(esito, p.get("perdita_max_idea_eur")):  # la taglia resta nel privato
+            cambiato = True
+            fatti.append("taglia delle idee FX")
         nuove = [i for i in esito.get("idee") or [] if "ue" not in i]
         if p.get("conto_ue") and nuove:  # il conto e la sua dimensione restano nel privato
             arricchisci(nuove, p["conto_ue"], p["perdita_max_idea_eur"], eurusd, esito.get("coppie"),
@@ -192,21 +195,28 @@ def rifinisci(config: Config) -> list[str]:
             (d / "fx" / "ultimo.md").write_text(fx.in_markdown(esito), encoding="utf-8")
     mt_file = d / "materie" / "ultimo.json"
     if mt_file.is_file():
+        from . import agente_fx as fx
         from . import agente_materie as mt
         from .conto_ue import arricchisci
 
         esito = json.loads(mt_file.read_text(encoding="utf-8"))
         p = mt.parametri(config)
+        cambiato = False
+        if fx.aggiungi_taglia(esito, p.get("perdita_max_idea_eur")):
+            cambiato = True
+            fatti.append("taglia delle idee materie")
         nuove = [i for i in esito.get("idee") or [] if "ue" not in i]
         if p.get("conto_ue") and nuove:
             arricchisci(nuove, p["conto_ue"], p["perdita_max_idea_eur"], eurusd or p["conto_ue"].get("eurusd"),
                         None, p["orizzonte_giorni"])
+            cambiato = True
+            fatti.append("idee materie sul conto UE")
+        if cambiato:
             testo = json.dumps(esito, ensure_ascii=False, indent=1)
             mt_file.write_text(testo, encoding="utf-8")
             if esito.get("data"):
                 (d / "materie" / f"{esito['data']}.json").write_text(testo, encoding="utf-8")
             (d / "materie" / "ultimo.md").write_text(mt.in_markdown(esito), encoding="utf-8")
-            fatti.append("idee materie sul conto UE")
     cal = sorted((d / "calendario").glob("????-??-??.json")) if (d / "calendario").is_dir() else []
     if cal:
         from . import sentiment as se

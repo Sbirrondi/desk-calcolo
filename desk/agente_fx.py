@@ -8,7 +8,7 @@ Per ogni valuta contro l'euro (dollaro, yen, sterlina, franco, dollaro australia
   e il rapporto carry/volatilità; per il dollaro anche il differenziale a 2 anni (Treasury meno curva euro AAA);
 - **posizionamento**: CFTC Traders in Financial Futures (API pubblica Socrata), posizione netta dei fondi a leva in %
   dell'open interest e percentile su 3 anni; «affollato» oltre i percentili scritti nei parametri;
-- **book**: quanto vale per il book del PM (in euro) un −5% di ogni valuta estera, dal pacchetto di `desk dati`;
+- **book**: quanto vale per il book (in euro) un −5% di ogni valuta estera, dal pacchetto di `desk dati`;
 - **idee**: regole fisse, non opinioni. «Tendenza con carry» quando carry e tendenza a 60 sedute vanno nello stesso
   verso e il posizionamento non è già affollato da quella parte; «inversione» quando il posizionamento è estremo nel
   verso della tendenza e le ultime 20 sedute vanno contro. Ogni idea ha ingresso, stop a 1,5 deviazioni mensili,
@@ -69,7 +69,9 @@ PREDEFINITI: dict[str, Any] = {
     "stop_deviazioni_mensili": 1.5,
     "obiettivo_volte_stop": 2.0,
     "orizzonte_giorni": 60,
-    "perdita_max_idea_eur": 500,    # regola del PM del 13/12: perdita massima 500 € per idea
+    # Il tetto di perdita per idea sta solo nella configurazione privata (limiti in config/desk.yaml): il giro
+    # pubblico esce senza taglia (livelli, stop e perdita per unità) e `mattino_pubblico.rifinisci` la aggiunge.
+    "perdita_max_idea_eur": None,
     "shock_book_pct": 5.0,
     "giorni_scenari": 45,
     "prob_min_sorpresa": 0.05,
@@ -201,10 +203,36 @@ def _idea(c: dict, verso: int, tipo: str, motivi: list[str], p: dict, oggi: date
             "ingresso": round(x, cifre), "data_prezzo": c["data"], "stop": round(stop, cifre), "stop_pct": stop_pct,
             "obiettivo": round(obiettivo, cifre), "obiettivo_pct": ob_pct,
             "scadenza": (oggi + timedelta(days=p["orizzonte_giorni"])).isoformat(),
-            "nozionale_eur": round(p["perdita_max_idea_eur"] / (stop_pct / 100), -2) if stop_pct else None,
+            "nozionale_eur": nozionale(p["perdita_max_idea_eur"], stop_pct),
             "motivi": motivi,
             "invalidazione": f"chiusura {'sotto' if verso > 0 else 'sopra'} {_num(stop, cifre)} o scadenza senza obiettivo"
                              + ("; posizionamento che rientra dagli estremi" if tipo == "inversione" else "")}
+
+
+def nozionale(perdita_max: float | None, stop_pct: float | None) -> float | None:
+    """Nozionale in euro che perde `perdita_max` allo stop; None senza tetto (giro pubblico) o senza stop."""
+    return round(perdita_max / (stop_pct / 100), -2) if perdita_max and stop_pct else None
+
+
+def aggiungi_taglia(esito: dict, perdita_max: float | None) -> bool:
+    """Nel privato: nozionale per le idee che non l'hanno (uscite dal giro pubblico) e tetto nei parametri."""
+    if not perdita_max:
+        return False
+    cambiato = False
+    for i in esito.get("idee") or []:
+        if i.get("nozionale_eur") is None and i.get("stop_pct"):
+            i["nozionale_eur"] = nozionale(perdita_max, i["stop_pct"])
+            cambiato = True
+    par = esito.setdefault("parametri", {})
+    if par.get("perdita_max_idea_eur") != perdita_max:
+        par["perdita_max_idea_eur"] = perdita_max
+        cambiato = True
+    return cambiato
+
+
+def parametri_pubblici(p: dict, chiavi: tuple[str, ...]) -> dict:
+    """I parametri scritti nel file: il tetto per idea solo se c'è (nel pubblico non c'è)."""
+    return {k: p[k] for k in chiavi if k != "perdita_max_idea_eur" or p.get(k)}
 
 
 def idee(quadro: dict[str, dict], p: dict, oggi: date) -> list[dict]:
@@ -301,8 +329,8 @@ def componi(oggi: date, cambi: dict, tassi: dict, cftc_settimane: dict[str, list
     return {"data": oggi.isoformat(), "creato": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
             "coppie": quadro, "differenziale_2a": diff_2a, "cftc": cftc, "idee": lista,
             "scenari": scenari(riunioni, quadro, reazione_bce, p), "book": impatto_book(book, quadro, p),
-            "parametri": {k: p[k] for k in ("stop_deviazioni_mensili", "obiettivo_volte_stop", "perdita_max_idea_eur",
-                                            "percentile_affollato")},
+            "parametri": parametri_pubblici(p, ("stop_deviazioni_mensili", "obiettivo_volte_stop", "perdita_max_idea_eur",
+                                                "percentile_affollato")),
             "errori": errori or {}}
 
 
@@ -424,8 +452,11 @@ def in_markdown(a: dict) -> str:
         cif = 4 if i["ingresso"] < 10 else 2
         r.append(f"- **{i['coppia']} {i['lato']}** ({i['tipo']}): ingresso {_num(i['ingresso'], cif)} ({i['data_prezzo']}), "
                  f"stop {_num(i['stop'], cif)} (−{_num(i['stop_pct'])}%), obiettivo {_num(i['obiettivo'], cif)} "
-                 f"(+{_num(i['obiettivo_pct'])}%), entro il {i['scadenza']}; nozionale per perdere al massimo "
-                 f"{a['parametri']['perdita_max_idea_eur']} € allo stop: {_migliaia(i['nozionale_eur'] or 0)} €. "
+                 f"(+{_num(i['obiettivo_pct'])}%), entro il {i['scadenza']}; "
+                 + (f"nozionale per perdere al massimo {a['parametri']['perdita_max_idea_eur']} € allo stop: "
+                    f"{_migliaia(i['nozionale_eur'])} €. " if i.get("nozionale_eur") and
+                    a["parametri"].get("perdita_max_idea_eur") else
+                    f"perdita allo stop {_num(i['stop_pct'])}% del nozionale. ")
                  + (f"Obiettivo toccato entro la scadenza per caso: {_num(100 * i['p_obiettivo'], 0)}%; chiusa in guadagno "
                     f"{_num(100 * i['p_successo'], 0)}%. " if i.get("p_obiettivo") is not None else "")
                  + f"Perché: {'; '.join(i['motivi'])}. Invalidazione: {i['invalidazione']}." + riga_ue(i))

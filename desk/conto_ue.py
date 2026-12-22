@@ -3,8 +3,8 @@
 Per ogni idea di `desk fx` e `desk materie`:
 - **strumento**: il primo di `config/strumenti_ue_macro.yaml` che sta nei limiti (future a contratti interi, FX spot o
   ETC con nozionale libero; gli ETC solo long);
-- **dimensione**: la più grande che rispetta insieme la perdita massima allo stop (500 €) e il tetto alla leva
-  (`leva_max` × `capitale_eur`, regola del PM del 13/12);
+- **dimensione**: la più grande che rispetta insieme la perdita massima allo stop e il tetto alla leva
+  (`leva_max` × `capitale_eur`); i valori stanno solo nella configurazione privata;
 - **carry col broker** (FX spot): l'euro o la valuta presa in prestito costa benchmark + `spread_prestito_pp`, la
   liquidità rende benchmark − `spread_deposito_pp` solo oltre la soglia senza interessi. Per i future sui cambi il
   carry è quello dei benchmark (punti forward); per i future sulle materie non è misurato (roll).
@@ -19,7 +19,7 @@ from pathlib import Path
 
 import yaml
 
-PREDEFINITI = {"capitale_eur": 15000, "leva_max": 2.0, "spread_prestito_pp": 1.5, "spread_deposito_pp": 0.5,
+PREDEFINITI = {"leva_max": 2.0, "spread_prestito_pp": 1.5, "spread_deposito_pp": 0.5,
                "soglie_senza_interessi": {}, "file_strumenti": "config/strumenti_ue_macro.yaml"}
 
 

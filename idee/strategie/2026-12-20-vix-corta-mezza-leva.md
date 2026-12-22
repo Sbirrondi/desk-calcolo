@@ -17,7 +17,7 @@ prodotto che il PM potrebbe comprare oggi: SVXY a mezza leva corta, in vigore da
 ## Regole
 - Lungo SVXY quando VIX/VIX3M chiude sotto `soglia`; fuori quando supera 1 (curva invertita). Pesi decisi alla chiusura,
   tenuti dal giorno dopo. Varianti: `soglia` 0,90 e 0,95 (le stesse del 13/12: nessun tentativo nuovo sui parametri).
-- Taglia per il PM: 1.000 € con stop scritto a −25% dal prezzo d'ingresso (perdita massima 250 €, sotto i 500 € per idea).
+- Stop scritto a −25% dal prezzo d'ingresso; la taglia in euro si decide fuori dalla scheda.
   Il motore non simula lo stop: il drawdown del backtest dice quanto sarebbe scattato.
 
 ```backtest

@@ -39,4 +39,4 @@ Numeri dal codice (`desk materie`): futures continui Yahoo, CFTC Disaggregated (
 
 ## Idee a regole (da vagliare)
 
-- **oro short** (tendenza, GC=F): ingresso 3615,00, stop 4022,41 (distanza 11,27%), obiettivo 2800,18, entro il 2027-02-20; nozionale per perdere al massimo 500 € allo stop: 4.400 €; obiettivo toccato entro la scadenza per caso 2%, chiusa in guadagno 48%. Perché: momento 12-1 mesi -19,9%; prezzo sotto la media a 200 sedute; managed money al 49° percentile (non affollato da questa parte). Invalidazione: chiusura sopra 4022,41 o scadenza senza obiettivo.
+- **oro short** (tendenza, GC=F): ingresso 3615,00, stop 4022,41 (distanza 11,27%), obiettivo 2800,18, entro il 2027-02-20; perdita allo stop 11,27% del nozionale; obiettivo toccato entro la scadenza per caso 2%, chiusa in guadagno 48%. Perché: momento 12-1 mesi -19,9%; prezzo sotto la media a 200 sedute; managed money al 49° percentile (non affollato da questa parte). Invalidazione: chiusura sopra 4022,41 o scadenza senza obiettivo.

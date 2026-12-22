@@ -10,7 +10,7 @@
 - **idee a regole**, mai opinioni: «tendenza» (momento 12-1 e media a 200 concordi, managed money non già affollato da
   quella parte), «inversione» (folla estrema nel verso della tendenza e ultime 20 sedute contro), «rapporto estremo»
   (oro/argento oltre il 95° o sotto il 5° percentile a 5 anni), «curva» (10-2 che si muove oltre la soglia in 60 giorni,
-  nel verso del movimento). Ingresso, stop a 1,5 deviazioni mensili, obiettivo 2×, 60 giorni, nozionale per 500 €.
+  nel verso del movimento). Ingresso, stop a 1,5 deviazioni mensili, obiettivo 2×, 60 giorni, nozionale dal tetto per idea (solo nel privato).
 
 Le probabilità e il giudizio li mette l'analista (subagente `materie`). Esce in `dati/materie/`. Solo fonti gratuite;
 la rete è in `scarica_*` e `raccogli`. Va lanciato dopo `desk macro`.
@@ -51,7 +51,7 @@ PREDEFINITI: dict[str, Any] = {
     "stop_deviazioni_mensili": 1.5,
     "obiettivo_volte_stop": 2.0,
     "orizzonte_giorni": 60,
-    "perdita_max_idea_eur": 500,
+    "perdita_max_idea_eur": None,  # solo dalla configurazione privata: vedi agente_fx
 }
 
 
@@ -169,7 +169,7 @@ def _idea(oggi: date, chiave: str, nome: str, ticker: str, verso: int, tipo: str
             "tipo": tipo, "lato": lato, "unita": unita, "ingresso": round(valore, cifre), "stop": round(stop, cifre),
             "obiettivo": round(obiettivo, cifre), "stop_pct": stop_pct, "stop_pp": dist,
             "scadenza": (oggi + timedelta(days=p["orizzonte_giorni"])).isoformat(),
-            "nozionale_eur": round(p["perdita_max_idea_eur"] / (stop_pct / 100), -2) if stop_pct else None,
+            "nozionale_eur": fx.nozionale(p["perdita_max_idea_eur"], stop_pct),
             "motivi": motivi,
             "invalidazione": f"chiusura {'sotto' if verso > 0 else 'sopra'} {fx._num(stop, cifre)}"
                              f"{' pp' if unita == 'pp' else ''} o scadenza senza obiettivo"}
@@ -246,8 +246,8 @@ def componi(oggi: date, prezzi: dict[str, dict[date, float]], cftc: dict[str, li
             "legami": {k: v for k, v in legami.items() if v},
             "idee": arricchisci(idee(oggi, materie, rapporti, curve_, p), p.get("conto_ue"), p["perdita_max_idea_eur"],
                                 (p.get("conto_ue") or {}).get("eurusd"), None, p["orizzonte_giorni"]),
-            "parametri": {k: p[k] for k in ("stop_deviazioni_mensili", "obiettivo_volte_stop", "perdita_max_idea_eur",
-                                            "percentile_affollato", "percentile_rapporto")},
+            "parametri": fx.parametri_pubblici(p, ("stop_deviazioni_mensili", "obiettivo_volte_stop",
+                                                   "perdita_max_idea_eur", "percentile_affollato", "percentile_rapporto")),
             "errori": errori or {}}
 
 
@@ -320,7 +320,9 @@ def in_markdown(a: dict) -> str:
                  f"stop {fx._num(i['stop'], 3 if pp else 2)} (distanza {dist}), obiettivo {fx._num(i['obiettivo'], 3 if pp else 2)}, "
                  f"entro il {i['scadenza']}"
                  + (f"; nozionale per perdere al massimo {a['parametri']['perdita_max_idea_eur']} € allo stop: "
-                    f"{fx._migliaia(i['nozionale_eur'])} €" if i.get("nozionale_eur") else "")
+                    f"{fx._migliaia(i['nozionale_eur'])} €" if i.get("nozionale_eur")
+                    and a["parametri"].get("perdita_max_idea_eur") else f"; perdita allo stop {dist}"
+                    + ("" if pp else " del nozionale"))
                  + (f"; obiettivo toccato entro la scadenza per caso {fx._num(100 * i['p_obiettivo'], 0)}%, chiusa in "
                     f"guadagno {fx._num(100 * i['p_successo'], 0)}%" if i.get("p_obiettivo") is not None else "")
                  + f". Perché: {'; '.join(i['motivi'])}. Invalidazione: {i['invalidazione']}." + fx.riga_ue(i))

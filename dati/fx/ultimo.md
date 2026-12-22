@@ -35,7 +35,7 @@ Differenziale a 2 anni USA meno euro AAA: **1,84 pp** al 2026-12-18 (+0,24 pp in
 
 ## Idee di scenario (regole del codice, da vagliare)
 
-- **EURGBP short** (tendenza con carry): ingresso 0,8374 (2026-12-21), stop 0,8476 (−1,22%), obiettivo 0,8170 (+2,44%), entro il 2027-02-20; nozionale per perdere al massimo 500 € allo stop: 41.000 €. Obiettivo toccato entro la scadenza per caso: 3%; chiusa in guadagno 48%. Perché: euro/sterlina -2,4% in 60 sedute; carry -1,56 pp annui a favore (carry/vol -0,56); fondi a leva corto sterlina al 7° percentile su 156 settimane (dall'altra parte). Invalidazione: chiusura sopra 0,8476 o scadenza senza obiettivo.
+- **EURGBP short** (tendenza con carry): ingresso 0,8374 (2026-12-21), stop 0,8476 (−1,22%), obiettivo 0,8170 (+2,44%), entro il 2027-02-20; perdita allo stop 1,22% del nozionale. Obiettivo toccato entro la scadenza per caso: 3%; chiusa in guadagno 48%. Perché: euro/sterlina -2,4% in 60 sedute; carry -1,56 pp annui a favore (carry/vol -0,56); fondi a leva corto sterlina al 7° percentile su 156 settimane (dall'altra parte). Invalidazione: chiusura sopra 0,8476 o scadenza senza obiettivo.
 
 ## Scenari delle banche centrali
 

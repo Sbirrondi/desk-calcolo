@@ -6575,7 +6575,7 @@
    "obiettivo": 0.817,
    "obiettivo_pct": 2.44,
    "scadenza": "2027-02-19",
-   "nozionale_eur": 41000.0,
+   "nozionale_eur": null,
    "motivi": [
     "euro/sterlina -2,4% in 60 sedute",
     "carry -1,55 pp annui a favore (carry/vol -0,55)",
@@ -6608,7 +6608,6 @@
  "parametri": {
   "stop_deviazioni_mensili": 1.5,
   "obiettivo_volte_stop": 2.0,
-  "perdita_max_idea_eur": 500,
   "percentile_affollato": 90
  },
  "errori": {}

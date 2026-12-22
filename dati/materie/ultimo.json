@@ -6091,7 +6091,7 @@
    "stop_pct": 11.27,
    "stop_pp": null,
    "scadenza": "2027-02-20",
-   "nozionale_eur": 4400.0,
+   "nozionale_eur": null,
    "motivi": [
     "momento 12-1 mesi -19,9%",
     "prezzo sotto la media a 200 sedute",
@@ -6103,7 +6103,6 @@
  "parametri": {
   "stop_deviazioni_mensili": 1.5,
   "obiettivo_volte_stop": 2.0,
-  "perdita_max_idea_eur": 500,
   "percentile_affollato": 90,
   "percentile_rapporto": 95
  },

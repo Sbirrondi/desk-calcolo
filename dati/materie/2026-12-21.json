@@ -6089,7 +6089,7 @@
    "stop_pct": 11.3,
    "stop_pp": null,
    "scadenza": "2027-02-19",
-   "nozionale_eur": 4400.0,
+   "nozionale_eur": null,
    "motivi": [
     "momento 12-1 mesi -15,6%",
     "prezzo sotto la media a 200 sedute",
@@ -6111,7 +6111,7 @@
    "stop_pct": 20.27,
    "stop_pp": null,
    "scadenza": "2027-02-19",
-   "nozionale_eur": 2500.0,
+   "nozionale_eur": null,
    "motivi": [
     "managed money corto al 3° percentile su 156 settimane",
     "argento +3,0% nelle ultime 20 sedute, contro la tendenza"
@@ -6122,7 +6122,6 @@
  "parametri": {
   "stop_deviazioni_mensili": 1.5,
   "obiettivo_volte_stop": 2.0,
-  "perdita_max_idea_eur": 500,
   "percentile_affollato": 90,
   "percentile_rapporto": 95
  },
