@@ -1,51 +1,51 @@
 {
- "generato": "2026-12-22 09:17 UTC",
+ "generato": "2026-12-22 09:39 UTC",
  "chiusure_stimate": {
   "QQQ3.L": [
    "2026-12-18",
    "2026-12-21"
   ],
-  "CSPX.L": [
+  "SPYL.DE": [
    "2026-12-18",
    "2026-12-21"
   ],
-  "IDTM.L": [
+  "IBTM.MI": [
    "2026-12-18",
    "2026-12-21"
   ],
-  "ZPDT.DE": [
+  "QDVE.DE": [
    "2026-12-18",
    "2026-12-21"
   ],
-  "ZPDF.DE": [
+  "QDVH.DE": [
    "2026-12-18",
    "2026-12-21"
   ],
-  "ZPDE.DE": [
+  "IUES.L": [
    "2026-12-18",
    "2026-12-21"
   ],
-  "ZPDH.DE": [
+  "QDVG.DE": [
    "2026-12-18",
    "2026-12-21"
   ],
-  "ZPDI.DE": [
+  "2B7C.DE": [
    "2026-12-18",
    "2026-12-21"
   ],
-  "ZPDD.DE": [
+  "IUCD.L": [
    "2026-12-18",
    "2026-12-21"
   ],
-  "ZPDS.DE": [
+  "2B7D.DE": [
    "2026-12-18",
    "2026-12-21"
   ],
-  "ZPDU.DE": [
+  "2B7A.DE": [
    "2026-12-18",
    "2026-12-21"
   ],
-  "ZPDM.DE": [
+  "2B7B.DE": [
    "2026-12-18",
    "2026-12-21"
   ]
@@ -72,11 +72,11 @@
    "max_drawdown": null,
    "trade": 0,
    "mappa": {
-    "SPY": "CSPX.L",
-    "IEF": "IDTM.L"
+    "SPY": "SPYL.DE",
+    "IEF": "IBTM.MI"
    },
-   "costo_bps": 18.53,
-   "posizione_prossima": "lungo IDTM.L 100%"
+   "costo_bps": 20.5,
+   "posizione_prossima": "lungo IBTM.MI 100%"
   },
   "2026-12-21-spy-volume-short-finra": {
    "dal": "2026-12-22",
@@ -85,10 +85,10 @@
    "max_drawdown": null,
    "trade": 0,
    "mappa": {
-    "SPY": "CSPX.L"
+    "SPY": "SPYL.DE"
    },
-   "costo_bps": 16.53,
-   "posizione_prossima": "lungo CSPX.L 100%"
+   "costo_bps": 20.5,
+   "posizione_prossima": "lungo SPYL.DE 100%"
   },
   "2026-12-20-settori-bassa-volatilita": {
    "dal": "2026-12-22",
@@ -97,18 +97,18 @@
    "max_drawdown": null,
    "trade": 0,
    "mappa": {
-    "XLK": "ZPDT.DE",
-    "XLF": "ZPDF.DE",
-    "XLE": "ZPDE.DE",
-    "XLV": "ZPDH.DE",
-    "XLI": "ZPDI.DE",
-    "XLY": "ZPDD.DE",
-    "XLP": "ZPDS.DE",
-    "XLU": "ZPDU.DE",
-    "XLB": "ZPDM.DE"
+    "XLK": "QDVE.DE",
+    "XLF": "QDVH.DE",
+    "XLE": "IUES.L",
+    "XLV": "QDVG.DE",
+    "XLI": "2B7C.DE",
+    "XLY": "IUCD.L",
+    "XLP": "2B7D.DE",
+    "XLU": "2B7A.DE",
+    "XLB": "2B7B.DE"
    },
-   "costo_bps": 45.5,
-   "posizione_prossima": "lungo ZPDF.DE 33%, lungo ZPDS.DE 33%, lungo ZPDU.DE 33%"
+   "costo_bps": 51.59,
+   "posizione_prossima": "lungo QDVH.DE 33%, lungo 2B7D.DE 33%, lungo 2B7A.DE 33%"
   }
  }
 }
