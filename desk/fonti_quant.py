@@ -120,11 +120,28 @@ def serie_fred_da_csv(testo: str, ritardo_giorni: int | None = None, fino: date 
     return s.reindex(s.index.union(giorni)).ffill().reindex(giorni)
 
 
+# Indici con la storia ricostruita all'indietro: prima della prima pubblicazione nessuno poteva usarli, e i valori
+# di quegli anni sono stati stimati sapendo come è andata (il 2008 in testa). Si usano solo dalla data in cui sono
+# usciti. Fonti: comunicato Chicago Fed del 5/4/2011 (NFCI online dal 13/4/2011); ALFRED, release 187 (STLFSI, primo
+# valore pubblicato il 5/3/2010; la versione 4 è del 10/11/2022 e ricalcola tutto: si tiene la data della prima).
+# Restano le revisioni settimanali dopo la pubblicazione: ALFRED non è raggiungibile, sono un limite dichiarato.
+TEMPO_REALE_DAL = {"NFCI": "2011-04-13", "ANFCI": "2011-04-13", "NFCILEVERAGE": "2011-04-13",
+                   "NFCICREDIT": "2011-04-13", "NFCIRISK": "2011-04-13", "NFCINONFINLEVERAGE": "2011-04-13",
+                   "STLFSI": "2010-03-05", "STLFSI2": "2010-03-05", "STLFSI3": "2010-03-05", "STLFSI4": "2010-03-05"}
+
+
+def in_tempo_reale(serie: str, s: pd.Series) -> pd.Series:
+    """Taglia la storia di un indice prima della sua prima pubblicazione (TEMPO_REALE_DAL)."""
+    dal = TEMPO_REALE_DAL.get(serie.partition("@")[0].upper())
+    return s if dal is None else s[s.index >= pd.Timestamp(dal)]
+
+
 def storico_fred(serie: str, ritardo_giorni: int | None = None) -> pd.Series:  # pragma: no cover - rete
+    nome = serie
     if "@" in serie:
         serie, _, giorni = serie.partition("@")
         ritardo_giorni = int(giorni)
-    return serie_fred_da_csv(_csv_fred(serie), ritardo_giorni)
+    return in_tempo_reale(nome, serie_fred_da_csv(_csv_fred(serie), ritardo_giorni))
 
 
 # Ricambi senza FRED: DTB3 (T-bill a 3 mesi, sconto) ≈ rendimento a 3 mesi della curva del Tesoro (DGS3MO); la

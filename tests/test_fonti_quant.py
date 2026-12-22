@@ -114,3 +114,16 @@ def test_indice_cboe_da_csv():
     assert s.index[0] == pd.Timestamp("1986-06-30") and s.iloc[-1] == 100.5
     s2 = fq.serie_indice_cboe("DATE,CLL\n2020-01-02,1500\n2020-01-03,1495\n")
     assert s2.iloc[-1] == 1495
+
+
+def test_indici_costruiti_dopo_i_fatti_valgono_solo_da_quando_si_pubblicano():
+    """NFCI (Chicago Fed, online dal 13/4/2011) e STLFSI (St. Louis Fed, prima versione il 5/3/2010) hanno una storia
+    ricostruita all'indietro: prima della pubblicazione nessuno poteva usarli. Il 22/12 il regime macro doveva la
+    promozione al 2007-2011, quando questi indici non esistevano."""
+    giorni = pd.bdate_range("2007-01-01", "2012-12-31")
+    s = pd.Series(1.0, index=giorni)
+    nfci = fq.in_tempo_reale("NFCI", s)
+    assert nfci.index[0] >= pd.Timestamp("2011-04-13") and nfci.index[-1] == giorni[-1]
+    assert fq.in_tempo_reale("STLFSI4", s).index[0] >= pd.Timestamp("2010-03-05")
+    assert fq.in_tempo_reale("DTB3", s).index[0] == giorni[0]  # tassi di mercato: noti il giorno stesso
+    assert fq.in_tempo_reale("NFCI@7", s).index[0] >= pd.Timestamp("2011-04-13")

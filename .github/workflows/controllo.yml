@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: "ricalcolo, entrata, ucits, diagnosi, freschezza, nucleo, satellite o tutti"
+        description: "ricalcolo, entrata, ucits, diagnosi, freschezza, nucleo, satellite, verifiche o tutti"
         required: false
         default: "tutti"
       simboli:
@@ -150,11 +150,14 @@ jobs:
           df = pd.concat(cols, axis=1).sort_index()
           df.round(6).to_csv("dati/backtest/satellite_giornaliero.csv", index_label="data")
           PY
+      - name: Verifiche degli errori che gonfiano i backtest (prezzi sbagliati, universo cripto del 2017)
+        if: inputs.modo == 'verifiche'
+        run: python -m desk.verifiche_backtest
       - name: Salva
         run: |
           git config user.name "ai-desk-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dati/backtest/controllo_indipendente.json dati/backtest/entrata_apertura.json dati/backtest/ucits.json dati/backtest/ucits_paper.json dati/backtest/ucits_diagnosi.json dati/backtest/nucleo_giornaliero.csv dati/backtest/satellite_giornaliero.csv 2>/dev/null || true
+          git add dati/backtest/controllo_indipendente.json dati/backtest/entrata_apertura.json dati/backtest/ucits.json dati/backtest/ucits_paper.json dati/backtest/ucits_diagnosi.json dati/backtest/nucleo_giornaliero.csv dati/backtest/satellite_giornaliero.csv dati/backtest/verifiche_backtest.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "Niente da salvare."; exit 0; fi
           git commit -m "Controllo indipendente $(date -u +%Y-%m-%d)"
           ok=; for i in 1 2 3; do git pull --rebase -X theirs && git push && ok=1 && break; git rebase --abort || true; sleep 5; done; [ -n "$ok" ]  # corse incrociate: vince la più recente; senza push la corsa fallisce
