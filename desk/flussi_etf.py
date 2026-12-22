@@ -133,17 +133,18 @@ def valuta(tabelle: dict[str, pd.DataFrame], oggi: date, errori: dict | None = N
         nuovo = z is not None and abs(z) > SOGLIA and not (pd.notna(ieri) and abs(ieri) > SOGLIA and ieri * z > 0)
         if nuovo and not fermo:
             d = fondi[t]["dopo_estremi"]["entrate" if z > 0 else "uscite"]
-            brief.append((-abs(z), f"ETF {ETF.get(t, t)} ({t}): {giudizio} in 5 sedute, {f5:+.1f}% delle quote "
-                         f"({fondi[t]['flusso_5g_mld']:+.1f} mld $, z {z:+.1f}, dati al {ultimo:%d/%m}). "
-                         + (f"In passato, dopo {d['casi']} casi simili: {d['media']:+.1f}% in {DOPO} sedute contro "
-                            f"{fondi[t]['dopo_estremi']['media_sempre']:+.1f}% di media." if d["casi"] >= 10 else
+            brief.append((-abs(z), f"ETF {ETF.get(t, t)} ({t}): {giudizio} in 5 sedute, {_pz(f5, '+.1f')}% delle quote "
+                         f"({_pz(fondi[t]['flusso_5g_mld'], '+.1f')} mld $, z {_pz(z, '+.1f')}, dati al {ultimo:%d/%m}). "
+                         + (f"In passato, dopo {d['casi']} casi simili: {_pz(d['media'], '+.1f')}% in {DOPO} sedute "
+                            f"contro {_pz(fondi[t]['dopo_estremi']['media_sempre'], '+.1f')}% di media." if d["casi"] >= 10 else
                             "Troppo pochi casi simili per dire cosa succede dopo.")))
     return {"data": oggi.isoformat(), "fonte": "State Street, file navhist", "nota": NOTA, "fondi": fondi,
             "per_il_brief": [r for _, r in sorted(brief)[:RIGHE_BRIEF]], "errori": errori or {}}
 
 
 def _pz(x, forma: str) -> str:
-    return "n.d." if x is None else format(x, forma)
+    """Numero per i testi del PM: decimali con la virgola (prova generale del brief, 22/12)."""
+    return "n.d." if x is None else format(x, forma).replace(".", ",")
 
 
 def in_markdown(q: dict) -> str:
@@ -152,8 +153,8 @@ def in_markdown(q: dict) -> str:
          "Dopo le uscite forti (casi) | Media di sempre |", "|---|---|---|---:|---:|---:|---|---:|---:|---:|"]
     for t, v in q["fondi"].items():
         d = v["dopo_estremi"]
-        r.append(f"| {v['mercato']} | {t} | {v['data']}{' (indietro)' if v['indietro'] else ''} | {v['flusso_5g_pct']:+.2f}% | "
-                 f"{v['flusso_5g_mld']:+.2f} | {_pz(v['z'], '+.1f')} | {v['giudizio']} | "
+        r.append(f"| {v['mercato']} | {t} | {v['data']}{' (indietro)' if v['indietro'] else ''} | {_pz(v['flusso_5g_pct'], '+.2f')}% | "
+                 f"{_pz(v['flusso_5g_mld'], '+.2f')} | {_pz(v['z'], '+.1f')} | {v['giudizio']} | "
                  f"{_pz(d['entrate']['media'], '+.1f')}% ({d['entrate']['casi']}) | "
                  f"{_pz(d['uscite']['media'], '+.1f')}% ({d['uscite']['casi']}) | {_pz(d['media_sempre'], '+.1f')}% |")
     r += ["", f"Le ultime tre colonne sono la resa della quota nelle {DOPO} sedute dopo, dividendi esclusi."]

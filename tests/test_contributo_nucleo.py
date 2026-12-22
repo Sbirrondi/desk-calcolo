@@ -89,4 +89,14 @@ def test_il_campionato_mostra_l_etichetta():
 
     riga = {"nome": "x", "lega": "promosse", "stato": "attiva", "rendimento": 0.01, "non_aggiunge_nucleo": cn.ETICHETTA}
     t = paper.testo({"data": "2026-12-22", "strategie": [riga], "leghe": paper.LEGHE})
-    assert cn.ETICHETTA in t and "non si propone per il conto vero" in t
+    assert cn.ETICHETTA.capitalize() in t and "non si propone per il conto vero" in t
+
+
+def test_nel_campionato_l_etichetta_e_un_segno_con_una_legenda_sola():
+    from desk import paper
+
+    righe = [{"nome": n, "lega": "promosse", "stato": "attiva", "rendimento": 0.01, "non_aggiunge_nucleo": cn.ETICHETTA}
+             for n in ("a", "b", "c")]
+    t = paper.testo({"data": "2026-12-22", "strategie": righe, "leghe": paper.LEGHE})
+    assert t.count(cn.ETICHETTA.capitalize()) == 1 and cn.ETICHETTA not in t.replace(cn.ETICHETTA.capitalize(), "")
+    assert "| a † |" in t and "| c † |" in t

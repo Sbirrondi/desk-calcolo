@@ -403,11 +403,13 @@ def _nota_regime(esito: dict) -> str:
     return f"Regime al resoconto **{r['gruppo']}** ({r['nome']}, cockpit del {r['data']})."
 
 
-def _nota_strategia(x: dict) -> str:
+def _nota_strategia(x: dict, breve: bool = False) -> str:
+    """`breve`: nelle tabelle del campionato l'etichetta del nucleo è un segno (†) spiegato una volta sotto le
+    tabelle; il 22/12 la frase intera compariva 41 volte nel resoconto e allungava il brief."""
     gruppo = x.get("favorevole_solo_in")
     nota = f" (Sharpe del backtest favorevole solo in {gruppo})" if gruppo else ""
     if x.get("non_aggiunge_nucleo"):
-        nota += f" (*{x['non_aggiunge_nucleo']}*)"
+        nota = (" †" + nota) if breve else nota + f" (*{x['non_aggiunge_nucleo']}*)"
     stimate = sorted({d for v in (x.get("chiusure_stimate") or {}).values() for d in v})
     if stimate:
         nota += f" (chiusura stimata dalla barra oraria: {', '.join(stimate)})"
@@ -439,12 +441,12 @@ def testo(esito: dict) -> str:
             nota = "" if x.get("stato") == "attiva" else " (sospesa)"
             if x.get("stato_trade"):
                 nota += f" ({x['stato_trade']}{', ' + x['motivo_uscita'] if x.get('motivo_uscita') else ''})"
-            righe.append(f"| {i} | {x['nome']}{nota}{_nota_strategia(x)} | {_segno(x.get('rendimento_oggi'))} | "
+            righe.append(f"| {i} | {x['nome']}{nota}{_nota_strategia(x, breve=True)} | {_segno(x.get('rendimento_oggi'))} | "
                          f"{_segno(x.get('rendimento'))} | {_segno(x.get('contro_compra_e_tieni'))} | "
                          f"{_f(x.get('max_drawdown'), True)} | {_f(x.get('sharpe'))} | {x.get('posizione_attuale')} |")
         righe.append("")
     if any(x.get("non_aggiunge_nucleo") for x in esito["strategie"]):
-        righe += [f"*{contributo_nucleo.ETICHETTA.capitalize()}*: con il 20% del conto non rende più del nucleo 70/30 e "
+        righe += [f"† *{contributo_nucleo.ETICHETTA.capitalize()}*: con il 20% del conto non rende più del nucleo 70/30 e "
                   "non toglie più drawdown dei Treasury (regola del 22/12). Resta in paper, ma non si propone per il conto "
                   "vero.", ""]
     return "\n".join(righe)

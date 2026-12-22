@@ -63,6 +63,9 @@ def test_entrate_forti_segnalate_una_volta_sola():
     assert v["fondi"]["SPY"]["giudizio"] == "entrate forti" and v["fondi"]["SPY"]["z"] > 2
     assert v["fondi"]["SPY"]["flusso_5g_mld"] == pytest.approx(0.0048, abs=0.006)
     assert len(v["per_il_brief"]) == 1 and "SPY" in v["per_il_brief"][0]
+    import re
+    assert not re.search(r"\d\.\d", v["per_il_brief"][0]), "decimali con la virgola nei testi per il PM"
+    assert not re.search(r"\d\.\d", fe.in_markdown(v).split("## Per il brief")[0].split("|---|")[1])
     dopo = pd.concat([df, pd.DataFrame({"nav": 100.0, "quote": q[-1]}, index=[G[-1] + pd.offsets.BDay()])])
     w = fe.valuta({"SPY": dopo}, dopo.index[-1].date())  # il giorno dopo è lo stesso episodio
     assert w["fondi"]["SPY"]["giudizio"] == "entrate forti" and w["per_il_brief"] == []
