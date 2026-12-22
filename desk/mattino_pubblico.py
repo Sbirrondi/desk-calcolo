@@ -5,7 +5,8 @@ pubblici girano nel repo pubblico, ogni mattina prima del brief, e il desk priva
 
 - `giro(config)` (repo pubblico, `desk mattino-pubblico`): sensori macro FRED, banche centrali, apertura macro,
   agente FX, materie prime, analista materie, revisioni delle stime (B-077) e calendario dei conti a 90 giorni sui simboli di
-  `config/simboli_mercato.txt` (lo stesso elenco alfabetico delle chiusure: niente quantità né pesi). Scrive le
+  `config/simboli_mercato.txt` (lo stesso elenco alfabetico delle chiusure: niente quantità né pesi); dal 22/12 anche
+  ampiezza dell'S&P 500 e sensori crypto, fermi al 18/12 quando giravano nelle Actions private. Scrive le
   solite cartelle di `dati/` e l'indice `dati/mattino/indice.json` con i file da riportare.
 - `importa(config)` (repo privato, `desk mattino-importa`): scarica dal raw di GitHub i file dell'indice nelle stesse
   cartelle di `dati/`, poi rimette le parti personali che nel pubblico non ci sono: l'effetto dei cambi sul book
@@ -26,7 +27,8 @@ from .config import Config
 
 URL_BASE = "https://raw.githubusercontent.com/Sbirrondi/desk-calcolo/main/"
 INDICE = "dati/mattino/indice.json"
-CARTELLE = ("macro", "banche_centrali", "fx", "materie_prime", "materie", "calendario", "aste", "stime", "cuscinetto")
+CARTELLE = ("macro", "banche_centrali", "fx", "materie_prime", "materie", "calendario", "aste", "stime", "cuscinetto",
+            "ampiezza", "crypto")
 GIORNI_CONTI = 90
 DATATO = re.compile(r"^\d{4}-\d{2}-\d{2}\.json$")
 
@@ -69,9 +71,17 @@ def _passi() -> list[tuple[str, Callable[[Config], object]]]:
         from .cuscinetto import raccogli
         return raccogli(c)
 
+    def ampiezza(c):  # 22/12: ferma al 18/12 con le Actions private, qui solo dati di mercato pubblici
+        from .ampiezza import raccogli
+        return raccogli(c)
+
+    def crypto(c):
+        from .crypto_sensori import raccogli
+        return raccogli(c)
+
     return [("macro", macro), ("banche centrali", banche), ("apertura macro", apertura), ("fx", fx),
             ("materie prime", materie_prime), ("materie", materie), ("aste treasury", aste), ("stime", stime),
-            ("cuscinetto", cuscinetto)]
+            ("cuscinetto", cuscinetto), ("ampiezza", ampiezza), ("crypto", crypto)]
 
 
 def calendario(config: Config, simboli: list[str], oggi: date | None = None, giorni: int = GIORNI_CONTI,
