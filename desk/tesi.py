@@ -37,6 +37,8 @@ class Catalizzatore(BaseModel):
 class Livelli(BaseModel):
     obiettivo: float | None = None
     stop_tesi: float | None = None
+    # Obiettivo scritto all'apertura, se poi corretto (22/12): la pagella giudica su questo, la correzione non dà vantaggi.
+    obiettivo_iniziale: float | None = None
 
     @field_validator("obiettivo", "stop_tesi", mode="before")
     @classmethod

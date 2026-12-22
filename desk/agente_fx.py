@@ -28,6 +28,7 @@ import io
 import json
 import math
 import re
+import time
 from datetime import date, datetime, timedelta, timezone
 from statistics import pstdev
 from typing import Any, Callable
@@ -42,6 +43,9 @@ NOMI = {"USD": "dollaro", "JPY": "yen", "GBP": "sterlina", "CHF": "franco", "AUD
         "CAD": "dollaro canadese", "EUR": "euro"}
 BCE_CAMBI = ("https://data-api.ecb.europa.eu/service/data/EXR/D.{valute}.EUR.SP00.A"
              "?startPeriod={inizio}&format=csvdata")
+# Riserva gratuita senza chiave: Frankfurter ripubblica gli stessi cambi di riferimento BCE (16:00 CET) in JSON.
+FRANKFURTER = "https://api.frankfurter.dev/v1/{inizio}..?base=EUR&symbols={valute}"
+ATTESE_CAMBI = (10, 30)  # secondi tra i tentativi sul BCE (il 22/12 un timeout ha lasciato FX senza cambi)
 # Tasso a breve per valuta: SOFR (FRED o Fed di New York); per le altre il tasso ufficiale giornaliero della banca
 # centrale dalla BRI (desk/ricambi_fred.py), più aggiornato dei tassi overnight mensili dell'OCSE.
 TASSI = {"USD": "SOFR", "GBP": "CBPOL_GB", "JPY": "CBPOL_JP", "CHF": "CBPOL_CH", "AUD": "CBPOL_AU",
@@ -80,6 +84,18 @@ def parametri(config: Config) -> dict[str, Any]:
 
 
 # ---------------------------------------------------------------- lettura delle fonti
+
+def leggi_frankfurter(testo: str) -> dict[str, dict[date, float]]:
+    """JSON di Frankfurter: {"rates": {"AAAA-MM-GG": {"USD": 1.07, ...}}} (unità per 1 euro)."""
+    uscita: dict[str, dict[date, float]] = {}
+    for giorno, valori in (json.loads(testo).get("rates") or {}).items():
+        for valuta, v in (valori or {}).items():
+            try:
+                uscita.setdefault(valuta, {})[date.fromisoformat(giorno[:10])] = float(v)
+            except (ValueError, TypeError):
+                continue
+    return uscita
+
 
 def leggi_cambi_bce(testo: str) -> dict[str, dict[date, float]]:
     """CSV del BCE Data Portal con più valute: colonne CURRENCY, TIME_PERIOD, OBS_VALUE (unità per 1 euro)."""
@@ -346,6 +362,8 @@ def righe_brief(a: dict) -> list[str]:
             x = c[v]
             pezzi.append(f"{x['nome']} {_num(x['valore'], 4 if x['valore'] < 10 else 2)} ({_pct(x['var_20g'])} in 20 s., "
                          f"carry {_pp(x['carry_pp'])})")
+    if a.get("fonte_cambi") and a["fonte_cambi"] != "BCE":
+        pezzi.append(f"cambi da {a['fonte_cambi'].split(' (')[0]}, BCE non disponibile")
     if a.get("differenziale_2a"):
         d = a["differenziale_2a"]
         pezzi.append(f"differenziale 2a USA-euro {_num(d['valore'])} pp ({_pp(d.get('var_20g'))} in 20 g)")
@@ -384,6 +402,9 @@ def in_markdown(a: dict) -> str:
                  f"| {_num((x['tasso_eur'] or {}).get('valore'))}% | "
                  f"{_num((tv or {}).get('valore'))}%{' (' + (tv.get('fonte') or '') + ' ' + tv['data'] + ')' if tv else ''}"
                  f"{' vecchio' if tv and tv['vecchio'] else ''} | {_pp(x['carry_pp'])} | {_num(x['carry_su_vol'])} |")
+    if a.get("fonte_cambi"):
+        r += ["", f"Fonte dei cambi: {a['fonte_cambi']}"
+                  + (f" ({'; '.join(a['avvisi_cambi'])})." if a.get("avvisi_cambi") else ".")]
     if a.get("differenziale_2a"):
         d = a["differenziale_2a"]
         r += ["", f"Differenziale a 2 anni USA meno euro AAA: **{_num(d['valore'])} pp** al {d['data']} "
@@ -440,8 +461,30 @@ def in_markdown(a: dict) -> str:
 
 # ---------------------------------------------------------------- rete e file
 
-def scarica_cambi(inizio: date, http: Callable[[str], str] = ms._http) -> dict[str, dict[date, float]]:
-    return leggi_cambi_bce(http(BCE_CAMBI.format(valute="+".join(VALUTE), inizio=inizio.isoformat())))
+def scarica_cambi(inizio: date, http: Callable[[str], str] = ms._http, dormi: Callable[[float], Any] = time.sleep
+                  ) -> tuple[dict[str, dict[date, float]], str, list[str]]:
+    """Cambi contro euro: BCE con nuovi tentativi, poi Frankfurter. Rende (cambi, fonte usata, avvisi)."""
+    avvisi: list[str] = []
+    for n, attesa in enumerate((*ATTESE_CAMBI, None), start=1):
+        try:
+            cambi = leggi_cambi_bce(http(BCE_CAMBI.format(valute="+".join(VALUTE), inizio=inizio.isoformat())))
+            if cambi:
+                if n > 1:
+                    avvisi.append(f"BCE riuscito al tentativo {n}")
+                return cambi, "BCE", avvisi
+            errore = "risposta senza cambi"
+        except Exception as e:  # noqa: BLE001  (timeout, 5xx, rete)
+            errore = f"{type(e).__name__}: {e}"[:150]
+        if attesa is not None:
+            dormi(attesa)
+    avvisi.append(f"BCE fallito dopo {len(ATTESE_CAMBI) + 1} tentativi ({errore}): cambi da Frankfurter")
+    try:
+        cambi = leggi_frankfurter(http(FRANKFURTER.format(inizio=inizio.isoformat(), valute=",".join(VALUTE))))
+    except Exception as e:  # noqa: BLE001
+        raise RuntimeError(f"BCE ({errore}) e Frankfurter ({type(e).__name__}: {e}) non rispondono"[:200]) from e
+    if not cambi:
+        raise RuntimeError(f"BCE ({errore}) e Frankfurter (risposta senza cambi) non rispondono")
+    return cambi, "Frankfurter (cambi di riferimento BCE)", avvisi
 
 
 def scarica_cftc(p: dict, http: Callable[[str], str] = ms._http) -> tuple[dict[str, list[dict]], dict]:
@@ -467,8 +510,9 @@ def raccogli(config: Config, oggi: date | None = None, scrivi: bool = True,
     oggi = oggi or date.today()
     p = parametri(config)
     errori: dict[str, str] = {}
+    fonte_cambi, avvisi_cambi = None, []
     try:
-        cambi = scarica_cambi(oggi - timedelta(days=p["giorni_storia"]), http)
+        cambi, fonte_cambi, avvisi_cambi = scarica_cambi(oggi - timedelta(days=p["giorni_storia"]), http)
     except Exception as e:  # noqa: BLE001
         cambi, errori["cambi BCE"] = {}, f"{type(e).__name__}: {e}"[:200]
     inizio_tassi = oggi - timedelta(days=200)
@@ -502,6 +546,7 @@ def raccogli(config: Config, oggi: date | None = None, scrivi: bool = True,
         book = None
     esito = componi(oggi, cambi, tassi, cftc, apertura.get("riunioni") or [],
                     (bc.get("reazione") or {}).get("EURUSD=X"), book, p, diff_2a, errori)
+    esito["fonte_cambi"], esito["avvisi_cambi"] = fonte_cambi, avvisi_cambi
     if scrivi:
         dest = cartella / "fx"
         dest.mkdir(parents=True, exist_ok=True)

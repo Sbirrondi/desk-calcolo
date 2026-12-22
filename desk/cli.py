@@ -87,6 +87,23 @@ def _cmd_mattino_pubblico(args, config) -> int:
     return 0 if esito["file"] else 1
 
 
+def _cmd_importi_bloccati(args, config) -> int:
+    """Controllo sui dati veri: quali testi del desk il filtro degli importi del book ferma oggi, e dove."""
+    from .piattaforma import bloccati, fonti_dell_hub, importi_del_book
+
+    importi = importi_del_book(config)
+    trovati = [(n, b) for n, d in fonti_dell_hub(config).items() for b in bloccati(d, importi)]
+    if not trovati:
+        print("✓ nessun testo del desk coincide con un importo del book: le pagine dell'hub si aprono")
+        return 0
+    print(f"✗ {len(trovati)} testi fermati dal filtro degli importi (le pagine che li contengono non si aprono):")
+    for n, b in trovati:
+        print(f"  - {n} {b['percorso']}: «{b['testo']}»")
+    print("Un numero in questi testi coincide (all'euro o al centesimo) con un importo del book di oggi. Se è un prezzo,"
+          " scrivilo come soglia del titolo («Chiusura di TICKER sotto X €»); altrimenti toglilo.")
+    return 1
+
+
 def _cmd_catena_mattino(args, config) -> int:
     import json
 
@@ -199,6 +216,23 @@ def _cmd_revisore_numeri(args, config) -> int:
     esito = controlla(testo, config.radice, fonti)
     print(in_markdown(esito), end="")
     return 1 if args.severo and esito["senza_fonte"] else 0
+
+
+def _cmd_dossier_controlla(args, config) -> int:
+    from .controllo_dossier import controlla_file, resoconto, tesi_attive
+
+    voci = []
+    if args.attive:
+        for t, d in tesi_attive(config.radice / "tesi"):
+            voci.append((f"{d} · {t.get('id')}", str(t.get("autore", "")), controlla_file(d, tesi=t)))
+    for f in args.file:
+        voci.append((f, "", controlla_file(Path(f))))
+    if not voci:
+        print("Serve un dossier (percorso) oppure --attive.")
+        return 2
+    print(resoconto(voci, solo_gravi=args.gravi))
+    gravi = any(a.grave for _, autore, av in voci for a in av if autore != "biro")
+    return 1 if args.rigida and gravi else 0
 
 
 def _cmd_sec_correnti(args, config) -> int:
@@ -965,6 +999,12 @@ def _cmd_tesi(args, config) -> int:
             storici = _json.loads(f_storici.read_text(encoding="utf-8")) if f_storici.is_file() else {}
         except ValueError:
             storici = {}
+        from .controllo_dossier import controlla_file
+        errori = [a for a in controlla_file(Path(args.file)) if a.grave]
+        for a in errori:
+            print(a)
+        if errori and args.rigida:
+            raise SystemExit(1)
         avviso = guardia_probabilita(tesi_da_nota(Path(args.file), fonte=args.fonte), storici)
         if avviso:
             print(avviso)
@@ -1038,6 +1078,8 @@ def costruisci_parser() -> argparse.ArgumentParser:
     cat.add_argument("--json", action="store_true")
     cat.add_argument("--riga", action="store_true", help="solo la riga per il brief (vuota se tutto c'è)")
     cat.set_defaults(func=_cmd_catena_mattino)
+    ibl = sub.add_parser("importi-bloccati", help="quali testi del desk il filtro degli importi ferma oggi (dati veri)")
+    ibl.set_defaults(func=_cmd_importi_bloccati)
 
     ixc = sub.add_parser("indice-corsa", help="B-166: segna la corsa di un workflow del repo pubblico per l'Hub")
     ixc.add_argument("--flusso", required=True, help="file del workflow, es. mattino.yml")
@@ -1086,6 +1128,13 @@ def costruisci_parser() -> argparse.ArgumentParser:
     rn.add_argument("brief", help="percorso del brief, es. brief/2026-12-18.md")
     rn.add_argument("--severo", action="store_true", help="esce con 1 se c'è almeno un numero senza fonte")
     rn.set_defaults(func=_cmd_revisore_numeri)
+    dc = sub.add_parser("dossier-controlla",
+                        help="conti, scenari, anno del multiplo, stop, fonti e date di un dossier, prima del critico")
+    dc.add_argument("file", nargs="*", help="dossier in analisi/claude/")
+    dc.add_argument("--attive", action="store_true", help="i dossier di tutte le tesi aperte, coi campi della tesi")
+    dc.add_argument("--gravi", action="store_true", help="solo gli errori, non gli avvisi da guardare")
+    dc.add_argument("--rigida", action="store_true", help="esce con 1 se c'è un errore (tesi di Biro escluse)")
+    dc.set_defaults(func=_cmd_dossier_controlla)
     sc = sub.add_parser("sec-correnti", help="8-K e 6-K di tutta la borsa dal feed EDGAR, per il repo pubblico (B-101)")
     sc.set_defaults(func=_cmd_sec_correnti)
     pm = sub.add_parser("pagella-macro", help="pagella delle idee macro di scenario, FX e materie, in R multipli (B-123)")

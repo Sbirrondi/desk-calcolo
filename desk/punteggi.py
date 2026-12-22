@@ -535,8 +535,9 @@ def aggiorna(config: Config, oggi: date | None = None) -> Path:
                 if f_seduta != 1.0:
                     esiti[t.id]["fattore_eventi"] = round(f_seduta, 6)
                 esiti[t.id]["approvata"] = _approvata(t)
-                if t.obiettivo_consenso and t.livelli.obiettivo:  # controllo del bias del 20/12
-                    esiti[t.id] |= {"obiettivo_desk": t.livelli.obiettivo, "obiettivo_consenso": t.obiettivo_consenso,
+                obiettivo_desk = t.livelli.obiettivo_iniziale or t.livelli.obiettivo  # mai l'obiettivo corretto dopo
+                if t.obiettivo_consenso and obiettivo_desk:  # controllo del bias del 20/12
+                    esiti[t.id] |= {"obiettivo_desk": obiettivo_desk, "obiettivo_consenso": t.obiettivo_consenso,
                                     "prezzo_riferimento": t.prezzo_riferimento}
                 for campo in ("probabilita_codice", "probabilita_gjr"):  # B-081: calibrazione per metodo
                     if getattr(t, campo) is not None:
