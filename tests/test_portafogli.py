@@ -1,4 +1,5 @@
 import math
+from datetime import date
 
 import numpy as np
 import pandas as pd
@@ -245,3 +246,13 @@ def test_stagionalita_non_guarda_avanti_e_aspetta_gli_anni_minimi():
     p2 = pf.stagionalita(c2, primi=1, anni_min=5)
     pd.testing.assert_frame_equal(p.loc[:"2006-05-30"], p2.loc[:"2006-05-30"])
     assert "stagionalita" in pf.REGOLE_MULTI
+
+
+def test_confronto_con_i_pesi_medi_fissi_della_strategia():
+    """CEO 22/12: per le rotazioni l'indice alla stessa esposizione è il mix fisso con i pesi medi."""
+    e = pf.esamina_multi(universo(4, derive=(0.0004, 0.0, -0.0002)), blocco(regola="tendenza", prove={"finestra": [60, 120]}))
+    pm = e["compra_e_tieni_pesi_medi"]
+    assert pm is not None and 0 < pm["quota"] <= 1 + 1e-9
+    assert abs(sum(abs(v) for v in pm["pesi"].values()) - pm["quota"]) < 1e-9
+    assert "avviso_indice" in e
+    assert "Pesi medi fissi della strategia" in bt.sezione(e, date(2026, 12, 22))

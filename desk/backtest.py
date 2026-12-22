@@ -389,6 +389,18 @@ def pari_esposizione(r_bh: pd.Series, quota: float, tasso: pd.Series | None = No
     return {**riassunto(r, pd.Series(quota, index=r.index), tasso), "quota": quota}
 
 
+def avviso_indice(oos: dict, *confronti: tuple[str, dict | None]) -> str | None:
+    """CEO 22/12: per la promozione conta anche l'indice tenuto alla stessa esposizione media. È un avviso: non
+    cambia il verdetto e non boccia da solo le promosse. Scatta se lo Sharpe fuori campione è sotto quello di un
+    confronto a pari esposizione."""
+    sotto = [f"{nome} (Sharpe {_f(c['sharpe'])} contro {_f(oos['sharpe'])})" for nome, c in confronti
+             if c and np.isfinite(c.get("sharpe", np.nan)) and np.isfinite(oos.get("sharpe", np.nan))
+             and oos["sharpe"] < c["sharpe"]]
+    if not sotto:
+        return None
+    return "non batte l'indice tenuto alla stessa esposizione media: " + "; ".join(sotto)
+
+
 def walk_forward(c: pd.Series, s: Strategia, fold: int = FOLD) -> tuple[pd.Series, pd.Series, list[dict]]:
     """Walk-forward ancorata: per ogni blocco dal secondo, sceglie i parametri con lo Sharpe migliore su tutto il
     passato e li applica al blocco. Restituisce i rendimenti fuori campione concatenati."""
@@ -605,13 +617,14 @@ def esamina(c: pd.Series, s: Strategia, *, regimi: StoricoRegimi | None = None) 
     verdetto, motivo = giudica(oos, dsr, bh)
     quota = esposizione_media(p_wf)
     pe = pari_esposizione(r_bh[r_bh.index >= r_wf.index[0]], quota, tasso)
+    avviso = avviso_indice(oos, ("compra e tieni a pari esposizione", pe)) if s.direzione != "short" else None
     if orarie and verdetto == "PROMOSSA":
         verdetto = "DA RIVEDERE"
         motivo = (f"supera le soglie, ma con barre orarie lo storico gratuito copre solo {anni:.1f} anni: "
                   "al massimo da rivedere").replace(".", ",", 1)
     return {**base, "verdetto": verdetto, "motivo": motivo,
             "fuori_campione": oos, "sharpe_deflazionato": dsr, "compra_e_tieni_stesso_periodo": bh,
-            "esposizione_media": quota, "compra_e_tieni_pari_esposizione": pe,
+            "esposizione_media": quota, "compra_e_tieni_pari_esposizione": pe, "avviso_indice": avviso,
             "scelte_walk_forward": scelte,
             "sharpe_in_campione_per_combinazione": dict(zip(tutti, sharpe_tutti)),
             "combinazioni": per_combinazione(s.combinazioni(), sharpe_tutti),
@@ -688,6 +701,12 @@ def sezione(e: dict, oggi: date) -> str:
         if e.get("compra_e_tieni_pari_esposizione"):
             righe += ["", riga_pari_esposizione(o, e["compra_e_tieni_pari_esposizione"],
                                                e.get("nome_confronto", "Compra e tieni"), tasso)]
+        if e.get("compra_e_tieni_pesi_medi"):
+            righe += ["", riga_pari_esposizione(o, e["compra_e_tieni_pesi_medi"], "Pesi medi fissi", tasso)
+                      .replace("a pari esposizione (", "della strategia (")]
+        if e.get("avviso_indice"):
+            righe += ["", f"**Avviso: {e['avviso_indice']}.** Per la promozione conta anche questo confronto "
+                          "(CEO, 22/12); il verdetto non cambia da solo."]
         if e.get("note"):
             righe += ["", e["note"]]
         if e.get("per_regime"):

@@ -319,3 +319,19 @@ def test_confronto_a_pari_esposizione_scala_il_compra_e_tieni():
 def test_pari_esposizione_usa_il_valore_assoluto_della_posizione():
     pos = pd.Series([1.0, -1.0, 0.0, 0.5])
     assert bt.esposizione_media(pos) == pytest.approx(0.625)
+
+
+def test_avviso_indice_solo_se_lo_sharpe_e_sotto_il_confronto_a_pari_esposizione():
+    """CEO 22/12: per la promozione conta anche l'indice alla stessa esposizione media, come avviso."""
+    assert bt.avviso_indice({"sharpe": 0.8}, ("x", {"sharpe": 0.7}), ("y", None)) is None
+    testo = bt.avviso_indice({"sharpe": 0.8}, ("x", {"sharpe": 0.7}), ("mix fisso", {"sharpe": 0.9}))
+    assert testo.startswith("non batte l'indice") and "mix fisso" in testo and "x (" not in testo
+    assert bt.avviso_indice({"sharpe": float("nan")}, ("x", {"sharpe": 0.9})) is None
+
+
+def test_l_avviso_indice_entra_nel_verdetto_senza_cambiarlo():
+    e = bt.esamina(_passeggiata(3, deriva=0.0003), Strategia("X", "momento"))
+    atteso = e["fuori_campione"]["sharpe"] < e["compra_e_tieni_pari_esposizione"]["sharpe"]
+    assert (e["avviso_indice"] is not None) == atteso
+    if atteso:
+        assert "Avviso: non batte l'indice" in bt.sezione(e, date(2026, 12, 22))

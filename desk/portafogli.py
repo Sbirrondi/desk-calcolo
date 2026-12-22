@@ -933,15 +933,26 @@ def esamina_multi(c: pd.DataFrame, s: StrategiaMulti, *, regimi: bt.StoricoRegim
     neg = _negoziabili(cm)
     # B-006c. Anche se il primo giorno è parziale, il confronto usa esattamente le stesse barre.
     r_eq = _rendimenti_prezzi(cm)[neg].mean(axis=1).reindex(r_wf.index)
+    # CEO 22/12: l'indice alla stessa esposizione media è il mix fisso con i pesi medi della strategia
+    pesi = sim.pesi.reindex(columns=neg).reindex(r_wf.index).fillna(0).mean()
+    lorda = float(pesi.abs().sum())
+    r_pm = ((_rendimenti_prezzi(cm)[neg].reindex(r_wf.index).fillna(0) * (pesi / lorda)).sum(axis=1)
+            if lorda > 0 else None)
     if orarie:
         tasso = liquidita.giornalieri(tasso, r_wf.index)
     r_wf, r_eq = _per_seduta(r_wf, s), _per_seduta(r_eq, s)
+    if r_pm is not None:
+        r_pm = _per_seduta(r_pm, s)
     oos = _riassunto(r_wf, sim, tasso)
     dsr = bt.sharpe_deflazionato(liquidita.eccesso(r_wf, tasso), len(sharpe_tutti), sharpe_tutti)
     eq = bt.riassunto(r_eq, pd.Series(1.0, index=r_eq.index), tasso)
     verdetto, motivo = bt.giudica(oos, dsr, eq)
     quota = oos["esposizione_lorda_media"]
     pe = bt.pari_esposizione(r_eq, quota, tasso)
+    pm = bt.pari_esposizione(r_pm, lorda, tasso) if r_pm is not None else None
+    if pm is not None:
+        pm["pesi"] = {k: float(v) for k, v in pesi.items() if abs(v) > 1e-9}
+    avviso = bt.avviso_indice(oos, ("pesi uguali a pari esposizione", pe), ("pesi medi fissi della strategia", pm))
     if orarie and verdetto == "PROMOSSA":
         verdetto = "DA RIVEDERE"
         motivo = "supera le soglie, ma lo storico orario gratuito è limitato a 730 giorni"
@@ -973,6 +984,7 @@ def esamina_multi(c: pd.DataFrame, s: StrategiaMulti, *, regimi: bt.StoricoRegim
     return {**base, "verdetto": verdetto, "motivo": motivo, "fuori_campione": oos, "sharpe_deflazionato": dsr,
             "compra_e_tieni_stesso_periodo": eq, "nome_confronto": "Pesi uguali", "note": note,
             "esposizione_media": quota, "compra_e_tieni_pari_esposizione": pe,
+            "compra_e_tieni_pesi_medi": pm, "avviso_indice": avviso,
             "scelte_walk_forward": scelte, "sharpe_in_campione_per_combinazione": dict(zip(tutti, sharpe_tutti)),
             "combinazioni": bt.per_combinazione(s.combinazioni(), sharpe_tutti),
             "per_regime": bt.per_regime(r_wf, r_eq, regimi, tasso),
