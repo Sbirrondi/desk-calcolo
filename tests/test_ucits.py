@@ -67,3 +67,19 @@ def test_lista_unica_con_la_valuta():
     assert eq["SPY"][0] == "CSPX.L" and "SXR8.DE" in eq["SPY"]
     assert ucits.valuta("IBTM.MI") == "EUR" and ucits.valuta("SPY") == "USD"
     assert all(eq.get(x) for x in ("TQQQ", "XLF", "XLU", "XLP"))
+
+
+def test_diagnosi_coppia_trova_sedute_fermi_e_salti():
+    import numpy as np
+    from desk.ucits import diagnosi_coppia
+    idx = pd.bdate_range("2020-01-01", periods=300)
+    a = pd.Series(100 * np.cumprod(1 + np.random.default_rng(1).normal(0, 0.01, 300)), idx)
+    b = a.copy()
+    b.iloc[100] = b.iloc[99]          # prezzo fermo
+    b.iloc[200:] = b.iloc[200:] * 1.3  # salto finto
+    b = b.drop(idx[50])                # seduta mancante
+    d = diagnosi_coppia(a, b)
+    assert d["solo_a"] == 1 and d["solo_b"] == 0
+    assert d["fermi_b"] >= 1
+    assert str(idx[200].date()) in d["salti_b"]
+    assert d["correlazione_settimanale"] > 0.5

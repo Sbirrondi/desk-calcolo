@@ -177,6 +177,51 @@ def posizione(decisi_usa: pd.DataFrame, mappa: dict[str, str]) -> str:
     return ", ".join(parti) or "liquidità"
 
 
+# --- diagnosi delle serie: stesso fondo su due borse ------------------------------------------------------------
+
+def diagnosi_coppia(a: pd.Series, b: pd.Series, anni: int = 5) -> dict:
+    """Due serie in euro dello stesso fondo (o di un fondo e del suo riferimento): sedute presenti in una sola,
+    prezzi fermi, salti oltre il 15%, correlazione giornaliera e settimanale, rendimento annuo e Sharpe di ciascuna
+    sul periodo comune. Ultimi `anni` anni per le sedute; tutto il periodo comune per il resto."""
+    a, b = a.dropna(), b.dropna()
+    dal = max(a.index[0], b.index[0])
+    a, b = a[a.index >= dal], b[b.index >= dal]
+    recenti = a.index[-1] - pd.DateOffset(years=anni)
+    sa, sb = set(a.index[a.index >= recenti]), set(b.index[b.index >= recenti])
+    comuni = a.index.intersection(b.index)
+    ra, rb = a.pct_change(fill_method=None).dropna(), b.pct_change(fill_method=None).dropna()
+
+    def fermi(r):
+        return int((r == 0).sum())
+
+    def salti(r):
+        return [str(d.date()) for d in r.index[r.abs() > 0.15]][:10]
+
+    rc_a, rc_b = a.reindex(comuni).pct_change().dropna(), b.reindex(comuni).pct_change().dropna()
+    wa, wb = a.resample("W-FRI").last().pct_change().dropna(), b.resample("W-FRI").last().pct_change().dropna()
+    w = pd.concat([wa, wb], axis=1, join="inner")
+    return {"dal": str(dal.date()), "solo_a": len(sa - sb), "solo_b": len(sb - sa),
+            "esempi_solo_a": sorted(str(d.date()) for d in sa - sb)[-5:],
+            "esempi_solo_b": sorted(str(d.date()) for d in sb - sa)[-5:],
+            "fermi_a": fermi(ra), "fermi_b": fermi(rb), "quota_fermi_a": round(fermi(ra) / max(len(ra), 1), 4),
+            "quota_fermi_b": round(fermi(rb) / max(len(rb), 1), 4), "salti_a": salti(ra), "salti_b": salti(rb),
+            "correlazione_giornaliera": float(rc_a.corr(rc_b)), "correlazione_settimanale": float(w.iloc[:, 0].corr(w.iloc[:, 1])),
+            "a": riassunto(ra), "b": riassunto(rb)}
+
+
+def diagnosi_cambio(usd_line: pd.Series, eur_line: pd.Series, fx: pd.Series) -> dict:
+    """Quale chiusura del cambio allinea meglio la quota in dollari a quella in euro: dello stesso giorno o del
+    giorno prima (Yahoo data EURUSD=X a mezzanotte UTC)."""
+    out = {}
+    for nome, f in (("stesso_giorno", fx), ("giorno_prima", fx.shift(1)), ("giorno_dopo", fx.shift(-1))):
+        conv = usd_line / f.reindex(
+            f.index.union(usd_line.index)).ffill().reindex(usd_line.index)
+        c = pd.concat([conv.pct_change(), eur_line.pct_change()], axis=1, join="inner").dropna()
+        out[nome] = {"correlazione": float(c.iloc[:, 0].corr(c.iloc[:, 1])),
+                     "scarto_giornaliero_bps": float((c.iloc[:, 0] - c.iloc[:, 1]).std() * 10_000)}
+    return out
+
+
 # --- rete (solo nelle Actions del repo pubblico) ------------------------------------------------------------------
 
 def _scarica(simbolo: str) -> pd.Series | None:  # pragma: no cover - rete
@@ -289,7 +334,52 @@ def esegui_paper(capitale_eur: float = 1000.0) -> dict:  # pragma: no cover - re
     return out
 
 
+FILE_DIAGNOSI = Path("dati/backtest/ucits_diagnosi.json")
+COPPIE = [("CSPX.L", "SXR8.DE", "S&P 500, stesso fondo IE00B5BMR087: Londra $ contro Xetra €"),
+          ("IDTM.L", "IBTM.MI", "Treasury 7-10 anni, stesso fondo IE00B1FZS798: Londra $ contro Milano €"),
+          ("QQQ3.L", "QQQ3.MI", "Nasdaq 3x WisdomTree: Londra $ contro Milano €")]
+
+
+def esegui_diagnosi() -> dict:  # pragma: no cover - rete
+    fx = _scarica("EURUSD=X")
+    cache = {}
+
+    def prezzi(s):
+        if s not in cache:
+            cache[s] = _scarica(s)
+        return cache[s]
+
+    righe = []
+    for a, b, nota in COPPIE:
+        pa, pb = prezzi(a), prezzi(b)
+        if pa is None or pb is None:
+            righe.append({"coppia": [a, b], "nota": nota, "errore": "serie mancante"})
+            continue
+        ea = pa / fx.reindex(fx.index.union(pa.index)).ffill().reindex(pa.index)
+        righe.append({"coppia": [a, b], "nota": nota, **diagnosi_coppia(ea, pb), "cambio": diagnosi_cambio(pa, pb, fx)})
+    # LQQ.PA (2x in euro) contro due volte il Nasdaq-100 in euro (QQQ convertito), giorno per giorno
+    lqq, qqq = prezzi("LQQ.PA"), prezzi("QQQ")
+    lev = None
+    if lqq is not None and qqq is not None:
+        q_eur = qqq / fx.reindex(fx.index.union(qqq.index)).ffill().reindex(qqq.index)
+        rl = lqq.pct_change(fill_method=None)
+        rq = q_eur.pct_change(fill_method=None).reindex(rl.index)
+        c = pd.concat([rl, 2 * rq], axis=1).dropna()
+        dev = (c.iloc[:, 0] - c.iloc[:, 1]).abs()
+        lev = {"dal": str(lqq.index[0].date()), "sedute": len(c), "salti_oltre_30": [str(d.date()) for d in rl.index[rl.abs() > 0.30]][:20],
+               "giorni_scarto_oltre_10_punti": int((dev > 0.10).sum()),
+               "peggiori": [[str(d.date()), round(float(x), 4)] for d, x in dev.sort_values().tail(8).items()],
+               "correlazione": float(c.iloc[:, 0].corr(c.iloc[:, 1])), "lqq": riassunto(rl.dropna()),
+               "due_volte_qqq_eur": riassunto(c.iloc[:, 1])}
+    out = {"generato": pd.Timestamp.now(tz="UTC").strftime("%Y-%m-%d %H:%M UTC"), "coppie": righe, "lqq": lev}
+    FILE_DIAGNOSI.write_text(json.dumps(out, indent=1, ensure_ascii=False, default=float))
+    return out
+
+
 if __name__ == "__main__":  # pragma: no cover
+    if "--diagnosi" in sys.argv:
+        print(json.dumps(esegui_diagnosi(), indent=1, ensure_ascii=False, default=float)[:6000])
+        sys.exit(0)
     if "--paper" in sys.argv:
         for k, v in esegui_paper()["strategie"].items():
             print(k, v.get("errore") or (v.get("rendimento"), v.get("posizione_prossima")))
