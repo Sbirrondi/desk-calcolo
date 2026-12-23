@@ -28,7 +28,7 @@ from .config import Config
 URL_BASE = "https://raw.githubusercontent.com/Sbirrondi/desk-calcolo/main/"
 INDICE = "dati/mattino/indice.json"
 CARTELLE = ("macro", "banche_centrali", "fx", "materie_prime", "materie", "calendario", "aste", "stime", "cuscinetto",
-            "ampiezza", "crypto", "flussi_etf", "geopolitica", "depositi")
+            "ampiezza", "crypto", "flussi_etf", "geopolitica", "depositi", "attese")
 GIORNI_CONTI = 90
 DATATO = re.compile(r"^\d{4}-\d{2}-\d{2}\.json$")
 
@@ -91,10 +91,15 @@ def _passi() -> list[tuple[str, Callable[[Config], object]]]:
         from .depositi import raccogli
         return raccogli(c)
 
+    def attese(c):  # 23/12: regole da seguire in simulato alla prossima occasione (lista nelle crisi)
+        from .attese_regole import raccogli
+        return raccogli(c)
+
     return [("macro", macro), ("banche centrali", banche), ("apertura macro", apertura), ("fx", fx),
             ("materie prime", materie_prime), ("materie", materie), ("aste treasury", aste), ("stime", stime),
             ("cuscinetto", cuscinetto), ("ampiezza", ampiezza), ("crypto", crypto), ("flussi etf", flussi_etf),
-            ("geopolitica", geopolitica), ("depositi", depositi)]
+            ("geopolitica", geopolitica), ("depositi", depositi),
+            ("attese", attese)]
 
 
 def calendario(config: Config, simboli: list[str], oggi: date | None = None, giorni: int = GIORNI_CONTI,
