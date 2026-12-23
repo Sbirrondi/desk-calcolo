@@ -29,11 +29,21 @@ class Evento:
     proporzione: float | None  # quota accettata ai non piccoli lotti (None = nessun riparto)
     nuovo: str | None = None   # titolo ricevuto nello scambio
     fonte: str = ""
+    ritirata: bool = False     # offerta ritirata: `scadenza` = giorno dell'annuncio del ritiro
 
 
 EVENTI = [
     # 2023: aggiunti dopo la prima corsa (17 eventi fatti, sotto i 20 richiesti); InterDigital esclusa (risultati
     # finali solo in un comunicato non depositato come testo), Imperial Oil esclusa (offerta canadese).
+    # Dagli annunci iniziali (SC TO-I) 2023-2026, per togliere l'errore di partire dai risultati finali: Cummins/Atmus,
+    # Zhihu, Elevai (ritirata), Arbutus, Beacon Topco, Utah Medical. ATI Physical Therapy e National Healthcare
+    # Properties non lette (documenti non raggiungibili o senza termini).
+    Evento("CMI", "2024-03-13", 12.0298, 0.0699, nuovo="ATMU", fonte="0001104659-24-035612"),
+    Evento("ZH", "2024-10-30", 3.50, None, fonte="0001104659-24-112441"),
+    Evento("ELAB", "2024-11-22", 0.0, None, fonte="0001213900-24-101681", ritirata=True),
+    Evento("ABUS", "2026-09-29", 5.00, 0.556, fonte="0001104659-26-112579"),
+    Evento("CLYD", "2026-10-19", 6.6609, None, fonte="0001104659-26-117528"),
+    Evento("UTMD", "2026-10-27", 75.00, None, fonte="0001096906-26-001646"),
     Evento("AVTA", "2023-02-24", 30.00, 0.939, fonte="0001839882-23-005458"),
     Evento("CORT", "2023-03-31", 22.00, None, fonte="0001193125-23-092208"),
     Evento("VVV", "2023-06-08", 38.00, None, fonte="0001193125-23-165709"),
@@ -91,6 +101,18 @@ def esito(e: Evento, prezzi: pd.Series, nuovo: pd.Series | None, anticipo: int,
     if azioni < 1:
         return {"ticker": e.ticker, "anticipo": anticipo, "fatto": False, "motivo": "un'azione costa più del capitale",
                 "prezzo": round(p, 4)}
+    if e.ritirata:
+        dopo = s[s.index > scad]
+        if dopo.empty:
+            return {"ticker": e.ticker, "anticipo": anticipo, "fatto": False, "motivo": "prezzi mancanti dopo il ritiro"}
+        costo = azioni * p
+        incasso = azioni * float(dopo.iloc[0])          # venduta alla chiusura della seduta dopo l'annuncio
+        lordo = incasso - costo - 2 * ORDINE - CAMBIO * costo
+        netto = lordo - ALIQUOTA * max(lordo, 0.0)
+        return {"ticker": e.ticker, "anticipo": anticipo, "fatto": True, "ritirata": True, "prezzo": round(p, 4),
+                "offerta": None, "azioni": azioni, "impegno": round(costo, 2), "sconto": None,
+                "ripartita": False, "netto": round(netto, 2), "netto_ritenuta_persa": round(netto, 2),
+                "ritenuta_15": 0.0}
     if e.nuovo:
         if nuovo is None or nuovo.dropna().empty:
             return {"ticker": e.ticker, "anticipo": anticipo, "fatto": False, "motivo": "prezzi del titolo nuovo mancanti"}

@@ -45,3 +45,11 @@ def test_sintesi_e_verdetto():
     s = pl.sintesi(righe)
     assert s["netto_medio"] == 20 and pl.verdetto(s).startswith("passa")
     assert pl.verdetto(pl.sintesi(righe[:5])) == "eventi insufficienti"
+
+
+def test_offerta_ritirata_si_vende_dopo_l_annuncio_e_conta_la_perdita():
+    p = pd.Series(2.0, index=G)
+    p.iloc[21:] = 1.5                      # il prezzo scende dopo il ritiro annunciato il giorno 20
+    r = pl.esito(pl.Evento("ZZ", str(G[20].date()), 0.0, None, ritirata=True), p, None, 5, capitale=1100)
+    assert r["fatto"] and r["ritirata"]
+    assert r["netto"] == pytest.approx(99 * -0.5 - 2.0 - 0.001 * 198, abs=0.01)
