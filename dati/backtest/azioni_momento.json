@@ -1,0 +1,422 @@
+{
+ "generato": "2026-12-23 07:47 UTC",
+ "fonte_elenco": "https://raw.githubusercontent.com/fja05680/sp500/master/S%26P%20500%20Ticker%20Intervals.csv",
+ "titoli_con_prezzo": 756,
+ "titoli_nell_elenco": 1193,
+ "varianti": {
+  "momento_15_filtro": {
+   "2001": {
+    "dal": "2001-01-02",
+    "al": "2026-12-21",
+    "rendimento_annuo": 0.092,
+    "sharpe": 0.49,
+    "max_drawdown": -0.5477,
+    "rendimento_annuo_dopo_tasse": 0.0883,
+    "spy": {
+     "dal": "2001-01-02",
+     "al": "2026-12-21",
+     "rendimento_annuo": 0.0884,
+     "sharpe": 0.54,
+     "max_drawdown": -0.5519,
+     "rendimento_annuo_dopo_tasse": 0.0774
+    },
+    "regola_13_12": true,
+    "batte_spy_dopo_tasse": true,
+    "promossa": true,
+    "ordini_anno": 64.2,
+    "commissioni_anno_pct": 1.19,
+    "titoli_medi": 11.0,
+    "copertura_media": 0.706,
+    "copertura_minima": 0.438
+   },
+   "2010": {
+    "dal": "2010-01-04",
+    "al": "2026-12-21",
+    "rendimento_annuo": 0.0773,
+    "sharpe": 0.41,
+    "max_drawdown": -0.5629,
+    "rendimento_annuo_dopo_tasse": 0.0754,
+    "spy": {
+     "dal": "2010-01-04",
+     "al": "2026-12-21",
+     "rendimento_annuo": 0.136,
+     "sharpe": 0.83,
+     "max_drawdown": -0.3372,
+     "rendimento_annuo_dopo_tasse": 0.1186
+    },
+    "regola_13_12": false,
+    "batte_spy_dopo_tasse": false,
+    "promossa": false,
+    "ordini_anno": 75.7,
+    "commissioni_anno_pct": 0.98,
+    "titoli_medi": 12.3,
+    "copertura_media": 0.805,
+    "copertura_minima": 0.618
+   },
+   "elenco_di_oggi_2001": {
+    "dal": "2001-01-02",
+    "al": "2026-12-21",
+    "rendimento_annuo": 0.2118,
+    "sharpe": 0.83,
+    "max_drawdown": -0.5497
+   }
+  },
+  "momento_10_filtro": {
+   "2001": {
+    "dal": "2001-01-02",
+    "al": "2026-12-21",
+    "rendimento_annuo": 0.0911,
+    "sharpe": 0.47,
+    "max_drawdown": -0.5821,
+    "rendimento_annuo_dopo_tasse": 0.0871,
+    "spy": {
+     "dal": "2001-01-02",
+     "al": "2026-12-21",
+     "rendimento_annuo": 0.0884,
+     "sharpe": 0.54,
+     "max_drawdown": -0.5519,
+     "rendimento_annuo_dopo_tasse": 0.0774
+    },
+    "regola_13_12": false,
+    "batte_spy_dopo_tasse": true,
+    "promossa": false,
+    "ordini_anno": 42.9,
+    "commissioni_anno_pct": 1.11,
+    "titoli_medi": 7.3,
+    "copertura_media": 0.706,
+    "copertura_minima": 0.438
+   },
+   "2010": {
+    "dal": "2010-01-04",
+    "al": "2026-12-21",
+    "rendimento_annuo": 0.0917,
+    "sharpe": 0.45,
+    "max_drawdown": -0.5663,
+    "rendimento_annuo_dopo_tasse": 0.0864,
+    "spy": {
+     "dal": "2010-01-04",
+     "al": "2026-12-21",
+     "rendimento_annuo": 0.136,
+     "sharpe": 0.83,
+     "max_drawdown": -0.3372,
+     "rendimento_annuo_dopo_tasse": 0.1186
+    },
+    "regola_13_12": false,
+    "batte_spy_dopo_tasse": false,
+    "promossa": false,
+    "ordini_anno": 52.0,
+    "commissioni_anno_pct": 1.01,
+    "titoli_medi": 8.2,
+    "copertura_media": 0.805,
+    "copertura_minima": 0.618
+   }
+  },
+  "momento_15_senza_filtro": {
+   "2001": {
+    "dal": "2001-01-02",
+    "al": "2026-12-21",
+    "rendimento_annuo": 0.0811,
+    "sharpe": 0.41,
+    "max_drawdown": -0.702,
+    "rendimento_annuo_dopo_tasse": 0.0769,
+    "spy": {
+     "dal": "2001-01-02",
+     "al": "2026-12-21",
+     "rendimento_annuo": 0.0884,
+     "sharpe": 0.54,
+     "max_drawdown": -0.5519,
+     "rendimento_annuo_dopo_tasse": 0.0774
+    },
+    "regola_13_12": false,
+    "batte_spy_dopo_tasse": false,
+    "promossa": false,
+    "ordini_anno": 68.6,
+    "commissioni_anno_pct": 0.97,
+    "titoli_medi": 14.4,
+    "copertura_media": 0.706,
+    "copertura_minima": 0.438
+   },
+   "2010": {
+    "dal": "2010-01-04",
+    "al": "2026-12-21",
+    "rendimento_annuo": 0.1155,
+    "sharpe": 0.51,
+    "max_drawdown": -0.5614,
+    "rendimento_annuo_dopo_tasse": 0.1095,
+    "spy": {
+     "dal": "2010-01-04",
+     "al": "2026-12-21",
+     "rendimento_annuo": 0.136,
+     "sharpe": 0.83,
+     "max_drawdown": -0.3372,
+     "rendimento_annuo_dopo_tasse": 0.1186
+    },
+    "regola_13_12": false,
+    "batte_spy_dopo_tasse": false,
+    "promossa": false,
+    "ordini_anno": 67.5,
+    "commissioni_anno_pct": 1.01,
+    "titoli_medi": 14.2,
+    "copertura_media": 0.805,
+    "copertura_minima": 0.618
+   }
+  },
+  "momento_10_senza_filtro": {
+   "2001": {
+    "dal": "2001-01-02",
+    "al": "2026-12-21",
+    "rendimento_annuo": 0.0848,
+    "sharpe": 0.42,
+    "max_drawdown": -0.7299,
+    "rendimento_annuo_dopo_tasse": 0.08,
+    "spy": {
+     "dal": "2001-01-02",
+     "al": "2026-12-21",
+     "rendimento_annuo": 0.0884,
+     "sharpe": 0.54,
+     "max_drawdown": -0.5519,
+     "rendimento_annuo_dopo_tasse": 0.0774
+    },
+    "regola_13_12": false,
+    "batte_spy_dopo_tasse": true,
+    "promossa": false,
+    "ordini_anno": 48.4,
+    "commissioni_anno_pct": 0.96,
+    "titoli_medi": 9.6,
+    "copertura_media": 0.706,
+    "copertura_minima": 0.438
+   },
+   "2010": {
+    "dal": "2010-01-04",
+    "al": "2026-12-21",
+    "rendimento_annuo": 0.1214,
+    "sharpe": 0.52,
+    "max_drawdown": -0.562,
+    "rendimento_annuo_dopo_tasse": 0.1124,
+    "spy": {
+     "dal": "2010-01-04",
+     "al": "2026-12-21",
+     "rendimento_annuo": 0.136,
+     "sharpe": 0.83,
+     "max_drawdown": -0.3372,
+     "rendimento_annuo_dopo_tasse": 0.1186
+    },
+    "regola_13_12": false,
+    "batte_spy_dopo_tasse": false,
+    "promossa": false,
+    "ordini_anno": 47.9,
+    "commissioni_anno_pct": 1.03,
+    "titoli_medi": 9.4,
+    "copertura_media": 0.805,
+    "copertura_minima": 0.618
+   }
+  },
+  "difensivo_15_filtro": {
+   "2001": {
+    "dal": "2001-01-02",
+    "al": "2026-12-21",
+    "rendimento_annuo": 0.0604,
+    "sharpe": 0.51,
+    "max_drawdown": -0.2547,
+    "rendimento_annuo_dopo_tasse": 0.0593,
+    "spy": {
+     "dal": "2001-01-02",
+     "al": "2026-12-21",
+     "rendimento_annuo": 0.0884,
+     "sharpe": 0.54,
+     "max_drawdown": -0.5519,
+     "rendimento_annuo_dopo_tasse": 0.0774
+    },
+    "regola_13_12": true,
+    "batte_spy_dopo_tasse": false,
+    "promossa": false,
+    "ordini_anno": 73.6,
+    "commissioni_anno_pct": 1.1,
+    "titoli_medi": 11.0,
+    "copertura_media": 0.706,
+    "copertura_minima": 0.438
+   },
+   "2010": {
+    "dal": "2010-01-04",
+    "al": "2026-12-21",
+    "rendimento_annuo": 0.0561,
+    "sharpe": 0.45,
+    "max_drawdown": -0.2676,
+    "rendimento_annuo_dopo_tasse": 0.0541,
+    "spy": {
+     "dal": "2010-01-04",
+     "al": "2026-12-21",
+     "rendimento_annuo": 0.136,
+     "sharpe": 0.83,
+     "max_drawdown": -0.3372,
+     "rendimento_annuo_dopo_tasse": 0.1186
+    },
+    "regola_13_12": false,
+    "batte_spy_dopo_tasse": false,
+    "promossa": false,
+    "ordini_anno": 90.2,
+    "commissioni_anno_pct": 1.07,
+    "titoli_medi": 12.3,
+    "copertura_media": 0.805,
+    "copertura_minima": 0.618
+   },
+   "elenco_di_oggi_2001": {
+    "dal": "2001-01-02",
+    "al": "2026-12-21",
+    "rendimento_annuo": 0.0673,
+    "sharpe": 0.55,
+    "max_drawdown": -0.2703
+   }
+  },
+  "difensivo_10_filtro": {
+   "2001": {
+    "dal": "2001-01-02",
+    "al": "2026-12-21",
+    "rendimento_annuo": 0.0526,
+    "sharpe": 0.44,
+    "max_drawdown": -0.2851,
+    "rendimento_annuo_dopo_tasse": 0.0518,
+    "spy": {
+     "dal": "2001-01-02",
+     "al": "2026-12-21",
+     "rendimento_annuo": 0.0884,
+     "sharpe": 0.54,
+     "max_drawdown": -0.5519,
+     "rendimento_annuo_dopo_tasse": 0.0774
+    },
+    "regola_13_12": false,
+    "batte_spy_dopo_tasse": false,
+    "promossa": false,
+    "ordini_anno": 54.7,
+    "commissioni_anno_pct": 1.2,
+    "titoli_medi": 7.3,
+    "copertura_media": 0.706,
+    "copertura_minima": 0.438
+   },
+   "2010": {
+    "dal": "2010-01-04",
+    "al": "2026-12-21",
+    "rendimento_annuo": 0.0564,
+    "sharpe": 0.43,
+    "max_drawdown": -0.2532,
+    "rendimento_annuo_dopo_tasse": 0.0536,
+    "spy": {
+     "dal": "2010-01-04",
+     "al": "2026-12-21",
+     "rendimento_annuo": 0.136,
+     "sharpe": 0.83,
+     "max_drawdown": -0.3372,
+     "rendimento_annuo_dopo_tasse": 0.1186
+    },
+    "regola_13_12": false,
+    "batte_spy_dopo_tasse": false,
+    "promossa": false,
+    "ordini_anno": 63.3,
+    "commissioni_anno_pct": 1.12,
+    "titoli_medi": 8.2,
+    "copertura_media": 0.805,
+    "copertura_minima": 0.618
+   }
+  },
+  "difensivo_15_senza_filtro": {
+   "2001": {
+    "dal": "2001-01-02",
+    "al": "2026-12-21",
+    "rendimento_annuo": 0.0592,
+    "sharpe": 0.41,
+    "max_drawdown": -0.4984,
+    "rendimento_annuo_dopo_tasse": 0.058,
+    "spy": {
+     "dal": "2001-01-02",
+     "al": "2026-12-21",
+     "rendimento_annuo": 0.0884,
+     "sharpe": 0.54,
+     "max_drawdown": -0.5519,
+     "rendimento_annuo_dopo_tasse": 0.0774
+    },
+    "regola_13_12": false,
+    "batte_spy_dopo_tasse": false,
+    "promossa": false,
+    "ordini_anno": 79.8,
+    "commissioni_anno_pct": 1.11,
+    "titoli_medi": 14.4,
+    "copertura_media": 0.706,
+    "copertura_minima": 0.438
+   },
+   "2010": {
+    "dal": "2010-01-04",
+    "al": "2026-12-21",
+    "rendimento_annuo": 0.08,
+    "sharpe": 0.52,
+    "max_drawdown": -0.3816,
+    "rendimento_annuo_dopo_tasse": 0.0778,
+    "spy": {
+     "dal": "2010-01-04",
+     "al": "2026-12-21",
+     "rendimento_annuo": 0.136,
+     "sharpe": 0.83,
+     "max_drawdown": -0.3372,
+     "rendimento_annuo_dopo_tasse": 0.1186
+    },
+    "regola_13_12": false,
+    "batte_spy_dopo_tasse": false,
+    "promossa": false,
+    "ordini_anno": 83.0,
+    "commissioni_anno_pct": 1.15,
+    "titoli_medi": 14.2,
+    "copertura_media": 0.805,
+    "copertura_minima": 0.618
+   }
+  },
+  "difensivo_10_senza_filtro": {
+   "2001": {
+    "dal": "2001-01-02",
+    "al": "2026-12-21",
+    "rendimento_annuo": 0.0496,
+    "sharpe": 0.35,
+    "max_drawdown": -0.5348,
+    "rendimento_annuo_dopo_tasse": 0.0489,
+    "spy": {
+     "dal": "2001-01-02",
+     "al": "2026-12-21",
+     "rendimento_annuo": 0.0884,
+     "sharpe": 0.54,
+     "max_drawdown": -0.5519,
+     "rendimento_annuo_dopo_tasse": 0.0774
+    },
+    "regola_13_12": false,
+    "batte_spy_dopo_tasse": false,
+    "promossa": false,
+    "ordini_anno": 60.6,
+    "commissioni_anno_pct": 1.21,
+    "titoli_medi": 9.6,
+    "copertura_media": 0.706,
+    "copertura_minima": 0.438
+   },
+   "2010": {
+    "dal": "2010-01-04",
+    "al": "2026-12-21",
+    "rendimento_annuo": 0.0721,
+    "sharpe": 0.47,
+    "max_drawdown": -0.3936,
+    "rendimento_annuo_dopo_tasse": 0.0693,
+    "spy": {
+     "dal": "2010-01-04",
+     "al": "2026-12-21",
+     "rendimento_annuo": 0.136,
+     "sharpe": 0.83,
+     "max_drawdown": -0.3372,
+     "rendimento_annuo_dopo_tasse": 0.1186
+    },
+    "regola_13_12": false,
+    "batte_spy_dopo_tasse": false,
+    "promossa": false,
+    "ordini_anno": 61.0,
+    "commissioni_anno_pct": 1.2,
+    "titoli_medi": 9.4,
+    "copertura_media": 0.805,
+    "copertura_minima": 0.618
+   }
+  }
+ }
+}
