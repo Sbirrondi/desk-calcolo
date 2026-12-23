@@ -1,4 +1,4 @@
-"""Depositi SEC del giorno dal feed RSS pubblico di StockTitan (B-247, 23/12/2026).
+"""Depositi SEC del giorno dal feed RSS pubblico di StockTitan (B-248, 23/12/2026).
 
 La SEC risponde 403 alle Actions pubbliche e al container; il feed RSS per titolo di StockTitan invece risponde e
 riporta forma, ora e link di ogni deposito poco dopo l'accettazione. Gira nel giro del mattino pubblico su `PICCOLE`,

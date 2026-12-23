@@ -1,4 +1,4 @@
-"""Depositi del giorno dal feed RSS pubblico (B-247): lettura e raccolta, senza rete."""
+"""Depositi del giorno dal feed RSS pubblico (B-248): lettura e raccolta, senza rete."""
 import json
 from datetime import date
 from types import SimpleNamespace
