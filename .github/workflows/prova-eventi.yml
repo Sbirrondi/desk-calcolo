@@ -1,0 +1,47 @@
+name: Prova delle fonti per le previsioni sugli eventi
+
+# Diagnostica a mano (sola lettura, niente commit): Eurostat e BCE per l'area euro (quali serie HICP sono vive dopo il
+# cambio di classificazione, ultima osservazione e data di aggiornamento).
+on:
+  workflow_dispatch:
+
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Fonti
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request, urllib.parse
+          UA = {"User-Agent": "Mozilla/5.0 (desk-calcolo)"}
+          def get(u):
+              try:
+                  r = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=40)
+                  return r.status, dict(r.headers), r.read()
+              except Exception as e:
+                  return getattr(e, "code", type(e).__name__), {}, b""
+          import re
+          c, h, b = get("https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/dataflow/ESTAT/all/latest")
+          testo = b.decode(errors="ignore")
+          print("== eurostat dataflow", c, len(testo))
+          for m in re.finditer(r'id="(prc_hicp[^"]*|tei[^"]*cp[^"]*|ei_cphi[^"]*)"[^>]*>.*?<com:Name xml:lang="en">([^<]*)', testo, re.S):
+              print("   ", m.group(1), "|", m.group(2)[:90])
+          ES = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/"
+          for ds, q in [("prc_hicp_minr", "geo=EA"), ("prc_hicp_manr", "geo=EA"), ("teicp000", "geo=EA"), ("teicp010", "geo=EA"), ("ei_cphi_m", "geo=EA&unit=RT12")]:
+              c, h, b = get(f"{ES}{ds}?{q}&lastTimePeriod=3")
+              try:
+                  d = json.loads(b); t = d["dimension"]["time"]["category"]["index"]; v = d.get("value", {})
+                  inv = {str(i): k for k, i in t.items()}
+                  dims = {k: list(d["dimension"][k]["category"]["index"])[:12] for k in d.get("id", []) if k not in ("time", "geo", "freq")}
+                  print("== eurostat", ds, q, c, "aggiornato", d.get("updated"), dims, {inv.get(k, k): x for k, x in list(v.items())[-6:]})
+              except Exception as e:
+                  print("== eurostat", ds, q, c, type(e).__name__, b[:200])
+          EC = "https://data-api.ecb.europa.eu/service/data/"
+          c, h, b = get(f"{EC}ICP/M.U2.N..4.ANR?lastNObservations=1&format=csvdata")
+          righe = b.decode(errors="ignore").splitlines()
+          print("== bce ICP M.U2.N..4.ANR", c, len(righe))
+          for r in righe[1:]:
+              x = r.split(",")
+              if len(x) > 8 and x[7] >= "2026-09": print("   ", x[0], x[7], x[8])
+          PY

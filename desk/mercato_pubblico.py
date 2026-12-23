@@ -94,8 +94,9 @@ def in_ritardo(ticker: str, chiusure: dict[str, float], oggi: date) -> bool:
         return False
     from . import calendario_borse as cb
 
+    finite = [g for g in chiusure if g < oggi.isoformat()]  # di giorno c'è già la barra di oggi: non dice che ieri ci sia
     attesa = cb.ultima_seduta(cb.borsa(ticker), oggi)
-    return date.fromisoformat(max(chiusure)) < attesa
+    return not finite or date.fromisoformat(max(finite)) < attesa
 
 
 def vecchi(dati: dict, oggi: date) -> dict:
@@ -178,6 +179,35 @@ def barre_da_file(dati: dict) -> Callable[[str], "Any"]:
         return pd.DataFrame([righe[g] for g in giorni], columns=["high", "low", "close"],
                             index=pd.to_datetime(giorni))
     return scarica
+
+
+def conserva(dati: dict, barre: dict, dati_prima: dict, barre_prima: dict, giorni: int = 10) -> list[str]:
+    """Rimette le sedute finite che il file di prima aveva e che lo scarico nuovo ha perso (23/12: Yahoo di sera non dava più il 22/12
+    per 162 simboli) o ha solo stimato. Solo se l'ultima chiusura comune precedente è la stessa: dopo un frazionamento i livelli cambiano."""
+    if not dati_prima.get("generato"):
+        return []
+    fino, rimesse = str(dati_prima["generato"])[:10], []
+    dal = (date.fromisoformat(fino) - timedelta(days=giorni)).isoformat()
+    for t, s in (dati.get("simboli") or {}).items():
+        v = (dati_prima.get("simboli") or {}).get(t) or {}
+        nuove, vecchie = s.get("chiusure") or {}, v.get("chiusure") or {}
+        stimate, stimate_prima = set(s.get("stimate") or []), set(v.get("stimate") or [])
+        for g in sorted(vecchie):
+            if not dal <= g < fino or (g in nuove and (g not in stimate or g in stimate_prima)):
+                continue
+            comuni = [x for x in nuove if x < g and x in vecchie and x not in stimate and x not in stimate_prima]
+            if not comuni or abs(nuove[max(comuni)] / vecchie[max(comuni)] - 1) > 0.001:
+                continue
+            nuove[g] = vecchie[g]
+            rimesse.append(f"{t} {g}")
+            if g in stimate_prima:  # stimata dalle orarie: resta segnata come tale
+                s["stimate"] = sorted({*(s.get("stimate") or []), g})
+            elif g in stimate:
+                s["stimate"] = [x for x in s["stimate"] if x != g]
+            riga = ((barre_prima.get("simboli") or {}).get(t) or {}).get(g)
+            if riga:
+                barre.setdefault("simboli", {}).setdefault(t, {})[g] = riga
+    return rimesse
 
 
 def leggi_simboli(percorso: Path) -> list[str]:

@@ -96,3 +96,29 @@ def test_giro_con_dati_vecchi_non_e_riuscito():
     assert mp.vecchi(pochi, oggi)["bloccante"] is False  # 1 su 10: un titolo sospeso non ferma il giro
     tanti = {"simboli": {"SPY": fresco, **{f"T{i}": vecchio for i in range(3)}, **{f"F{i}": fresco for i in range(6)}}}
     assert mp.vecchi(tanti, oggi)["bloccante"] is True  # 3 su 10 oltre la soglia del 20%
+
+
+def test_barra_di_oggi_non_nasconde_la_seduta_di_ieri_mancante():
+    from desk import mercato_pubblico as mp
+
+    assert mp.in_ritardo("SPY", {"2026-12-21": 731.0, "2026-12-23": 732.0}, date(2026, 12, 23))
+    assert not mp.in_ritardo("SPY", {"2026-12-22": 731.0, "2026-12-23": 732.0}, date(2026, 12, 23))
+
+
+def test_conserva_le_sedute_perse_ma_non_dopo_un_frazionamento():
+    from desk import mercato_pubblico as mp
+
+    prima = {"generato": "2026-12-23T12:00:00+00:00", "simboli": {t: {"chiusure": {"2026-12-21": 100.0, "2026-12-22": 101.0, "2026-12-23": 99.0}} for t in "ABC"}}
+    barre_prima = {"simboli": {"A": {"2026-12-22": [102, 100, 101.0]}}}
+    dati = {"simboli": {"A": {"chiusure": {"2026-12-21": 100.0, "2026-12-23": 98.0}}, "B": {"chiusure": {"2026-12-21": 50.0, "2026-12-23": 49.0}},
+                        "C": {"chiusure": {"2026-12-21": 100.0, "2026-12-22": 100.7}, "stimate": ["2026-12-22"]}}}
+    barre = {"simboli": {}}
+    assert mp.conserva(dati, barre, prima, barre_prima) == ["A 2026-12-22", "C 2026-12-22"]
+    assert dati["simboli"]["A"]["chiusure"] == {"2026-12-21": 100.0, "2026-12-22": 101.0, "2026-12-23": 98.0}  # oggi non era finita
+    assert "2026-12-22" not in dati["simboli"]["B"]["chiusure"] and dati["simboli"]["C"] == {
+        "chiusure": {"2026-12-21": 100.0, "2026-12-22": 101.0}, "stimate": []}
+    assert barre["simboli"]["A"]["2026-12-22"] == [102, 100, 101.0]
+    assert mp.conserva(dati, barre, {}, {}) == []
+    prima["simboli"]["A"]["stimate"] = ["2026-12-22"]  # la vecchia era una stima: meglio di niente, ma si dice
+    nuovo = {"simboli": {"A": {"chiusure": {"2026-12-21": 100.0}}}}
+    assert mp.conserva(nuovo, {}, prima, {}) == ["A 2026-12-22"] and nuovo["simboli"]["A"]["stimate"] == ["2026-12-22"]

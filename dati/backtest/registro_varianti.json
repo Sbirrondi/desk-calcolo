@@ -420,6 +420,10 @@
    "combinazioni": 4,
    "vicini": 0
   },
+  "2026-12-23-settori-momento-annuale": {
+   "combinazioni": 1,
+   "vicini": 0
+  },
   "2026-12-23-tendenza-azioni-fuori-usa": {
    "combinazioni": 2,
    "vicini": 0
@@ -444,8 +448,8 @@
   },
   {
    "data": "2026-12-23",
-   "totale": 383
+   "totale": 384
   }
  ],
- "totale": 383
+ "totale": 384
 }
