@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: "giudica oppure base"
+        description: "giudica, base oppure petrolio"
         default: giudica
 permissions:
   contents: write

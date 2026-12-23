@@ -55,6 +55,10 @@ def valida(p: dict) -> dict:
     return p
 
 
+def sorpresa_tipica(percorso: Path = REGISTRO) -> dict:
+    return (yaml.safe_load(Path(percorso).read_text(encoding="utf-8")) or {}).get("sorpresa_tipica") or {}
+
+
 def carica(percorso: Path = REGISTRO) -> list[dict]:
     d = yaml.safe_load(Path(percorso).read_text(encoding="utf-8")) or {}
     out = [valida(p) for p in d.get("previsioni") or []]
@@ -98,6 +102,117 @@ def frequenza(p: dict, storia: dict[str, float], periodi: int = 24) -> float | N
     return round(sum(casi) / len(casi), 2) if len(casi) >= 12 else None
 
 
+# ---------------------------------------------------------------- consenso (dal calendario del mattino)
+
+def numero(testo: str | None) -> float | None:
+    """«45K» → 45 (migliaia, come PAYEMS), «215K» per i sussidi si scala con `ff_scala`; «0.3%» → 0,3."""
+    if not testo:
+        return None
+    t = str(testo).strip().replace("%", "").replace(",", "")
+    molt = 1.0
+    if t[-1:] in ("K", "M", "B"):
+        molt = {"K": 1.0, "M": 1e3, "B": 1e6}[t[-1]]
+        t = t[:-1]
+    try:
+        return float(t) * molt
+    except ValueError:
+        return None
+
+
+def consenso(previsioni: list[dict], calendari: dict[str, dict]) -> dict:
+    """Ultimo consenso del calendario Forex Factory (scritto dal mattino pubblico, prima delle 8:30 di New York)
+    uscito non dopo il giorno dell'evento. `calendari` = {data del file: json del calendario}."""
+    out = {}
+    for p in previsioni:
+        titolo = p.get("ff_titolo")
+        if not titolo:
+            continue
+        giorno = p["data_evento"].isoformat()
+        for data in sorted((d for d in calendari if d <= giorno), reverse=True):
+            riga = next((e for e in calendari[data].get("macro") or [] if e.get("giorno") == giorno
+                         and e.get("valuta") == "USD" and e.get("evento") == titolo), None)
+            if not riga or numero(riga.get("previsione")) is None:
+                continue
+            c = numero(riga["previsione"]) * float(p.get("ff_scala", 1))
+            if p.get("ff_livello"):  # il calendario dà il livello, la previsione misura la variazione
+                prec = numero(riga.get("precedente"))
+                if prec is None:
+                    continue
+                c = c - prec * float(p.get("ff_scala", 1))
+            out[p["id"]] = {"consenso": round(c, 4), "dal_calendario_del": data, "quando": riga.get("quando")}
+            break
+    return out
+
+
+def p_mercato(p: dict, cons: float, sigma: float) -> float:
+    """P che il dato pubblicato (arrotondato a `decimali`) soddisfi la condizione, con il dato ~ N(consenso, sigma)."""
+    from statistics import NormalDist
+    h = 0.5 * 10 ** -int(p.get("decimali", 1))
+    s = float(p["soglia"])
+    n = NormalDist(cons, sigma)
+    v = {">=": 1 - n.cdf(s - h), ">": 1 - n.cdf(s + h), "<=": n.cdf(s + h), "<": n.cdf(s - h)}[p["confronto"]]
+    return round(min(max(v, 0.01), 0.99), 2)
+
+
+def sigma_misurata(serie: str, esiti: list[dict], minimo: int = 12) -> float | None:
+    """Scarto quadratico medio dato − consenso sulle uscite registrate: sostituisce la stima iniziale da 12 in su."""
+    z = [e["valore"] - e["consenso"] for e in esiti if e.get("serie") == serie and e.get("consenso") is not None
+         and e.get("misura_consenso_ok", True)]
+    return round((sum(x * x for x in z) / len(z)) ** 0.5, 4) if len(z) >= minimo else None
+
+
+def con_mercato(previsioni: list[dict], cons: dict, sorpresa: dict, esiti: list[dict] | None = None) -> dict:
+    out = {}
+    for p in previsioni:
+        c = cons.get(p["id"])
+        if not c:
+            continue
+        sig = sigma_misurata(p["serie"], esiti or []) or (sorpresa.get(p["serie"]) or {}).get("sigma")
+        if not sig:
+            continue
+        out[p["id"]] = {**c, "sigma": sig, "p_mercato": p_mercato(p, c["consenso"], float(sig))}
+    return out
+
+
+# ---------------------------------------------------------------- prova sul passato: petrolio giù e prezzi
+
+SOGLIE_PETROLIO = {"CPIAUCSL": 0.3, "PPIFIS": 0.2, "RSAFS": 0.4, "PCEPILFE": 0.3}
+
+
+def _mm(v: dict[str, float]) -> dict[str, float]:
+    g = sorted(v)
+    return {b: round((v[b] / v[a] - 1) * 100, 1) for a, b in zip(g, g[1:])}
+
+
+def prova_petrolio(storie: dict[str, dict[str, float]], dal: str = "1990-01-01", calo: float = -5.0,
+                   oggi: str = "2026-12-01") -> dict:
+    """Frequenza di «m/m ≥ soglia» nei mesi con WTI medio −5% o peggio contro tutti i mesi (regola del 23/12)."""
+    wti = {k: round((v - 1) * 100, 2) for k, v in
+           ((b, storie["MCOILWTICO"][b] / storie["MCOILWTICO"][a]) for a, b in
+            zip(sorted(storie["MCOILWTICO"]), sorted(storie["MCOILWTICO"])[1:]))}
+    dieci = f"{int(oggi[:4]) - 10}{oggi[4:]}"
+    out = {}
+    for serie, soglia in SOGLIE_PETROLIO.items():
+        mm = _mm(storie[serie])
+        mesi = sorted(m for m in mm if m >= dal and m in wti)
+        righe = {}
+        for nome, inizio in (("tutto", dal), ("dieci_anni", dieci)):
+            ms = [m for m in mesi if m >= inizio]
+            for cond, sel in (("tutti", ms), ("petrolio_giu", [m for m in ms if wti[m] <= calo])):
+                z = [int(mm[m] >= soglia) for m in sel]
+                n = len(z)
+                f = sum(z) / n if n else None
+                righe[f"{nome}_{cond}"] = {"n": n, "frequenza": round(f, 3) if f is not None else None,
+                                          "es": round((f * (1 - f) / n) ** 0.5, 3) if n else None}
+            prima_sotto = [m for m in ms if wti[m] <= calo and mesi.index(m) > 0
+                           and mm[mesi[mesi.index(m) - 1]] < soglia]
+            z = [int(mm[m] >= soglia) for m in prima_sotto]
+            righe[f"{nome}_petrolio_giu_e_mese_prima_sotto"] = {
+                "n": len(z), "frequenza": round(sum(z) / len(z), 3) if z else None}
+        out[serie] = {"soglia": soglia, **righe}
+    return {"calo": calo, "dal": dal, "risultati": out}
+
+
 # ---------------------------------------------------------------- rete (solo Actions)
 
 def _http(url: str) -> str:
@@ -116,7 +231,7 @@ def _valori(testo: str) -> dict[str, float]:
 
 
 def giudica(previsioni: list[dict], chiave: str, oggi: date, http: Callable[[str], str] = _http,
-            prima: dict | None = None) -> dict:
+            prima: dict | None = None, mercato: dict | None = None) -> dict:
     fatti = {e["id"]: e for e in (prima or {}).get("esiti") or []}
     out, errori = [], {}
     for p in previsioni:
@@ -147,7 +262,10 @@ def giudica(previsioni: list[dict], chiave: str, oggi: date, http: Callable[[str
             continue
         out.append({"id": p["id"], "evento": p["evento"], "data_evento": p["data_evento"].isoformat(),
                     "letto_il": giorno, **e, "p_desk": p["p_desk"], "p_caso": p.get("p_caso"),
-                    "p_mercato": p.get("p_mercato"), "motivo": p["motivo"]})
+                    "p_mercato": p.get("p_mercato") if p.get("p_mercato") is not None
+                    else (mercato or {}).get(p["id"], {}).get("p_mercato"),
+                    "consenso": (mercato or {}).get(p["id"], {}).get("consenso"), "serie": p["serie"],
+                    "gruppo": p.get("gruppo"), "motivo": p["motivo"]})
     return {"creato": datetime.now(timezone.utc).isoformat(timespec="seconds"), "esiti": out, "errori": errori}
 
 
@@ -174,6 +292,14 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     CARTELLA.mkdir(parents=True, exist_ok=True)
     previsioni = carica()
+    if argv and argv[0] == "petrolio":
+        storie = {}
+        for sid in ["MCOILWTICO", *SOGLIE_PETROLIO]:
+            storie[sid] = _valori(_http(FRED.format(s=sid, k=chiave, inizio="1989-01-01")))
+        r = prova_petrolio(storie, oggi=max(storie["CPIAUCSL"]))
+        (CARTELLA / "prova_petrolio.json").write_text(json.dumps(r, ensure_ascii=False, indent=1))
+        print(json.dumps(r, ensure_ascii=False, indent=1))
+        return 0
     if argv and argv[0] == "base":
         b = base(previsioni, chiave)
         (CARTELLA / "base.json").write_text(json.dumps(b, ensure_ascii=False, indent=1))
@@ -181,7 +307,24 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     f = CARTELLA / "esiti.json"
     prima = json.loads(f.read_text()) if f.exists() else None
-    g = giudica(previsioni, chiave, datetime.now(timezone.utc).date(), prima=prima)
+    calendari = {}
+    for c in sorted(Path("dati/calendario").glob("20*.json")):
+        try:
+            calendari[c.stem] = json.loads(c.read_text())
+        except ValueError:
+            continue
+    fm = CARTELLA / "mercato.json"
+    vecchio = json.loads(fm.read_text()) if fm.exists() else {}
+    nuovo = con_mercato(previsioni, consenso(previsioni, calendari), sorpresa_tipica(),
+                        (prima or {}).get("esiti"))
+    # dopo l'evento il consenso non si riscrive: resta quello letto prima
+    oggi_iso = datetime.now(timezone.utc).date().isoformat()
+    for k, v in nuovo.items():
+        evento = next(p["data_evento"].isoformat() for p in previsioni if p["id"] == k)
+        if k not in vecchio or v["dal_calendario_del"] <= evento and oggi_iso <= evento:
+            vecchio[k] = v
+    fm.write_text(json.dumps(vecchio, ensure_ascii=False, indent=1))
+    g = giudica(previsioni, chiave, datetime.now(timezone.utc).date(), prima=prima, mercato=vecchio)
     f.write_text(json.dumps(g, ensure_ascii=False, indent=1))
     print("esiti:", len(g["esiti"]), "errori:", g["errori"])
     return 0
