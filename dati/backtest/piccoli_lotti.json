@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-23 09:13 UTC",
+ "generato": "2026-12-23 09:17 UTC",
  "eventi": [
   {
    "ticker": "AVTA",
@@ -10,44 +10,80 @@
   {
    "ticker": "CORT",
    "anticipo": 5,
-   "fatto": false,
-   "motivo": "prezzi mancanti"
+   "fatto": true,
+   "prezzo": 21.77,
+   "offerta": 22.0,
+   "azioni": 50,
+   "impegno": 1088.5,
+   "sconto": 0.0106,
+   "ripartita": false,
+   "netto": 6.96,
+   "netto_ritenuta_persa": -158.04,
+   "ritenuta_15": 165.0
   },
   {
    "ticker": "VVV",
    "anticipo": 5,
    "fatto": false,
-   "motivo": "prezzi mancanti"
+   "motivo": "prezzo di mercato sopra l'offerta",
+   "prezzo": 38.83,
+   "offerta": 38.0
   },
   {
    "ticker": "PMCB",
    "anticipo": 5,
-   "fatto": false,
-   "motivo": "prezzi mancanti"
+   "fatto": true,
+   "prezzo": 3.16,
+   "offerta": 3.25,
+   "azioni": 99,
+   "impegno": 312.84,
+   "sconto": 0.0285,
+   "ripartita": true,
+   "netto": 5.62,
+   "netto_ritenuta_persa": -42.64,
+   "ritenuta_15": 48.26
   },
   {
    "ticker": "OPY",
    "anticipo": 5,
-   "fatto": false,
-   "motivo": "prezzi mancanti"
+   "fatto": true,
+   "prezzo": 39.16,
+   "offerta": 40.0,
+   "azioni": 28,
+   "impegno": 1096.48,
+   "sconto": 0.0215,
+   "ripartita": false,
+   "netto": 15.85,
+   "netto_ritenuta_persa": -152.15,
+   "ritenuta_15": 168.0
   },
   {
    "ticker": "DBI",
    "anticipo": 5,
    "fatto": false,
-   "motivo": "prezzi mancanti"
+   "motivo": "prezzo di mercato sopra l'offerta",
+   "prezzo": 10.12,
+   "offerta": 10.0
   },
   {
    "ticker": "JNJ",
    "anticipo": 5,
    "fatto": false,
-   "motivo": "prezzi mancanti"
+   "motivo": "titolo nuovo senza prezzi dopo"
   },
   {
    "ticker": "TNET",
    "anticipo": 5,
-   "fatto": false,
-   "motivo": "prezzi mancanti"
+   "fatto": true,
+   "prezzo": 105.26,
+   "offerta": 107.0,
+   "azioni": 10,
+   "impegno": 1052.6,
+   "sconto": 0.0165,
+   "ripartita": true,
+   "netto": 11.36,
+   "netto_ritenuta_persa": -149.14,
+   "ritenuta_15": 160.5
   },
   {
    "ticker": "OSPN",
@@ -358,50 +394,100 @@
   {
    "ticker": "CORT",
    "anticipo": 10,
-   "fatto": false,
-   "motivo": "prezzi mancanti"
+   "fatto": true,
+   "prezzo": 20.64,
+   "offerta": 22.0,
+   "azioni": 53,
+   "impegno": 1093.92,
+   "sconto": 0.0659,
+   "ripartita": false,
+   "netto": 51.79,
+   "netto_ritenuta_persa": -123.11,
+   "ritenuta_15": 174.9
   },
   {
    "ticker": "VVV",
    "anticipo": 10,
    "fatto": false,
-   "motivo": "prezzi mancanti"
+   "motivo": "prezzo di mercato sopra l'offerta",
+   "prezzo": 38.0,
+   "offerta": 38.0
   },
   {
    "ticker": "PMCB",
    "anticipo": 10,
-   "fatto": false,
-   "motivo": "prezzi mancanti"
+   "fatto": true,
+   "prezzo": 3.11,
+   "offerta": 3.25,
+   "azioni": 99,
+   "impegno": 307.89,
+   "sconto": 0.045,
+   "ripartita": true,
+   "netto": 9.29,
+   "netto_ritenuta_persa": -38.97,
+   "ritenuta_15": 48.26
   },
   {
    "ticker": "OPY",
    "anticipo": 10,
-   "fatto": false,
-   "motivo": "prezzi mancanti"
+   "fatto": true,
+   "prezzo": 39.42,
+   "offerta": 40.0,
+   "azioni": 27,
+   "impegno": 1064.34,
+   "sconto": 0.0147,
+   "ripartita": false,
+   "netto": 10.06,
+   "netto_ritenuta_persa": -151.94,
+   "ritenuta_15": 162.0
   },
   {
    "ticker": "DBI",
    "anticipo": 10,
-   "fatto": false,
-   "motivo": "prezzi mancanti"
+   "fatto": true,
+   "prezzo": 9.37,
+   "offerta": 10.0,
+   "azioni": 99,
+   "impegno": 927.63,
+   "sconto": 0.0672,
+   "ripartita": false,
+   "netto": 44.73,
+   "netto_ritenuta_persa": -103.77,
+   "ritenuta_15": 148.5
   },
   {
    "ticker": "JNJ",
    "anticipo": 10,
    "fatto": false,
-   "motivo": "prezzi mancanti"
+   "motivo": "titolo nuovo senza prezzi dopo"
   },
   {
    "ticker": "TNET",
    "anticipo": 10,
-   "fatto": false,
-   "motivo": "prezzi mancanti"
+   "fatto": true,
+   "prezzo": 106.51,
+   "offerta": 107.0,
+   "azioni": 10,
+   "impegno": 1065.1,
+   "sconto": 0.0046,
+   "ripartita": true,
+   "netto": 2.1,
+   "netto_ritenuta_persa": -158.4,
+   "ritenuta_15": 160.5
   },
   {
    "ticker": "OSPN",
    "anticipo": 10,
-   "fatto": false,
-   "motivo": "prezzi mancanti"
+   "fatto": true,
+   "prezzo": 10.07,
+   "offerta": 10.5,
+   "azioni": 99,
+   "impegno": 996.93,
+   "sconto": 0.0427,
+   "ripartita": true,
+   "netto": 30.02,
+   "netto_ritenuta_persa": -125.9,
+   "ritenuta_15": 155.92
   },
   {
    "ticker": "CNNE",
@@ -693,25 +779,25 @@
  "sintesi": {
   "anticipo_5": {
    "eventi": 32,
-   "eventi_fatti": 18,
-   "netto_medio": 35.77,
-   "netto_totale": 643.9,
+   "eventi_fatti": 22,
+   "netto_medio": 31.08,
+   "netto_totale": 683.69,
    "quota_in_guadagno": 1.0,
    "peggiore": 2.07,
-   "netto_medio_ritenuta_persa": -58.1,
-   "solo_ripartite_netto_medio": 54.98,
-   "verdetto": "eventi insufficienti"
+   "netto_medio_ritenuta_persa": -70.35,
+   "solo_ripartite_netto_medio": 47.23,
+   "verdetto": "passa (da verificare la replicabilità con IBKR)"
   },
   "anticipo_10": {
    "eventi": 32,
-   "eventi_fatti": 17,
-   "netto_medio": 37.29,
-   "netto_totale": 633.85,
+   "eventi_fatti": 23,
+   "netto_medio": 33.99,
+   "netto_totale": 781.84,
    "quota_in_guadagno": 1.0,
    "peggiore": 1.41,
-   "netto_medio_ritenuta_persa": -53.71,
-   "solo_ripartite_netto_medio": 54.92,
-   "verdetto": "eventi insufficienti"
+   "netto_medio_ritenuta_persa": -70.22,
+   "solo_ripartite_netto_medio": 44.64,
+   "verdetto": "passa (da verificare la replicabilità con IBKR)"
   }
  }
 }
