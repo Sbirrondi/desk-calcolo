@@ -75,8 +75,11 @@ def leggi_yahoo(testo: str) -> dict[str, float]:
 
 def _yfinance() -> dict[str, float]:
     import yfinance as yf  # solo nelle Actions
-    df = yf.Ticker("^GSPC").history(period="max", interval="1mo", auto_adjust=False)
-    return {i.strftime("%Y-%m"): float(v) for i, v in df["Close"].dropna().items()}
+    df = yf.Ticker("^GSPC").history(period="max", interval="1d", auto_adjust=False)  # il mensile parte dal 1985
+    out: dict[str, float] = {}
+    for i, v in df["Close"].dropna().items():
+        out[i.strftime("%Y-%m")] = float(v)  # resta l'ultima chiusura del mese
+    return out
 
 
 def scarica(chiave: str, http: Callable[[str], str] = _http, yfinance: Callable | None = _yfinance) -> dict:
@@ -92,18 +95,19 @@ def scarica(chiave: str, http: Callable[[str], str] = _http, yfinance: Callable 
             serie[s] = leggi_fred(http(FRED.format(s=s, k=chiave)), False)
         except RuntimeError as e:
             errori[s] = str(e)
-    fine = int(datetime.now(timezone.utc).timestamp())
-    for host in ("query1", "query2"):
-        try:
-            serie["GSPC"] = leggi_yahoo(http(YAHOO.format(fine=fine).replace("query1", host)))
-            break
-        except (RuntimeError, KeyError, IndexError, TypeError) as e:
-            errori["GSPC"] = str(e) or type(e).__name__
-    if "GSPC" not in serie and yfinance:
+    if yfinance:  # prima il giornaliero di yfinance: il mensile di Yahoo parte solo dal 1985
         try:
             serie["GSPC"] = yfinance()
         except Exception as e:  # noqa: BLE001
             errori["GSPC_yfinance"] = type(e).__name__
+    fine = int(datetime.now(timezone.utc).timestamp())
+    for host in ("query1", "query2"):
+        if "GSPC" in serie:
+            break
+        try:
+            serie["GSPC"] = leggi_yahoo(http(YAHOO.format(fine=fine).replace("query1", host)))
+        except (RuntimeError, KeyError, IndexError, TypeError) as e:
+            errori["GSPC"] = str(e) or type(e).__name__
     if "GSPC" in serie:
         errori.pop("GSPC", None)
     return {"creato": datetime.now(timezone.utc).isoformat(timespec="seconds"), "serie": serie, "errori": errori}
@@ -235,7 +239,7 @@ def _regola(righe: list[dict], px: dict, tb: dict) -> dict:
     strat, bh, pos_prec = [], [], None
     for r in righe:
         m, dopo = r["mese"], _sposta(r["mese"], 1)
-        if dopo not in px or dopo not in tb:
+        if m not in px or dopo not in px or dopo not in tb:
             continue
         rs = px[dopo] / px[m] - 1
         rb = tb[dopo] / 1200

@@ -92,3 +92,10 @@ def test_scarica_ripiega_su_yfinance():
         raise RuntimeError("HTTP 429")
     d = rs.scarica("K", http, yfinance=lambda: {"2020-01": 1.0})
     assert d["serie"]["GSPC"] == {"2020-01": 1.0} and "GSPC" not in d["errori"]
+
+
+def test_regola_salta_i_mesi_senza_prezzo():
+    righe = [{"mese": rs._sposta("2000-01", i), "punteggio": i % 3} for i in range(40)]
+    px = {rs._sposta("2000-01", i): 100.0 + i for i in range(5, 41)}
+    tb = {rs._sposta("2000-01", i): 3.0 for i in range(41)}
+    assert rs._regola(righe, px, tb)["mesi"] == 35
