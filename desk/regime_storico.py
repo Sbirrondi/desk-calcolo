@@ -73,7 +73,13 @@ def leggi_yahoo(testo: str) -> dict[str, float]:
     return out
 
 
-def scarica(chiave: str, http: Callable[[str], str] = _http) -> dict:
+def _yfinance() -> dict[str, float]:
+    import yfinance as yf  # solo nelle Actions
+    df = yf.Ticker("^GSPC").history(period="max", interval="1mo", auto_adjust=False)
+    return {i.strftime("%Y-%m"): float(v) for i, v in df["Close"].dropna().items()}
+
+
+def scarica(chiave: str, http: Callable[[str], str] = _http, yfinance: Callable | None = _yfinance) -> dict:
     serie, errori = {}, {}
     for s in PRIMA_USCITA:
         try:
@@ -86,11 +92,20 @@ def scarica(chiave: str, http: Callable[[str], str] = _http) -> dict:
             serie[s] = leggi_fred(http(FRED.format(s=s, k=chiave)), False)
         except RuntimeError as e:
             errori[s] = str(e)
-    try:
-        fine = int(datetime.now(timezone.utc).timestamp())
-        serie["GSPC"] = leggi_yahoo(http(YAHOO.format(fine=fine)))
-    except (RuntimeError, KeyError, IndexError, TypeError) as e:
-        errori["GSPC"] = str(e) or type(e).__name__
+    fine = int(datetime.now(timezone.utc).timestamp())
+    for host in ("query1", "query2"):
+        try:
+            serie["GSPC"] = leggi_yahoo(http(YAHOO.format(fine=fine).replace("query1", host)))
+            break
+        except (RuntimeError, KeyError, IndexError, TypeError) as e:
+            errori["GSPC"] = str(e) or type(e).__name__
+    if "GSPC" not in serie and yfinance:
+        try:
+            serie["GSPC"] = yfinance()
+        except Exception as e:  # noqa: BLE001
+            errori["GSPC_yfinance"] = type(e).__name__
+    if "GSPC" in serie:
+        errori.pop("GSPC", None)
     return {"creato": datetime.now(timezone.utc).isoformat(timespec="seconds"), "serie": serie, "errori": errori}
 
 
@@ -252,6 +267,9 @@ def _regola(righe: list[dict], px: dict, tb: dict) -> dict:
 
 def prova(dati: dict, oggi: str | None = None) -> dict:
     serie = dati["serie"]
+    mancano = [k for k in ("GSPC", "TB3MS", "BAA", "GS10", "FEDFUNDS", *PRIMA_USCITA) if k not in serie]
+    if mancano:
+        return {"errore": "mancano " + ", ".join(mancano)}
     px, tb = serie["GSPC"], _mappa(serie["TB3MS"])
     oggi = oggi or max(px)
     righe = []

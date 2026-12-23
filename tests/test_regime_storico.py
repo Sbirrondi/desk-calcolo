@@ -34,7 +34,7 @@ def test_la_chiave_non_compare_negli_errori(monkeypatch):
 def test_scarica_registra_gli_errori_senza_la_chiave():
     def http(url):
         raise RuntimeError("HTTP 500")
-    d = rs.scarica("SEGRETO", http)
+    d = rs.scarica("SEGRETO", http, yfinance=None)
     assert "SEGRETO" not in json.dumps(d)
     assert set(d["errori"]) >= {"INDPRO", "BAA", "GSPC"}
 
@@ -81,3 +81,14 @@ def test_verdetto_richiede_tutti_e_tre_i_criteri():
     assert rs.verdetto(base)["passa"]
     base["dal_1990"][12]["differenza_annua"] = 0.01
     assert not rs.verdetto(base)["passa"]
+
+
+def test_prova_dice_cosa_manca():
+    assert rs.prova({"serie": {}})["errore"].startswith("mancano")
+
+
+def test_scarica_ripiega_su_yfinance():
+    def http(url):
+        raise RuntimeError("HTTP 429")
+    d = rs.scarica("K", http, yfinance=lambda: {"2020-01": 1.0})
+    assert d["serie"]["GSPC"] == {"2020-01": 1.0} and "GSPC" not in d["errori"]
