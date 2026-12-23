@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-23 11:43 UTC",
+ "generato": "2026-12-23 11:55 UTC",
  "chiusure_stimate": {
   "QQQ3.L": [
    "2026-12-18"
@@ -70,10 +70,10 @@
    "curva": [
     [
      "2026-12-23",
-     1003.0
+     1003.15
     ]
    ],
-   "rendimento": 0.0030038323729573158,
+   "rendimento": 0.003151495893410905,
    "max_drawdown": 0.0,
    "trade": 1,
    "mappa": {
