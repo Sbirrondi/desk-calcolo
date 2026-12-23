@@ -15,7 +15,7 @@ previsioni:
   confronto: '>='
   soglia: 100
   p_desk: 0.3
-  p_caso: null
+  p_caso: 0.29
   p_mercato: null
   motivo: calibrazione
   scritta: &id001 2026-12-23
@@ -31,7 +31,7 @@ previsioni:
   confronto: '>'
   soglia: 0
   p_desk: 0.4
-  p_caso: null
+  p_caso: 0.33
   p_mercato: null
   motivo: calibrazione
   scritta: *id001
@@ -48,7 +48,7 @@ previsioni:
   confronto: '>='
   soglia: 0.3
   p_desk: 0.4
-  p_caso: null
+  p_caso: 0.42
   p_mercato: null
   motivo: calibrazione
   scritta: *id001
@@ -64,7 +64,7 @@ previsioni:
   confronto: '>='
   soglia: 0.3
   p_desk: 0.35
-  p_caso: null
+  p_caso: 0.62
   p_mercato: null
   motivo: scostamento
   scritta: *id001
@@ -81,7 +81,7 @@ previsioni:
   confronto: '>'
   soglia: 0
   p_desk: 0.06
-  p_caso: null
+  p_caso: 0.04
   p_mercato: null
   motivo: calibrazione
   scritta: *id001
@@ -98,7 +98,7 @@ previsioni:
   confronto: '>='
   soglia: 0.3
   p_desk: 0.4
-  p_caso: null
+  p_caso: 0.54
   p_mercato: null
   motivo: scostamento
   scritta: *id001
@@ -114,7 +114,7 @@ previsioni:
   confronto: '>='
   soglia: 2.0
   p_desk: 0.65
-  p_caso: null
+  p_caso: 0.79
   p_mercato: null
   motivo: calibrazione
   scritta: *id001
@@ -129,7 +129,7 @@ previsioni:
   confronto: '>='
   soglia: 200000
   p_desk: 0.4
-  p_caso: null
+  p_caso: 0.46
   p_mercato: null
   motivo: calibrazione
   scritta: *id001
@@ -144,7 +144,7 @@ previsioni:
   confronto: '>='
   soglia: 200000
   p_desk: 0.4
-  p_caso: null
+  p_caso: 0.46
   p_mercato: null
   motivo: calibrazione
   scritta: *id001
@@ -159,7 +159,7 @@ previsioni:
   confronto: '>='
   soglia: 200000
   p_desk: 0.3
-  p_caso: null
+  p_caso: 0.46
   p_mercato: null
   motivo: calibrazione
   scritta: *id001
@@ -174,7 +174,7 @@ previsioni:
   confronto: '>='
   soglia: 200000
   p_desk: 0.3
-  p_caso: null
+  p_caso: 0.46
   p_mercato: null
   motivo: calibrazione
   scritta: *id001
@@ -190,7 +190,7 @@ previsioni:
   confronto: '>='
   soglia: 0.4
   p_desk: 0.35
-  p_caso: null
+  p_caso: 0.46
   p_mercato: null
   motivo: scostamento
   scritta: *id001
@@ -207,7 +207,7 @@ previsioni:
   confronto: '>='
   soglia: 0.2
   p_desk: 0.45
-  p_caso: null
+  p_caso: 0.71
   p_mercato: null
   motivo: scostamento
   scritta: *id001
@@ -223,7 +223,7 @@ previsioni:
   confronto: '>'
   soglia: 0.0
   p_desk: 0.45
-  p_caso: null
+  p_caso: 0.58
   p_mercato: null
   motivo: calibrazione
   scritta: *id001
