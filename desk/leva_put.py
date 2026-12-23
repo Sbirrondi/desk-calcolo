@@ -246,5 +246,76 @@ def main() -> None:  # pragma: no cover - rete, gira nelle Actions pubbliche
         print(x["variante"], x["dal"], x["rendimento_annuo_dopo_tasse"], x["sharpe"], x["max_drawdown"], x["esito"])
 
 
+
+
+def scomponi_scarto(prezzo_usd: pd.Series, r_modello: pd.Series, giorni_usa: pd.DatetimeIndex) -> dict:
+    """Quanto dello scarto tra ETF vero e modello viene dai giorni persi: rendimento dagli estremi (tutti i giorni
+    dell'ETF) contro rendimento sui soli giorni di borsa USA (come nel confronto di `main`)."""
+    p = prezzo_usd.dropna()
+    anni = (p.index[-1] - p.index[0]).days / 365.25
+    estremi = (p.iloc[-1] / p.iloc[0]) ** (1 / anni) - 1
+    rv = p.pct_change().dropna()
+    solo_usa = (1 + rv[rv.index.isin(giorni_usa)]).prod() ** (1 / anni) - 1
+    m = r_modello.loc[p.index[0]:p.index[-1]].iloc[1:]
+    modello = (1 + m).prod() ** (1 / anni) - 1
+    return {"vero_dagli_estremi": round(float(estremi), 4), "vero_solo_giorni_usa": round(float(solo_usa), 4),
+            "modello": round(float(modello), 4)}
+
+
+def dividendo_annuo(grezzo: pd.Series, rettificato: pd.Series) -> float:
+    """Rendimento da dividendi medio annuo: differenza tra rendimento rettificato e rendimento del prezzo."""
+    a, b = grezzo.dropna(), rettificato.dropna()
+    anni = (a.index[-1] - a.index[0]).days / 365.25
+    return float((b.iloc[-1] / b.iloc[0]) ** (1 / anni) - (a.iloc[-1] / a.iloc[0]) ** (1 / anni))
+
+
+def scomposizione_dbpg() -> dict:  # pragma: no cover - rete, gira nelle Actions pubbliche
+    import yfinance as yf
+    sat = pd.read_csv(SATELLITE, parse_dates=["data"], index_col="data")
+    spy_adj = sat["spy"].dropna()
+    spy_adj = spy_adj[spy_adj.diff().fillna(1) != 0]
+    r = spy_adj.pct_change().dropna()
+    tasso = sat["irx"].reindex(r.index).ffill() / 100
+    out = {}
+    raw = yf.download(["DBPG.DE", "XS2D.L", "SPY", "EURUSD=X"], start="2010-01-01", auto_adjust=False,
+                      progress=False)
+    chiusura, rett = raw["Close"], raw["Adj Close"]
+    d = chiusura["DBPG.DE"].dropna()
+    salti = d.pct_change().abs()
+    out["frazionamenti"] = {"salto_giornaliero_massimo": round(float(salti.max()), 4),
+                            "data": str(salti.idxmax().date()),
+                            "rettificato_su_grezzo": round(float((rett["DBPG.DE"] / d).dropna().iloc[-1]), 4)}
+    try:
+        fx = _cambio()
+        out["fonte_cambio"] = "BCE"
+    except Exception:
+        fx = chiusura["EURUSD=X"].dropna()
+        out["fonte_cambio"] = "Yahoo EURUSD=X"
+    usd = (d * fx.reindex(d.index).ffill()).dropna()
+    usd = usd.loc[usd.index >= usd.index[0] + pd.Timedelta(days=30)]
+    for nome, s, nota in [("dbpg_in_dollari", usd, "Xetra in euro, portato in dollari con il cambio"),
+                          ("xs2d_londra_usd", chiusura["XS2D.L"].dropna(), "stesso fondo, quotazione in dollari")]:
+        if len(s) > 250:
+            for sped, spread, ter in [("modello", SPREAD_FIN, TER_2X), ("senza_costi", 0.0, 0.0)]:
+                m = rendimento_leva(r, tasso, spread=spread, ter=ter)
+                out.setdefault(nome, {"nota": nota})[sped] = scomponi_scarto(s, m, r.index)
+    eur_dbpg = d.loc[usd.index[0]:]
+    anni = (eur_dbpg.index[-1] - eur_dbpg.index[0]).days / 365.25
+    out["dbpg_in_euro_annuo"] = round(float((eur_dbpg.iloc[-1] / eur_dbpg.iloc[0]) ** (1 / anni) - 1), 4)
+    dy = dividendo_annuo(chiusura["SPY"], rett["SPY"])
+    out["dividendo_spy_annuo"] = round(dy, 4)
+    out["ritenuta_dividendi_2x"] = {"al_30": round(2 * 0.30 * dy, 4), "al_15": round(2 * 0.15 * dy, 4)}
+    out["ter_spy_contato_due_volte_nel_modello"] = 2 * 0.000945
+    return out
+
+
+def main_scomposizione() -> None:  # pragma: no cover
+    dati = json.loads(FILE.read_text()) if FILE.exists() else {}
+    dati["scomposizione_dbpg"] = scomposizione_dbpg()
+    FILE.write_text(json.dumps(dati, indent=1, ensure_ascii=False))
+    print(json.dumps(dati["scomposizione_dbpg"], indent=1, ensure_ascii=False))
+
+
 if __name__ == "__main__":  # pragma: no cover
-    main()
+    import sys
+    main_scomposizione() if "scomposizione" in sys.argv else main()
