@@ -39,14 +39,25 @@ def test_frequenza_della_condizione():
 
 def test_giudica_legge_la_prima_uscita_e_non_ripete():
     urls = []
+    oss = [{"date": "2026-11-01", "value": "300"}, {"date": "2026-12-01", "value": "300.6"}]
 
     def http(u):
         urls.append(u)
-        return json.dumps({"observations": [{"date": "2026-11-01", "value": "300"}, {"date": "2026-12-01", "value": "300.6"}]})
+        if "output_type=4" in u:
+            return json.dumps({"observations": [dict(o, realtime_start="2027-01-13") for o in oss]})
+        return json.dumps({"observations": oss})
     g = pe.giudica([_p()], "K", date(2027, 1, 14), http)
-    assert g["esiti"][0]["esito"] == 0 and "realtime_start=2027-01-14" in urls[0]
-    assert pe.giudica([_p()], "K", date(2027, 1, 20), http, prima=g)["esiti"] == g["esiti"] and len(urls) == 1
+    assert g["esiti"][0]["esito"] == 0 and g["esiti"][0]["letto_il"] == "2027-01-13"
+    assert "realtime_start=2027-01-13&realtime_end=2027-01-13" in urls[1]
+    assert pe.giudica([_p()], "K", date(2027, 1, 20), http, prima=g)["esiti"] == g["esiti"] and len(urls) == 2
     assert pe.giudica([_p()], "K", date(2027, 1, 13), http)["esiti"] == []
+
+
+def test_uscito_prima_della_previsione_non_vale():
+    def http(u):
+        return json.dumps({"observations": [{"date": "2026-12-01", "value": "1", "realtime_start": "2026-12-20"}]})
+    g = pe.giudica([_p()], "K", date(2027, 1, 14), http)
+    assert g["esiti"] == [] and "non vale" in g["errori"]["x"]
 
 
 def test_la_chiave_non_esce_negli_errori(monkeypatch):

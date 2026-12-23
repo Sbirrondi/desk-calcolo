@@ -6,8 +6,10 @@ confronto con una soglia, e tre probabilità: del desk, del caso (frequenza dell
 periodi, calcolata qui con `base`) e del mercato quando si ricava da fonti gratuite (consenso, futures). `motivo`
 dice perché è scritta: `scostamento` (il desk ha un motivo per allontanarsi dal mercato) o `calibrazione`.
 
-Giudizio con la **prima uscita**: la serie come era il giorno dopo l'evento (ALFRED, `realtime_start` =
-`realtime_end` = quel giorno), arrotondata come la pubblica l'ufficio statistico. Le previsioni con lo stesso
+Giudizio con la **prima uscita**: ALFRED dice in che giorno è uscita la prima volta l'osservazione
+(`output_type=4`); si legge la serie com'era quel giorno (così il mese prima è quello rivisto nello stesso
+comunicato, come per gli occupati) e si arrotonda come la pubblica l'ufficio statistico. Se la prima uscita è
+precedente al giorno in cui la previsione è stata scritta, la previsione non vale. Le previsioni con lo stesso
 `evento` contano come un solo caso nella pagella delle letture macro.
 
 Gira solo dalle Actions del repo pubblico (FRED_API_KEY nei segreti, mai nei file né nei messaggi d'errore):
@@ -33,6 +35,7 @@ MOTIVI = ("scostamento", "calibrazione")
 FRED = ("https://api.stlouisfed.org/fred/series/observations?series_id={s}&file_type=json&api_key={k}"
         "&observation_start={inizio}")
 VINTAGE = FRED + "&realtime_start={g}&realtime_end={g}"
+PRIMA = FRED + "&realtime_start=1776-07-04&realtime_end=9999-12-31&output_type=4"
 
 
 def valida(p: dict) -> dict:
@@ -120,21 +123,30 @@ def giudica(previsioni: list[dict], chiave: str, oggi: date, http: Callable[[str
         if p["id"] in fatti:
             out.append(fatti[p["id"]])
             continue
-        giorno = p["data_evento"] + timedelta(days=1)
-        if oggi < giorno:
+        if oggi <= p["data_evento"]:
             continue
         inizio = (date.fromisoformat(str(p.get("precedente") or p["osservazione"])) - timedelta(days=40)).isoformat()
         try:
-            v = _valori(http(VINTAGE.format(s=p["serie"], k=chiave, inizio=inizio, g=giorno.isoformat())))
-        except RuntimeError as e:
-            errori[p["id"]] = str(e)
+            uscite = {o["date"]: o.get("realtime_start") for o in
+                      json.loads(http(PRIMA.format(s=p["serie"], k=chiave, inizio=inizio))).get("observations", [])
+                      if o.get("value") not in (None, ".", "")}
+            giorno = uscite.get(str(p["osservazione"]))
+            if not giorno:
+                errori[p["id"]] = "dato non ancora uscito"
+                continue
+            if date.fromisoformat(giorno) <= p["scritta"]:
+                errori[p["id"]] = "uscito prima della previsione: non vale"
+                continue
+            v = _valori(http(VINTAGE.format(s=p["serie"], k=chiave, inizio=inizio, g=giorno)))
+        except (RuntimeError, ValueError, KeyError) as e:
+            errori[p["id"]] = str(e) if isinstance(e, RuntimeError) else type(e).__name__
             continue
         e = esito(p, v)
         if e is None:
             errori[p["id"]] = "dato non ancora uscito"
             continue
         out.append({"id": p["id"], "evento": p["evento"], "data_evento": p["data_evento"].isoformat(),
-                    "letto_il": giorno.isoformat(), **e, "p_desk": p["p_desk"], "p_caso": p.get("p_caso"),
+                    "letto_il": giorno, **e, "p_desk": p["p_desk"], "p_caso": p.get("p_caso"),
                     "p_mercato": p.get("p_mercato"), "motivo": p["motivo"]})
     return {"creato": datetime.now(timezone.utc).isoformat(timespec="seconds"), "esiti": out, "errori": errori}
 
