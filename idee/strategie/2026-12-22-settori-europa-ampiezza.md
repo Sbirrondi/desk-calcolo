@@ -1,5 +1,5 @@
 # Settori europei per momento, investiti solo se il mercato è largo
-Famiglia: strategia · 22/12/2026 · Claude (cantiere di giorno, B-178) · Stato: in esame
+Famiglia: strategia · 22/12/2026 · Claude (cantiere di giorno, B-178) · Stato: scartata (BOCCIATA: Sharpe 0,18 contro 0,65 dei pesi uguali e 0,68 della rotazione senza filtro, drawdown −43%); il filtro dell'ampiezza su questa rotazione è chiuso
 
 ## In una riga
 La rotazione dei settori europei già promossa, ma in liquidità quando meno di metà delle grandi azioni dell'Eurozona sta
@@ -35,6 +35,14 @@ costi_bps: 15
 Il confronto che conta è con la rotazione senza filtro (Sharpe 0,68, drawdown −33,2% nella corsa del 22/12). Il filtro
 serve solo se lo Sharpe resta almeno pari e il drawdown migliora; se il drawdown migliora soltanto perché si è meno
 investiti, non serve.
+
+## Perché non funziona (controllo del 22/12)
+- **I rimbalzi partono quando il mercato è stretto.** Dal 2008 i 12 settori a pesi uguali hanno reso in media il 12% annuo
+  nelle sedute con meno di metà dei titoli sopra la media, il 6% nelle altre. Il filtro toglie proprio le prime.
+- **Non è la data del ribilancio.** Spostando il ribilancio di 0, 4, 8, 12, 16 e 20 sedute, con finestra a 126 o a 252, la
+  versione con il filtro ha lo Sharpe più basso in 12 casi su 12 (da 0,24 a 0,72 contro da 0,51 a 0,76). Lo 0,18 del
+  verdetto è peggiore della media di questi casi, ma nessuno di loro batte la rotazione senza filtro. Prova informativa: nessuna di
+  queste varianti è candidata.
 
 ## Backtest (2026-12-22, `desk backtest`)
 

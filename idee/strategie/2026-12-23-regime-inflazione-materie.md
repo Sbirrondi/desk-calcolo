@@ -1,5 +1,5 @@
 # Regime d'inflazione: materie prime e oro quando l'inflazione attesa sale, Treasury quando scende
-Famiglia: strategia · 23/12/2026 · Claude (team quant) · Stato: in prova
+Famiglia: strategia · 23/12/2026 · Claude (team quant) · Stato: BOCCIATA (23/12: fuori campione dal 4/2010 Sharpe −0,34 contro 0,49, −4,2% l'anno, drawdown −62%; contro SPY tenuto 13,5% l'anno. Usa anche Treasury, che il conto vero non tiene. Famiglia chiusa)
 
 ## In una riga
 Il rapporto tra Treasury protetti dall'inflazione (TIP) e Treasury normali (IEF) misura l'inflazione attesa dal mercato.

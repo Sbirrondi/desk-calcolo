@@ -120,7 +120,8 @@ def prezzi_yahoo(tickers: list[str], inizio: date) -> dict[str, dict[date, float
                           group_by="ticker", threads=True)
     for t in set(tickers):
         try:
-            serie = tabella[t]["Close"] if len(set(tickers)) > 1 else tabella["Close"]
+            # Con group_by="ticker" anche un solo recupero può avere colonne a due livelli.
+            serie = tabella[t]["Close"] if t in tabella.columns else tabella["Close"]
             uscita[t] = {i.date(): float(v) for i, v in serie.dropna().items()}
         except (KeyError, TypeError):
             continue
