@@ -4,118 +4,227 @@
 # ultimi 24 periodi (`python -m desk.previsioni_eventi base`); p_mercato solo da fonti gratuite, altrimenti null.
 # motivo: scostamento (motivo per allontanarsi dal mercato) | calibrazione (serve a misurare quanto è tarato il desk).
 previsioni:
-  - id: lavoro-dic-occupati
-    evento: lavoro USA di dicembre (8/1/2027)
-    data_evento: 2027-01-08
-    serie: PAYEMS
-    osservazione: 2026-12-01
-    precedente: 2026-11-01
-    misura: variazione
-    decimali: 0
-    confronto: ">="
-    soglia: 100
-    p_desk: 0.5
-    p_caso: null
-    p_mercato: null
-    motivo: calibrazione
-    scritta: 2026-12-23
-    perche: bozza
-  - id: lavoro-dic-disoccupazione
-    evento: lavoro USA di dicembre (8/1/2027)
-    data_evento: 2027-01-08
-    serie: UNRATE
-    osservazione: 2026-12-01
-    precedente: 2026-11-01
-    misura: variazione
-    decimali: 1
-    confronto: ">"
-    soglia: 0
-    p_desk: 0.5
-    p_caso: null
-    p_mercato: null
-    motivo: calibrazione
-    scritta: 2026-12-23
-    perche: bozza
-  - id: cpi-dic-core
-    evento: CPI USA di dicembre (13/1/2027)
-    data_evento: 2027-01-13
-    serie: CPILFESL
-    osservazione: 2026-12-01
-    precedente: 2026-11-01
-    misura: variazione_pct
-    decimali: 1
-    confronto: ">="
-    soglia: 0.3
-    p_desk: 0.5
-    p_caso: null
-    p_mercato: null
-    motivo: calibrazione
-    scritta: 2026-12-23
-    perche: bozza
-  - id: cpi-dic-totale
-    evento: CPI USA di dicembre (13/1/2027)
-    data_evento: 2027-01-13
-    serie: CPIAUCSL
-    osservazione: 2026-12-01
-    precedente: 2026-11-01
-    misura: variazione_pct
-    decimali: 1
-    confronto: ">="
-    soglia: 0.3
-    p_desk: 0.5
-    p_caso: null
-    p_mercato: null
-    motivo: calibrazione
-    scritta: 2026-12-23
-    perche: bozza
-  - id: fed-gen-rialzo
-    evento: Fed del 27/1/2027
-    data_evento: 2027-01-27
-    serie: DFEDTARU
-    osservazione: 2027-01-28
-    precedente: 2027-01-26
-    misura: variazione
-    decimali: 2
-    confronto: ">"
-    soglia: 0
-    p_desk: 0.5
-    p_caso: null
-    p_mercato: null
-    motivo: calibrazione
-    scritta: 2026-12-23
-    perche: bozza
-  - id: pce-dic-core
-    evento: PCE e PIL del 28/1/2027
-    data_evento: 2027-01-28
-    serie: PCEPILFE
-    osservazione: 2026-12-01
-    precedente: 2026-11-01
-    misura: variazione_pct
-    decimali: 1
-    confronto: ">="
-    soglia: 0.3
-    p_desk: 0.5
-    p_caso: null
-    p_mercato: null
-    motivo: calibrazione
-    scritta: 2026-12-23
-    perche: bozza
-  - id: pil-t4-anticipo
-    evento: PCE e PIL del 28/1/2027
-    data_evento: 2027-01-28
-    serie: A191RL1Q225SBEA
-    osservazione: 2026-10-01
-    misura: livello
-    decimali: 1
-    confronto: ">="
-    soglia: 2.0
-    p_desk: 0.5
-    p_caso: null
-    p_mercato: null
-    motivo: calibrazione
-    scritta: 2026-12-23
-    perche: bozza
-  - {id: sussidi-2-gen, evento: sussidi USA del 7/1/2027, data_evento: 2027-01-07, serie: ICSA, osservazione: 2027-01-02, misura: livello, decimali: 0, confronto: ">=", soglia: 230000, p_desk: 0.5, motivo: calibrazione, scritta: 2026-12-23, perche: bozza}
-  - {id: vendite-dic, evento: vendite al dettaglio USA di dicembre, data_evento: 2027-01-15, serie: RSAFS, osservazione: 2026-12-01, precedente: 2026-11-01, misura: variazione_pct, decimali: 1, confronto: ">=", soglia: 0.4, p_desk: 0.5, motivo: calibrazione, scritta: 2026-12-23, perche: bozza}
-  - {id: ppi-dic, evento: prezzi alla produzione USA di dicembre, data_evento: 2027-01-14, serie: PPIFIS, osservazione: 2026-12-01, precedente: 2026-11-01, misura: variazione_pct, decimali: 1, confronto: ">=", soglia: 0.2, p_desk: 0.5, motivo: calibrazione, scritta: 2026-12-23, perche: bozza}
-  - {id: produzione-dic, evento: produzione industriale USA di dicembre, data_evento: 2027-01-15, serie: INDPRO, osservazione: 2026-12-01, precedente: 2026-11-01, misura: variazione_pct, decimali: 1, confronto: ">", soglia: 0.0, p_desk: 0.5, motivo: calibrazione, scritta: 2026-12-23, perche: bozza}
+- id: lavoro-dic-occupati
+  evento: lavoro USA di dicembre (8/1/2027)
+  data_evento: 2027-01-08
+  serie: PAYEMS
+  osservazione: '2026-12-01'
+  precedente: '2026-11-01'
+  misura: variazione
+  decimali: 0
+  confronto: '>='
+  soglia: 100
+  p_desk: 0.3
+  p_caso: null
+  p_mercato: null
+  motivo: calibrazione
+  scritta: &id001 2026-12-23
+  perche: 'Ultimi tre mesi +3, +144, −6 mila (media ~47 mila): 100 mila è sopra la tendenza; consenso non ancora uscito.'
+- id: lavoro-dic-disoccupazione
+  evento: lavoro USA di dicembre (8/1/2027)
+  data_evento: 2027-01-08
+  serie: UNRATE
+  osservazione: '2026-12-01'
+  precedente: '2026-11-01'
+  misura: variazione
+  decimali: 1
+  confronto: '>'
+  soglia: 0
+  p_desk: 0.4
+  p_caso: null
+  p_mercato: null
+  motivo: calibrazione
+  scritta: *id001
+  perche: 'A novembre è scesa da 4,1 a 4,0: dopo un calo di un decimo la risalita è un po'' più probabile del solito (rumore
+    del campione delle famiglie).'
+- id: cpi-dic-core
+  evento: CPI USA di dicembre (13/1/2027)
+  data_evento: 2027-01-13
+  serie: CPILFESL
+  osservazione: '2026-12-01'
+  precedente: '2026-11-01'
+  misura: variazione_pct
+  decimali: 1
+  confronto: '>='
+  soglia: 0.3
+  p_desk: 0.4
+  p_caso: null
+  p_mercato: null
+  motivo: calibrazione
+  scritta: *id001
+  perche: 'Core di novembre +0,24% e PCE core +0,2%: tendenza sotto 0,3, ma 0,3 è uscito spesso nei 24 mesi.'
+- id: cpi-dic-totale
+  evento: CPI USA di dicembre (13/1/2027)
+  data_evento: 2027-01-13
+  serie: CPIAUCSL
+  osservazione: '2026-12-01'
+  precedente: '2026-11-01'
+  misura: variazione_pct
+  decimali: 1
+  confronto: '>='
+  soglia: 0.3
+  p_desk: 0.35
+  p_caso: null
+  p_mercato: null
+  motivo: scostamento
+  scritta: *id001
+  perche: 'Il petrolio WTI a dicembre fa in media 81,7 $ contro 86,6 di novembre (−5,7%, chiusure del desk): l''energia tira
+    giù il totale sotto il core. Il caso dice 0,62 perché negli ultimi 24 mesi il totale è stato spesso alto.'
+- id: fed-gen-rialzo
+  evento: Fed del 27/1/2027
+  data_evento: 2027-01-27
+  serie: DFEDTARU
+  osservazione: '2027-01-28'
+  precedente: '2027-01-26'
+  misura: variazione
+  decimali: 2
+  confronto: '>'
+  soglia: 0
+  p_desk: 0.06
+  p_caso: null
+  p_mercato: null
+  motivo: calibrazione
+  scritta: *id001
+  perche: Tasso fermo a 4,25 (limite alto); lo scenario «Fed stringe» del trimestre (35%) parla di tassi lunghi e toni, non
+    di un rialzo a gennaio. Futures e Polymarket non raggiungibili.
+- id: pce-dic-core
+  evento: PCE e PIL del 28/1/2027
+  data_evento: 2027-01-28
+  serie: PCEPILFE
+  osservazione: '2026-12-01'
+  precedente: '2026-11-01'
+  misura: variazione_pct
+  decimali: 1
+  confronto: '>='
+  soglia: 0.3
+  p_desk: 0.4
+  p_caso: null
+  p_mercato: null
+  motivo: scostamento
+  scritta: *id001
+  perche: 'PCE core di novembre +0,25% (0,2 pubblicato) e core CPI in calo: il desk sta sotto il caso (0,54 per i 24 mesi
+    caldi). Il CPI del 13/1 dirà molto, ma la previsione resta questa.'
+- id: pil-t4-anticipo
+  evento: PCE e PIL del 28/1/2027
+  data_evento: 2027-01-28
+  serie: A191RL1Q225SBEA
+  osservazione: '2026-10-01'
+  misura: livello
+  decimali: 1
+  confronto: '>='
+  soglia: 2.0
+  p_desk: 0.65
+  p_caso: null
+  p_mercato: null
+  motivo: calibrazione
+  scritta: *id001
+  perche: Dopo il 4,3% del terzo trimestre di solito c'è un rientro; nessun nowcast gratuito raggiungibile (GDPNow bloccato).
+- id: sussidi-2-gen
+  evento: sussidi USA del 7/1/2027
+  data_evento: 2027-01-07
+  serie: ICSA
+  osservazione: '2027-01-02'
+  misura: livello
+  decimali: 0
+  confronto: '>='
+  soglia: 200000
+  p_desk: 0.4
+  p_caso: null
+  p_mercato: null
+  motivo: calibrazione
+  scritta: *id001
+  perche: Dicembre fra 181 e 195 mila; la prima settimana dell'anno ha correzioni stagionali grosse e spesso salta in su.
+- id: sussidi-9-gen
+  evento: sussidi USA del 14/1/2027
+  data_evento: 2027-01-14
+  serie: ICSA
+  osservazione: '2027-01-09'
+  misura: livello
+  decimali: 0
+  confronto: '>='
+  soglia: 200000
+  p_desk: 0.4
+  p_caso: null
+  p_mercato: null
+  motivo: calibrazione
+  scritta: *id001
+  perche: 'Come la settimana prima: soglia sopra i valori di dicembre, rumore stagionale di inizio anno.'
+- id: sussidi-16-gen
+  evento: sussidi USA del 21/1/2027
+  data_evento: 2027-01-21
+  serie: ICSA
+  osservazione: '2027-01-16'
+  misura: livello
+  decimali: 0
+  confronto: '>='
+  soglia: 200000
+  p_desk: 0.3
+  p_caso: null
+  p_mercato: null
+  motivo: calibrazione
+  scritta: *id001
+  perche: 'A metà gennaio il rumore stagionale cala: più vicino ai valori di dicembre.'
+- id: sussidi-23-gen
+  evento: sussidi USA del 28/1/2027
+  data_evento: 2027-01-28
+  serie: ICSA
+  osservazione: '2027-01-23'
+  misura: livello
+  decimali: 0
+  confronto: '>='
+  soglia: 200000
+  p_desk: 0.3
+  p_caso: null
+  p_mercato: null
+  motivo: calibrazione
+  scritta: *id001
+  perche: Come la settimana prima.
+- id: vendite-dic
+  evento: vendite al dettaglio USA di dicembre
+  data_evento: 2027-01-15
+  serie: RSAFS
+  osservazione: '2026-12-01'
+  precedente: '2026-11-01'
+  misura: variazione_pct
+  decimali: 1
+  confronto: '>='
+  soglia: 0.4
+  p_desk: 0.35
+  p_caso: null
+  p_mercato: null
+  motivo: scostamento
+  scritta: *id001
+  perche: 'Ottobre +0,3%, novembre 0,0%; a dicembre la benzina costa meno e le vendite sono in dollari correnti: il desk sta
+    sotto il caso (0,46).'
+- id: ppi-dic
+  evento: prezzi alla produzione USA di dicembre
+  data_evento: 2027-01-14
+  serie: PPIFIS
+  osservazione: '2026-12-01'
+  precedente: '2026-11-01'
+  misura: variazione_pct
+  decimali: 1
+  confronto: '>='
+  soglia: 0.2
+  p_desk: 0.45
+  p_caso: null
+  p_mercato: null
+  motivo: scostamento
+  scritta: *id001
+  perche: 'Novembre −0,1% e petrolio ancora in calo a dicembre: il desk sta sotto il caso (0,71 nei 24 mesi).'
+- id: produzione-dic
+  evento: produzione industriale USA di dicembre
+  data_evento: 2027-01-15
+  serie: INDPRO
+  osservazione: '2026-12-01'
+  precedente: '2026-11-01'
+  misura: variazione_pct
+  decimali: 1
+  confronto: '>'
+  soglia: 0.0
+  p_desk: 0.45
+  p_caso: null
+  p_mercato: null
+  motivo: calibrazione
+  scritta: *id001
+  perche: Due cali di fila (ottobre e novembre); nessun motivo forte per scostarsi dal caso.
