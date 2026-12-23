@@ -59,37 +59,47 @@ Il confronto del motore è SPY comprato e tenuto.
 - Costo di pareggio: il rendimento composto fuori campione si azzera a 148,59 pb per unità scambiata (la scheda ne usa 5 pb, margine 29,7 volte); parametri scelti fissi, tasso zero, costi nella valuta del titolo (il cambio EUR non è incluso).
 - Sharpe deflazionato contando i 287 tentativi di tutto il desk: 0,98 (informativo: il verdetto usa i tentativi del file).
 
-## Backtest (2026-12-22, `desk backtest`)
+## Backtest (2026-12-23, `desk backtest`)
 
 **Verdetto: PROMOSSA** · supera tutte le soglie.
 
 | | Strategia (fuori campione) | Pesi uguali |
 |---|---:|---:|
-| Rendimento annuo | 10,2% | 13,5% |
-| Volatilità annua | 12,9% | 16,6% |
-| Sharpe | 0,82 | 0,85 |
+| Rendimento annuo | 10,0% | 14,0% |
+| Volatilità annua | 13,1% | 16,9% |
+| Sharpe | 0,79 | 0,86 |
 | Max drawdown | -21,5% | -33,7% |
-| Trade | 49 | 1 |
-| Esposizione | 71,9% | 100,0% |
+| Trade | 46 | 1 |
+| Esposizione | 72,3% | 100,0% |
 
-Periodo fuori campione 2013-01-24 → 2026-12-21 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,99 su 4 tentativi. Costi 5 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 18 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+Periodo fuori campione 2013-01-24 → 2026-12-21 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,99 su 4 tentativi. Costi 5 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 17,4 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
 
-Pesi uguali a pari esposizione (71,9% investito, resto in liquidità a tasso zero). Rendimento annuo 9,9%, Sharpe 0,85, max drawdown -25,1%. Il drawdown della strategia è migliore. Il confronto è diagnostico e non cambia il verdetto.
+Pesi uguali a pari esposizione (72,3% investito, resto in liquidità a tasso zero). Rendimento annuo 10,3%, Sharpe 0,86, max drawdown -25,3%. Il drawdown della strategia è migliore. Il confronto è diagnostico e non cambia il verdetto.
 
-Pesi medi fissi della strategia (71,9% investito, resto in liquidità a tasso zero). Rendimento annuo 9,9%, Sharpe 0,85, max drawdown -25,1%. Il drawdown della strategia è migliore. Il confronto è diagnostico e non cambia il verdetto.
+Pesi medi fissi della strategia (72,3% investito, resto in liquidità a tasso zero). Rendimento annuo 10,3%, Sharpe 0,86, max drawdown -25,3%. Il drawdown della strategia è migliore. Il confronto è diagnostico e non cambia il verdetto.
 
-**Avviso: non batte l'indice tenuto alla stessa esposizione media: pesi uguali a pari esposizione (Sharpe 0,85 contro 0,82); pesi medi fissi della strategia (Sharpe 0,85 contro 0,82).** Per la promozione conta anche questo confronto (CEO, 22/12); il verdetto non cambia da solo.
+**Avviso: non batte l'indice tenuto alla stessa esposizione media: pesi uguali a pari esposizione (Sharpe 0,86 contro 0,79); pesi medi fissi della strategia (Sharpe 0,86 contro 0,79).** Per la promozione conta anche questo confronto (CEO, 22/12); il verdetto non cambia da solo.
 
-Universo SPY, finra:SPY (i simboli con ^ sono solo segnali); storia comune dal 2009-08-04. Esposizione lorda media 0,72, rotazione annua 6,67 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
+**Contributo al nucleo: non aggiunge** · dopo le tasse -0,3 punti contro il nucleo, drawdown -17,9% contro -19,5% (nucleo) e -14,8% (nucleo con più Treasury).
+
+| 2013-01-25 → 2026-12-22, in euro, dopo le tasse | Nucleo 70/30 | Nucleo + 20% Treasury | Nucleo + 20% strategia |
+|---|---:|---:|---:|
+| Rendimento annuo dopo le tasse | 9,9% | 8,3% | 9,6% |
+| Drawdown (settimanale) | -19,5% | -14,8% | -17,9% |
+| Mese peggiore | -8,7% | -7,6% | -7,8% |
+
+Regola del CEO (22/12) in `config/contributo_nucleo.yaml`: per le schede prima del 22/12 è solo informativa. Strategia in dollari, convertiti in euro.
+
+Universo SPY, finra:SPY (i simboli con ^ sono solo segnali); storia comune dal 2009-08-04. Esposizione lorda media 0,72, rotazione annua 6,48 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
 
 ### Regime del cockpit fuori campione
 
 | | Rialzo | Neutro | Stress |
 |---|---:|---:|---:|
-| Sedute | 1702 | 1135 | 791 |
-| Media netta per seduta (pb) | 4,82 | 1,43 | 6,77 |
-| Sharpe strategia | 1,14 | 0,28 | 1,02 |
-| Sharpe confronto | 1,16 | 0,56 | 0,94 |
+| Sedute | 1637 | 1101 | 761 |
+| Media netta per seduta (pb) | 4,69 | 1,20 | 7,20 |
+| Sharpe strategia | 1,09 | 0,23 | 1,08 |
+| Sharpe confronto | 1,18 | 0,57 | 0,96 |
 | Esito sullo Sharpe | favorevole | debole | favorevole |
 
 Storico settimanale ricostruito al 2026-12-21, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.
