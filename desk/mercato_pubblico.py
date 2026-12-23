@@ -116,6 +116,9 @@ def _storia_yahoo(ticker: str, dal: date) -> dict[str, Any]:  # pragma: no cover
                if g.date().isoformat() in chiusure and h == h and lo == lo}
     valuta = (getattr(tk, "history_metadata", None) or {}).get("currency")
     out = {"chiusure": chiusure, "estremi": estremi, "valuta": valuta if isinstance(valuta, str) and valuta else None}
+    if "Dividends" in storia:  # per azione, nel giorno dello stacco: li usano i portafogli simulati
+        stacchi = {g.date().isoformat(): round(float(v), 6) for g, v in storia["Dividends"].items() if v and v == v}
+        out |= {"dividendi": stacchi} if stacchi else {}
     from . import backtest as bt  # 22/12: Yahoo lascia vuote alcune chiusure europee recenti, le orarie ci sono
     # 23/12: anche negli USA la barra giornaliera del 22/12 mancava alle 04:23 UTC: si rammenda dalle orarie solo se
     # l'ultima chiusura è prima dell'ultima seduta attesa.
