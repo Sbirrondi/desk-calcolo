@@ -124,6 +124,9 @@ class Tesi(BaseModel):
     data_verifica: date | None = None
     # B-240: dividendo per azione atteso prima della data di verifica (per il caso): la condizione è sul prezzo
     dividendo_atteso: float | None = Field(default=None, ge=0)
+    # B-243: False se la p del desk è stata scritta senza contare lo stacco (tutte le tesi prima del 23/12): il caso si
+    # calcola allora senza dividendo, alla pari con la p; il dividendo resta per il valore atteso in euro
+    dividendo_nella_p: bool = True
     fusione: Fusione | None = None  # B-239: il caso è la p implicita nello spread
     uscita_listino: UscitaListino | None = None  # B-238: ritiro dal listino prima della verifica
     # Controllo del bias del 20/12: obiettivo medio degli analisti alla data di apertura, stessa valuta e stessa

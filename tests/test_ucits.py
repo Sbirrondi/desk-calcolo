@@ -116,3 +116,11 @@ def test_la_mappa_vera_ha_una_quota_piccola_per_spy_e_i_settori():
     p = ucits.per_il_paper()
     assert p["SPY"][0] == "SPYL.DE"
     assert all(not p[s][0].startswith("ZPD") for s in ("XLK", "XLF", "XLE", "XLV", "XLI", "XLY", "XLP", "XLU", "XLB"))
+
+
+def test_rendimenti_non_perdono_la_seduta_dopo_una_festa_di_una_sola_borsa():
+    g = pd.bdate_range("2024-01-01", periods=4)
+    prezzi = pd.DataFrame({"A.L": [100.0, None, 110.0, 110.0], "B.DE": [50.0, 50.0, 50.0, 50.0]}, index=g)
+    tenuti = pd.DataFrame({"A.L": [1.0] * 4, "B.DE": [0.0] * 4}, index=g)
+    r = ucits.rendimenti(tenuti, prezzi, 0.0)
+    assert (1 + r).prod() == pytest.approx(1.10)  # il +10% dopo la festa di Londra resta
