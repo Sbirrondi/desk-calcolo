@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-23 08:33 UTC",
+ "generato": "2026-12-23 08:42 UTC",
  "note": [],
  "fonte_put": "CBOE PUT_History.csv",
  "modello": {
@@ -563,5 +563,46 @@
    "batte_spy_pari_rischio": false,
    "esito": "bocciata"
   }
+ },
+ "scomposizione_dbpg": {
+  "frazionamenti": {
+   "salto_giornaliero_massimo": 0.5089,
+   "data": "2011-06-29",
+   "rettificato_su_grezzo": 1.0
+  },
+  "fonte_cambio": "BCE",
+  "dbpg_in_dollari": {
+   "nota": "Xetra in euro, portato in dollari con il cambio",
+   "modello": {
+    "vero_dagli_estremi": 0.2114,
+    "vero_solo_giorni_usa": 0.1975,
+    "modello": 0.2185
+   },
+   "senza_costi": {
+    "vero_dagli_estremi": 0.2114,
+    "vero_solo_giorni_usa": 0.1975,
+    "modello": 0.2294
+   }
+  },
+  "xs2d_londra_usd": {
+   "nota": "stesso fondo, quotazione in dollari",
+   "modello": {
+    "vero_dagli_estremi": 0.2128,
+    "vero_solo_giorni_usa": 0.1947,
+    "modello": 0.2211
+   },
+   "senza_costi": {
+    "vero_dagli_estremi": 0.2128,
+    "vero_solo_giorni_usa": 0.1947,
+    "modello": 0.2321
+   }
+  },
+  "dbpg_in_euro_annuo": 0.228,
+  "dividendo_spy_annuo": 0.0198,
+  "ritenuta_dividendi_2x": {
+   "al_30": 0.0119,
+   "al_15": 0.0059
+  },
+  "ter_spy_contato_due_volte_nel_modello": 0.00189
  }
 }

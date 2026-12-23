@@ -77,3 +77,19 @@ def test_misure_in_euro():
     m = lp.misure(lp.Esito(v, finale_dopo_tasse=90.0), 100.0, fx)
     assert m["max_drawdown_eur_pct"] == pytest.approx(-0.25)
     assert m["perdita_massima_eur_per_10000"] == 3000  # da 12.000 a 9.000
+
+
+def test_scomponi_scarto_misura_i_giorni_persi():
+    idx = pd.bdate_range("2020-01-01", periods=300)
+    p = pd.Series(100 * 1.001 ** np.arange(300), index=idx)
+    usa = idx[::2]  # metà dei giorni non sono sedute USA
+    m = pd.Series(0.0, index=idx)
+    s = lp.scomponi_scarto(p, m, usa)
+    assert s["vero_dagli_estremi"] > s["vero_solo_giorni_usa"] > 0 and s["modello"] == 0
+
+
+def test_dividendo_annuo():
+    idx = pd.date_range("2020-01-01", "2022-01-01", freq="D")
+    grezzo = pd.Series(100.0, index=idx)
+    rett = pd.Series(np.linspace(100, 104.04, len(idx)), index=idx)
+    assert lp.dividendo_annuo(grezzo, rett) == pytest.approx(0.02, abs=1e-3)

@@ -158,7 +158,7 @@ jobs:
         run: python -m desk.azioni_momento
       - name: Leva moderata sull'S&P 500 e vendita di put
         if: inputs.modo == 'leva'
-        run: python -m desk.leva_put
+        run: python -m desk.leva_put && python -m desk.leva_put scomposizione
       - name: Salva
         run: |
           git config user.name "ai-desk-bot"
