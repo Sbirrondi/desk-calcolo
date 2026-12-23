@@ -174,6 +174,45 @@ def con_mercato(previsioni: list[dict], cons: dict, sorpresa: dict, esiti: list[
     return out
 
 
+# ---------------------------------------------------------------- prova sul passato: petrolio giù e prezzi
+
+SOGLIE_PETROLIO = {"CPIAUCSL": 0.3, "PPIFIS": 0.2, "RSAFS": 0.4, "PCEPILFE": 0.3}
+
+
+def _mm(v: dict[str, float]) -> dict[str, float]:
+    g = sorted(v)
+    return {b: round((v[b] / v[a] - 1) * 100, 1) for a, b in zip(g, g[1:])}
+
+
+def prova_petrolio(storie: dict[str, dict[str, float]], dal: str = "1990-01-01", calo: float = -5.0,
+                   oggi: str = "2026-12-01") -> dict:
+    """Frequenza di «m/m ≥ soglia» nei mesi con WTI medio −5% o peggio contro tutti i mesi (regola del 23/12)."""
+    wti = {k: round((v - 1) * 100, 2) for k, v in
+           ((b, storie["MCOILWTICO"][b] / storie["MCOILWTICO"][a]) for a, b in
+            zip(sorted(storie["MCOILWTICO"]), sorted(storie["MCOILWTICO"])[1:]))}
+    dieci = f"{int(oggi[:4]) - 10}{oggi[4:]}"
+    out = {}
+    for serie, soglia in SOGLIE_PETROLIO.items():
+        mm = _mm(storie[serie])
+        mesi = sorted(m for m in mm if m >= dal and m in wti)
+        righe = {}
+        for nome, inizio in (("tutto", dal), ("dieci_anni", dieci)):
+            ms = [m for m in mesi if m >= inizio]
+            for cond, sel in (("tutti", ms), ("petrolio_giu", [m for m in ms if wti[m] <= calo])):
+                z = [int(mm[m] >= soglia) for m in sel]
+                n = len(z)
+                f = sum(z) / n if n else None
+                righe[f"{nome}_{cond}"] = {"n": n, "frequenza": round(f, 3) if f is not None else None,
+                                          "es": round((f * (1 - f) / n) ** 0.5, 3) if n else None}
+            prima_sotto = [m for m in ms if wti[m] <= calo and mesi.index(m) > 0
+                           and mm[mesi[mesi.index(m) - 1]] < soglia]
+            z = [int(mm[m] >= soglia) for m in prima_sotto]
+            righe[f"{nome}_petrolio_giu_e_mese_prima_sotto"] = {
+                "n": len(z), "frequenza": round(sum(z) / len(z), 3) if z else None}
+        out[serie] = {"soglia": soglia, **righe}
+    return {"calo": calo, "dal": dal, "risultati": out}
+
+
 # ---------------------------------------------------------------- rete (solo Actions)
 
 def _http(url: str) -> str:
@@ -253,6 +292,14 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     CARTELLA.mkdir(parents=True, exist_ok=True)
     previsioni = carica()
+    if argv and argv[0] == "petrolio":
+        storie = {}
+        for sid in ["MCOILWTICO", *SOGLIE_PETROLIO]:
+            storie[sid] = _valori(_http(FRED.format(s=sid, k=chiave, inizio="1989-01-01")))
+        r = prova_petrolio(storie, oggi=max(storie["CPIAUCSL"]))
+        (CARTELLA / "prova_petrolio.json").write_text(json.dumps(r, ensure_ascii=False, indent=1))
+        print(json.dumps(r, ensure_ascii=False, indent=1))
+        return 0
     if argv and argv[0] == "base":
         b = base(previsioni, chiave)
         (CARTELLA / "base.json").write_text(json.dumps(b, ensure_ascii=False, indent=1))
