@@ -1,6 +1,6 @@
 {
  "data": "2026-12-23",
- "creato": "2026-12-23T09:59Z",
+ "creato": "2026-12-23T11:57Z",
  "data_fred": "2026-12-23",
  "tassi": {
   "FED_BASSO": {
@@ -69,19 +69,28 @@
   "EUR_2A": {
    "nome": "Curva euro AAA 2 anni (%)",
    "fonte": "BCE",
-   "data": "2026-12-21",
-   "valore": 2.9809,
-   "var_5g": 0.042,
-   "var_20g": -0.046,
+   "data": "2026-12-22",
+   "valore": 3.0003,
+   "var_5g": 0.079,
+   "var_20g": -0.017,
+   "unita": "pp"
+  },
+  "EUR_10A": {
+   "nome": "Curva euro AAA 10 anni (%)",
+   "fonte": "BCE",
+   "data": "2026-12-22",
+   "valore": 3.2798,
+   "var_5g": 0.121,
+   "var_20g": -0.032,
    "unita": "pp"
   },
   "EUR_30A": {
    "nome": "Curva euro AAA 30 anni (%)",
    "fonte": "BCE",
-   "data": "2026-12-21",
-   "valore": 3.6432,
-   "var_5g": 0.095,
-   "var_20g": 0.028,
+   "data": "2026-12-22",
+   "valore": 3.665,
+   "var_5g": 0.099,
+   "var_20g": 0.063,
    "unita": "pp"
   },
   "USA_10_2": {
@@ -91,6 +100,24 @@
    "valore": 0.17,
    "var_5g": 0.0,
    "var_20g": -0.11,
+   "unita": "pp"
+  },
+  "EUR_10_2": {
+   "nome": "Inclinazione euro 10-2 anni (pp)",
+   "fonte": "BCE",
+   "data": "2026-12-22",
+   "valore": 0.279,
+   "var_5g": 0.042,
+   "var_20g": -0.015,
+   "unita": "pp"
+  },
+  "DIFF_10A": {
+   "nome": "Differenziale 10 anni USA meno euro (pp)",
+   "fonte": "FRED e BCE",
+   "data": "2026-12-21",
+   "valore": 1.74,
+   "var_5g": 0.039,
+   "var_20g": 0.132,
    "unita": "pp"
   }
  },
@@ -105,9 +132,29 @@
    "var_20g": -0.11,
    "unita": "pp",
    "lettura": "positiva, ferma"
+  },
+  {
+   "area": "area euro",
+   "nome": "Inclinazione euro 10-2 anni (pp)",
+   "fonte": "BCE",
+   "data": "2026-12-22",
+   "valore": 0.279,
+   "var_5g": 0.042,
+   "var_20g": -0.015,
+   "unita": "pp",
+   "lettura": "positiva, ferma"
   }
  ],
  "cambi": {
+  "EURUSD": {
+   "nome": "Euro/dollaro",
+   "fonte": "BCE",
+   "data": "2026-12-22",
+   "valore": 1.069,
+   "var_5g": -0.4,
+   "var_20g": -2.49,
+   "unita": "%"
+  },
   "EURCHF": {
    "nome": "Euro/franco",
    "fonte": "BCE",
@@ -164,7 +211,7 @@
   {
    "tema": "dollaro",
    "direzione": "più forte",
-   "motivo": "dollaro ampio +1,8% in 20 giorni"
+   "motivo": "dollaro ampio +1,8% in 20 giorni; euro/dollaro -2,5%"
   }
  ],
  "riunioni": [
@@ -216,21 +263,21 @@
     {
      "esito": "rialzo 25 pb",
      "prob": 0.052,
-     "var_1g": -0.0015,
+     "var_1g": 0.003,
      "domanda": "Will the ECB increase the deposit facility rate by 25 bps at the February meeting?",
      "volume_24h": 320
     },
     {
      "esito": "taglio 25 pb",
      "prob": 0.006,
-     "var_1g": 0.001,
+     "var_1g": 0.0005,
      "domanda": "Will the ECB decrease the deposit facility rate by 25 bps at the February meeting?",
      "volume_24h": 342
     },
     {
      "esito": "taglio 50+ pb",
      "prob": 0.003,
-     "var_1g": -0.0005,
+     "var_1g": null,
      "domanda": "Will the ECB decrease the deposit facility rate by 50+ bps at the February meeting?",
      "volume_24h": 45
     }
@@ -267,8 +314,5 @@
   }
  ],
  "giorni_riunioni": 14,
- "errori": {
-  "EUR_10A": "TimeoutError: The read operation timed out",
-  "EURUSD": "TimeoutError: The read operation timed out"
- }
+ "errori": {}
 }

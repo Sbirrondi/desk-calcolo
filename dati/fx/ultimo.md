@@ -4,7 +4,7 @@ Numeri dal codice (`desk fx`): cambi di riferimento BCE, tassi €STR (BCE), SOF
 
 ## Per il brief
 
-- **FX**: euro/dollaro 1,0690 (-2,5% in 20 s., carry -1,72 pp); euro/yen 172,84 (-0,9% in 20 s., carry n.d.); euro/franco 0,9247 (+0,7% in 20 s., carry n.d.); euro/sterlina 0,8361 (-0,1% in 20 s., carry n.d.).
+- **FX**: euro/dollaro 1,0690 (-2,5% in 20 s., carry -1,72 pp); euro/yen 172,84 (-0,9% in 20 s., carry n.d.); euro/franco 0,9247 (+0,7% in 20 s., carry n.d.); euro/sterlina 0,8361 (-0,1% in 20 s., carry n.d.); differenziale 2a USA-euro 1,86 pp (+0,25 pp in 20 g).
 - **Idee e scenari FX** (da vagliare): BCE 04/2: prezzato tassi fermi 92%, sorpresa falco → euro su contro tutte.
 
 ## Coppie contro euro
@@ -18,7 +18,9 @@ Numeri dal codice (`desk fx`): cambi di riferimento BCE, tassi €STR (BCE), SOF
 | EURAUD | 2026-12-22 | 1,6458 | -0,3% | +1,5% | 1,5830–1,7607 (35%) | 6,9% | 2,45% | n.d.% | n.d. | n.d. |
 | EURCAD | 2026-12-22 | 1,5345 | -2,3% | -4,7% | 1,5345–1,6316 (0%) | 4,8% | 2,45% | n.d.% | n.d. | n.d. |
 
-Fonte dei cambi: BCE (BCE riuscito al tentativo 2).
+Fonte dei cambi: BCE.
+
+Differenziale a 2 anni USA meno euro AAA: **1,86 pp** al 2026-12-21 (+0,25 pp in 20 giorni; fonte FRED e BCE).
 
 ## Posizionamento CFTC (fondi a leva, futures contro dollaro)
 
@@ -37,7 +39,7 @@ Fonte dei cambi: BCE (BCE riuscito al tentativo 2).
 
 ## Scenari delle banche centrali
 
-- **BCE** 2027-02-04: prezzato tassi fermi al 92%; sorpresa più probabile rialzo 25 pb al 5% (da falco): euro su contro tutte; mossa tipica ±0,31% (mediana EURUSD nei giorni BCE dal 2022).
+- **BCE** 2027-02-04: prezzato tassi fermi al 92%; sorpresa più probabile rialzo 25 pb al 5% (da falco): euro su contro tutte; mossa tipica ±0,33% (una deviazione giornaliera di EURUSD (vol a 3 mesi)).
 
 ## Il cambio sul book
 
@@ -76,4 +78,3 @@ Margini di mantenimento CME da una tabella di un broker letta il 22/12/2026 (sen
 - CBPOL_CH: assente nella risposta BRI
 - CBPOL_AU: assente nella risposta BRI
 - CBPOL_CA: assente nella risposta BRI
-- tassi BCE: TimeoutError: The read operation timed out

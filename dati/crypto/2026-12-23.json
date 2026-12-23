@@ -1,29 +1,29 @@
 {
  "data": "2026-12-23",
- "creato": "2026-12-23T10:02Z",
+ "creato": "2026-12-23T11:58Z",
  "derivati": {
   "BTC": {
    "fonte": "OKX",
    "funding_8h_pct": 0.01,
    "funding_annuo_pct": 10.9,
-   "oi_usd": 1509759900
+   "oi_usd": 1522777518
   },
   "ETH": {
    "fonte": "OKX",
-   "funding_8h_pct": 0.0059,
-   "funding_annuo_pct": 6.4,
-   "oi_usd": 1003035284
+   "funding_8h_pct": 0.0058,
+   "funding_annuo_pct": 6.3,
+   "oi_usd": 1015273222
   }
  },
  "miner": {
-  "prezzo_btc": 47114.0,
-  "hashrate_ehs": 869.3,
-  "hashprice_usd_ph_giorno": 24.53,
+  "prezzo_btc": 47205.0,
+  "hashrate_ehs": 866.2,
+  "hashprice_usd_ph_giorno": 24.67,
   "commissioni_quota_pct": 0.6,
-  "prossimo_aggiustamento_pct": -4.72,
-  "blocchi_all_aggiustamento": 492,
-  "hashprice_20g": 25.25,
-  "var_hashprice_20g_pct": -2.8
+  "prossimo_aggiustamento_pct": -5.16,
+  "blocchi_all_aggiustamento": 488,
+  "hashprice_20g": 25.23,
+  "var_hashprice_20g_pct": -2.2
  },
  "fear_greed": {
   "oggi": 10,
@@ -37,6 +37,31 @@
    "Fear & Greed 10 (Extreme Fear)"
   ]
  },
- "segnali": [],
+ "segnali": [
+  {
+   "ticker": "CLSK",
+   "tipo": "difficolta_in_calo",
+   "forza": "bassa",
+   "messaggio": "CLSK: prossimo aggiustamento di difficoltà stimato -5.2% tra 488 blocchi"
+  },
+  {
+   "ticker": "CIFR",
+   "tipo": "difficolta_in_calo",
+   "forza": "bassa",
+   "messaggio": "CIFR: prossimo aggiustamento di difficoltà stimato -5.2% tra 488 blocchi"
+  },
+  {
+   "ticker": "MARA",
+   "tipo": "difficolta_in_calo",
+   "forza": "bassa",
+   "messaggio": "MARA: prossimo aggiustamento di difficoltà stimato -5.2% tra 488 blocchi"
+  },
+  {
+   "ticker": "WULF",
+   "tipo": "difficolta_in_calo",
+   "forza": "bassa",
+   "messaggio": "WULF: prossimo aggiustamento di difficoltà stimato -5.2% tra 488 blocchi"
+  }
+ ],
  "errori": {}
 }

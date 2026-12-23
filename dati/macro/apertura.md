@@ -3,9 +3,9 @@
 Da copiare in testa al brief così com'è. Numeri dal codice: FRED (sensori macro del 2026-12-23), BCE Data Portal, Polymarket (sensori alternativi), calendario ufficiale delle banche centrali (`config/banche_centrali.yaml`) e calendario dei dati (Forex Factory).
 
 - **Mappa**: crescita da leggere; inflazione attesa stabile; condizioni finanziarie larghe; dollaro più forte.
-- **Tassi**: Fed 4,00-4,25%, BCE depositi 2,75%, Treasury 2a 4,86% (+0,23 pp in 20 g), Treasury 10a 5,02% (+0,10 pp in 20 g), euro AAA 2a 2,98% (-0,05 pp in 20 g).
-- **Curva 10-2**: USA +0,17 pp (positiva, ferma, -0,11 pp in 20 g).
-- **Cambi**: euro/franco 0,92 (+0,70% in 20 g), euro/yen 172,84 (-0,89% in 20 g), dollaro ampio +1,85% in 20 g.
+- **Tassi**: Fed 4,00-4,25%, BCE depositi 2,75%, Treasury 2a 4,86% (+0,23 pp in 20 g), Treasury 10a 5,02% (+0,10 pp in 20 g), euro AAA 2a 3,00% (-0,02 pp in 20 g), euro AAA 10a 3,28% (-0,03 pp in 20 g), differenziale 10a USA-euro 1,74 pp.
+- **Curva 10-2**: USA +0,17 pp (positiva, ferma, -0,11 pp in 20 g); area euro +0,28 pp (positiva, ferma, -0,01 pp in 20 g).
+- **Cambi**: euro/dollaro 1,0690 (-2,49% in 20 g), euro/franco 0,92 (+0,70% in 20 g), euro/yen 172,84 (-0,89% in 20 g), dollaro ampio +1,85% in 20 g.
 - **Banche centrali**: nessuna decisione nei prossimi 14 giorni; poi Banca del Giappone ven 22/1, Fed mer 27/1, BCE gio 4/2.
 - **Da guardare**: mer 23/12 USD Core PCE Price Index m/m (previsto 0.2%); mer 23/12 USD Final GDP q/q (previsto 4.3%).
 
@@ -14,7 +14,7 @@ Da copiare in testa al brief così com'è. Numeri dal codice: FRED (sensori macr
 - **crescita**: da leggere (nessuna sorpresa archiviata; curva 10 anni-3 mesi +0,02 pp in 20 giorni)
 - **inflazione attesa**: stabile (breakeven 5 anni 2,16% (+0,05 pp in 20 giorni))
 - **condizioni finanziarie**: larghe (semaforo distensione: condizioni finanziarie larghe (NFCI -0.43))
-- **dollaro**: più forte (dollaro ampio +1,8% in 20 giorni)
+- **dollaro**: più forte (dollaro ampio +1,8% in 20 giorni; euro/dollaro -2,5%)
 
 ## Tassi e curve
 
@@ -27,14 +27,18 @@ Da copiare in testa al brief così com'è. Numeri dal codice: FRED (sensori macr
 | Treasury 2 anni (%) | FRED | 2026-12-21 | 4,86 | +0,14 pp | +0,23 pp |
 | Treasury 10 anni (%) | FRED | 2026-12-21 | 5,02 | +0,16 pp | +0,10 pp |
 | Treasury 30 anni (%) | FRED | 2026-12-21 | 5,41 | +0,17 pp | +0,12 pp |
-| Curva euro AAA 2 anni (%) | BCE | 2026-12-21 | 2,98 | +0,04 pp | -0,05 pp |
-| Curva euro AAA 30 anni (%) | BCE | 2026-12-21 | 3,64 | +0,10 pp | +0,03 pp |
+| Curva euro AAA 2 anni (%) | BCE | 2026-12-22 | 3,00 | +0,08 pp | -0,02 pp |
+| Curva euro AAA 10 anni (%) | BCE | 2026-12-22 | 3,28 | +0,12 pp | -0,03 pp |
+| Curva euro AAA 30 anni (%) | BCE | 2026-12-22 | 3,67 | +0,10 pp | +0,06 pp |
 | Inclinazione 10-2 anni (pp) | FRED | 2026-12-22 | 0,17 | +0,00 pp | -0,11 pp |
+| Inclinazione euro 10-2 anni (pp) | BCE | 2026-12-22 | 0,28 | +0,04 pp | -0,01 pp |
+| Differenziale 10 anni USA meno euro (pp) | FRED e BCE | 2026-12-21 | 1,74 | +0,04 pp | +0,13 pp |
 
 ## Cambi
 
 | Cambio | Fonte | Data | Valore | 5 giorni | 20 giorni |
 |---|---|---|---:|---:|---:|
+| Euro/dollaro | BCE | 2026-12-22 | 1,0690 | -0,40% | -2,49% |
 | Euro/franco | BCE | 2026-12-22 | 0,9247 | -0,79% | +0,70% |
 | Euro/yen | BCE | 2026-12-22 | 172,84 | -0,62% | -0,89% |
 | Euro/sterlina | BCE | 2026-12-22 | 0,8361 | -0,09% | -0,11% |
@@ -46,7 +50,3 @@ Da copiare in testa al brief così com'è. Numeri dal codice: FRED (sensori macr
 - **Fed** mer 27/1, ore 20:00 (tra 35 giorni): nessun mercato Polymarket liquido
 - **BCE** gio 4/2, ore 14:15 (tra 43 giorni): tassi fermi 92%, rialzo 25 pb 5%, taglio 25 pb 1%, taglio 50+ pb 0%
 - **Banca d'Inghilterra** gio 4/2, ore 13:00 (tra 43 giorni): nessun mercato Polymarket liquido
-
-## Serie non disponibili oggi
-- EUR_10A: TimeoutError: The read operation timed out
-- EURUSD: TimeoutError: The read operation timed out

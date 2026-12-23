@@ -1,6 +1,6 @@
 {
  "data": "2026-12-23",
- "creato": "2026-12-23T10:01Z",
+ "creato": "2026-12-23T11:57Z",
  "coppie": {
   "USD": {
    "coppia": "EURUSD",
@@ -3956,7 +3956,15 @@
    "affollamento": null
   }
  },
- "differenziale_2a": null,
+ "differenziale_2a": {
+  "nome": "Differenziale 2 anni USA meno euro",
+  "fonte": "FRED e BCE",
+  "data": "2026-12-21",
+  "valore": 1.86,
+  "var_5g": 0.061,
+  "var_20g": 0.247,
+  "unita": "pp"
+ },
  "cftc": {
   "EUR": {
    "giorno": "2026-12-16",
@@ -6542,8 +6550,8 @@
     "tono": "falco",
     "effetto": "euro su contro tutte",
     "mossa_tipica": {
-     "pct": 0.31,
-     "fonte": "mediana EURUSD nei giorni BCE dal 2022"
+     "pct": 0.33,
+     "fonte": "una deviazione giornaliera di EURUSD (vol a 3 mesi)"
     }
    }
   }
@@ -6742,11 +6750,8 @@
   "CBPOL_JP": "assente nella risposta BRI",
   "CBPOL_CH": "assente nella risposta BRI",
   "CBPOL_AU": "assente nella risposta BRI",
-  "CBPOL_CA": "assente nella risposta BRI",
-  "tassi BCE": "TimeoutError: The read operation timed out"
+  "CBPOL_CA": "assente nella risposta BRI"
  },
  "fonte_cambi": "BCE",
- "avvisi_cambi": [
-  "BCE riuscito al tentativo 2"
- ]
+ "avvisi_cambi": []
 }

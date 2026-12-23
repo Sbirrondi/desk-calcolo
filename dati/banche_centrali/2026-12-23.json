@@ -1,6 +1,6 @@
 {
  "data": "2026-12-23",
- "creato": "2026-12-23T09:58Z",
+ "creato": "2026-12-23T11:57Z",
  "prossima_bce": "2027-02-04",
  "errori": {},
  "polymarket": [
@@ -10,7 +10,7 @@
    "domanda": "Will the ECB decrease the deposit facility rate by 50+ bps at the February meeting?",
    "slug": "will-the-ecb-decrease-the-deposit-facility-rate-by-50-bps-at-the-february-2027-meeting",
    "prob_si": 0.003,
-   "var_1g": -0.0005,
+   "var_1g": null,
    "var_1s": -0.011,
    "volume_24h": 45,
    "scadenza": "2027-02-04"
@@ -21,7 +21,7 @@
    "domanda": "Will the ECB decrease the deposit facility rate by 25 bps at the February meeting?",
    "slug": "will-the-ecb-decrease-the-deposit-facility-rate-by-25-bps-at-the-february-2027-meeting",
    "prob_si": 0.006,
-   "var_1g": 0.001,
+   "var_1g": 0.0005,
    "var_1s": 0.0005,
    "volume_24h": 342,
    "scadenza": "2027-02-04"
@@ -43,7 +43,7 @@
    "domanda": "Will the ECB increase the deposit facility rate by 25 bps at the February meeting?",
    "slug": "will-the-ecb-increase-the-deposit-facility-rate-by-25-bps-at-the-february-2027-meeting",
    "prob_si": 0.052,
-   "var_1g": -0.0015,
+   "var_1g": 0.003,
    "var_1s": -0.0235,
    "volume_24h": 320,
    "scadenza": "2027-02-04"
@@ -65,7 +65,7 @@
    "domanda": "Will the ECB decrease the deposit facility rate by 50+ bps at the April meeting?",
    "slug": "will-the-ecb-decrease-the-deposit-facility-rate-by-50-bps-at-the-april-2027-meeting",
    "prob_si": 0.035,
-   "var_1g": -0.001,
+   "var_1g": -0.0005,
    "var_1s": -0.0255,
    "volume_24h": 0,
    "scadenza": "2027-04-29"
@@ -76,7 +76,7 @@
    "domanda": "Will the ECB decrease the deposit facility rate by 25 bps at the April meeting?",
    "slug": "will-the-ecb-decrease-the-deposit-facility-rate-by-25-bps-at-the-april-2027-meeting",
    "prob_si": 0.056,
-   "var_1g": 0.005,
+   "var_1g": 0.003,
    "var_1s": -0.0055,
    "volume_24h": 0,
    "scadenza": "2027-04-29"
@@ -89,7 +89,7 @@
    "prob_si": 0.71,
    "var_1g": -0.005,
    "var_1s": 0.005,
-   "volume_24h": 226,
+   "volume_24h": 40,
    "scadenza": "2027-04-29"
   },
   {
@@ -119,9 +119,9 @@
    "evento": "ECB Interest Rates: March 2027",
    "domanda": "Will the ECB decrease the deposit facility rate by 50+ bps at the March meeting?",
    "slug": "will-the-ecb-decrease-the-deposit-facility-rate-by-50-bps-at-the-march-2027-meeting",
-   "prob_si": 0.007,
-   "var_1g": -0.0025,
-   "var_1s": -0.0115,
+   "prob_si": 0.008,
+   "var_1g": -0.002,
+   "var_1s": -0.011,
    "volume_24h": 0,
    "scadenza": "2027-03-18"
   },
@@ -130,9 +130,9 @@
    "evento": "ECB Interest Rates: March 2027",
    "domanda": "Will the ECB decrease the deposit facility rate by 25 bps at the March meeting?",
    "slug": "will-the-ecb-decrease-the-deposit-facility-rate-by-25-bps-at-the-march-2027-meeting",
-   "prob_si": 0.024,
-   "var_1g": -0.0085,
-   "var_1s": 0.007,
+   "prob_si": 0.03,
+   "var_1g": -0.0055,
+   "var_1s": 0.013,
    "volume_24h": 0,
    "scadenza": "2027-03-18"
   },
@@ -141,10 +141,10 @@
    "evento": "ECB Interest Rates: March 2027",
    "domanda": "Will the ECB make no change to the deposit facility rate at the March meeting?",
    "slug": "will-the-ecb-make-no-change-to-the-deposit-facility-rate-at-the-march-2027-meeting",
-   "prob_si": 0.535,
-   "var_1g": 0.035,
-   "var_1s": 0.035,
-   "volume_24h": 6,
+   "prob_si": 0.53,
+   "var_1g": 0.02,
+   "var_1s": 0.03,
+   "volume_24h": 0,
    "scadenza": "2027-03-18"
   },
   {
@@ -152,9 +152,9 @@
    "evento": "ECB Interest Rates: March 2027",
    "domanda": "Will the ECB increase the deposit facility rate by 25 bps at the March meeting?",
    "slug": "will-the-ecb-increase-the-deposit-facility-rate-by-25-bps-at-the-march-2027-meeting",
-   "prob_si": 0.44,
-   "var_1g": -0.005,
-   "var_1s": 0.025,
+   "prob_si": 0.445,
+   "var_1g": null,
+   "var_1s": 0.03,
    "volume_24h": 0,
    "scadenza": "2027-03-18"
   },
@@ -182,14 +182,7 @@
    "mediana_assoluta_dopo": 0.77
   },
   "EURUSD=X": {
-   "casi": 40,
-   "mediana_assoluta_giorno": 0.31,
-   "mediana_assoluta_altri": 0.26,
-   "moltiplicatore": 1.2,
-   "su_pct": 60,
-   "peggiore": -1.35,
-   "migliore": 1.61,
-   "mediana_assoluta_dopo": 0.34
+   "casi": 0
   },
   "^STOXX50E": {
    "casi": 40,
