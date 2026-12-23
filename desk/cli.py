@@ -69,9 +69,12 @@ def _cmd_dati(args, config) -> int:
 def _cmd_chiusure_pubbliche(args, config) -> int:
     from .mercato_pubblico import leggi_simboli, scarica, scrivi
 
-    from .mercato_pubblico import FILE_BARRE, separa_barre
+    from .mercato_pubblico import FILE_BARRE, conserva, separa_barre
 
     dati, barre = separa_barre(scarica(leggi_simboli(Path(args.simboli))))
+    prima = [json.loads(f.read_text(encoding="utf-8")) if f.is_file() else {} for f in (Path(args.uscita), Path(args.uscita).parent / FILE_BARRE.name)]
+    if rimesse := conserva(dati, barre, *prima):
+        print(f"Sedute perse da Yahoo e riprese dal file di prima ({len(rimesse)}): {', '.join(rimesse[:20])}")
     scrivi(dati, Path(args.uscita))
     scrivi(barre, Path(args.uscita).parent / FILE_BARRE.name)
     falliti = [t for t, s in dati["simboli"].items() if not s.get("chiusure")]
@@ -199,7 +202,12 @@ def _cmd_pagella_letture(args, config) -> int:
     from . import pagella_letture
     from .tesi import Registro
 
-    d = pagella_letture.esegui(config.radice, Registro(config.radice / "tesi").tutte(), date.today())
+    def _scarica(url):
+        import urllib.request
+        with urllib.request.urlopen(url, timeout=30) as r:
+            return r.read().decode()
+    eventi = pagella_letture.carica_eventi(config.radice, _scarica)
+    d = pagella_letture.esegui(config.radice, Registro(config.radice / "tesi").tutte(), date.today(), eventi)
     print(pagella_letture.in_markdown(d))
     return 0
 
@@ -1131,11 +1139,12 @@ def _cmd_simulati(args, config) -> int:
     from . import simulati
 
     if args.tutte:
-        from . import mercato_pubblico, simulati_doppi, simulati_tutte
+        from . import mercato_pubblico, simulati_doppi, simulati_ritardo, simulati_tutte
 
         pubblico = mercato_pubblico._leggi_url(os.environ.get("DESK_URL_CHIUSURE") or mercato_pubblico.URL_PREDEFINITO)
         print(simulati_tutte.testo(simulati_tutte.esegui(config, pubblico)))
         print(simulati_doppi.testo(simulati_doppi.esegui(config, pubblico)))
+        print(simulati_ritardo.testo(simulati_ritardo.esegui(config, pubblico)))
         return 0
     if args.vaglio:
         from . import simulati_vaglio
@@ -1877,7 +1886,7 @@ def costruisci_parser() -> argparse.ArgumentParser:
     sm.add_argument("--pubblica", action="store_true",
                     help="prima aggiorna chiusure, massimi e minimi dal repo pubblico (sempre con DESK_FONTE=pubblica)")
     sm.add_argument("--tutte", action="store_true",
-                    help="tutte le tesi con la stessa taglia, per autore e tipo, contro S&P 500 e caso; e i rischi doppi")
+                    help="tutte le tesi con la stessa taglia, per autore e tipo, contro S&P 500 e caso; i rischi doppi; da dove viene il ritardo dei portafogli")
     sm.add_argument("--vaglio", action="store_true",
                     help="quali tesi long coprono costi e tasse e battono l'S&P 500, coi prezzi del repo pubblico")
     sm.add_argument("--oggi", help="data AAAA-MM-GG (prove)")
