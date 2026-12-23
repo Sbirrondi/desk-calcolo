@@ -115,3 +115,7 @@ previsioni:
     motivo: calibrazione
     scritta: 2026-12-23
     perche: bozza
+  - {id: sussidi-2-gen, evento: sussidi USA del 7/1/2027, data_evento: 2027-01-07, serie: ICSA, osservazione: 2027-01-02, misura: livello, decimali: 0, confronto: ">=", soglia: 230000, p_desk: 0.5, motivo: calibrazione, scritta: 2026-12-23, perche: bozza}
+  - {id: vendite-dic, evento: vendite al dettaglio USA di dicembre, data_evento: 2027-01-15, serie: RSAFS, osservazione: 2026-12-01, precedente: 2026-11-01, misura: variazione_pct, decimali: 1, confronto: ">=", soglia: 0.4, p_desk: 0.5, motivo: calibrazione, scritta: 2026-12-23, perche: bozza}
+  - {id: ppi-dic, evento: prezzi alla produzione USA di dicembre, data_evento: 2027-01-14, serie: PPIFIS, osservazione: 2026-12-01, precedente: 2026-11-01, misura: variazione_pct, decimali: 1, confronto: ">=", soglia: 0.2, p_desk: 0.5, motivo: calibrazione, scritta: 2026-12-23, perche: bozza}
+  - {id: produzione-dic, evento: produzione industriale USA di dicembre, data_evento: 2027-01-15, serie: INDPRO, osservazione: 2026-12-01, precedente: 2026-11-01, misura: variazione_pct, decimali: 1, confronto: ">", soglia: 0.0, p_desk: 0.5, motivo: calibrazione, scritta: 2026-12-23, perche: bozza}
