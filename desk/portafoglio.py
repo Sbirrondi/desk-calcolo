@@ -39,6 +39,7 @@ class Posizione(BaseModel):
     leva: float | None = Field(default=None, strict=True)  # con segno: +5 lungo, -6 corto
     prezzo_sottostante_carico: float | None = Field(default=None, gt=0, strict=True)
     data_carico: date | None = None  # giorno dell'acquisto: abilita la stima con leva ricalcolata ogni giorno
+    estinto: date | None = None  # certificato estinto (barriera toccata): vale 0, perdita = tutto il costo
 
     @field_validator("sottostante", mode="before")
     @classmethod
@@ -51,8 +52,9 @@ class Posizione(BaseModel):
             raise ValueError("Per un certificato a leva servono sia sottostante sia leva")
         if self.leva is not None and (self.leva == 0 or not math.isfinite(self.leva)):
             raise ValueError("Leva nulla o non valida")
-        if (self.prezzo_sottostante_carico is not None or self.data_carico is not None) and self.sottostante is None:
-            raise ValueError("prezzo_sottostante_carico e data_carico valgono solo per i certificati")
+        if (self.prezzo_sottostante_carico is not None or self.data_carico is not None
+                or self.estinto is not None) and self.sottostante is None:
+            raise ValueError("prezzo_sottostante_carico, data_carico ed estinto valgono solo per i certificati")
         return self
 
     @property
@@ -197,6 +199,12 @@ def _riga_certificato(p: Posizione, quotazioni: dict[str, Quotazione], valuta_ba
             "peso_pct": None, "errore": None, "stima": None, "esposizione_sottostante": None}
     if p.prezzo_medio_carico is None:
         return {**riga, "errore": "certificato senza prezzo di carico"}
+    if p.estinto is not None:
+        riga.update(prezzo=0.0, stima=f"estinto il {p.estinto.isoformat()}", data_prezzo=p.estinto.isoformat())
+        riga = _importi(p, riga, 0.0, quotazioni, valuta_base, oggi, zero_ammesso=True)
+        if riga["valore"] is not None:
+            riga["esposizione_sottostante"] = 0.0
+        return riga
     q = _prezzo(quotazioni, p.sottostante, oggi)
     chiusure = dict(chiusure or {})
     if q:

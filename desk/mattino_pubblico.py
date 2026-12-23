@@ -28,7 +28,7 @@ from .config import Config
 URL_BASE = "https://raw.githubusercontent.com/Sbirrondi/desk-calcolo/main/"
 INDICE = "dati/mattino/indice.json"
 CARTELLE = ("macro", "banche_centrali", "fx", "materie_prime", "materie", "calendario", "aste", "stime", "cuscinetto",
-            "ampiezza", "crypto", "flussi_etf")
+            "ampiezza", "crypto", "flussi_etf", "geopolitica")
 GIORNI_CONTI = 90
 DATATO = re.compile(r"^\d{4}-\d{2}-\d{2}\.json$")
 
@@ -83,9 +83,14 @@ def _passi() -> list[tuple[str, Callable[[Config], object]]]:
         from .flussi_etf import raccogli
         return raccogli(c)
 
+    def geopolitica(c):  # 23/12: indice GPR settimanale (il container non raggiunge il sito)
+        from .geopolitica import raccogli
+        return raccogli(c)
+
     return [("macro", macro), ("banche centrali", banche), ("apertura macro", apertura), ("fx", fx),
             ("materie prime", materie_prime), ("materie", materie), ("aste treasury", aste), ("stime", stime),
-            ("cuscinetto", cuscinetto), ("ampiezza", ampiezza), ("crypto", crypto), ("flussi etf", flussi_etf)]
+            ("cuscinetto", cuscinetto), ("ampiezza", ampiezza), ("crypto", crypto), ("flussi etf", flussi_etf),
+            ("geopolitica", geopolitica)]
 
 
 def calendario(config: Config, simboli: list[str], oggi: date | None = None, giorni: int = GIORNI_CONTI,
@@ -255,6 +260,20 @@ def rifinisci(config: Config) -> list[str]:
             if esito.get("data"):
                 (d / "materie" / f"{esito['data']}.json").write_text(testo, encoding="utf-8")
             (d / "materie" / "ultimo.md").write_text(mt.in_markdown(esito), encoding="utf-8")
+    gp_file = d / "geopolitica" / "ultimo.json"
+    if gp_file.is_file():  # legame con le premesse delle idee aperte, che sono private
+        from . import geopolitica as gp
+
+        esito = json.loads(gp_file.read_text(encoding="utf-8"))
+        try:
+            reg = json.loads((d / "paper" / "registro.json").read_text(encoding="utf-8"))
+            attive = {k for k, v in reg.items() if v.get("stato") == "attiva"}
+        except (OSError, ValueError, AttributeError):
+            attive = set()
+        gp.collega(esito, (config.dati.get("geopolitica") or {}).get("idee") or {}, attive)
+        gp_file.write_text(json.dumps(esito, ensure_ascii=False, indent=1), encoding="utf-8")
+        (d / "geopolitica" / "ultimo.md").write_text(gp.in_markdown(esito), encoding="utf-8")
+        fatti.append("premesse geopolitiche delle idee")
     cal = sorted((d / "calendario").glob("????-??-??.json")) if (d / "calendario").is_dir() else []
     if cal:
         from . import sentiment as se

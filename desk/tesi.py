@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Iterable
 
 import yaml
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 
 class Direzione(str, Enum):
@@ -50,6 +50,27 @@ class Livelli(BaseModel):
         if v in (None, "", 0, 0.0):
             return None
         return v
+
+
+class UscitaListino(BaseModel):
+    """B-238: il titolo esce dal listino prima della verifica (fusione chiusa). `prezzo` = corrispettivo incassato
+    per azione, nella valuta della tesi; da quel giorno la pagella giudica su questo prezzo."""
+    data: date
+    prezzo: float = Field(gt=0)
+    nota: str | None = None
+
+
+class Fusione(BaseModel):
+    """B-239: tesi su una società sotto offerta. `offerta` = corrispettivo per azione, `rottura` = prezzo atteso se
+    l'operazione salta (di solito l'ultima chiusura non influenzata), entrambi nella valuta della tesi."""
+    offerta: float = Field(gt=0)
+    rottura: float = Field(gt=0)
+
+    @model_validator(mode="after")
+    def _rottura_sotto_offerta(self):
+        if self.rottura >= self.offerta:
+            raise ValueError("il prezzo di rottura deve stare sotto l'offerta")
+        return self
 
 
 class VoceDiario(BaseModel):
@@ -101,6 +122,10 @@ class Tesi(BaseModel):
     # B-058/B-081: la stessa probabilità con GJR-GARCH (volatilità di oggi e code vere), per la calibrazione
     probabilita_gjr: float | None = Field(default=None, ge=0, le=1)
     data_verifica: date | None = None
+    # B-240: dividendo per azione atteso prima della data di verifica (per il caso): la condizione è sul prezzo
+    dividendo_atteso: float | None = Field(default=None, ge=0)
+    fusione: Fusione | None = None  # B-239: il caso è la p implicita nello spread
+    uscita_listino: UscitaListino | None = None  # B-238: ritiro dal listino prima della verifica
     # Controllo del bias del 20/12: obiettivo medio degli analisti alla data di apertura, stessa valuta e stessa
     # quotazione del prezzo di riferimento. La pagella misura chi si avvicina di più al prezzo finale.
     obiettivo_consenso: float | None = Field(default=None, gt=0)

@@ -47,7 +47,7 @@ jobs:
           git config user.name "ai-desk-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           desk indice-corsa --flusso mattino.yml --esito success --da-git  # B-166: corsa per l'Hub
-          git add dati/macro dati/banche_centrali dati/fx dati/materie_prime dati/materie dati/calendario dati/aste dati/stime dati/cuscinetto dati/ampiezza dati/crypto dati/flussi_etf dati/mattino
+          git add dati/macro dati/banche_centrali dati/fx dati/materie_prime dati/materie dati/calendario dati/aste dati/stime dati/cuscinetto dati/ampiezza dati/crypto dati/flussi_etf dati/mattino dati/geopolitica
           git add dati/indice-hub/
           if git diff --cached --quiet; then echo "Niente da salvare."; exit 0; fi
           git commit -m "Dati macro del mattino $(date -u +%Y-%m-%d)"

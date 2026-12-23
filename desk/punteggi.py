@@ -221,12 +221,17 @@ def _valuta(t: Tesi, prezzi: dict[date, float], attesa: str | None = None,
     fine = t.data_verifica
     if not fine or fine <= t.aperta_il:
         raise ValueError("verifica da fissare dopo l'apertura")
+    u = t.uscita_listino
+    if u and t.aperta_il < u.data < fine:
+        # B-238: dopo il ritiro dal listino non ci sono chiusure; il corrispettivo incassato vale come ultima chiusura
+        prezzi = {g: v for g, v in prezzi.items() if g < u.data} | {u.data: float(u.prezzo)}
+        fine = u.data
     if t.probabilita is None:
         raise ValueError("manca la probabilità")
     if not any(s.strip() for s in t.invalidazione):
         raise ValueError("manca l'invalidazione")
     stop = stop_toccato(t, prezzi, fine)
-    letta = interpreta(t.condizione_successo, fine)
+    letta = interpreta(t.condizione_successo, t.data_verifica)
     if not letta:
         raise ValueError("condizione di successo non interpretabile")
     op, soglia, entro = letta
