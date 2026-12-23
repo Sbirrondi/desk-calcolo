@@ -99,3 +99,10 @@ def test_regola_salta_i_mesi_senza_prezzo():
     px = {rs._sposta("2000-01", i): 100.0 + i for i in range(5, 41)}
     tb = {rs._sposta("2000-01", i): 3.0 for i in range(41)}
     assert rs._regola(righe, px, tb)["mesi"] == 35
+
+
+def test_un_mese_mancante_non_ferma_la_lettura():
+    d = _serie_finte()
+    for k in ("UNRATE", "UNRATE_prima"):
+        d["serie"][k] = [r for r in d["serie"][k] if r["mese"] != "1990-03"]
+    assert rs.pilastri(d["serie"], "1990-06") is not None

@@ -1,20 +1,20 @@
 {
  "dal": "1958-04",
- "al": "2025-11",
- "mesi": 812,
+ "al": "2026-12",
+ "mesi": 825,
  "quota_classi": {
-  "calmo": 0.312,
-  "attenzione": 0.416,
-  "allarme": 0.272
+  "calmo": 0.309,
+  "attenzione": 0.422,
+  "allarme": 0.269
  },
  "tutto": {
   "3": {
-   "n": 474,
+   "n": 475,
    "differenza_annua": 0.004,
    "t_nw": 0.09,
    "media_annua": {
     "calmo": 0.0381,
-    "attenzione": 0.0463,
+    "attenzione": 0.0474,
     "allarme": 0.0421
    }
   },
@@ -24,7 +24,7 @@
    "t_nw": -0.12,
    "media_annua": {
     "calmo": 0.0503,
-    "attenzione": 0.0367,
+    "attenzione": 0.0383,
     "allarme": 0.0449
    }
   },
@@ -73,13 +73,13 @@
  },
  "dal_1990": {
   "3": {
-   "n": 267,
-   "differenza_annua": 0.0086,
-   "t_nw": 0.13,
+   "n": 268,
+   "differenza_annua": 0.0083,
+   "t_nw": 0.12,
    "media_annua": {
     "calmo": 0.0597,
-    "attenzione": 0.0785,
-    "allarme": 0.0683
+    "attenzione": 0.0793,
+    "allarme": 0.068
    }
   },
   "6": {
@@ -88,7 +88,7 @@
    "t_nw": -0.09,
    "media_annua": {
     "calmo": 0.0718,
-    "attenzione": 0.0707,
+    "attenzione": 0.0726,
     "allarme": 0.066
    }
   },
@@ -107,18 +107,18 @@
   "regola": {
    "sharpe": 0.3,
    "drawdown": -0.457,
-   "cagr": 0.0734
+   "cagr": 0.0735
   },
   "compra_e_tieni": {
    "sharpe": 0.29,
    "drawdown": -0.526,
-   "cagr": 0.0776
+   "cagr": 0.0777
   },
-  "mesi": 812,
-  "quota_fuori": 0.272
+  "mesi": 823,
+  "quota_fuori": 0.269
  },
  "oggi": {
-  "mese": "2025-11",
+  "mese": "2026-12",
   "crescita": false,
   "inflazione": false,
   "credito": false,
@@ -3380,6 +3380,58 @@
   },
   {
    "mese": "2025-11",
+   "punteggio": 0
+  },
+  {
+   "mese": "2025-12",
+   "punteggio": 1
+  },
+  {
+   "mese": "2026-01",
+   "punteggio": 1
+  },
+  {
+   "mese": "2026-02",
+   "punteggio": 1
+  },
+  {
+   "mese": "2026-03",
+   "punteggio": 1
+  },
+  {
+   "mese": "2026-04",
+   "punteggio": 1
+  },
+  {
+   "mese": "2026-05",
+   "punteggio": 1
+  },
+  {
+   "mese": "2026-06",
+   "punteggio": 2
+  },
+  {
+   "mese": "2026-07",
+   "punteggio": 1
+  },
+  {
+   "mese": "2026-08",
+   "punteggio": 1
+  },
+  {
+   "mese": "2026-09",
+   "punteggio": 1
+  },
+  {
+   "mese": "2026-10",
+   "punteggio": 0
+  },
+  {
+   "mese": "2026-11",
+   "punteggio": 1
+  },
+  {
+   "mese": "2026-12",
    "punteggio": 0
   }
  ]
