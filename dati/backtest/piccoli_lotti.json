@@ -1,6 +1,68 @@
 {
- "generato": "2026-12-23 09:07 UTC",
+ "generato": "2026-12-23 09:13 UTC",
  "eventi": [
+  {
+   "ticker": "AVTA",
+   "anticipo": 5,
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "CORT",
+   "anticipo": 5,
+   "fatto": false,
+   "motivo": "prezzi mancanti"
+  },
+  {
+   "ticker": "VVV",
+   "anticipo": 5,
+   "fatto": false,
+   "motivo": "prezzi mancanti"
+  },
+  {
+   "ticker": "PMCB",
+   "anticipo": 5,
+   "fatto": false,
+   "motivo": "prezzi mancanti"
+  },
+  {
+   "ticker": "OPY",
+   "anticipo": 5,
+   "fatto": false,
+   "motivo": "prezzi mancanti"
+  },
+  {
+   "ticker": "DBI",
+   "anticipo": 5,
+   "fatto": false,
+   "motivo": "prezzi mancanti"
+  },
+  {
+   "ticker": "JNJ",
+   "anticipo": 5,
+   "fatto": false,
+   "motivo": "prezzi mancanti"
+  },
+  {
+   "ticker": "TNET",
+   "anticipo": 5,
+   "fatto": false,
+   "motivo": "prezzi mancanti"
+  },
+  {
+   "ticker": "OSPN",
+   "anticipo": 5,
+   "fatto": true,
+   "prezzo": 10.05,
+   "offerta": 10.5,
+   "azioni": 99,
+   "impegno": 994.95,
+   "sconto": 0.0448,
+   "ripartita": true,
+   "netto": 31.49,
+   "netto_ritenuta_persa": -124.43,
+   "ritenuta_15": 155.92
+  },
   {
    "ticker": "CNNE",
    "anticipo": 5,
@@ -286,6 +348,60 @@
    "netto": 19.39,
    "netto_ritenuta_persa": -62.28,
    "ritenuta_15": 81.67
+  },
+  {
+   "ticker": "AVTA",
+   "anticipo": 10,
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "CORT",
+   "anticipo": 10,
+   "fatto": false,
+   "motivo": "prezzi mancanti"
+  },
+  {
+   "ticker": "VVV",
+   "anticipo": 10,
+   "fatto": false,
+   "motivo": "prezzi mancanti"
+  },
+  {
+   "ticker": "PMCB",
+   "anticipo": 10,
+   "fatto": false,
+   "motivo": "prezzi mancanti"
+  },
+  {
+   "ticker": "OPY",
+   "anticipo": 10,
+   "fatto": false,
+   "motivo": "prezzi mancanti"
+  },
+  {
+   "ticker": "DBI",
+   "anticipo": 10,
+   "fatto": false,
+   "motivo": "prezzi mancanti"
+  },
+  {
+   "ticker": "JNJ",
+   "anticipo": 10,
+   "fatto": false,
+   "motivo": "prezzi mancanti"
+  },
+  {
+   "ticker": "TNET",
+   "anticipo": 10,
+   "fatto": false,
+   "motivo": "prezzi mancanti"
+  },
+  {
+   "ticker": "OSPN",
+   "anticipo": 10,
+   "fatto": false,
+   "motivo": "prezzi mancanti"
   },
   {
    "ticker": "CNNE",
@@ -576,18 +692,18 @@
  ],
  "sintesi": {
   "anticipo_5": {
-   "eventi": 23,
-   "eventi_fatti": 17,
-   "netto_medio": 36.02,
-   "netto_totale": 612.41,
+   "eventi": 32,
+   "eventi_fatti": 18,
+   "netto_medio": 35.77,
+   "netto_totale": 643.9,
    "quota_in_guadagno": 1.0,
    "peggiore": 2.07,
-   "netto_medio_ritenuta_persa": -54.2,
-   "solo_ripartite_netto_medio": 57.58,
+   "netto_medio_ritenuta_persa": -58.1,
+   "solo_ripartite_netto_medio": 54.98,
    "verdetto": "eventi insufficienti"
   },
   "anticipo_10": {
-   "eventi": 23,
+   "eventi": 32,
    "eventi_fatti": 17,
    "netto_medio": 37.29,
    "netto_totale": 633.85,
