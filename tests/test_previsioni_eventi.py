@@ -66,3 +66,25 @@ def test_la_chiave_non_esce_negli_errori(monkeypatch):
     monkeypatch.setattr(pe.urllib.request, "urlopen", rotto)
     g = pe.giudica([_p()], "SEGRETO", date(2027, 1, 14))
     assert "SEGRETO" not in json.dumps(g)
+
+
+def test_consenso_e_p_mercato():
+    cal = {"2027-01-11": {"macro": [{"giorno": "2027-01-13", "valuta": "USD", "evento": "Core CPI m/m",
+                                     "previsione": "0.3%", "precedente": "0.2%", "quando": "2027-01-13T08:30:00-05:00"}]},
+           "2027-01-14": {"macro": [{"giorno": "2027-01-13", "valuta": "USD", "evento": "Core CPI m/m",
+                                     "previsione": "0.1%"}]}}
+    p = _p(ff_titolo="Core CPI m/m")
+    c = pe.consenso([p], cal)
+    assert c["x"]["consenso"] == 0.3 and c["x"]["dal_calendario_del"] == "2027-01-11"
+    m = pe.con_mercato([p], c, {"CPILFESL": {"sigma": 0.1}})
+    assert 0.65 < m["x"]["p_mercato"] < 0.75  # P(X >= 0,25) con media 0,3 e sigma 0,1
+    occ = _p(ff_titolo="Unemployment Rate", ff_livello=True, misura="variazione", confronto=">", soglia=0)
+    cal2 = {"2027-01-04": {"macro": [{"giorno": "2027-01-13", "valuta": "USD", "evento": "Unemployment Rate",
+                                      "previsione": "4.1%", "precedente": "4.0%"}]}}
+    assert abs(pe.consenso([occ], cal2)["x"]["consenso"] - 0.1) < 1e-9
+    assert pe.numero("45K") == 45 and pe.numero("-0.1%") == -0.1
+
+
+def test_sigma_misurata_da_12_uscite():
+    es = [{"serie": "S", "valore": 0.3, "consenso": 0.2}] * 12
+    assert pe.sigma_misurata("S", es) == 0.1 and pe.sigma_misurata("S", es[:11]) is None
