@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-23 21:33 UTC",
+ "generato": "2026-12-23 21:38 UTC",
  "indice_dal": "2008-01-02",
  "indice_salto_massimo": 0.123,
  "serie_dal": {
@@ -2763,6 +2763,2086 @@
    "eccesso": -0.3894,
    "sparita": false,
    "salto": false
+  }
+ ],
+ "diagnosi": [
+  {
+   "nome": "Saint-Gobain",
+   "giorno": "2009-02-23",
+   "variazioni": [
+    0.041,
+    -0.15,
+    -0.105,
+    -0.091,
+    -0.015,
+    -0.083
+   ],
+   "sottoscrizione": -0.0429,
+   "sottoscrizione_dal_giorno_dopo": 0.0324
+  },
+  {
+   "nome": "CRH",
+   "giorno": "2009-03-04",
+   "variazioni": [
+    -0.044,
+    -0.008,
+    0.188,
+    -0.09,
+    -0.03,
+    -0.081
+   ]
+  },
+  {
+   "nome": "Pernod Ricard",
+   "giorno": "2009-04-16",
+   "variazioni": [
+    0.017,
+    0.035,
+    0.044,
+    -0.031,
+    -0.005,
+    0.049
+   ],
+   "sottoscrizione": 0.0201,
+   "sottoscrizione_dal_giorno_dopo": 0.0639
+  },
+  {
+   "nome": "Snam Rete Gas",
+   "giorno": "2009-04-27",
+   "variazioni": [
+    0.0,
+    -0.006,
+    0.042,
+    -0.035,
+    -0.014,
+    0.014
+   ],
+   "sottoscrizione": -0.019,
+   "sottoscrizione_dal_giorno_dopo": -0.0036
+  },
+  {
+   "nome": "Faurecia 2009",
+   "giorno": "2009-04-30",
+   "variazioni": [
+    -0.044,
+    0.086,
+    -0.11,
+    -0.06,
+    0.0,
+    -0.029
+   ],
+   "sottoscrizione": -0.0699,
+   "sottoscrizione_dal_giorno_dopo": 0.0059
+  },
+  {
+   "nome": "Imerys",
+   "giorno": "2009-05-06",
+   "variazioni": [
+    0.044,
+    0.128,
+    -0.039,
+    0.0,
+    0.045,
+    -0.043
+   ],
+   "sottoscrizione": -0.0368,
+   "sottoscrizione_dal_giorno_dopo": -0.0468
+  },
+  {
+   "nome": "Danone",
+   "giorno": "2009-06-01",
+   "variazioni": [
+    -0.028,
+    -0.025,
+    0.013,
+    0.01,
+    -0.02,
+    -0.023
+   ],
+   "sottoscrizione": 0.0577,
+   "sottoscrizione_dal_giorno_dopo": 0.0485
+  },
+  {
+   "nome": "Enel",
+   "giorno": "2009-06-01",
+   "variazioni": [
+    -0.01,
+    -0.056,
+    0.042,
+    0.007,
+    -0.029,
+    -0.018
+   ],
+   "sottoscrizione": 0.0978,
+   "sottoscrizione_dal_giorno_dopo": 0.0923
+  },
+  {
+   "nome": "Infineon 2009",
+   "giorno": "2009-07-20",
+   "variazioni": [
+    0.118,
+    -0.05,
+    -0.034,
+    0.065,
+    -0.016,
+    -0.008
+   ],
+   "sottoscrizione": -0.0581,
+   "sottoscrizione_dal_giorno_dopo": -0.1098
+  },
+  {
+   "nome": "Rhoen-Klinikum 2009",
+   "giorno": "2009-07-22",
+   "variazioni": [
+    -0.013,
+    -0.014,
+    0.008,
+    0.001,
+    -0.007,
+    -0.007
+   ]
+  },
+  {
+   "nome": "Wienerberger 2009",
+   "giorno": "2009-09-15",
+   "variazioni": [
+    0.006,
+    -0.026,
+    0.073,
+    -0.021,
+    -0.041,
+    0.007
+   ],
+   "sottoscrizione": -0.0399,
+   "sottoscrizione_dal_giorno_dopo": -0.0033
+  },
+  {
+   "nome": "HeidelbergCement 2009",
+   "giorno": "2009-09-23",
+   "variazioni": [
+    -0.046,
+    0.109,
+    -0.005,
+    -0.047,
+    -0.002,
+    0.017
+   ]
+  },
+  {
+   "nome": "BNP Paribas",
+   "giorno": "2009-09-30",
+   "variazioni": [
+    0.022,
+    0.024,
+    -0.057,
+    -0.038,
+    -0.033,
+    0.007
+   ],
+   "sottoscrizione": 0.0052,
+   "sottoscrizione_dal_giorno_dopo": 0.0317
+  },
+  {
+   "nome": "Bilfinger Berger 2009",
+   "giorno": "2009-10-07",
+   "variazioni": [
+    0.038,
+    0.064,
+    0.012,
+    0.004,
+    0.007,
+    0.004
+   ],
+   "sottoscrizione": 0.0085,
+   "sottoscrizione_dal_giorno_dopo": 0.012
+  },
+  {
+   "nome": "Societe Generale",
+   "giorno": "2009-10-08",
+   "variazioni": [
+    0.029,
+    -0.059,
+    -0.0,
+    -0.007,
+    0.0,
+    -0.033
+   ],
+   "sottoscrizione": -0.0103,
+   "sottoscrizione_dal_giorno_dopo": -0.0049
+  },
+  {
+   "nome": "Tiscali",
+   "giorno": "2009-10-12",
+   "variazioni": [
+    0.043,
+    -0.011,
+    -0.84,
+    0.736,
+    0.75,
+    -0.337
+   ],
+   "sottoscrizione": -0.6684,
+   "sottoscrizione_dal_giorno_dopo": -0.8144
+  },
+  {
+   "nome": "AXA",
+   "giorno": "2009-11-10",
+   "variazioni": [
+    0.005,
+    0.004,
+    0.02,
+    -0.01,
+    -0.01,
+    -0.012
+   ],
+   "sottoscrizione": -0.0159,
+   "sottoscrizione_dal_giorno_dopo": -0.0019
+  },
+  {
+   "nome": "K+S 2009",
+   "giorno": "2009-11-27",
+   "variazioni": [
+    0.04,
+    -0.036,
+    0.031,
+    -0.016,
+    0.066,
+    0.006
+   ],
+   "sottoscrizione": 0.0251,
+   "sottoscrizione_dal_giorno_dopo": 0.0264
+  },
+  {
+   "nome": "ING",
+   "giorno": "2009-11-30",
+   "variazioni": [
+    -0.073,
+    -0.043,
+    -0.053,
+    0.049,
+    -0.03,
+    0.002
+   ],
+   "sottoscrizione": 0.0848,
+   "sottoscrizione_dal_giorno_dopo": 0.0587
+  },
+  {
+   "nome": "UniCredit",
+   "giorno": "2010-01-11",
+   "variazioni": [
+    0.024,
+    0.009,
+    0.002,
+    -0.008,
+    -0.008,
+    0.009
+   ],
+   "sottoscrizione": -0.0687,
+   "sottoscrizione_dal_giorno_dopo": -0.0708
+  },
+  {
+   "nome": "Continental 2010",
+   "giorno": "2010-01-12",
+   "variazioni": [
+    0.018,
+    -0.049,
+    -0.052,
+    0.033,
+    -0.005,
+    -0.031
+   ],
+   "sottoscrizione": 0.0175,
+   "sottoscrizione_dal_giorno_dopo": -0.0113
+  },
+  {
+   "nome": "Safilo Group",
+   "giorno": "2010-02-08",
+   "variazioni": [
+    -0.049,
+    0.052,
+    -0.045,
+    -0.054,
+    0.0,
+    -0.033
+   ],
+   "sottoscrizione": -0.174,
+   "sottoscrizione_dal_giorno_dopo": -0.1193
+  },
+  {
+   "nome": "Volkswagen 2010",
+   "giorno": "2010-03-31",
+   "variazioni": [
+    0.002,
+    -0.021,
+    0.006,
+    0.024,
+    0.023,
+    -0.007
+   ],
+   "sottoscrizione": -0.0002,
+   "sottoscrizione_dal_giorno_dopo": -0.0094
+  },
+  {
+   "nome": "Technicolor 2010",
+   "giorno": "2010-04-29",
+   "variazioni": [
+    -0.007,
+    -0.065,
+    0.092,
+    -0.029,
+    -0.013,
+    -0.06
+   ],
+   "sottoscrizione": -0.1678,
+   "sottoscrizione_dal_giorno_dopo": -0.1503
+  },
+  {
+   "nome": "Transgene 2010",
+   "giorno": "2010-05-11",
+   "variazioni": [
+    -0.052,
+    0.092,
+    -0.013,
+    0.022,
+    -0.017,
+    -0.022
+   ],
+   "sottoscrizione": 0.0952,
+   "sottoscrizione_dal_giorno_dopo": 0.0855
+  },
+  {
+   "nome": "Bank of Ireland 2010",
+   "giorno": "2010-05-20",
+   "variazioni": [
+    -0.021,
+    -0.018,
+    -0.14,
+    0.012,
+    -0.057,
+    -0.089
+   ]
+  },
+  {
+   "nome": "Unipol Gruppo Finanziario",
+   "giorno": "2010-06-21",
+   "variazioni": [
+    0.001,
+    0.034,
+    -0.014,
+    -0.021,
+    -0.029,
+    -0.033
+   ],
+   "sottoscrizione": -0.0743,
+   "sottoscrizione_dal_giorno_dopo": -0.0601
+  },
+  {
+   "nome": "Heidelberger Druckmaschinen 2010",
+   "giorno": "2010-09-14",
+   "variazioni": [
+    -0.003,
+    -0.025,
+    0.074,
+    -0.039,
+    -0.029,
+    -0.006
+   ],
+   "sottoscrizione": -0.1336,
+   "sottoscrizione_dal_giorno_dopo": -0.1076
+  },
+  {
+   "nome": "Deutsche Bank 2010",
+   "giorno": "2010-09-22",
+   "variazioni": [
+    0.015,
+    -0.045,
+    0.004,
+    0.002,
+    0.0,
+    0.001
+   ],
+   "sottoscrizione": -0.0001,
+   "sottoscrizione_dal_giorno_dopo": -0.0027
+  },
+  {
+   "nome": "Michelin",
+   "giorno": "2010-09-30",
+   "variazioni": [
+    -0.102,
+    -0.016,
+    0.002,
+    -0.032,
+    0.015,
+    0.022
+   ],
+   "sottoscrizione": 0.0148,
+   "sottoscrizione_dal_giorno_dopo": 0.0479
+  },
+  {
+   "nome": "BBVA 2010",
+   "giorno": "2010-11-04",
+   "variazioni": [
+    0.011,
+    -0.035,
+    -0.007,
+    -0.013,
+    -0.015,
+    0.015
+   ],
+   "sottoscrizione": -0.0542,
+   "sottoscrizione_dal_giorno_dopo": -0.0407
+  },
+  {
+   "nome": "Deutsche EuroShop 2010 (novembre)",
+   "giorno": "2010-11-08",
+   "variazioni": [
+    0.007,
+    0.007,
+    0.004,
+    -0.022,
+    -0.026,
+    -0.019
+   ],
+   "sottoscrizione": -0.0452,
+   "sottoscrizione_dal_giorno_dopo": -0.0175
+  },
+  {
+   "nome": "Verbund 2010",
+   "giorno": "2010-11-09",
+   "variazioni": [
+    -0.019,
+    -0.019,
+    0.026,
+    0.004,
+    -0.027,
+    0.014
+   ],
+   "sottoscrizione": -0.0525,
+   "sottoscrizione_dal_giorno_dopo": -0.0625
+  },
+  {
+   "nome": "Risanamento",
+   "giorno": "2011-01-17",
+   "variazioni": [
+    0.237,
+    -0.043,
+    -0.07,
+    -0.004,
+    -0.008,
+    -0.002
+   ],
+   "sottoscrizione": 0.0377,
+   "sottoscrizione_dal_giorno_dopo": 0.0507
+  },
+  {
+   "nome": "Gildemeister 2011",
+   "giorno": "2011-03-29",
+   "variazioni": [
+    0.07,
+    -0.01,
+    0.001,
+    -0.005,
+    -0.008,
+    0.02
+   ]
+  },
+  {
+   "nome": "Porsche Automobil Holding 2011",
+   "giorno": "2011-03-30",
+   "variazioni": [
+    0.067,
+    -0.042,
+    -0.025,
+    -0.035,
+    -0.016,
+    0.011
+   ],
+   "sottoscrizione": -0.0726,
+   "sottoscrizione_dal_giorno_dopo": -0.0464
+  },
+  {
+   "nome": "Intesa Sanpaolo",
+   "giorno": "2011-05-23",
+   "variazioni": [
+    0.002,
+    -0.036,
+    -0.022,
+    -0.011,
+    0.051,
+    -0.007
+   ],
+   "sottoscrizione": 0.0612,
+   "sottoscrizione_dal_giorno_dopo": 0.0737
+  },
+  {
+   "nome": "Commerzbank 2011",
+   "giorno": "2011-05-24",
+   "variazioni": [
+    0.007,
+    -0.053,
+    0.009,
+    0.061,
+    0.002,
+    -0.008
+   ],
+   "sottoscrizione": 0.0778,
+   "sottoscrizione_dal_giorno_dopo": 0.0246
+  },
+  {
+   "nome": "Monte dei Paschi di Siena",
+   "giorno": "2011-06-20",
+   "variazioni": [
+    -0.039,
+    0.001,
+    -0.026,
+    0.006,
+    -0.018,
+    -0.051
+   ],
+   "sottoscrizione": -0.1707,
+   "sottoscrizione_dal_giorno_dopo": -0.1645
+  },
+  {
+   "nome": "Soitec 2011",
+   "giorno": "2011-07-01",
+   "variazioni": [
+    0.013,
+    0.063,
+    0.054,
+    -0.005,
+    -0.003,
+    -0.012
+   ],
+   "sottoscrizione": -0.0548,
+   "sottoscrizione_dal_giorno_dopo": -0.048
+  },
+  {
+   "nome": "Bank of Ireland 2011",
+   "giorno": "2011-07-12",
+   "variazioni": [
+    0.009,
+    -0.129,
+    0.008,
+    -0.03,
+    0.01,
+    0.01
+   ],
+   "sottoscrizione": 0.0052,
+   "sottoscrizione_dal_giorno_dopo": 0.0448
+  },
+  {
+   "nome": "Ipsos",
+   "giorno": "2011-09-12",
+   "variazioni": [
+    -0.05,
+    -0.043,
+    -0.032,
+    0.008,
+    0.006,
+    -0.003
+   ],
+   "sottoscrizione": 0.0315,
+   "sottoscrizione_dal_giorno_dopo": 0.0331
+  },
+  {
+   "nome": "Orpea 2011",
+   "giorno": "2011-11-17",
+   "variazioni": [
+    -0.047,
+    -0.029,
+    -0.024,
+    -0.06,
+    0.049,
+    0.011
+   ],
+   "sottoscrizione": -0.0467,
+   "sottoscrizione_dal_giorno_dopo": 0.0091
+  },
+  {
+   "nome": "Juventus",
+   "giorno": "2011-12-19",
+   "variazioni": [
+    0.037,
+    -0.084,
+    0.199,
+    0.216,
+    0.178,
+    -0.123
+   ],
+   "sottoscrizione": -0.5309,
+   "sottoscrizione_dal_giorno_dopo": -0.6085
+  },
+  {
+   "nome": "UniCredit",
+   "giorno": "2012-01-09",
+   "variazioni": [
+    -0.173,
+    -0.111,
+    -0.128,
+    0.06,
+    0.055,
+    0.135
+   ],
+   "sottoscrizione": 0.5326,
+   "sottoscrizione_dal_giorno_dopo": 0.4612
+  },
+  {
+   "nome": "TAG Immobilien 2012 (marzo)",
+   "giorno": "2012-03-02",
+   "variazioni": [
+    -0.03,
+    0.017,
+    0.009,
+    -0.009,
+    -0.023,
+    0.004
+   ],
+   "sottoscrizione": 0.0081,
+   "sottoscrizione_dal_giorno_dopo": 0.0109
+  },
+  {
+   "nome": "UNIQA 2012",
+   "giorno": "2012-06-28",
+   "variazioni": [
+    -0.027,
+    -0.005,
+    0.012,
+    0.0,
+    -0.03,
+    0.009
+   ],
+   "sottoscrizione": -0.0858,
+   "sottoscrizione_dal_giorno_dopo": -0.0591
+  },
+  {
+   "nome": "Unipol Gruppo Finanziario",
+   "giorno": "2012-07-16",
+   "variazioni": [
+    -0.053,
+    -0.078,
+    0.432,
+    -0.134,
+    -0.032,
+    -0.092
+   ],
+   "sottoscrizione": -0.4878,
+   "sottoscrizione_dal_giorno_dopo": -0.4071
+  },
+  {
+   "nome": "Banco Comercial Portugues 2012",
+   "giorno": "2012-09-11",
+   "variazioni": [
+    0.06,
+    0.034,
+    0.193,
+    0.057,
+    -0.081,
+    -0.074
+   ]
+  },
+  {
+   "nome": "CGG Veritas 2012",
+   "giorno": "2012-09-28",
+   "variazioni": [
+    -0.019,
+    0.024,
+    0.006,
+    0.014,
+    -0.02,
+    -0.007
+   ],
+   "sottoscrizione": 0.014,
+   "sottoscrizione_dal_giorno_dopo": 0.0147
+  },
+  {
+   "nome": "TAG Immobilien 2012 (dicembre)",
+   "giorno": "2012-11-23",
+   "variazioni": [
+    0.004,
+    0.027,
+    -0.029,
+    -0.007,
+    0.022,
+    -0.011
+   ],
+   "sottoscrizione": 0.0168,
+   "sottoscrizione_dal_giorno_dopo": 0.0192
+  },
+  {
+   "nome": "SBM Offshore",
+   "giorno": "2013-04-04",
+   "variazioni": [
+    0.012,
+    -0.028,
+    0.001,
+    -0.028,
+    0.014,
+    0.003
+   ],
+   "sottoscrizione": -0.029,
+   "sottoscrizione_dal_giorno_dopo": -0.0178
+  },
+  {
+   "nome": "KPN",
+   "giorno": "2013-04-26",
+   "variazioni": [
+    0.03,
+    -0.068,
+    -0.017,
+    -0.017,
+    0.044,
+    -0.005
+   ],
+   "sottoscrizione": 0.0452,
+   "sottoscrizione_dal_giorno_dopo": 0.0704
+  },
+  {
+   "nome": "Commerzbank 2013",
+   "giorno": "2013-05-15",
+   "variazioni": [
+    -0.047,
+    -0.063,
+    -0.163,
+    -0.037,
+    0.041,
+    0.088
+   ],
+   "sottoscrizione": 0.04,
+   "sottoscrizione_dal_giorno_dopo": 0.0809
+  },
+  {
+   "nome": "National Bank of Greece 2013",
+   "giorno": "2013-05-24",
+   "variazioni": [
+    -0.096,
+    -0.135,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "sottoscrizione": -0.5159,
+   "sottoscrizione_dal_giorno_dopo": -0.5107
+  },
+  {
+   "nome": "RCS MediaGroup",
+   "giorno": "2013-06-17",
+   "variazioni": [
+    0.127,
+    -0.063,
+    0.315,
+    -0.137,
+    -0.079,
+    -0.111
+   ],
+   "sottoscrizione": -0.4535,
+   "sottoscrizione_dal_giorno_dopo": -0.3674
+  },
+  {
+   "nome": "Maire Tecnimont",
+   "giorno": "2013-07-01",
+   "variazioni": [
+    -0.05,
+    -0.065,
+    0.439,
+    -0.302,
+    0.02,
+    -0.059
+   ],
+   "sottoscrizione": -0.4328,
+   "sottoscrizione_dal_giorno_dopo": -0.1731
+  },
+  {
+   "nome": "Gildemeister 2013",
+   "giorno": "2013-08-30",
+   "variazioni": [
+    -0.009,
+    0.027,
+    0.034,
+    -0.02,
+    -0.02,
+    -0.032
+   ]
+  },
+  {
+   "nome": "Banco Sabadell 2013",
+   "giorno": "2013-09-16",
+   "variazioni": [
+    -0.001,
+    -0.065,
+    0.034,
+    -0.006,
+    0.007,
+    0.028
+   ]
+  },
+  {
+   "nome": "AT&S 2013",
+   "giorno": "2013-09-19",
+   "variazioni": [
+    -0.116,
+    0.082,
+    -0.019,
+    -0.008,
+    -0.003,
+    -0.01
+   ],
+   "sottoscrizione": -0.0538,
+   "sottoscrizione_dal_giorno_dopo": -0.0504
+  },
+  {
+   "nome": "Nexans",
+   "giorno": "2013-10-17",
+   "variazioni": [
+    -0.15,
+    -0.029,
+    0.012,
+    0.059,
+    -0.017,
+    -0.013
+   ],
+   "sottoscrizione": 0.0188,
+   "sottoscrizione_dal_giorno_dopo": -0.0323
+  },
+  {
+   "nome": "Raiffeisen Bank International 2014",
+   "giorno": "2014-01-24",
+   "variazioni": [
+    0.028,
+    0.062,
+    -0.018,
+    -0.034,
+    -0.005,
+    -0.025
+   ],
+   "sottoscrizione": -0.0658,
+   "sottoscrizione_dal_giorno_dopo": -0.0425
+  },
+  {
+   "nome": "Solocal (PagesJaunes) 2014",
+   "giorno": "2014-05-15",
+   "variazioni": [
+    0.024,
+    -0.047,
+    0.052,
+    -0.129,
+    -0.027,
+    -0.014
+   ],
+   "sottoscrizione": -0.082,
+   "sottoscrizione_dal_giorno_dopo": 0.0623
+  },
+  {
+   "nome": "Deutsche Bank 2014",
+   "giorno": "2014-06-06",
+   "variazioni": [
+    0.006,
+    -0.038,
+    0.034,
+    0.006,
+    -0.005,
+    -0.0
+   ],
+   "sottoscrizione": -0.0402,
+   "sottoscrizione_dal_giorno_dopo": -0.0414
+  },
+  {
+   "nome": "Monte dei Paschi di Siena",
+   "giorno": "2014-06-09",
+   "variazioni": [
+    0.002,
+    -0.019,
+    0.2,
+    0.199,
+    -0.201,
+    -0.007
+   ],
+   "sottoscrizione": -0.214,
+   "sottoscrizione_dal_giorno_dopo": -0.3385
+  },
+  {
+   "nome": "Citycon 2014",
+   "giorno": "2014-06-10",
+   "variazioni": [
+    0.039,
+    0.0,
+    -0.017,
+    -0.007,
+    -0.021,
+    0.004
+   ]
+  },
+  {
+   "nome": "BPER (Popolare dell'Emilia Romagna)",
+   "giorno": "2014-06-23",
+   "variazioni": [
+    -0.042,
+    -0.044,
+    -0.026,
+    0.007,
+    -0.008,
+    -0.008
+   ],
+   "sottoscrizione": 0.0063,
+   "sottoscrizione_dal_giorno_dopo": -0.0021
+  },
+  {
+   "nome": "Banco Comercial Portugues 2014",
+   "giorno": "2014-07-01",
+   "variazioni": [
+    0.012,
+    0.049,
+    0.269,
+    -0.061,
+    -0.05,
+    -0.08
+   ]
+  },
+  {
+   "nome": "SGL Carbon 2014",
+   "giorno": "2014-09-30",
+   "variazioni": [
+    0.003,
+    -0.122,
+    0.047,
+    0.023,
+    -0.035,
+    -0.026
+   ],
+   "sottoscrizione": -0.0953,
+   "sottoscrizione_dal_giorno_dopo": -0.1205
+  },
+  {
+   "nome": "Trevi Finanziaria",
+   "giorno": "2014-10-20",
+   "variazioni": [
+    -0.054,
+    0.015,
+    -0.091,
+    -0.05,
+    0.013,
+    0.054
+   ],
+   "sottoscrizione": -0.1145,
+   "sottoscrizione_dal_giorno_dopo": -0.0445
+  },
+  {
+   "nome": "Telekom Austria 2014",
+   "giorno": "2014-11-10",
+   "variazioni": [
+    -0.009,
+    0.026,
+    0.005,
+    0.022,
+    -0.02,
+    -0.02
+   ],
+   "sottoscrizione": -0.0505,
+   "sottoscrizione_dal_giorno_dopo": -0.0684
+  },
+  {
+   "nome": "Arkema",
+   "giorno": "2014-11-20",
+   "variazioni": [
+    0.014,
+    -0.021,
+    -0.032,
+    0.042,
+    -0.016,
+    -0.001
+   ],
+   "sottoscrizione": 0.1189,
+   "sottoscrizione_dal_giorno_dopo": 0.092
+  },
+  {
+   "nome": "Societe des Bains de Mer",
+   "giorno": "2015-02-26",
+   "variazioni": [
+    0.0,
+    0.0,
+    -0.024,
+    -0.008,
+    -0.015,
+    -0.002
+   ],
+   "sottoscrizione": -0.1201,
+   "sottoscrizione_dal_giorno_dopo": -0.1092
+  },
+  {
+   "nome": "Metsa Board 2015",
+   "giorno": "2015-02-27",
+   "variazioni": [
+    -0.015,
+    0.009,
+    0.026,
+    -0.003,
+    -0.024,
+    0.002
+   ],
+   "sottoscrizione": -0.0052,
+   "sottoscrizione_dal_giorno_dopo": -0.0033
+  },
+  {
+   "nome": "Telefonica 2015",
+   "giorno": "2015-03-30",
+   "variazioni": [
+    -0.001,
+    -0.006,
+    0.004,
+    -0.005,
+    0.002,
+    0.002
+   ],
+   "sottoscrizione": -0.0229,
+   "sottoscrizione_dal_giorno_dopo": -0.025
+  },
+  {
+   "nome": "Deutsche Wohnen 2015",
+   "giorno": "2015-05-21",
+   "variazioni": [
+    0.044,
+    -0.036,
+    0.072,
+    -0.007,
+    -0.016,
+    0.024
+   ]
+  },
+  {
+   "nome": "Rubis 2015",
+   "giorno": "2015-05-21",
+   "variazioni": [
+    0.008,
+    0.005,
+    -0.015,
+    0.004,
+    -0.012,
+    -0.017
+   ],
+   "sottoscrizione": 0.0462,
+   "sottoscrizione_dal_giorno_dopo": 0.0397
+  },
+  {
+   "nome": "Monte dei Paschi di Siena",
+   "giorno": "2015-05-25",
+   "variazioni": [
+    -0.03,
+    0.007,
+    0.113,
+    -0.168,
+    0.04,
+    -0.013
+   ],
+   "sottoscrizione": -0.139,
+   "sottoscrizione_dal_giorno_dopo": 0.0176
+  },
+  {
+   "nome": "Citycon 2015",
+   "giorno": "2015-06-16",
+   "variazioni": [
+    -0.021,
+    -0.005,
+    0.026,
+    -0.003,
+    -0.01,
+    0.012
+   ]
+  },
+  {
+   "nome": "Deutsche Annington (oggi Vonovia) 2015",
+   "giorno": "2015-06-17",
+   "variazioni": [
+    -0.055,
+    0.009,
+    0.112,
+    -0.019,
+    0.011,
+    0.024
+   ],
+   "sottoscrizione": 0.0455,
+   "sottoscrizione_dal_giorno_dopo": 0.0675
+  },
+  {
+   "nome": "Latecoere 2015",
+   "giorno": "2015-08-27",
+   "variazioni": [
+    0.012,
+    0.048,
+    -0.28,
+    -0.062,
+    -0.048,
+    -0.043
+   ],
+   "sottoscrizione": -0.0731,
+   "sottoscrizione_dal_giorno_dopo": -0.0087
+  },
+  {
+   "nome": "Technicolor 2015",
+   "giorno": "2015-10-22",
+   "variazioni": [
+    0.02,
+    0.014,
+    -0.003,
+    -0.002,
+    0.003,
+    -0.034
+   ],
+   "sottoscrizione": -0.0046,
+   "sottoscrizione_dal_giorno_dopo": 0.0171
+  },
+  {
+   "nome": "Parrot",
+   "giorno": "2015-11-23",
+   "variazioni": [
+    -0.057,
+    -0.056,
+    -0.251,
+    -0.086,
+    -0.041,
+    0.091
+   ],
+   "sottoscrizione": 0.0612,
+   "sottoscrizione_dal_giorno_dopo": 0.1471
+  },
+  {
+   "nome": "Solvay",
+   "giorno": "2015-12-04",
+   "variazioni": [
+    -0.015,
+    -0.043,
+    -0.025,
+    0.023,
+    -0.021,
+    -0.01
+   ],
+   "sottoscrizione": 0.0307,
+   "sottoscrizione_dal_giorno_dopo": 0.0138
+  },
+  {
+   "nome": "CGG 2016",
+   "giorno": "2016-01-14",
+   "variazioni": [
+    -0.06,
+    -0.064,
+    -0.065,
+    -0.096,
+    0.0,
+    0.024
+   ],
+   "sottoscrizione": -0.1348,
+   "sottoscrizione_dal_giorno_dopo": -0.0724
+  },
+  {
+   "nome": "Saipem",
+   "giorno": "2016-01-25",
+   "variazioni": [
+    -0.059,
+    -0.206,
+    0.185,
+    -0.01,
+    -0.114,
+    0.03
+   ],
+   "sottoscrizione": -0.4487,
+   "sottoscrizione_dal_giorno_dopo": -0.4355
+  },
+  {
+   "nome": "Nyrstar 2016",
+   "giorno": "2016-02-08",
+   "variazioni": [
+    0.112,
+    -0.025,
+    -0.068,
+    -0.103,
+    0.112,
+    -0.036
+   ],
+   "sottoscrizione": -0.023,
+   "sottoscrizione_dal_giorno_dopo": 0.0764
+  },
+  {
+   "nome": "ArcelorMittal",
+   "giorno": "2016-03-15",
+   "variazioni": [
+    0.112,
+    0.025,
+    0.107,
+    0.005,
+    0.1,
+    0.009
+   ],
+   "sottoscrizione": 0.0997,
+   "sottoscrizione_dal_giorno_dopo": 0.0943
+  },
+  {
+   "nome": "Vallourec 2016",
+   "giorno": "2016-04-11",
+   "variazioni": [
+    0.068,
+    -0.006,
+    -0.032,
+    -0.024,
+    0.069,
+    -0.024
+   ],
+   "sottoscrizione": 0.1335,
+   "sottoscrizione_dal_giorno_dopo": 0.169
+  },
+  {
+   "nome": "Vossloh 2016",
+   "giorno": "2016-05-31",
+   "variazioni": [
+    0.003,
+    0.001,
+    0.019,
+    -0.014,
+    -0.009,
+    -0.018
+   ]
+  },
+  {
+   "nome": "Air Liquide",
+   "giorno": "2016-09-14",
+   "variazioni": [
+    -0.01,
+    0.048,
+    0.013,
+    -0.009,
+    -0.008,
+    0.007
+   ],
+   "sottoscrizione": -0.0411,
+   "sottoscrizione_dal_giorno_dopo": -0.0245
+  },
+  {
+   "nome": "SGL Carbon 2016",
+   "giorno": "2016-11-30",
+   "variazioni": [
+    -0.028,
+    -0.04,
+    0.004,
+    -0.017,
+    0.001,
+    -0.011
+   ],
+   "sottoscrizione": -0.1267,
+   "sottoscrizione_dal_giorno_dopo": -0.1146
+  },
+  {
+   "nome": "Banco Comercial Portugues 2017",
+   "giorno": "2017-01-17",
+   "variazioni": [
+    0.057,
+    -0.076,
+    0.157,
+    0.006,
+    -0.114,
+    0.104
+   ],
+   "sottoscrizione": 0.045,
+   "sottoscrizione_dal_giorno_dopo": 0.0407
+  },
+  {
+   "nome": "UniCredit",
+   "giorno": "2017-02-06",
+   "variazioni": [
+    -0.017,
+    0.0,
+    -0.069,
+    0.005,
+    0.011,
+    0.014
+   ],
+   "sottoscrizione": -0.0274,
+   "sottoscrizione_dal_giorno_dopo": -0.0297
+  },
+  {
+   "nome": "Deutsche Bank 2017",
+   "giorno": "2017-03-21",
+   "variazioni": [
+    -0.015,
+    -0.037,
+    0.043,
+    -0.017,
+    0.002,
+    -0.014
+   ],
+   "sottoscrizione": -0.0491,
+   "sottoscrizione_dal_giorno_dopo": -0.0365
+  },
+  {
+   "nome": "Santander 2017",
+   "giorno": "2017-07-06",
+   "variazioni": [
+    -0.008,
+    -0.006,
+    0.009,
+    -0.011,
+    0.0,
+    -0.008
+   ],
+   "sottoscrizione": -0.0409,
+   "sottoscrizione_dal_giorno_dopo": -0.0304
+  },
+  {
+   "nome": "Anima Holding",
+   "giorno": "2018-03-26",
+   "variazioni": [
+    -0.022,
+    -0.033,
+    -0.007,
+    -0.002,
+    -0.011,
+    0.028
+   ],
+   "sottoscrizione": 0.0082,
+   "sottoscrizione_dal_giorno_dopo": 0.0231
+  },
+  {
+   "nome": "Bayer 2018",
+   "giorno": "2018-06-06",
+   "variazioni": [
+    -0.006,
+    -0.016,
+    -0.001,
+    -0.005,
+    -0.005,
+    -0.011
+   ],
+   "sottoscrizione": -0.0189,
+   "sottoscrizione_dal_giorno_dopo": -0.0172
+  },
+  {
+   "nome": "Prysmian",
+   "giorno": "2018-07-02",
+   "variazioni": [
+    -0.045,
+    0.047,
+    -0.018,
+    0.038,
+    -0.02,
+    -0.004
+   ],
+   "sottoscrizione": 0.0475,
+   "sottoscrizione_dal_giorno_dopo": 0.0161
+  },
+  {
+   "nome": "BF (Bonifiche Ferraresi)",
+   "giorno": "2018-11-26",
+   "variazioni": [
+    0.035,
+    0.025,
+    -0.012,
+    -0.017,
+    0.029,
+    0.0
+   ],
+   "sottoscrizione": 0.0786,
+   "sottoscrizione_dal_giorno_dopo": 0.0952
+  },
+  {
+   "nome": "Safilo Group",
+   "giorno": "2018-12-03",
+   "variazioni": [
+    -0.019,
+    -0.103,
+    -0.025,
+    0.016,
+    -0.048,
+    0.021
+   ],
+   "sottoscrizione": -0.1041,
+   "sottoscrizione_dal_giorno_dopo": -0.1233
+  },
+  {
+   "nome": "Cellnex 2019 (marzo)",
+   "giorno": "2019-03-04",
+   "variazioni": [
+    -0.039,
+    0.063,
+    0.042,
+    0.02,
+    -0.0,
+    -0.002
+   ]
+  },
+  {
+   "nome": "Ramsay Generale de Sante",
+   "giorno": "2019-03-25",
+   "variazioni": [
+    0.0,
+    0.0,
+    -0.02,
+    0.031,
+    -0.036,
+    -0.021
+   ],
+   "sottoscrizione": -0.0795,
+   "sottoscrizione_dal_giorno_dopo": -0.1003
+  },
+  {
+   "nome": "Voltalia 2019",
+   "giorno": "2019-06-25",
+   "variazioni": [
+    -0.022,
+    -0.032,
+    -0.026,
+    -0.023,
+    0.011,
+    -0.017
+   ],
+   "sottoscrizione": 0.0392,
+   "sottoscrizione_dal_giorno_dopo": 0.061
+  },
+  {
+   "nome": "Cellnex 2019 (ottobre)",
+   "giorno": "2019-10-11",
+   "variazioni": [
+    0.034,
+    0.002,
+    0.001,
+    0.035,
+    0.032,
+    0.024
+   ]
+  },
+  {
+   "nome": "Juventus",
+   "giorno": "2019-12-02",
+   "variazioni": [
+    -0.006,
+    -0.015,
+    -0.005,
+    -0.005,
+    0.029,
+    0.011
+   ],
+   "sottoscrizione": -0.0297,
+   "sottoscrizione_dal_giorno_dopo": -0.031
+  },
+  {
+   "nome": "Finnair 2020",
+   "giorno": "2020-06-11",
+   "variazioni": [
+    -0.051,
+    -0.044,
+    0.546,
+    -0.054,
+    -0.031,
+    0.062
+   ],
+   "sottoscrizione": -0.3362,
+   "sottoscrizione_dal_giorno_dopo": -0.2888
+  },
+  {
+   "nome": "ADO Properties (oggi Adler Group) 2020",
+   "giorno": "2020-07-06",
+   "variazioni": [
+    -0.027,
+    0.054,
+    0.051,
+    0.033,
+    0.012,
+    -0.025
+   ]
+  },
+  {
+   "nome": "Cellnex 2020",
+   "giorno": "2020-07-27",
+   "variazioni": [
+    0.083,
+    -0.039,
+    -0.017,
+    0.009,
+    0.015,
+    -0.009
+   ]
+  },
+  {
+   "nome": "Technicolor 2020",
+   "giorno": "2020-08-07",
+   "variazioni": [
+    0.031,
+    0.033,
+    0.007,
+    -0.102,
+    0.033,
+    -0.006
+   ],
+   "sottoscrizione": -0.0512,
+   "sottoscrizione_dal_giorno_dopo": 0.0609
+  },
+  {
+   "nome": "Solocal 2020",
+   "giorno": "2020-09-11",
+   "variazioni": [
+    -0.109,
+    0.071,
+    0.393,
+    0.02,
+    -0.121,
+    -0.002
+   ],
+   "sottoscrizione": -0.2928,
+   "sottoscrizione_dal_giorno_dopo": -0.3046
+  },
+  {
+   "nome": "IAG 2020",
+   "giorno": "2020-09-14",
+   "variazioni": [
+    -0.014,
+    -0.035,
+    0.047,
+    -0.013,
+    0.003,
+    -0.022
+   ],
+   "sottoscrizione": -0.271,
+   "sottoscrizione_dal_giorno_dopo": -0.2554
+  },
+  {
+   "nome": "BPER Banca",
+   "giorno": "2020-10-05",
+   "variazioni": [
+    -0.02,
+    -0.027,
+    -0.074,
+    0.042,
+    -0.042,
+    0.009
+   ],
+   "sottoscrizione": 0.0294,
+   "sottoscrizione_dal_giorno_dopo": -0.0105
+  },
+  {
+   "nome": "Korian",
+   "giorno": "2020-10-12",
+   "variazioni": [
+    0.025,
+    0.036,
+    0.048,
+    -0.014,
+    0.008,
+    -0.004
+   ],
+   "sottoscrizione": -0.0156,
+   "sottoscrizione_dal_giorno_dopo": -0.008
+  },
+  {
+   "nome": "Alstom 2020",
+   "giorno": "2020-11-17",
+   "variazioni": [
+    -0.001,
+    0.026,
+    0.033,
+    0.048,
+    0.006,
+    -0.02
+   ],
+   "sottoscrizione": 0.1022,
+   "sottoscrizione_dal_giorno_dopo": 0.0554
+  },
+  {
+   "nome": "KION 2020",
+   "giorno": "2020-11-20",
+   "variazioni": [
+    -0.022,
+    -0.07,
+    0.029,
+    -0.003,
+    0.037,
+    -0.001
+   ],
+   "sottoscrizione": -0.0165,
+   "sottoscrizione_dal_giorno_dopo": -0.0158
+  },
+  {
+   "nome": "Fugro",
+   "giorno": "2020-12-02",
+   "variazioni": [
+    -0.07,
+    0.029,
+    0.09,
+    -0.025,
+    0.03,
+    0.098
+   ],
+   "sottoscrizione": 0.006,
+   "sottoscrizione_dal_giorno_dopo": 0.0315
+  },
+  {
+   "nome": "TUI 2021 (gennaio)",
+   "giorno": "2021-01-08",
+   "variazioni": [
+    0.007,
+    -0.006,
+    0.232,
+    -0.079,
+    0.031,
+    0.028
+   ],
+   "sottoscrizione": -0.074,
+   "sottoscrizione_dal_giorno_dopo": -0.0027
+  },
+  {
+   "nome": "Cellnex 2021",
+   "giorno": "2021-04-01",
+   "variazioni": [
+    0.009,
+    0.042,
+    -0.028,
+    0.005,
+    -0.047,
+    -0.008
+   ]
+  },
+  {
+   "nome": "Vallourec 2021",
+   "giorno": "2021-06-04",
+   "variazioni": [
+    0.003,
+    -0.045,
+    0.088,
+    -0.025,
+    0.018,
+    0.018
+   ],
+   "sottoscrizione": -0.1541,
+   "sottoscrizione_dal_giorno_dopo": -0.1313
+  },
+  {
+   "nome": "Nordex 2021",
+   "giorno": "2021-07-02",
+   "variazioni": [
+    -0.009,
+    -0.126,
+    0.035,
+    0.003,
+    0.006,
+    0.037
+   ]
+  },
+  {
+   "nome": "Latecoere 2021",
+   "giorno": "2021-07-16",
+   "variazioni": [
+    -0.148,
+    0.036,
+    0.017,
+    -0.085,
+    -0.014,
+    0.014
+   ],
+   "sottoscrizione": -0.1402,
+   "sottoscrizione_dal_giorno_dopo": -0.0826
+  },
+  {
+   "nome": "Veolia",
+   "giorno": "2021-09-17",
+   "variazioni": [
+    -0.002,
+    0.009,
+    -0.03,
+    -0.008,
+    -0.011,
+    0.001
+   ],
+   "sottoscrizione": 0.0053,
+   "sottoscrizione_dal_giorno_dopo": -0.0052
+  },
+  {
+   "nome": "Lufthansa 2021",
+   "giorno": "2021-09-22",
+   "variazioni": [
+    0.055,
+    -0.033,
+    0.037,
+    0.0,
+    0.005,
+    0.053
+   ],
+   "sottoscrizione": -0.0307,
+   "sottoscrizione_dal_giorno_dopo": -0.0216
+  },
+  {
+   "nome": "TUI 2021 (ottobre)",
+   "giorno": "2021-10-08",
+   "variazioni": [
+    -0.009,
+    0.06,
+    0.002,
+    -0.054,
+    -0.023,
+    -0.015
+   ]
+  },
+  {
+   "nome": "Safilo Group",
+   "giorno": "2021-10-11",
+   "variazioni": [
+    0.001,
+    -0.001,
+    -0.045,
+    0.038,
+    0.005,
+    0.022
+   ],
+   "sottoscrizione": 0.2659,
+   "sottoscrizione_dal_giorno_dopo": 0.217
+  },
+  {
+   "nome": "Vonovia 2021",
+   "giorno": "2021-11-24",
+   "variazioni": [
+    -0.022,
+    -0.032,
+    0.05,
+    0.007,
+    -0.048,
+    -0.011
+   ],
+   "sottoscrizione": -0.0289,
+   "sottoscrizione_dal_giorno_dopo": -0.0312
+  },
+  {
+   "nome": "Juventus",
+   "giorno": "2021-11-29",
+   "variazioni": [
+    0.006,
+    -0.066,
+    -0.063,
+    0.005,
+    -0.007,
+    -0.048
+   ],
+   "sottoscrizione": -0.1834,
+   "sottoscrizione_dal_giorno_dopo": -0.1967
+  },
+  {
+   "nome": "Air France-KLM",
+   "giorno": "2022-05-27",
+   "variazioni": [
+    0.006,
+    0.011,
+    0.003,
+    0.03,
+    -0.016,
+    -0.021
+   ],
+   "sottoscrizione": -0.0464,
+   "sottoscrizione_dal_giorno_dopo": -0.0686
+  },
+  {
+   "nome": "Faurecia 2022",
+   "giorno": "2022-06-07",
+   "variazioni": [
+    -0.068,
+    0.098,
+    -0.004,
+    0.006,
+    -0.022,
+    -0.044
+   ],
+   "sottoscrizione": -0.0345,
+   "sottoscrizione_dal_giorno_dopo": -0.045
+  },
+  {
+   "nome": "Saipem",
+   "giorno": "2022-06-27",
+   "variazioni": [
+    -0.081,
+    -0.218,
+    0.44,
+    0.696,
+    0.07,
+    -0.217
+   ],
+   "sottoscrizione": 0.0785,
+   "sottoscrizione_dal_giorno_dopo": -0.3642
+  },
+  {
+   "nome": "TAG Immobilien 2022",
+   "giorno": "2022-07-12",
+   "variazioni": [
+    -0.061,
+    -0.069,
+    0.001,
+    0.023,
+    -0.045,
+    0.015
+   ]
+  },
+  {
+   "nome": "Nordex 2022",
+   "giorno": "2022-07-13",
+   "variazioni": [
+    0.03,
+    0.077,
+    -0.041,
+    -0.041,
+    -0.025,
+    0.021
+   ]
+  },
+  {
+   "nome": "Monte dei Paschi di Siena",
+   "giorno": "2022-10-17",
+   "variazioni": [
+    -0.331,
+    -0.421,
+    -0.027,
+    0.001,
+    -0.003,
+    0.003
+   ],
+   "sottoscrizione": -0.043,
+   "sottoscrizione_dal_giorno_dopo": -0.0412
+  },
+  {
+   "nome": "Voltalia 2022",
+   "giorno": "2022-11-17",
+   "variazioni": [
+    -0.005,
+    -0.055,
+    0.006,
+    0.006,
+    0.015,
+    0.0
+   ],
+   "sottoscrizione": 0.0441,
+   "sottoscrizione_dal_giorno_dopo": 0.0495
+  },
+  {
+   "nome": "ALD",
+   "giorno": "2022-11-30",
+   "variazioni": [
+    -0.002,
+    -0.015,
+    -0.029,
+    -0.015,
+    0.026,
+    0.078
+   ],
+   "sottoscrizione": 0.1418,
+   "sottoscrizione_dal_giorno_dopo": 0.1682
+  },
+  {
+   "nome": "TUI 2023",
+   "giorno": "2023-03-28",
+   "variazioni": [
+    -0.018,
+    0.001,
+    -0.026,
+    -0.029,
+    -0.063,
+    -0.041
+   ],
+   "sottoscrizione": -0.2667,
+   "sottoscrizione_dal_giorno_dopo": -0.2291
+  },
+  {
+   "nome": "Mersen",
+   "giorno": "2023-04-19",
+   "variazioni": [
+    0.012,
+    -0.008,
+    -0.019,
+    0.011,
+    0.017,
+    0.003
+   ],
+   "sottoscrizione": 0.0008,
+   "sottoscrizione_dal_giorno_dopo": -0.0117
+  },
+  {
+   "nome": "Lenzing 2023",
+   "giorno": "2023-06-19",
+   "variazioni": [
+    0.002,
+    -0.082,
+    0.03,
+    -0.006,
+    -0.023,
+    -0.027
+   ]
+  },
+  {
+   "nome": "Carbios",
+   "giorno": "2023-06-23",
+   "variazioni": [
+    0.015,
+    -0.12,
+    0.014,
+    -0.05,
+    -0.032,
+    0.036
+   ],
+   "sottoscrizione": -0.0481,
+   "sottoscrizione_dal_giorno_dopo": 0.0012
+  },
+  {
+   "nome": "Juventus",
+   "giorno": "2024-03-11",
+   "variazioni": [
+    -0.035,
+    0.062,
+    0.036,
+    -0.046,
+    0.0,
+    -0.017
+   ],
+   "sottoscrizione": -0.1165,
+   "sottoscrizione_dal_giorno_dopo": -0.0629
+  },
+  {
+   "nome": "Alstom 2024",
+   "giorno": "2024-05-28",
+   "variazioni": [
+    0.026,
+    0.056,
+    0.008,
+    0.003,
+    -0.007,
+    -0.038
+   ]
+  },
+  {
+   "nome": "Clariane",
+   "giorno": "2024-06-14",
+   "variazioni": [
+    0.028,
+    -0.095,
+    0.106,
+    0.053,
+    -0.051,
+    0.019
+   ],
+   "sottoscrizione": -0.1029,
+   "sottoscrizione_dal_giorno_dopo": -0.1465
+  },
+  {
+   "nome": "Fincantieri",
+   "giorno": "2024-06-24",
+   "variazioni": [
+    0.014,
+    -0.015,
+    0.239,
+    -0.093,
+    0.043,
+    0.002
+   ],
+   "sottoscrizione": 0.0059,
+   "sottoscrizione_dal_giorno_dopo": 0.1077
+  },
+  {
+   "nome": "74Software (Axway)",
+   "giorno": "2024-07-24",
+   "variazioni": [
+    0.0,
+    0.0,
+    0.004,
+    -0.118,
+    0.019,
+    0.018
+   ],
+   "sottoscrizione": -0.0828,
+   "sottoscrizione_dal_giorno_dopo": 0.0343
+  },
+  {
+   "nome": "Atos",
+   "giorno": "2024-11-12",
+   "variazioni": [
+    0.029,
+    -0.037,
+    85.279,
+    -0.288,
+    -0.364,
+    0.12
+   ],
+   "sottoscrizione": 0.3353,
+   "sottoscrizione_dal_giorno_dopo": 0.8793
+  },
+  {
+   "nome": "doValue",
+   "giorno": "2024-11-25",
+   "variazioni": [
+    -0.073,
+    -0.158,
+    -0.053,
+    0.07,
+    0.009,
+    -0.024
+   ],
+   "sottoscrizione": 0.3155,
+   "sottoscrizione_dal_giorno_dopo": 0.2233
+  },
+  {
+   "nome": "Elia Group 2025",
+   "giorno": "2025-03-27",
+   "variazioni": [
+    -0.001,
+    0.024,
+    0.03,
+    -0.003,
+    -0.02,
+    -0.002
+   ],
+   "sottoscrizione": 0.1174,
+   "sottoscrizione_dal_giorno_dopo": 0.1139
+  },
+  {
+   "nome": "Italgas",
+   "giorno": "2025-06-02",
+   "variazioni": [
+    -0.008,
+    0.026,
+    0.029,
+    -0.005,
+    -0.009,
+    -0.015
+   ],
+   "sottoscrizione": 0.0216,
+   "sottoscrizione_dal_giorno_dopo": 0.0284
+  },
+  {
+   "nome": "BayWa 2025",
+   "giorno": "2025-10-28",
+   "variazioni": [
+    -0.067,
+    0.066,
+    0.452,
+    -0.1,
+    -0.116,
+    -0.01
+   ]
+  },
+  {
+   "nome": "Avio",
+   "giorno": "2025-11-03",
+   "variazioni": [
+    -0.076,
+    0.062,
+    -0.18,
+    -0.032,
+    -0.032,
+    0.003
+   ],
+   "sottoscrizione": -0.0244,
+   "sottoscrizione_dal_giorno_dopo": 0.0049
+  },
+  {
+   "nome": "Eutelsat",
+   "giorno": "2025-11-26",
+   "variazioni": [
+    0.002,
+    -0.121,
+    -0.042,
+    0.019,
+    0.009,
+    -0.039
+   ],
+   "sottoscrizione": -0.0368,
+   "sottoscrizione_dal_giorno_dopo": -0.054
   }
  ]
 }
