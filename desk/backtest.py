@@ -781,10 +781,10 @@ def _segna_stimate(ticker: str, c: pd.Series) -> None:
         STIMATE_CORRENTI[ticker] = date
 
 
-def rammenda_yahoo(ticker: str, c: pd.Series) -> pd.Series:  # pragma: no cover - rete
-    """Per titoli europei e cripto: barre orarie degli ultimi 10 giorni; per le cripto si toglie anche la barra
-    giornaliera del giorno UTC in corso, che non è finita."""
-    if not (_europeo(ticker) or _cripto(ticker)):
+def rammenda_yahoo(ticker: str, c: pd.Series, forza: bool = False) -> pd.Series:  # pragma: no cover - rete
+    """Per titoli europei e cripto (o qualsiasi titolo con `forza`): barre orarie degli ultimi 10 giorni; per le cripto
+    si toglie anche la barra giornaliera del giorno UTC in corso, che non è finita."""
+    if not (forza or _europeo(ticker) or _cripto(ticker)):
         return c
     import yfinance as yf
 

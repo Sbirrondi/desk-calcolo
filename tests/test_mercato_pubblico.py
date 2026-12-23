@@ -65,3 +65,34 @@ def test_leggi_simboli_salta_commenti(tmp_path):
 def test_variabile_sceglie_la_fonte_pubblica(monkeypatch):
     monkeypatch.setenv("DESK_FONTE", "pubblica")
     assert isinstance(fonte_predefinita(), FontePubblica)
+
+
+def test_chiusura_in_ritardo_rispetto_all_ultima_seduta_della_sua_borsa():
+    """23/12/2026: il giro delle 04:23 UTC aveva SPY fermo al 21/12 e risultava riuscito."""
+    from datetime import date
+
+    from desk import mercato_pubblico as mp
+
+    oggi = date(2026, 12, 23)
+    assert mp.in_ritardo("SPY", {"2026-12-21": 731.0}, oggi)
+    assert not mp.in_ritardo("SPY", {"2026-12-22": 731.0}, oggi)
+    assert not mp.in_ritardo("SPY", {"2026-12-24": 1.0}, date(2026, 12, 28))  # 25/12 chiusa, 24/12 è l'ultima
+    assert mp.in_ritardo("BTC-USD", {"2026-12-21": 1.0}, oggi) and not mp.in_ritardo("X", {}, oggi)
+
+
+def test_giro_con_dati_vecchi_non_e_riuscito():
+    from datetime import date
+
+    from desk import mercato_pubblico as mp
+
+    oggi = date(2026, 12, 23)
+    fresco = {"chiusure": {"2026-12-22": 1.0}}
+    vecchio = {"chiusure": {"2026-12-21": 1.0}}
+    tutti_freschi = {"simboli": {"SPY": fresco, "QQQ": fresco, "COPN.SW": {"chiusure": {}}}}
+    assert mp.vecchi(tutti_freschi, oggi) == {"vecchi": [], "bloccante": False}
+    spy_fermo = {"simboli": {"SPY": vecchio, **{f"T{i}": fresco for i in range(9)}}}
+    assert mp.vecchi(spy_fermo, oggi) == {"vecchi": ["SPY"], "bloccante": True}
+    pochi = {"simboli": {"SPY": fresco, "T1": vecchio, **{f"T{i}": fresco for i in range(2, 10)}}}
+    assert mp.vecchi(pochi, oggi)["bloccante"] is False  # 1 su 10: un titolo sospeso non ferma il giro
+    tanti = {"simboli": {"SPY": fresco, **{f"T{i}": vecchio for i in range(3)}, **{f"F{i}": fresco for i in range(6)}}}
+    assert mp.vecchi(tanti, oggi)["bloccante"] is True  # 3 su 10 oltre la soglia del 20%

@@ -76,6 +76,16 @@ def _cmd_chiusure_pubbliche(args, config) -> int:
     print(f"Chiusure salvate in {args.uscita}: {dati['simboli_ok']}/{dati['simboli_totali']} simboli")
     if falliti:
         print(f"Senza dati: {', '.join(falliti)}")
+    from datetime import datetime, timezone
+
+    from .mercato_pubblico import vecchi
+
+    v = vecchi(dati, datetime.now(timezone.utc).date())
+    if v["vecchi"]:
+        print(f"Fermi a prima dell'ultima seduta ({len(v['vecchi'])}): {', '.join(v['vecchi'][:30])}")
+    if v["bloccante"]:
+        print("✗ Chiusure vecchie: il giro non è riuscito (salvato lo stesso, il desk legge la data di ogni chiusura).")
+        return 3
     return 0 if dati["simboli_ok"] else 1
 
 
@@ -163,6 +173,17 @@ def _cmd_sconto_holding(args, config) -> int:
     return 0
 
 
+def _cmd_rimborsi(args, config) -> int:
+    from . import rimborsi
+
+    try:
+        print(rimborsi.in_markdown(rimborsi.raccogli(config)), end="")
+    except (OSError, ValueError) as e:
+        print(f"Rimborsi delle convertibili non calcolati: {e}", file=sys.stderr)
+        return 1
+    return 0
+
+
 def _cmd_ingressi(args, config) -> int:
     from . import ingressi
 
@@ -187,6 +208,26 @@ def _cmd_catena_mattino(args, config) -> int:
         print(cm.riga(esito))
     else:
         print(cm.testo(esito))
+    return 0
+
+
+def _cmd_quota_actions(args, config) -> int:
+    import json
+
+    from . import quota_actions as qa
+
+    oggi = date.fromisoformat(args.oggi) if args.oggi else date.today()
+    try:
+        rip = qa.esegui(config, oggi)
+    except Exception as e:  # gh assente o GitHub che non risponde: il brief va avanti
+        print(f"Quota Actions non letta: {e}", file=sys.stderr)
+        return 1
+    if args.json:
+        print(json.dumps(rip, ensure_ascii=False, indent=1))
+    elif args.riga:
+        print(qa.riga(rip, qa.parametri(config)))
+    else:
+        print(qa.testo(rip))
     return 0
 
 
@@ -1311,6 +1352,8 @@ def costruisci_parser() -> argparse.ArgumentParser:
     sho.set_defaults(func=_cmd_sconto_holding)
     igr = sub.add_parser("ingressi", help="livelli d'ingresso delle liste d'attesa sulle chiusure pubbliche (B-196)")
     igr.set_defaults(func=_cmd_ingressi)
+    rmb = sub.add_parser("rimborsi", help="quando i creditori delle convertibili possono chiedere i soldi, contro cassa e bitcoin (B-220)")
+    rmb.set_defaults(func=_cmd_rimborsi)
     mimp = sub.add_parser("mattino-importa", help="riporta dal repo pubblico i dati macro, FX, materie e calendario")
     mimp.set_defaults(func=_cmd_mattino_importa)
     cat = sub.add_parser("catena-mattino", help="controllo unico della catena del mattino nel repo pubblico")
@@ -1319,6 +1362,11 @@ def costruisci_parser() -> argparse.ArgumentParser:
     cat.add_argument("--json", action="store_true")
     cat.add_argument("--riga", action="store_true", help="solo la riga per il brief (vuota se tutto c'è)")
     cat.set_defaults(func=_cmd_catena_mattino)
+    qac = sub.add_parser("quota-actions", help="minuti di Actions privati del mese contro la quota (config quota_actions)")
+    qac.add_argument("--oggi", help="AAAA-MM-GG")
+    qac.add_argument("--json", action="store_true")
+    qac.add_argument("--riga", action="store_true", help="solo la riga per il brief (vuota se sotto soglia)")
+    qac.set_defaults(func=_cmd_quota_actions)
     fmm = sub.add_parser("freno-mensile", help="perdita del mese contro il tetto mensile (rischio.budget in config/desk.yaml)")
     fmm.add_argument("--mese", help="AAAA-MM (senza: il mese di oggi)")
     fmm.add_argument("--json", action="store_true")

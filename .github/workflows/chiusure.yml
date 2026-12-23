@@ -27,19 +27,30 @@ jobs:
           cache: pip
       - run: pip install -e .
       - name: Scarica le chiusure
-        run: desk chiusure-pubbliche
+        id: scarica
+        run: |
+          set +e; desk chiusure-pubbliche; e=$?; set -e
+          echo "esito=$e" >> "$GITHUB_OUTPUT"
+          [ "$e" -eq 0 ] || [ "$e" -eq 3 ]  # 3 = chiusure vecchie: si salvano lo stesso, la corsa poi fallisce
       - name: Salva
         run: |
           git config user.name "ai-desk-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          desk indice-corsa --flusso chiusure.yml --esito success --da-git  # B-166: corsa per l'Hub
+          if [ "${{ steps.scarica.outputs.esito }}" = "3" ]; then esito=failure; else esito=success; fi
+          desk indice-corsa --flusso chiusure.yml --esito $esito --da-git  # B-166: corsa per l'Hub
           git add dati/mercato/
           git add dati/indice-hub/
           if git diff --cached --quiet; then echo "Niente da salvare."; exit 0; fi
           git commit -m "Chiusure del mattino $(date -u +%Y-%m-%d)"
           ok=; for i in 1 2 3; do git pull --rebase -X theirs && git push && ok=1 && break; git rebase --abort || true; sleep 5; done; [ -n "$ok" ]  # corse incrociate: vince la più recente; senza push la corsa fallisce
+      - name: Chiusure vecchie, la corsa non è riuscita
+        if: steps.scarica.outputs.esito == '3'
+        run: |
+          echo "::error::Chiusure ferme a prima dell'ultima seduta (vedi il passo Scarica): rilanciare più tardi"
+          exit 1
       - name: Segna la corsa non riuscita per l'Hub (B-166)
-        if: failure() || cancelled()
+        if: (failure() || cancelled()) && steps.scarica.outputs.esito != '3'
+        # con esito 3 l'indice è già segnato «failure» dal passo Salva
         run: |
           git config user.name "ai-desk-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

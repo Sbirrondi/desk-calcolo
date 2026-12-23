@@ -83,6 +83,28 @@ def componi(serie: dict[str, dict[str, Any]], ora: datetime | None = None) -> di
             "simboli_ok": ok, "simboli_totali": len(serie), "simboli": serie}
 
 
+SOGLIA_VECCHI = 0.20  # oltre questa quota di simboli fermi il giro delle chiusure non è riuscito
+SEMPRE_FRESCHI = ("SPY",)  # se questi sono fermi, il giro non è riuscito comunque
+
+
+def in_ritardo(ticker: str, chiusure: dict[str, float], oggi: date) -> bool:
+    """L'ultima chiusura è prima dell'ultima seduta della borsa del titolo (calendario_borse) prima di `oggi`."""
+    if not chiusure:
+        return False
+    from . import calendario_borse as cb
+
+    attesa = cb.ultima_seduta(cb.borsa(ticker), oggi)
+    return date.fromisoformat(max(chiusure)) < attesa
+
+
+def vecchi(dati: dict, oggi: date) -> dict:
+    """Simboli con dati ma fermi a prima dell'ultima seduta; `bloccante` se tocca SPY o oltre il 20% dei simboli."""
+    con_dati = {t: s for t, s in dati["simboli"].items() if s.get("chiusure")}
+    fermi = sorted(t for t, s in con_dati.items() if in_ritardo(t, s["chiusure"], oggi))
+    bloccante = any(t in fermi for t in SEMPRE_FRESCHI) or (bool(con_dati) and len(fermi) / len(con_dati) > SOGLIA_VECCHI)
+    return {"vecchi": fermi, "bloccante": bool(bloccante)}
+
+
 def _storia_yahoo(ticker: str, dal: date) -> dict[str, Any]:  # pragma: no cover - rete
     import yfinance as yf
 
@@ -95,10 +117,12 @@ def _storia_yahoo(ticker: str, dal: date) -> dict[str, Any]:  # pragma: no cover
     valuta = (getattr(tk, "history_metadata", None) or {}).get("currency")
     out = {"chiusure": chiusure, "estremi": estremi, "valuta": valuta if isinstance(valuta, str) and valuta else None}
     from . import backtest as bt  # 22/12: Yahoo lascia vuote alcune chiusure europee recenti, le orarie ci sono
-    if bt._europeo(ticker) and chiusure:
+    # 23/12: anche negli USA la barra giornaliera del 22/12 mancava alle 04:23 UTC: si rammenda dalle orarie solo se
+    # l'ultima chiusura è prima dell'ultima seduta attesa.
+    if chiusure and (bt._europeo(ticker) or in_ritardo(ticker, chiusure, datetime.now(timezone.utc).date())):
         import pandas as pd
 
-        s = bt.rammenda_yahoo(ticker, pd.Series({pd.Timestamp(k): v for k, v in chiusure.items()}))
+        s = bt.rammenda_yahoo(ticker, pd.Series({pd.Timestamp(k): v for k, v in chiusure.items()}), forza=True)
         stimate = s.attrs.get("rammendate") or []
         if stimate:
             out["chiusure"] = {d.date().isoformat(): round(float(v), 6) for d, v in s.items()}
