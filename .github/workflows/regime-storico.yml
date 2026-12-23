@@ -1,0 +1,33 @@
+name: Regime macro storico
+# A mano: scarica le prime uscite ALFRED (INDPRO, UNRATE, CPI) e le serie di mercato FRED con la chiave nei segreti,
+# l'S&P 500 mensile da Yahoo, fa la prova scritta prima (desk/regime_storico.py) e salva dati/regime_storico/.
+# La chiave non va mai nei file né nel log: il modulo non stampa indirizzi.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: scrittura-main
+  cancel-in-progress: false
+jobs:
+  regime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Scarica
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+        run: python -m desk.regime_storico scarica
+      - name: Prova
+        run: python -m desk.regime_storico prova
+      - name: Salva
+        run: |
+          git config user.name "desk-calcolo"
+          git config user.email "actions@users.noreply.github.com"
+          git add dati/regime_storico
+          git commit -m "Regime macro storico" || exit 0
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
