@@ -1101,6 +1101,13 @@ def _cmd_guida_ricavi(args, config) -> int:
 def _cmd_simulati(args, config) -> int:
     from . import simulati
 
+    if args.tutte:
+        from . import mercato_pubblico, simulati_doppi, simulati_tutte
+
+        pubblico = mercato_pubblico._leggi_url(os.environ.get("DESK_URL_CHIUSURE") or mercato_pubblico.URL_PREDEFINITO)
+        print(simulati_tutte.testo(simulati_tutte.esegui(config, pubblico)))
+        print(simulati_doppi.testo(simulati_doppi.esegui(config, pubblico)))
+        return 0
     if args.vaglio:
         from . import simulati_vaglio
 
@@ -1834,6 +1841,8 @@ def costruisci_parser() -> argparse.ArgumentParser:
     sm.add_argument("--valida", action="store_true", help="controlla i file, le aperture contro le lezioni e le revisioni mancanti")
     sm.add_argument("--pubblica", action="store_true",
                     help="prima aggiorna chiusure, massimi e minimi dal repo pubblico (sempre con DESK_FONTE=pubblica)")
+    sm.add_argument("--tutte", action="store_true",
+                    help="tutte le tesi con la stessa taglia, per autore e tipo, contro S&P 500 e caso; e i rischi doppi")
     sm.add_argument("--vaglio", action="store_true",
                     help="quali tesi long coprono costi e tasse e battono l'S&P 500, coi prezzi del repo pubblico")
     sm.add_argument("--oggi", help="data AAAA-MM-GG (prove)")
