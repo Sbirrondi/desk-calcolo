@@ -25,6 +25,8 @@ PASSO = 21
 DISTANZA = 63
 ORDINE = 1.0 / 1000.0 + 0.0005
 ALIQUOTA = 0.26
+CRISI = {"2001-2003": ("2001-01", "2003-03"), "2008-2009": ("2007-10", "2009-06"),
+         "2020": ("2020-02", "2020-06"), "2022": ("2022-01", "2022-12")}
 GRUPPI = (("tutti", 0.0, 9.0), ("tranquilli", 0.0, 0.25), ("medi", 0.25, 0.50), ("volatili", 0.50, 9.0))
 
 
@@ -142,6 +144,36 @@ def sintesi(ev: list[dict]) -> dict:
     return res
 
 
+def per_crisi(ev: list[dict], soglia: float, orizzonte: int, caso: str = "A") -> dict:
+    """Quanto pesano le crisi di mercato: episodi indipendenti (mesi di crollo distinti), resto senza ogni crisi."""
+    d = pd.DataFrame(ev)
+    d = d[(d["soglia"] == soglia) & (d["orizzonte"] == orizzonte)]
+    if d.empty:
+        return {}
+    d = d.assign(mese=d["crollo"].str[:7], diff=d[f"tenere_{caso}"] - d[f"spostare_{caso}"])
+
+    def riga(x: pd.DataFrame) -> dict:
+        if x.empty:
+            return {"eventi": 0}
+        t = _t(x["diff"], x["mese"])
+        return {"eventi": int(len(x)), "mesi_distinti": int(x["mese"].nunique()),
+                "differenza_media": round(float(x["diff"].mean()), 4),
+                "differenza_mediana": round(float(x["diff"].median()), 4),
+                "t": round(t, 2) if not math.isnan(t) else None}
+
+    out = {"tutto": riga(d)}
+    dentro = pd.Series(False, index=d.index)
+    for nome, (a, b) in CRISI.items():
+        m = (d["mese"] >= a) & (d["mese"] <= b)
+        dentro |= m
+        out[f"solo_{nome}"] = riga(d[m])
+        out[f"senza_{nome}"] = riga(d[~m])
+    out["fuori_da_tutte_le_crisi"] = riga(d[~dentro])
+    out["per_anno"] = {str(k): round(float(v), 4) for k, v in d.groupby(d["mese"].str[:4])["diff"].mean().items()}
+    out["episodi_per_anno"] = {str(k): int(v) for k, v in d.groupby(d["mese"].str[:4]).size().items()}
+    return out
+
+
 def main() -> None:  # pragma: no cover - rete, gira nelle Actions pubbliche
     import io
     import urllib.request
@@ -158,7 +190,8 @@ def main() -> None:  # pragma: no cover - rete, gira nelle Actions pubbliche
     P.index = pd.DatetimeIndex(P.index).tz_localize(None)
     ev = eventi(P, iv)
     out = {"generato": pd.Timestamp.now("UTC").strftime("%Y-%m-%d %H:%M UTC"),
-           "titoli_con_prezzo": int(P.notna().any().sum()), "eventi": len(ev), "sintesi": sintesi(ev)}
+           "titoli_con_prezzo": int(P.notna().any().sum()), "eventi": len(ev), "sintesi": sintesi(ev),
+           "crisi": {f"crollo_{int(s * 100)}_anni_{h // 252}": per_crisi(ev, s, h) for s in SOGLIE for h in ORIZZONTI}}
     FILE.parent.mkdir(parents=True, exist_ok=True)
     FILE.write_text(json.dumps(out, indent=1, ensure_ascii=False))
     for k, v in out["sintesi"].items():

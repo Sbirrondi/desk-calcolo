@@ -36,3 +36,15 @@ def test_eventi_un_episodio_per_titolo_e_sintesi():
     assert len(ev) == 1 and ev[0]["crollo"] == str(date[300].date())
     s = cr.sintesi(ev)
     assert s["crollo_50_anni_1_tutti"]["A"]["giudizio"] == "eventi insufficienti"
+
+
+def test_per_crisi_toglie_i_periodi_e_conta_i_mesi():
+    ev = []
+    for mese, diff in (("2008-10", 0.5), ("2008-11", 0.4), ("2015-05", -0.1), ("2016-02", 0.0), ("2018-12", 0.1)):
+        for _ in range(3):
+            ev.append({"soglia": 0.5, "orizzonte": 252, "crollo": f"{mese}-15", "tenere_A": 1.0 + diff,
+                       "spostare_A": 1.0})
+    r = cr.per_crisi(ev, 0.5, 252)
+    assert r["tutto"]["mesi_distinti"] == 5 and r["solo_2008-2009"]["eventi"] == 6
+    assert r["senza_2008-2009"]["differenza_media"] == pytest.approx(0.0, abs=1e-9)
+    assert r["fuori_da_tutte_le_crisi"]["eventi"] == 9
