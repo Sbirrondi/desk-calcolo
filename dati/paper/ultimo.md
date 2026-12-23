@@ -34,7 +34,7 @@ Regime del cockpit non disponibile alla data del resoconto.
 | 8 | 2026-12-13-watchlist-momento † | +0,7% | +0,8% | -6,1% | -4,2% | n.d. | lungo MSFT 20%, lungo RIGL 20%, lungo AMZN 20%, lungo META 20%, lungo LLY 20% |
 | 9 | 2026-12-13-momento-asset-class † | -0,4% | +0,7% | +0,3% | -1,6% | n.d. | lungo EEM 33%, lungo DBC 33%, lungo VNQ 33% |
 | 10 | 2026-12-13-rotazione-paesi-europa † | +0,8% | +0,6% | -0,1% | -2,0% | n.d. | lungo EWP 33%, lungo EWU 33%, lungo EWN 33% |
-| 11 | 2026-12-13-vendita-put-filtro-vix † (Sharpe del backtest favorevole solo in rialzo) | -0,1% | +0,3% | -1,4% | -0,1% | n.d. | lungo ^PUT 100% |
+| 11 | 2026-12-13-vendita-put-filtro-vix † (Sharpe del backtest favorevole solo in rialzo) | +0,3% | +0,4% | -1,4% | 0,0% | n.d. | lungo ^PUT 100% |
 | 12 | 2026-12-20-settori-momento-doppio † | +0,3% | +0,3% | -0,1% | 0,0% | n.d. | lungo XLE 33%, lungo XLV 33%, lungo XLP 33% |
 | 13 | 2026-12-13-portafoglio-promosse-rischio-pari (chiusura stimata dalla barra oraria: 2026-12-22) | +0,1% | +0,2% | +0,0% | 0,0% | n.d. | filtro-200-giorni-nasdaq-leva 11%, rsi2-sp500 30%, tendenza-cripto-cinque 17%, vendita-put-filtro-vix 42% |
 | 14 | 2026-12-13-deriva-utili-medie-usa † | 0,0% | 0,0% | +1,2% | 0,0% | n.d. | liquidità |
