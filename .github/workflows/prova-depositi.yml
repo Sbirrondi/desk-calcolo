@@ -5,9 +5,19 @@ on:
 jobs:
   prova:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q -e .
       - run: |
-          for i in $(seq 1 16); do curl -s -o /tmp/r -D /tmp/h -A "Mozilla/5.0 (compatible; lettore RSS)" https://www.stocktitan.net/rss/sec-filings/IONQ; echo "RIS $i $(head -1 /tmp/h | tr -d '\r') $(grep -i 'retry-after\|ratelimit' /tmp/h | tr -d '\r' | tr '\n' ' ')"; sleep 5; done
-          curl -s https://www.stocktitan.net/robots.txt | head -40 | sed 's/^/ROB /'
-          curl -s -o /tmp/r -w 'GLOB %{http_code} %{size_download}\n' https://www.stocktitan.net/rss/sec-filings; head -c 1200 /tmp/r | sed 's/^/ROB /'
+          curl -s --http1.1 https://www.stocktitan.net/robots.txt | head -60 | sed 's/^/ROB /' || true
+          python - <<'P'
+          import time
+          from desk.config import carica_config
+          from desk.depositi import raccogli
+          t=time.time(); e=raccogli(carica_config())
+          print("LETTI", len(e["letti"]), "ERRORI", e["errori"], "SEC", round(time.time()-t))
+          import json; print("JSONX " + json.dumps(e))
+          P

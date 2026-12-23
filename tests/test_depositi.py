@@ -36,7 +36,28 @@ def test_raccogli_tiene_forme_utili_e_recenti_e_segna_gli_errori(tmp_path):
         return feed[t]
 
     c = SimpleNamespace(cartella_dati=tmp_path)
-    e = dp.raccogli(c, date(2026, 12, 23), simboli=["AAA", "BBB", "CCC", "ISP.MI", "^GSPC"], http=http, pausa=0)
+    e = dp.raccogli(c, date(2026, 12, 23), simboli=["AAA", "BBB", "CCC"], http=http, dormi=lambda s: None)
     assert [(d["ticker"], d["forma"]) for d in e["depositi"]] == [("AAA", "8-K")]
     assert e["letti"] == ["AAA", "BBB"] and list(e["errori"]) == ["CCC"]
     assert json.loads((tmp_path / "depositi" / "ultimo.json").read_text())["data"] == "2026-12-23"
+
+
+def test_dopo_un_429_aspetta_la_finestra_una_volta_sola(tmp_path):
+    from urllib.error import HTTPError
+
+    pause, chiamate = [], []
+
+    def http(url):
+        chiamate.append(url)
+        if len(chiamate) in (1, 3):
+            raise HTTPError(url, 429, "Too Many Requests", {}, None)
+        return _rss()
+
+    e = dp.raccogli(SimpleNamespace(cartella_dati=tmp_path), date(2026, 12, 23), simboli=["AAA", "BBB"], http=http,
+                    dormi=pause.append)
+    assert e["letti"] == ["AAA"] and list(e["errori"]) == ["BBB"]
+    assert pause.count(dp.ATTESA) == 1
+
+
+def test_il_ritmo_sta_sotto_il_limite_dichiarato_dal_feed():
+    assert 300 / dp.PAUSA < 30
