@@ -1,0 +1,32 @@
+name: Diagnosi combinata (temporanea)
+on:
+  push:
+    branches: [claude/diagnosi-combinata]
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q -e .
+      - run: |
+          python - <<'PY'
+          import json, pandas as pd
+          from pathlib import Path
+          from desk import backtest as bt, combinata as cb, portafogli as pf, paper
+          reg = json.loads(Path("dati/paper/registro.json").read_text())
+          for nome in ("2026-12-20-promosse-solide-piu-bassa-volatilita", "2026-12-14-promosse-solide-rischio-pari"):
+              p = reg[nome]["parametri"]
+              for comp_nome, par in p["componenti"].items():
+                  comp = bt.leggi_strategia(cb.risolvi(Path("idee/strategie"), comp_nome).read_text())
+                  c = paper._storici(comp, None)
+                  if isinstance(comp, pf.StrategiaMulti):
+                      r, _, pos = pf.rendimenti_multi(c, comp, par)
+                  else:
+                      r, pos = bt.rendimenti(c.dropna().astype(float), comp, par)
+                  r.index = pd.DatetimeIndex(r.index).normalize()
+                  r = r[r.index.day_of_week < 5]
+                  print(nome[:30], comp_nome, "ultimo:", r.index[-1].date(), "nan finali:", int(r.tail(5).isna().sum()))
+          PY
