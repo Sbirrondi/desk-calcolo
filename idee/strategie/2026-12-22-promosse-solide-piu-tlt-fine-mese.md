@@ -1,5 +1,5 @@
 # Le promosse solide più i Treasury a fine mese, a rischio pari
-Famiglia: strategia · 22/12/2026 · Claude (team quant) · Stato: da esaminare (il verdetto lo scrive il backtest)
+Famiglia: strategia · 22/12/2026 · Claude (team quant) · Stato: PROMOSSA dal motore, variante in prova (Sharpe 1,33 contro 1,30 delle 5 promosse solide, drawdown -6,5% contro -10,9%, rendimento 8,7% contro 12,7%; il riferimento resta il portafoglio delle 5)
 
 ## In una riga
 Il portafoglio delle 5 promosse solide con dentro anche «TLT a fine mese», l'unica dei cinque candidati
@@ -65,3 +65,11 @@ Componenti: rsi2-sp500, tendenza-cripto-cinque, filtro-200-giorni-nasdaq-leva, s
 | Esito sullo Sharpe | favorevole | debole | favorevole |
 
 Storico settimanale ricostruito al 2026-12-21, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.
+
+## Ripasso del 23/12/2026 (filtro aggiuntivo e correzione per il caso)
+
+**NON DISTINGUIBILE DAL CASO.** L'esito sopra resta valido com'era: questo ripasso si aggiunge, non lo sostituisce.
+- **Dopo tasse e costi, con 1.000 €:** -32,8% l'anno dal 2020-03-13, con circa 221,7 ordini l'anno a 2,19 €. SPY tenuto fa 14,9%, SPY a pari rischio 7,0%. Filtro aggiuntivo: non passato.
+- **Contro il caso:** il rapporto d'informazione contro SPY a pari rischio è 0,07. Per distinguerlo dal caso su circa 300 varianti servirebbe almeno 1,11.
+- Calcolo: `calcoli/2026-12-23-ripasso-promosse/`, nota `analisi/claude/2026-12-23-ripasso-promosse.md`.
+

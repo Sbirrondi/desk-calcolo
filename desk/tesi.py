@@ -11,6 +11,8 @@ from typing import Iterable
 import yaml
 from pydantic import BaseModel, Field, field_validator, model_validator
 
+from .config import leggi_yaml
+
 
 class Direzione(str, Enum):
     long = "long"
@@ -186,7 +188,7 @@ class Registro:
         for f in sorted(self.cartella.glob("*.yaml")):
             if f.name.startswith("_"):
                 continue  # modelli e file di servizio
-            dati = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
+            dati = leggi_yaml(f.read_text(encoding="utf-8")) or {}
             tesi.append(Tesi.model_validate(dati))
         return tesi
 
@@ -201,7 +203,7 @@ class Registro:
         percorso = self._percorso(id_tesi)
         if not percorso.exists():
             raise FileNotFoundError(f"Nessuna tesi con id '{id_tesi}' in {self.cartella}")
-        return Tesi.model_validate(yaml.safe_load(percorso.read_text(encoding="utf-8")))
+        return Tesi.model_validate(leggi_yaml(percorso.read_text(encoding="utf-8")))
 
     def esiste(self, id_tesi: str) -> bool:
         return self._percorso(id_tesi).exists()

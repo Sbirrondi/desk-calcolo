@@ -32,18 +32,6 @@ dal: 2010-06-01
 ## Cosa la smentirebbe
 Sharpe non vicino ai pesi uguali delle stesse 46, o non migliore della versione SUE.
 
-
-## Robustezza (2026-12-21, `desk robustezza`)
-
-**Esito: SOLIDA** · parametri vicini, sottoperiodi e costi doppi reggono.
-
-- Parametri della scelta finale: `{"ribilancio": 5, "soglia": 1.0, "fonte": "ear", "primi": 5}`, Sharpe su tutta la storia 0,92.
-- Parametri vicini (±25% gli interi, ±10% i decimali, 6 prove): Sharpe da 0,88 a 0,93.
-- Sottoperiodi (strategia / confronto): 2013-2018 1,40 / 1,49; 2018-2022 0,51 / 0,62; 2022-2026 1,08 / 0,94.
-- Costi doppi: Sharpe fuori campione 0,69 (con i costi normali 0,87).
-- Costo di pareggio: il rendimento composto fuori campione si azzera a 137,34 pb per unità scambiata (la scheda ne usa 15 pb, margine 9,2 volte); parametri scelti fissi, tasso zero, costi nella valuta del titolo (il cambio EUR non è incluso).
-- Sharpe deflazionato contando i 307 tentativi di tutto il desk: 1,00 (informativo: il verdetto usa i tentativi del file).
-
 ## Backtest (2026-12-21, `desk backtest`)
 
 **Verdetto: PROMOSSA** · supera tutte le soglie.
@@ -76,3 +64,22 @@ Universo WSM, RS, CSL, LII, TTC, SNA, MKSI, OC, DCI, GGG, NDSN, JKHY, MANH, POOL
 **Sharpe favorevole solo in rialzo.**
 
 Storico settimanale ricostruito al 2026-12-21, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.
+
+## Robustezza (2026-12-21, `desk robustezza`)
+
+**Esito: SOLIDA** · parametri vicini, sottoperiodi e costi doppi reggono.
+
+- Parametri della scelta finale: `{"ribilancio": 5, "soglia": 1.0, "fonte": "ear", "primi": 5}`, Sharpe su tutta la storia 0,92.
+- Parametri vicini (±25% gli interi, ±10% i decimali, 6 prove): Sharpe da 0,88 a 0,93.
+- Sottoperiodi (strategia / confronto): 2013-2018 1,40 / 1,49; 2018-2022 0,51 / 0,62; 2022-2026 1,08 / 0,94.
+- Costi doppi: Sharpe fuori campione 0,69 (con i costi normali 0,87).
+- Costo di pareggio: il rendimento composto fuori campione si azzera a 137,34 pb per unità scambiata (la scheda ne usa 15 pb, margine 9,2 volte); parametri scelti fissi, tasso zero, costi nella valuta del titolo (il cambio EUR non è incluso).
+- Sharpe deflazionato contando i 307 tentativi di tutto il desk: 1,00 (informativo: il verdetto usa i tentativi del file).
+
+## Ripasso del 23/12/2026 (filtro aggiuntivo e correzione per il caso)
+
+**NON DISTINGUIBILE DAL CASO.** L'esito sopra resta valido com'era: questo ripasso si aggiunge, non lo sostituisce.
+- **Dopo tasse e costi, con 1.000 €:** 0,2% l'anno dal 2016-04-22, con circa 65,1 ordini l'anno a 2,19 €. SPY tenuto fa 12,4%, SPY a pari rischio 14,7%. Filtro aggiuntivo: non passato.
+- **Contro il caso:** il rapporto d'informazione contro SPY a pari rischio è 0,07. Per distinguerlo dal caso su circa 300 varianti servirebbe almeno 0,89.
+- Calcolo: `calcoli/2026-12-23-ripasso-promosse/`, nota `analisi/claude/2026-12-23-ripasso-promosse.md`.
+

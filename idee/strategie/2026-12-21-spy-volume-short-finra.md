@@ -1,6 +1,6 @@
 # SPY fuori quando il volume venduto allo scoperto è anormalmente alto
 
-Famiglia: strategia · 21/12/2026 · Claude (team quant, 25° giro, B-142) · Stato: PROMOSSA → paper trading (23/12, dopo il controllo indipendente B-176 e la correzione delle sedute finte nelle feste: Sharpe 0,79 contro 0,86 di SPY tenuto, drawdown −21,5% contro −33,7%, esposta il 72%; prima 0,81 contro 0,85, drawdown −21,5% contro −33,7%, esposta il 72%; rende meno, 10,2% contro 13,5% l'anno: è una riduzione del rischio, non più rendimento; UN SOLO MERCATO: non la confermano QQQ 0,62 contro 0,92, IWM 0,47 contro 0,52, DIA 0,56 contro 0,75 (B-169); robustezza SOLIDA il 21/12: vicini 0,76-0,96, costi doppi 0,79, ma 2021-26 pari a SPY, 0,72 contro 0,74)
+Famiglia: strategia · 21/12/2026 · Claude (team quant, 25° giro, B-142) · Stato: PROMOSSA → paper trading (23/12, dopo il controllo indipendente B-176 e la correzione delle sedute finte nelle feste: Sharpe 0,79 contro 0,86 di SPY tenuto, drawdown −21,5% contro −33,7%, esposta il 72%; regola di promozione fissata il 13/12, uguale per tutte: Sharpe almeno pari al confronto meno 0,10 (0,79 ≥ 0,76) E drawdown migliore (−21,5% contro −33,7%); il regime macro passa sullo Sharpe ma cade sul drawdown, −29% contro −20%; prima 0,81 contro 0,85, drawdown −21,5% contro −33,7%, esposta il 72%; rende meno, 10,2% contro 13,5% l'anno: è una riduzione del rischio, non più rendimento; UN SOLO MERCATO: non la confermano QQQ 0,62 contro 0,92, IWM 0,47 contro 0,52, DIA 0,56 contro 0,75 (B-169); robustezza SOLIDA il 21/12: vicini 0,76-0,96, costi doppi 0,79, ma 2021-26 pari a SPY, 0,72 contro 0,74)
 
 ## In una riga
 Si tiene SPY, ma si esce quando la quota di volume venduto allo scoperto riportata ogni sera dalla FINRA è molto
@@ -47,18 +47,6 @@ Il confronto del motore è SPY comprato e tenuto.
 - Verdetto diverso da PROMOSSA: se uscire nei giorni di volume short alto non migliora lo Sharpe del tenere SPY, il
   dato su un ETF di indice è solo rumore dei market maker.
 
-
-## Robustezza (2026-12-21, `desk robustezza`)
-
-**Esito: SOLIDA** · parametri vicini, sottoperiodi e costi doppi reggono.
-
-- Parametri della scelta finale: `{"media": 5, "finestra": 252, "verso": -1, "entrata": -1.0, "uscita": -1.5}`, Sharpe su tutta la storia 0,95.
-- Parametri vicini (±25% gli interi, ±10% i decimali, 10 prove): Sharpe da 0,76 a 0,96.
-- Sottoperiodi (strategia / confronto): 2010-2015 0,98 / 0,86; 2015-2021 1,18 / 0,90; 2021-2026 0,72 / 0,74.
-- Costi doppi: Sharpe fuori campione 0,79 (con i costi normali 0,81).
-- Costo di pareggio: il rendimento composto fuori campione si azzera a 148,59 pb per unità scambiata (la scheda ne usa 5 pb, margine 29,7 volte); parametri scelti fissi, tasso zero, costi nella valuta del titolo (il cambio EUR non è incluso).
-- Sharpe deflazionato contando i 287 tentativi di tutto il desk: 0,98 (informativo: il verdetto usa i tentativi del file).
-
 ## Backtest (2026-12-23, `desk backtest`)
 
 **Verdetto: PROMOSSA** · supera tutte le soglie.
@@ -103,3 +91,22 @@ Universo SPY, finra:SPY (i simboli con ^ sono solo segnali); storia comune dal 2
 | Esito sullo Sharpe | favorevole | debole | favorevole |
 
 Storico settimanale ricostruito al 2026-12-21, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.
+
+## Robustezza (2026-12-21, `desk robustezza`)
+
+**Esito: SOLIDA** · parametri vicini, sottoperiodi e costi doppi reggono.
+
+- Parametri della scelta finale: `{"media": 5, "finestra": 252, "verso": -1, "entrata": -1.0, "uscita": -1.5}`, Sharpe su tutta la storia 0,95.
+- Parametri vicini (±25% gli interi, ±10% i decimali, 10 prove): Sharpe da 0,76 a 0,96.
+- Sottoperiodi (strategia / confronto): 2010-2015 0,98 / 0,86; 2015-2021 1,18 / 0,90; 2021-2026 0,72 / 0,74.
+- Costi doppi: Sharpe fuori campione 0,79 (con i costi normali 0,81).
+- Costo di pareggio: il rendimento composto fuori campione si azzera a 148,59 pb per unità scambiata (la scheda ne usa 5 pb, margine 29,7 volte); parametri scelti fissi, tasso zero, costi nella valuta del titolo (il cambio EUR non è incluso).
+- Sharpe deflazionato contando i 287 tentativi di tutto il desk: 0,98 (informativo: il verdetto usa i tentativi del file).
+
+## Ripasso del 23/12/2026 (filtro aggiuntivo e correzione per il caso)
+
+**NON DISTINGUIBILE DAL CASO.** L'esito sopra resta valido com'era: questo ripasso si aggiunge, non lo sostituisce.
+- **Dopo tasse e costi, con 1.000 €:** 7,2% l'anno dal 2013-01-25, con circa 6,6 ordini l'anno a 2,19 €. SPY tenuto fa 13,6%, SPY a pari rischio 11,5%. Filtro aggiuntivo: non passato.
+- **Contro il caso:** il rapporto d'informazione contro SPY a pari rischio è -0,17. Per distinguerlo dal caso su circa 300 varianti servirebbe almeno 0,78.
+- Calcolo: `calcoli/2026-12-23-ripasso-promosse/`, nota `analisi/claude/2026-12-23-ripasso-promosse.md`.
+

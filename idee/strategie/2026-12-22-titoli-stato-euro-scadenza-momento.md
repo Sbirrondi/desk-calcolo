@@ -1,5 +1,5 @@
 # Titoli di Stato in euro per scadenza: momento relativo
-Famiglia: strategia · 22/12/2026 · Claude (cantiere giorno, B-175) · Stato: in esame
+Famiglia: strategia · 22/12/2026 · Claude (cantiere giorno, B-175) · Stato: da rivedere (0,41 contro 0,30 dei pesi uguali, drawdown −18% contro −25%, sotto la soglia di 0,50), fuori gara: la stessa idea sui Treasury è bocciata
 
 ## In una riga
 Tra tre scadenze di titoli di Stato dell'area euro (1-3, 7-10 e 15-30 anni) si tiene quella col momento migliore a 12 mesi.

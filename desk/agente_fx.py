@@ -35,7 +35,7 @@ from typing import Any, Callable
 
 from . import agente_macro as am
 from . import macro_sensori as ms
-from .cftc_tff import leggi_cftc, percentile, posizionamento  # noqa: F401  (B-120: condivise)
+from .cftc_tff import leggi_cftc, leggi_raccolta, percentile, posizionamento  # noqa: F401  (B-120: condivise)
 from .config import Config
 
 VALUTE = ("USD", "JPY", "GBP", "CHF", "AUD", "CAD")
@@ -578,10 +578,19 @@ def scarica_cambi(inizio: date, http: Callable[[str], str] = ms._http, dormi: Ca
     return cambi, "Frankfurter (cambi di riferimento BCE)", avvisi
 
 
-def scarica_cftc(p: dict, http: Callable[[str], str] = ms._http) -> tuple[dict[str, list[dict]], dict]:
+def scarica_cftc(p: dict, http: Callable[[str], str] = ms._http,
+                 archivio: dict | None = None) -> tuple[dict[str, list[dict]], dict]:
     from concurrent.futures import ThreadPoolExecutor
 
     def una(v):
+        if isinstance(archivio, dict):
+            righe = archivio.get(v)
+            if not isinstance(righe, list):
+                righe = []
+            storia = leggi_cftc([r for r in righe if isinstance(r, dict)
+                                 and r.get("cftc_contract_market_code") == CFTC_CODICI[v]])
+            if len(storia) >= p["settimane_cftc"]:
+                return v, storia[-p["settimane_cftc"]:], None
         try:
             return v, leggi_cftc(json.loads(http(CFTC_API.format(codice=CFTC_CODICI[v], n=p["settimane_cftc"])))), None
         except Exception as e:  # noqa: BLE001
@@ -622,7 +631,7 @@ def raccogli(config: Config, oggi: date | None = None, scrivi: bool = True,
                                 am.punto(eur2, "Curva euro AAA 2 anni", "BCE"), "Differenziale 2 anni USA meno euro")
     except Exception as e:  # noqa: BLE001
         errori["tassi BCE"] = f"{type(e).__name__}: {e}"[:200]
-    cftc, err_cftc = scarica_cftc(p, http)
+    cftc, err_cftc = scarica_cftc(p, http, leggi_raccolta(config, oggi).get("tff"))
     errori.update(err_cftc)
     cartella = config.cartella_dati
     apertura = {}

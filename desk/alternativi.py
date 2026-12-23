@@ -19,6 +19,7 @@ import re
 import time
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
+from statistics import NormalDist
 from typing import Any, Callable, Iterable
 from urllib.request import Request, urlopen
 
@@ -288,6 +289,56 @@ IV_MINIMA = 0.05
 FASCIA_STRIKE = (0.7, 1.3)
 
 
+def interpola(punti: list[tuple[float, float]]) -> float | None:
+    """IV a |delta| 0,25. Serve un punto esatto o una coppia ai due lati."""
+    punti = sorted(punti)
+    for i, (delta, iv) in enumerate(punti):
+        if delta == 0.25:
+            return iv
+        if delta > 0.25 and i:
+            d0, iv0 = punti[i - 1]
+            return round(iv0 + (iv - iv0) * (0.25 - d0) / (delta - d0), 8)
+    return None
+
+
+def _volatilita(spot: float, righe: list[dict], anni: float) -> dict:
+    """Skew put meno call e IV media allo strike comune più vicino al denaro."""
+    punti = {"put": [], "call": []}
+    ivs = {"put": {}, "call": {}}
+    for r in righe:
+        k, lato, iv = r["strike"], r["tipo"], r.get("iv") or 0
+        if not (0 < k and IV_MINIMA <= iv <= 5):
+            continue  # Yahoo fuori orario talvolta restituisce IV prossime a zero
+        ivs[lato][k] = iv
+        d1 = (math.log(spot / k) + (0.04 + iv * iv / 2) * anni) / (iv * math.sqrt(anni))
+        delta = NormalDist().cdf(d1 if lato == "call" else -d1)
+        punti[lato].append((delta, iv))
+    put, call = interpola(punti["put"]), interpola(punti["call"])
+    comuni = ivs["put"].keys() & ivs["call"].keys()
+    k = min(comuni, key=lambda x: (abs(x - spot), x), default=None)
+    return {"skew_pp": round(100 * (put - call), 3) if put and call else None,
+            "atm_pct": round(50 * (ivs["put"][k] + ivs["call"][k]), 3)
+            if k and abs(k / spot - 1) <= 0.05 else None}
+
+
+def foto(spot: float, righe: list[dict], oggi: date) -> dict:
+    if not spot or not math.isfinite(spot) or spot <= 0:
+        return {}
+    risultato = {}
+    for sc in sorted({r["scadenza"] for r in righe}):
+        giorni = (date.fromisoformat(sc) - oggi).days
+        if giorni <= 0:
+            continue
+        gruppo = [r for r in righe if r["scadenza"] == sc]
+        metriche = _volatilita(spot, gruppo, giorni / 365)
+        for campo in ("volume", "oi"):
+            for lato in ("put", "call"):
+                valori = [r[campo] for r in gruppo if r["tipo"] == lato and r.get(campo) is not None]
+                metriche[f"{campo}_{lato}"] = sum(valori) if valori else None
+        risultato[sc] = metriche
+    return risultato
+
+
 def analizza_catena(ticker: str, spot: float, righe: list[dict], p: dict | None = None,
                     oggi: date | None = None) -> dict:
     """Riassunto di una catena (più scadenze): put/call, IV ATM, movimento atteso, max pain, strike anomali.
@@ -295,6 +346,7 @@ def analizza_catena(ticker: str, spot: float, righe: list[dict], p: dict | None 
     `righe`: dict con scadenza, tipo (call/put), strike, volume, oi, iv (decimale), bid, ask, ultimo.
     """
     p = {**PREDEFINITI, **(p or {})}
+    lettura = foto(spot, righe, oggi or date.today())
     for r in righe:
         r["volume"] = r.get("volume") or 0
         r["oi"] = r.get("oi") or 0
@@ -304,7 +356,7 @@ def analizza_catena(ticker: str, spot: float, righe: list[dict], p: dict | None 
     oi_c = sum(r["oi"] for r in righe if r["tipo"] == "call")
     oi_p = sum(r["oi"] for r in righe if r["tipo"] == "put")
     esito: dict[str, Any] = {
-        "ticker": ticker, "spot": spot, "scadenze": scadenze,
+        "ticker": ticker, "spot": spot, "scadenze": scadenze, "lettura": lettura,
         "volume_call": vol_c, "volume_put": vol_p,
         "pc_volume": round(vol_p / vol_c, 2) if vol_c else None,
         "pc_oi": round(oi_p / oi_c, 2) if oi_c else None,
@@ -410,9 +462,9 @@ def scarica_opzioni(tickers: list[str], p: dict) -> list[dict]:
     return riassunti
 
 
-def _intero(v) -> int:
+def _intero(v) -> int | None:
     f = _float(v)
-    return int(f) if f is not None else 0
+    return int(f) if f is not None else None
 
 
 # ---------------------------------------------------------------- Polymarket
@@ -512,7 +564,10 @@ def raccogli(config: Config, oggi: date | None = None, sensori: Iterable[str] = 
             esito["errori"]["insider"] = f"{type(e).__name__}: {e}"[:300]
     if "opzioni" in sensori:
         try:
-            esito["opzioni"] = scarica_opzioni(u["usa"], p)
+            # Le tesi e il book precedono la watchlist anche oltre il tetto ordinario.
+            obbligatori = set(u["usa"]) & set(u["book"] + u["tesi"])
+            limite = max(p["max_titoli_opzioni"], len(obbligatori))
+            esito["opzioni"] = scarica_opzioni(u["usa"], {**p, "max_titoli_opzioni": limite})
             esito["segnali"] += segnali_opzioni([a for a in esito["opzioni"] if "errore" not in a], p, oggi)
         except Exception as e:  # noqa: BLE001
             esito["errori"]["opzioni"] = f"{type(e).__name__}: {e}"[:300]

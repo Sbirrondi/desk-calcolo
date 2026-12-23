@@ -1,5 +1,5 @@
 # Rotazione dei fattori USA: momento tra momentum, qualità, bassa volatilità, valore e taglia
-Famiglia: strategia · 23/12/2026 · Claude (team quant) · Stato: in prova
+Famiglia: strategia · 23/12/2026 · Claude (team quant) · Stato: BOCCIATA (23/12: fuori campione dal 4/2016 Sharpe 0,54 contro 0,79 dei fattori a pesi uguali, 8,8% l'anno contro 14,5% di SPY tenuto, drawdown −35% contro −34%; col 20% del conto toglie 0,4 punti al nucleo dopo le tasse. Non batte l'S&P 500: famiglia chiusa)
 
 ## In una riga
 Ogni mese si tengono i fattori azionari USA (uno o due) che hanno reso di più negli ultimi 6 o 12 mesi, saltando l'ultimo

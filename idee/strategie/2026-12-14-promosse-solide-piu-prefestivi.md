@@ -46,3 +46,11 @@ Sharpe e drawdown non migliori del file gemello senza pre-festivi (2026-12-14-pr
 Periodo fuori campione 2020-03-11 → 2026-12-11 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,97 su 158 tentativi. Costi 5 bps per cambio, tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 7,1 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
 
 Componenti: rsi2-sp500, tendenza-cripto-cinque, filtro-200-giorni-nasdaq-leva, settori-europa-momento, regime-macro-azioni, prefestivi-indici; rendimenti fuori campione delle loro walk-forward, in comune dal 2019-09-05. Pesi medi: rsi2-sp500 26,00%, tendenza-cripto-cinque 4,10%, filtro-200-giorni-nasdaq-leva 3,80%, settori-europa-momento 9,10%, regime-macro-azioni 16,40%, prefestivi-indici 40,50%. Correlazione media tra le componenti 0,19. Trade = somma dei trade delle componenti nell'intero fuori campione. Lo Sharpe deflazionato conta 158 tentativi (tutte le combinazioni esaminate dal desk). Il confronto sono le stesse componenti a pesi uguali.
+
+## Ripasso del 23/12/2026 (filtro aggiuntivo e correzione per il caso)
+
+**NON DISTINGUIBILE DAL CASO.** L'esito sopra resta valido com'era: questo ripasso si aggiunge, non lo sostituisce.
+- **Dopo tasse e costi, con 1.000 €:** -47,2% l'anno dal 2020-03-13, con circa 328,5 ordini l'anno a 2,19 €. SPY tenuto fa 14,3%, SPY a pari rischio 7,0%. Filtro aggiuntivo: non passato.
+- **Contro il caso:** il rapporto d'informazione contro SPY a pari rischio è 0,04. Per distinguerlo dal caso su circa 300 varianti servirebbe almeno 1,11.
+- Calcolo: `calcoli/2026-12-23-ripasso-promosse/`, nota `analisi/claude/2026-12-23-ripasso-promosse.md`.
+
