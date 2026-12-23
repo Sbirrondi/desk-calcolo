@@ -1,6 +1,6 @@
 {
  "data": "2026-12-23",
- "creato": "2026-12-23T04:25Z",
+ "creato": "2026-12-23T09:59Z",
  "data_fred": "2026-12-23",
  "tassi": {
   "FED_BASSO": {
@@ -33,9 +33,9 @@
   "ESTR": {
    "nome": "€STR (%)",
    "fonte": "BCE",
-   "data": "2026-12-21",
-   "valore": 2.445,
-   "var_5g": 0.002,
+   "data": "2026-12-22",
+   "valore": 2.446,
+   "var_5g": 0.003,
    "var_20g": 0.002,
    "unita": "pp"
   },
@@ -108,13 +108,13 @@
   }
  ],
  "cambi": {
-  "EURUSD": {
-   "nome": "Euro/dollaro",
+  "EURCHF": {
+   "nome": "Euro/franco",
    "fonte": "BCE",
    "data": "2026-12-22",
-   "valore": 1.069,
-   "var_5g": -0.4,
-   "var_20g": -2.49,
+   "valore": 0.9247,
+   "var_5g": -0.79,
+   "var_20g": 0.7,
    "unita": "%"
   },
   "EURJPY": {
@@ -164,7 +164,7 @@
   {
    "tema": "dollaro",
    "direzione": "più forte",
-   "motivo": "dollaro ampio +1,8% in 20 giorni; euro/dollaro -2,5%"
+   "motivo": "dollaro ampio +1,8% in 20 giorni"
   }
  ],
  "riunioni": [
@@ -200,39 +200,39 @@
    "nota": null,
    "piu_probabile": {
     "esito": "tassi fermi",
-    "prob": 0.92,
-    "var_1g": 0.015,
+    "prob": 0.925,
+    "var_1g": -0.005,
     "domanda": "Will the ECB make no change to the deposit facility rate at the February meeting?",
-    "volume_24h": 9112
+    "volume_24h": 8750
    },
    "quote": [
     {
      "esito": "tassi fermi",
-     "prob": 0.92,
-     "var_1g": 0.015,
+     "prob": 0.925,
+     "var_1g": -0.005,
      "domanda": "Will the ECB make no change to the deposit facility rate at the February meeting?",
-     "volume_24h": 9112
+     "volume_24h": 8750
     },
     {
      "esito": "rialzo 25 pb",
-     "prob": 0.047,
-     "var_1g": -0.043,
+     "prob": 0.052,
+     "var_1g": -0.0015,
      "domanda": "Will the ECB increase the deposit facility rate by 25 bps at the February meeting?",
-     "volume_24h": 2966
+     "volume_24h": 320
     },
     {
      "esito": "taglio 25 pb",
-     "prob": 0.005,
-     "var_1g": null,
+     "prob": 0.006,
+     "var_1g": 0.001,
      "domanda": "Will the ECB decrease the deposit facility rate by 25 bps at the February meeting?",
-     "volume_24h": 2545
+     "volume_24h": 342
     },
     {
      "esito": "taglio 50+ pb",
      "prob": 0.003,
      "var_1g": -0.0005,
      "domanda": "Will the ECB decrease the deposit facility rate by 50+ bps at the February meeting?",
-     "volume_24h": 2140
+     "volume_24h": 45
     }
    ]
   },
@@ -269,6 +269,6 @@
  "giorni_riunioni": 14,
  "errori": {
   "EUR_10A": "TimeoutError: The read operation timed out",
-  "EURCHF": "TimeoutError: The read operation timed out"
+  "EURUSD": "TimeoutError: The read operation timed out"
  }
 }

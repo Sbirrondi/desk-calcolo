@@ -4,21 +4,21 @@ Numeri dal codice (`desk fx`): cambi di riferimento BCE, tassi €STR (BCE), SOF
 
 ## Per il brief
 
-- **FX**: euro/dollaro 1,0690 (-2,5% in 20 s., carry -1,73 pp); euro/yen 172,84 (-0,9% in 20 s., carry +1,19 pp); euro/franco 0,9247 (+0,7% in 20 s., carry +2,44 pp); euro/sterlina 0,8361 (-0,1% in 20 s., carry -1,56 pp).
-- **Idee e scenari FX** (da vagliare): EURGBP short (tendenza con carry, stop 0,8463, a pronti persa per il carry: meglio il micro future M6E + M6B).
+- **FX**: euro/dollaro 1,0690 (-2,5% in 20 s., carry -1,72 pp); euro/yen 172,84 (-0,9% in 20 s., carry n.d.); euro/franco 0,9247 (+0,7% in 20 s., carry n.d.); euro/sterlina 0,8361 (-0,1% in 20 s., carry n.d.).
+- **Idee e scenari FX** (da vagliare): BCE 04/2: prezzato tassi fermi 92%, sorpresa falco → euro su contro tutte.
 
 ## Coppie contro euro
 
 | Coppia | Data | Cambio | 20 sedute | 60 sedute | Range 1 anno | Vol 3m | Tasso euro | Tasso valuta | Carry euro−valuta | Carry/vol |
 |---|---|---:|---:|---:|---|---:|---:|---:|---:|---:|
-| EURUSD | 2026-12-22 | 1,0690 | -2,5% | -5,9% | 1,0690–1,1974 (0%) | 5,2% | 2,44% | 4,17% (FRED 2026-12-21) | -1,73 pp | -0,33 |
-| EURJPY | 2026-12-22 | 172,84 | -0,9% | -3,1% | 172,65–187,72 (1%) | 6,1% | 2,44% | 1,25% (BRI 2026-12-15) | +1,19 pp | 0,20 |
-| EURGBP | 2026-12-22 | 0,8361 | -0,1% | -2,5% | 0,8329–0,8763 (7%) | 2,8% | 2,44% | 4,00% (BRI 2026-12-14) | -1,56 pp | -0,56 |
-| EURCHF | 2026-12-22 | 0,9247 | +0,7% | -2,3% | 0,9008–0,9478 (51%) | 6,0% | 2,44% | 0,00% (BRI 2026-12-15) | +2,44 pp | 0,41 |
-| EURAUD | 2026-12-22 | 1,6458 | -0,3% | +1,5% | 1,5830–1,7607 (35%) | 6,9% | 2,44% | 4,85% (BRI 2026-12-10) | -2,40 pp | -0,35 |
-| EURCAD | 2026-12-22 | 1,5345 | -2,3% | -4,7% | 1,5345–1,6316 (0%) | 4,8% | 2,44% | 2,75% (BRI 2026-12-11) | -0,31 pp | -0,06 |
+| EURUSD | 2026-12-22 | 1,0690 | -2,5% | -5,9% | 1,0690–1,1974 (0%) | 5,2% | 2,45% | 4,17% (FRED 2026-12-21) | -1,72 pp | -0,33 |
+| EURJPY | 2026-12-22 | 172,84 | -0,9% | -3,1% | 172,65–187,72 (1%) | 6,1% | 2,45% | n.d.% | n.d. | n.d. |
+| EURGBP | 2026-12-22 | 0,8361 | -0,1% | -2,5% | 0,8329–0,8763 (7%) | 2,8% | 2,45% | n.d.% | n.d. | n.d. |
+| EURCHF | 2026-12-22 | 0,9247 | +0,7% | -2,3% | 0,9008–0,9478 (51%) | 6,0% | 2,45% | n.d.% | n.d. | n.d. |
+| EURAUD | 2026-12-22 | 1,6458 | -0,3% | +1,5% | 1,5830–1,7607 (35%) | 6,9% | 2,45% | n.d.% | n.d. | n.d. |
+| EURCAD | 2026-12-22 | 1,5345 | -2,3% | -4,7% | 1,5345–1,6316 (0%) | 4,8% | 2,45% | n.d.% | n.d. | n.d. |
 
-Fonte dei cambi: BCE.
+Fonte dei cambi: BCE (BCE riuscito al tentativo 2).
 
 ## Posizionamento CFTC (fondi a leva, futures contro dollaro)
 
@@ -33,11 +33,11 @@ Fonte dei cambi: BCE.
 
 ## Idee di scenario (regole del codice, da vagliare)
 
-- **EURGBP short** (tendenza con carry): ingresso 0,8361 (2026-12-22), stop 0,8463 (−1,22%), obiettivo 0,8157 (+2,44%), entro il 2027-02-21; perdita allo stop 1,22% del nozionale. Obiettivo toccato entro la scadenza per caso: 3%; chiusa in guadagno 48%. Perché: euro/sterlina -2,5% in 60 sedute; carry -1,56 pp annui a favore (carry/vol -0,56); fondi a leva corto sterlina al 7° percentile su 156 settimane (dall'altra parte). Invalidazione: chiusura sopra 0,8463 o scadenza senza obiettivo. Prova del caso: chiusa in guadagno 48% per caso, 56% con i costi (commissioni 0,01%, carry +1,56 pp annui); storia della regola: 0 idee chiuse su 20 necessarie, nessun punto; vantaggio +0,07: passa.
+- Nessuna coppia passa le regole oggi.
 
 ## Scenari delle banche centrali
 
-- **BCE** 2027-02-04: prezzato tassi fermi al 92%; nessuna alternativa prezzata sopra la soglia.
+- **BCE** 2027-02-04: prezzato tassi fermi al 92%; sorpresa più probabile rialzo 25 pb al 5% (da falco): euro su contro tutte; mossa tipica ±0,31% (mediana EURUSD nei giorni BCE dal 2022).
 
 ## Il cambio sul book
 
@@ -49,18 +49,8 @@ Costo in % del nozionale (carry contro più commissioni) a 1, 3 e 6 mesi, a pron
 
 | Coppia | Verso | Carry benchmark | Carry broker | A pronti 1m / 3m / 6m | Future | Future 1m / 3m / 6m |
 |---|---|---:|---:|---|---|---|
-| EURUSD | euro lungo | -1,73 pp | -3,73 pp | -0,33% (-9) **persa** / -0,95% (-12) **persa** / -1,89% (-11) **persa** | M6E | -0,15% (-4) **persa** / -0,45% (-5) **persa** / -0,88% (-5) **persa** |
-| EURUSD | euro corto | +1,73 pp | -0,27 pp | -0,04% (-1) / -0,09% (-1) / -0,15% (-1) | M6E | +0,14% (+4) / +0,42% (+5) / +0,85% (+4) |
-| EURJPY | euro lungo | +1,19 pp | -0,81 pp | -0,09% (-2) / -0,22% (-2) / -0,42% (-2) | M6E + MJY | +0,09% (+2) / +0,27% (+3) / +0,56% (+2) |
-| EURJPY | euro corto | -1,19 pp | -3,19 pp | -0,29% (-6) **persa** / -0,82% (-9) **persa** / -1,61% (-8) **persa** | M6E + MJY | -0,11% (-2) / -0,32% (-3) **persa** / -0,63% (-3) **persa** |
-| EURGBP | euro lungo | -1,56 pp | -3,56 pp | -0,32% (-15) **persa** / -0,91% (-21) **persa** / -1,80% (-17) **persa** | M6E + M6B | -0,14% (-7) **persa** / -0,41% (-10) **persa** / -0,82% (-9) **persa** |
-| EURGBP | euro corto | +1,56 pp | -0,44 pp | -0,06% (-3) / -0,13% (-3) / -0,24% (-2) | M6E + M6B | +0,12% (+6) / +0,37% (+7) / +0,74% (+5) |
-| EURCHF | euro lungo | +2,44 pp | +0,44 pp | +0,02% (+0) / +0,09% (+1) / +0,20% (+1) | M6E + MSF | +0,19% (+4) / +0,59% (+6) / +1,18% (+4) |
-| EURCHF | euro corto | -2,44 pp | -3,94 pp | -0,35% (-8) **persa** / -1,00% (-11) **persa** / -1,99% (-10) **persa** | M6E + MSF | -0,21% (-5) **persa** / -0,63% (-7) **persa** / -1,26% (-6) **persa** |
-| EURAUD | euro lungo | -2,40 pp | -4,40 pp | -0,39% (-8) **persa** / -1,12% (-11) **persa** / -2,22% (-10) **persa** | M6E + M6A | -0,21% (-4) **persa** / -0,62% (-6) **persa** / -1,24% (-5) **persa** |
-| EURAUD | euro corto | +2,40 pp | +0,40 pp | +0,01% (+0) / +0,08% (+1) / +0,18% (+1) | M6E + M6A | +0,19% (+4) / +0,58% (+5) / +1,16% (+4) |
-| EURCAD | euro lungo | -0,31 pp | -2,31 pp | -0,21% (-6) **persa** / -0,60% (-8) **persa** / -1,18% (-7) **persa** | M6E + MCD | -0,04% (-1) / -0,10% (-1) / -0,19% (-1) |
-| EURCAD | euro corto | +0,31 pp | -1,69 pp | -0,16% (-5) **persa** / -0,44% (-6) **persa** / -0,86% (-5) **persa** | M6E + MCD | +0,01% (+0) / +0,05% (+1) / +0,12% (+1) |
+| EURUSD | euro lungo | -1,72 pp | -3,72 pp | -0,33% (-9) **persa** / -0,95% (-12) **persa** / -1,88% (-11) **persa** | M6E | -0,15% (-4) **persa** / -0,44% (-5) **persa** / -0,88% (-5) **persa** |
+| EURUSD | euro corto | +1,72 pp | -0,28 pp | -0,04% (-1) / -0,09% (-1) / -0,16% (-1) | M6E | +0,14% (+4) / +0,42% (+5) / +0,84% (+4) |
 
 Carry col broker nel caso migliore (saldi sopra le soglie senza interessi); il conto preciso per le idee nuove è nel blocco «Da un conto UE». Fonti: tariffe IBKR lette il 22/12/2026; tassi dei benchmark del desk.
 
@@ -80,4 +70,10 @@ Pacchetto minimo di micro future CME per coppia (per gli incroci 1 M6E più l'al
 Margini di mantenimento CME da una tabella di un broker letta il 22/12/2026 (senza data): verificarli su IBKR prima di usarli. Il pezzo non pareggiato degli incroci è esposto a euro/dollaro.
 
 ## Fonti non disponibili oggi
+- BRI (tassi ufficiali): HTTPError: HTTP Error 503: Service Unavailable
+- CBPOL_GB: assente nella risposta BRI
+- CBPOL_JP: assente nella risposta BRI
+- CBPOL_CH: assente nella risposta BRI
+- CBPOL_AU: assente nella risposta BRI
+- CBPOL_CA: assente nella risposta BRI
 - tassi BCE: TimeoutError: The read operation timed out

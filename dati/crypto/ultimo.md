@@ -12,12 +12,12 @@ Fonti gratuite: OKX o Deribit (perpetui), mempool.space (miner), alternative.me 
 
 | Moneta | Fonte | Funding 8h | Annuo | Open interest |
 |---|---|---:|---:|---:|
-| BTC | OKX | 0.0100% | 10.9% | 1.49 mld $ |
-| ETH | OKX | 0.0096% | 10.5% | 1.00 mld $ |
+| BTC | OKX | 0.0100% | 10.9% | 1.51 mld $ |
+| ETH | OKX | 0.0059% | 6.4% | 1.00 mld $ |
 
 ## Miner (CLSK, CIFR, MARA, WULF)
-- Hashprice 24.51 $/PH/giorno (-3.0% in 20 giorni); BTC 46,978 $
-- Hashrate 868.0 EH/s; commissioni 0.7% del premio
-- Prossimo aggiustamento di difficoltà -4.41% tra 519 blocchi
+- Hashprice 24.53 $/PH/giorno (-2.8% in 20 giorni); BTC 47,114 $
+- Hashrate 869.3 EH/s; commissioni 0.6% del premio
+- Prossimo aggiustamento di difficoltà -4.72% tra 492 blocchi
 
 ## Fear & Greed crypto: 10 (Extreme Fear); 7 giorni fa 6, 30 giorni fa 11
