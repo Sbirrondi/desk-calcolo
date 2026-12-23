@@ -31,7 +31,7 @@ Il confronto del motore sono i quattro ETF a pesi uguali.
 ## Cosa la smentirebbe
 - Verdetto diverso da PROMOSSA. In quel caso la scelta della scadenza sui Treasury si chiude: è la seconda prova.
 
-## Backtest (2026-12-22, `desk backtest`)
+## Backtest (2026-12-23, `desk backtest`)
 
 **Verdetto: BOCCIATA** · Sharpe fuori campione 0,25 sotto 0,50; Sharpe deflazionato 0,84 sotto 0,95 (può essere fortuna); drawdown non migliore del confronto.
 
@@ -44,7 +44,7 @@ Il confronto del motore sono i quattro ETF a pesi uguali.
 | Trade | 43 | 1 |
 | Esposizione | 100,0% | 100,0% |
 
-Periodo fuori campione 2011-01-04 → 2026-12-21 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,84 su 1 tentativi. Costi 5 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 19,9 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+Periodo fuori campione 2011-01-04 → 2026-12-23 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,84 su 1 tentativi. Costi 5 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 19,9 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
 
 Pesi uguali a pari esposizione (100,0% investito, resto in liquidità a tasso zero). Rendimento annuo 1,9%, Sharpe 0,34, max drawdown -23,7%. Il drawdown della strategia è peggiore. Il confronto è diagnostico e non cambia il verdetto.
 
@@ -52,16 +52,26 @@ Pesi medi fissi della strategia (100,0% investito, resto in liquidità a tasso z
 
 **Avviso: non batte l'indice tenuto alla stessa esposizione media: pesi uguali a pari esposizione (Sharpe 0,34 contro 0,25); pesi medi fissi della strategia (Sharpe 0,30 contro 0,25).** Per la promozione conta anche questo confronto (CEO, 22/12); il verdetto non cambia da solo.
 
+**Contributo al nucleo: non aggiunge** · dopo le tasse -1,7 punti contro il nucleo, drawdown -15,8% contro -19,5% (nucleo) e -14,9% (nucleo con più Treasury).
+
+| 2011-01-07 → 2026-12-22, in euro, dopo le tasse | Nucleo 70/30 | Nucleo + 20% Treasury | Nucleo + 20% strategia |
+|---|---:|---:|---:|
+| Rendimento annuo dopo le tasse | 9,7% | 8,2% | 7,9% |
+| Drawdown (settimanale) | -19,5% | -14,9% | -15,8% |
+| Mese peggiore | -8,7% | -7,6% | -7,0% |
+
+Regola del CEO (22/12) in `config/contributo_nucleo.yaml`: vincola la promozione. Strategia in dollari, convertiti in euro.
+
 Universo SHY, IEI, IEF, TLT, ^TNX, ^IRX (i simboli con ^ sono solo segnali); storia comune dal 2007-01-11. Esposizione lorda media 1,00, rotazione annua 5,27 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
 
 ### Regime del cockpit fuori campione
 
 | | Rialzo | Neutro | Stress |
 |---|---:|---:|---:|
-| Sedute | 1942 | 1191 | 882 |
+| Sedute | 1942 | 1191 | 883 |
 | Media netta per seduta (pb) | 1,14 | 1,48 | 0,06 |
 | Sharpe strategia | 0,37 | 0,34 | 0,01 |
-| Sharpe confronto | 0,51 | 0,31 | 0,13 |
+| Sharpe confronto | 0,51 | 0,31 | 0,12 |
 | Esito sullo Sharpe | debole | debole | debole |
 
-Storico settimanale ricostruito al 2026-12-21, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.
+Storico settimanale ricostruito al 2026-12-23, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.

@@ -1,5 +1,5 @@
 {
- "data": "2026-12-21",
+ "data": "2026-12-23",
  "file": "idee/strategie/2026-12-21-paniere-rsi2-europa.md",
  "ticker": "EWG+EWQ+EWI+EWP+EWU+EWL+EWN",
  "universo": [
@@ -26,45 +26,67 @@
  "verdetto": "PROMOSSA",
  "motivo": "supera tutte le soglie",
  "fuori_campione": {
-  "rendimento_annuo": 0.02846814941111564,
-  "volatilita_annua": 0.056307388620913494,
-  "sharpe": 0.5266363966032412,
-  "max_drawdown": -0.08837382196660526,
+  "rendimento_annuo": 0.028462628084507946,
+  "volatilita_annua": 0.05630201668155514,
+  "sharpe": 0.5265859231567898,
+  "max_drawdown": -0.08837377834303417,
   "trade": 921,
-  "esposizione": 0.31483253588516746,
-  "giorni": 5225,
+  "esposizione": 0.3147722923842327,
+  "giorni": 5226,
   "dal": "2006-03-16",
-  "al": "2026-12-21",
-  "esposizione_lorda_media": 0.12382775119617224,
-  "rotazione_annua": 12.858077654888676
+  "al": "2026-12-23",
+  "esposizione_lorda_media": 0.12380405663987754,
+  "rotazione_annua": 12.855617147424109
  },
- "sharpe_deflazionato": 0.9923152344065729,
+ "sharpe_deflazionato": 0.9923152382438174,
  "compra_e_tieni_stesso_periodo": {
-  "rendimento_annuo": 0.05788138446550484,
-  "volatilita_annua": 0.2316756482544376,
-  "sharpe": 0.3592094530432638,
-  "max_drawdown": -0.6214969151571195,
+  "rendimento_annuo": 0.05868319560294699,
+  "volatilita_annua": 0.23167704071447587,
+  "sharpe": 0.36247975662827875,
+  "max_drawdown": -0.6214968325992705,
   "trade": 1,
   "esposizione": 1.0,
-  "giorni": 5225,
+  "giorni": 5226,
   "dal": "2006-03-16",
-  "al": "2026-12-21"
+  "al": "2026-12-23"
  },
  "nome_confronto": "Pesi uguali",
  "note": "Universo EWG, EWQ, EWI, EWP, EWU, EWL, EWN (i simboli con ^ sono solo segnali); storia comune dal 2001-01-02. Esposizione lorda media 0,12, rotazione annua 12,86 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.",
- "esposizione_media": 0.12382775119617224,
+ "esposizione_media": 0.12380405663987754,
  "compra_e_tieni_pari_esposizione": {
-  "rendimento_annuo": 0.009942287084158119,
-  "volatilita_annua": 0.028687874530262412,
-  "sharpe": 0.3592094530432639,
-  "max_drawdown": -0.10104200404642172,
+  "rendimento_annuo": 0.010035246092144234,
+  "volatilita_annua": 0.028682557470774184,
+  "sharpe": 0.3624797566282787,
+  "max_drawdown": -0.10102332202398245,
   "trade": 1,
   "esposizione": 1.0,
-  "giorni": 5225,
+  "giorni": 5226,
   "dal": "2006-03-16",
-  "al": "2026-12-21",
-  "quota": 0.12382775119617224
+  "al": "2026-12-23",
+  "quota": 0.12380405663987754
  },
+ "compra_e_tieni_pesi_medi": {
+  "rendimento_annuo": 0.010029269646418593,
+  "volatilita_annua": 0.02856443902991748,
+  "sharpe": 0.3636530738773524,
+  "max_drawdown": -0.10083493624830786,
+  "trade": 1,
+  "esposizione": 1.0,
+  "giorni": 5226,
+  "dal": "2006-03-16",
+  "al": "2026-12-23",
+  "quota": 0.12380405663987752,
+  "pesi": {
+   "EWG": 0.01771362965392816,
+   "EWQ": 0.01826034661855557,
+   "EWI": 0.017768301350390904,
+   "EWP": 0.015745448581269476,
+   "EWU": 0.017604286261002675,
+   "EWL": 0.01910775791372806,
+   "EWN": 0.017604286261002678
+  }
+ },
+ "avviso_indice": null,
  "scelte_walk_forward": [
   {
    "blocco": 1,
@@ -75,7 +97,7 @@
     "entrata": 10,
     "uscita": 70
    },
-   "sharpe_blocco": 0.5700997022171305
+   "sharpe_blocco": 0.5700989943948985
   },
   {
    "blocco": 2,
@@ -86,33 +108,33 @@
     "entrata": 10,
     "uscita": 70
    },
-   "sharpe_blocco": 0.5191924778987864
+   "sharpe_blocco": 0.5189939654570414
   },
   {
    "blocco": 3,
-   "dal": "2016-08-01",
+   "dal": "2016-08-02",
    "parametri": {
     "periodo": 2,
     "filtro": 200,
     "entrata": 10,
     "uscita": 70
    },
-   "sharpe_blocco": 0.727769364506076
+   "sharpe_blocco": 0.7406438491110899
   },
   {
    "blocco": 4,
-   "dal": "2021-10-07",
+   "dal": "2021-10-08",
    "parametri": {
     "periodo": 2,
     "filtro": 200,
     "entrata": 10,
     "uscita": 70
    },
-   "sharpe_blocco": 0.3535120863400449
+   "sharpe_blocco": 0.34304728975074705
   }
  ],
  "sharpe_in_campione_per_combinazione": {
-  "{\"entrata\": 10, \"filtro\": 200, \"periodo\": 2, \"uscita\": 70}": 0.5287593013934492
+  "{\"entrata\": 10, \"filtro\": 200, \"periodo\": 2, \"uscita\": 70}": 0.5287171224183133
  },
  "combinazioni": [
   {
@@ -122,32 +144,32 @@
     "entrata": 10,
     "uscita": 70
    },
-   "sharpe": 0.5287593013934492
+   "sharpe": 0.5287171224183133
   }
  ],
  "per_regime": {
-  "ultimo_dato": "2026-12-21",
+  "ultimo_dato": "2026-12-23",
   "gruppi": {
    "rialzo": {
     "giorni": 2457,
     "esito": "favorevole",
-    "media_bps": 1.3711798052526654,
-    "sharpe": 0.5414756571388665,
-    "sharpe_confronto": 0.35488745397655935
+    "media_bps": 1.3711824678585673,
+    "sharpe": 0.5414765582518438,
+    "sharpe_confronto": 0.35488745598587007
    },
    "neutro": {
     "giorni": 1393,
     "esito": "favorevole",
-    "media_bps": 1.4294102508974305,
-    "sharpe": 0.7185916845188188,
-    "sharpe_confronto": 0.6482643599083788
+    "media_bps": 1.4294073490065708,
+    "sharpe": 0.7185897406877921,
+    "sharpe_confronto": 0.6482648640918117
    },
    "stress": {
-    "giorni": 1375,
+    "giorni": 1376,
     "esito": "debole",
-    "media_bps": 0.5732663868732935,
-    "sharpe": 0.3060216445235142,
-    "sharpe_confronto": 0.22614721948791025
+    "media_bps": 0.572848466652487,
+    "sharpe": 0.3059099692012929,
+    "sharpe_confronto": 0.23487266120556277
    }
   },
   "osservati": false,
@@ -2964,7 +2986,7 @@
    1.6215,
    1.6156,
    1.6135,
-   1.6255,
+   1.6256,
    1.6032,
    1.5693,
    1.5557,
@@ -3414,29 +3436,29 @@
    3.2803,
    3.1983,
    3.1813,
-   3.2113
+   3.2629
   ]
  },
  "contributo_nucleo": {
   "esito": "non aggiunge",
-  "motivo": "dopo le tasse -1,2 punti contro il nucleo, drawdown -24,9% contro -30,9% (nucleo) e -20,4% (nucleo con più Treasury)",
+  "motivo": "dopo le tasse -1,2 punti contro il nucleo, drawdown -25,2% contro -31,2% (nucleo) e -20,8% (nucleo con più Treasury)",
   "dal": "2006-03-17",
   "al": "2026-12-22",
   "quota": 0.2,
   "valuta": "dollari, convertiti in euro",
   "nucleo": {
-   "resa_dopo_tasse_pct": 8.11,
-   "dd_pct": -30.9,
+   "resa_dopo_tasse_pct": 7.89,
+   "dd_pct": -31.2,
    "mese_peggiore_pct": -8.7
   },
   "nucleo_difeso": {
-   "resa_dopo_tasse_pct": 7.22,
-   "dd_pct": -20.4,
+   "resa_dopo_tasse_pct": 7.0,
+   "dd_pct": -20.8,
    "mese_peggiore_pct": -7.6
   },
   "con_strategia": {
-   "resa_dopo_tasse_pct": 6.88,
-   "dd_pct": -24.9,
+   "resa_dopo_tasse_pct": 6.66,
+   "dd_pct": -25.2,
    "mese_peggiore_pct": -8.7
   },
   "differenza_resa_punti": -1.23,

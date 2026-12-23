@@ -26,36 +26,6 @@ dal: 1995-01-01
 ## Cosa la smentirebbe
 Sharpe fuori campione sotto 0,3: allora la RSI2 si fa solo con ordini in chiusura.
 
-## Backtest (2026-12-21, `desk backtest`)
-
-**Verdetto: PROMOSSA** · supera tutte le soglie.
-
-| | Strategia (fuori campione) | Compra e tieni |
-|---|---:|---:|
-| Rendimento annuo | 3,3% | 9,0% |
-| Volatilità annua | 6,6% | 19,0% |
-| Sharpe | 0,52 | 0,55 |
-| Max drawdown | -15,6% | -55,2% |
-| Trade | 185 | 1 |
-| Esposizione | 13,4% | 100,0% |
-
-Periodo fuori campione 2001-05-17 → 2026-12-18 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,99 su 1 tentativi. Costi 5 bps per cambio. Tasso privo di rischio zero. Esecuzione all'apertura della seduta dopo il segnale. Storia 31,9 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
-
-Compra e tieni a pari esposizione (13,4% investito, resto in liquidità a tasso zero). Rendimento annuo 1,4%, Sharpe 0,55, max drawdown -9,1%. Il drawdown della strategia è peggiore. Il confronto è diagnostico e non cambia il verdetto.
-
-### Regime del cockpit fuori campione
-
-| | Rialzo | Neutro | Stress |
-|---|---:|---:|---:|
-| Sedute | 3023 | 1771 | 1642 |
-| Media netta per seduta (pb) | 1,43 | 1,96 | 0,57 |
-| Sharpe strategia | 0,53 | 0,63 | 0,33 |
-| Sharpe confronto | 0,90 | 0,53 | 0,38 |
-| Esito sullo Sharpe | debole | favorevole | debole |
-
-**Sharpe favorevole solo in neutro.**
-
-Storico settimanale ricostruito al 2026-12-21, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.
 
 ## Robustezza (2026-12-21, `desk robustezza`)
 
@@ -75,3 +45,45 @@ Storico settimanale ricostruito al 2026-12-21, soggetto a revisioni. Per ogni se
 - **Contro il caso:** il rapporto d'informazione contro SPY a pari rischio è -0,26. Per distinguerlo dal caso su circa 300 varianti servirebbe almeno 0,6.
 - Calcolo: `calcoli/2026-12-23-ripasso-promosse/`, nota `analisi/claude/2026-12-23-ripasso-promosse.md`.
 
+## Backtest (2026-12-23, `desk backtest`)
+
+**Verdetto: PROMOSSA** · supera tutte le soglie.
+
+| | Strategia (fuori campione) | Compra e tieni |
+|---|---:|---:|
+| Rendimento annuo | 3,3% | 9,0% |
+| Volatilità annua | 6,6% | 19,0% |
+| Sharpe | 0,52 | 0,55 |
+| Max drawdown | -15,6% | -55,2% |
+| Trade | 185 | 1 |
+| Esposizione | 13,4% | 100,0% |
+
+Periodo fuori campione 2001-05-17 → 2026-12-23 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,99 su 1 tentativi. Costi 5 bps per cambio. Tasso privo di rischio zero. Esecuzione all'apertura della seduta dopo il segnale. Storia 31,9 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+
+Compra e tieni a pari esposizione (13,4% investito, resto in liquidità a tasso zero). Rendimento annuo 1,4%, Sharpe 0,55, max drawdown -9,1%. Il drawdown della strategia è peggiore. Il confronto è diagnostico e non cambia il verdetto.
+
+**Avviso: non batte l'indice tenuto alla stessa esposizione media: compra e tieni a pari esposizione (Sharpe 0,55 contro 0,52).** Per la promozione conta anche questo confronto (CEO, 22/12); il verdetto non cambia da solo.
+
+**Contributo al nucleo: non aggiunge** · dopo le tasse -1,2 punti contro il nucleo, drawdown -25,2% contro -31,2% (nucleo) e -21,0% (nucleo con più Treasury).
+
+| 2003-12-05 → 2026-12-22, in euro, dopo le tasse | Nucleo 70/30 | Nucleo + 20% Treasury | Nucleo + 20% strategia |
+|---|---:|---:|---:|
+| Rendimento annuo dopo le tasse | 7,9% | 7,0% | 6,7% |
+| Drawdown (settimanale) | -31,2% | -21,0% | -25,2% |
+| Mese peggiore | -8,7% | -7,6% | -8,7% |
+
+Regola del CEO (22/12) in `config/contributo_nucleo.yaml`: per le schede prima del 22/12 è solo informativa. Strategia in dollari, convertiti in euro.
+
+### Regime del cockpit fuori campione
+
+| | Rialzo | Neutro | Stress |
+|---|---:|---:|---:|
+| Sedute | 3023 | 1771 | 1644 |
+| Media netta per seduta (pb) | 1,43 | 1,96 | 0,57 |
+| Sharpe strategia | 0,53 | 0,63 | 0,33 |
+| Sharpe confronto | 0,90 | 0,53 | 0,39 |
+| Esito sullo Sharpe | debole | favorevole | debole |
+
+**Sharpe favorevole solo in neutro.**
+
+Storico settimanale ricostruito al 2026-12-23, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.

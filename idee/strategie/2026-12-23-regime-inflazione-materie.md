@@ -49,7 +49,7 @@ Il confronto del motore sono DBC, GLD e IEF a pesi uguali.
 | Trade | 276 | 1 |
 | Esposizione | 100,0% | 100,0% |
 
-Periodo fuori campione 2010-04-28 → 2026-12-21 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,07 su 2 tentativi. Costi 40 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 20,8 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+Periodo fuori campione 2010-04-28 → 2026-12-23 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,07 su 2 tentativi. Costi 40 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 20,8 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
 
 Pesi uguali a pari esposizione (100,0% investito, resto in liquidità a tasso zero). Rendimento annuo 4,3%, Sharpe 0,49, max drawdown -35,1%. Il drawdown della strategia è peggiore. Il confronto è diagnostico e non cambia il verdetto.
 
@@ -67,16 +67,16 @@ Pesi medi fissi della strategia (100,0% investito, resto in liquidità a tasso z
 
 Regola del CEO (22/12) in `config/contributo_nucleo.yaml`: vincola la promozione. Strategia in dollari, convertiti in euro.
 
-Universo DBC, GLD, IEF, yahoo:TIP, yahoo:IEF (i simboli con ^ sono solo segnali); storia comune dal 2006-03-01. Esposizione lorda media 1,00, rotazione annua 22,60 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
+Universo DBC, GLD, IEF, yahoo:TIP, yahoo:IEF (i simboli con ^ sono solo segnali); storia comune dal 2006-03-01. Esposizione lorda media 1,00, rotazione annua 22,59 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
 
 ### Regime del cockpit fuori campione
 
 | | Rialzo | Neutro | Stress |
 |---|---:|---:|---:|
-| Sedute | 2073 | 1234 | 882 |
+| Sedute | 2073 | 1234 | 883 |
 | Media netta per seduta (pb) | -0,67 | -0,95 | -4,11 |
 | Sharpe strategia | -0,16 | -0,23 | -0,87 |
 | Sharpe confronto | 0,54 | 1,02 | -0,17 |
 | Esito sullo Sharpe | debole | debole | debole |
 
-Storico settimanale ricostruito al 2026-12-21, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.
+Storico settimanale ricostruito al 2026-12-23, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.

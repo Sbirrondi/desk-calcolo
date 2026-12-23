@@ -21,66 +21,66 @@
  "tentativi": 2,
  "storia_dal": "2005-03-10",
  "verdetto": "BOCCIATA",
- "motivo": "Sharpe fuori campione 0,22 sotto 0,50; Sharpe deflazionato 0,75 sotto 0,95 (può essere fortuna); Sharpe 0,22 sotto quello del confronto (0,46) meno 0,10; drawdown non migliore del confronto",
+ "motivo": "Sharpe fuori campione 0,22 sotto 0,50; Sharpe deflazionato 0,75 sotto 0,95 (può essere fortuna); Sharpe 0,22 sotto quello del confronto (0,47) meno 0,10; drawdown non migliore del confronto",
  "fuori_campione": {
-  "rendimento_annuo": 0.019849623377714565,
-  "volatilita_annua": 0.12736592154830867,
-  "sharpe": 0.21848025729844245,
-  "max_drawdown": -0.3658570204637681,
+  "rendimento_annuo": 0.019845041087152238,
+  "volatilita_annua": 0.127351429424786,
+  "sharpe": 0.2184552387853357,
+  "max_drawdown": -0.3658570250868102,
   "trade": 74,
-  "esposizione": 0.7990877993158495,
-  "giorni": 4385,
+  "esposizione": 0.79890560875513,
+  "giorni": 4386,
   "dal": "2009-07-17",
-  "al": "2026-12-21",
-  "esposizione_lorda_media": 0.6541831214775009,
-  "rotazione_annua": 3.025641999525
+  "al": "2026-12-23",
+  "esposizione_lorda_media": 0.6540340241664195,
+  "rotazione_annua": 3.024952026391527
  },
- "sharpe_deflazionato": 0.7457520654630178,
+ "sharpe_deflazionato": 0.7467457921585058,
  "compra_e_tieni_stesso_periodo": {
-  "rendimento_annuo": 0.07129947506881429,
-  "volatilita_annua": 0.18515169486893618,
-  "sharpe": 0.46495059282791723,
-  "max_drawdown": -0.3479066581536916,
+  "rendimento_annuo": 0.07146751455688705,
+  "volatilita_annua": 0.1851317027959422,
+  "sharpe": 0.46582822213243136,
+  "max_drawdown": -0.34790666658296177,
   "trade": 1,
   "esposizione": 1.0,
-  "giorni": 4385,
+  "giorni": 4386,
   "dal": "2009-07-17",
-  "al": "2026-12-21"
+  "al": "2026-12-23"
  },
  "nome_confronto": "Pesi uguali",
- "note": "Universo VGK, EWJ, EPP, EEM (i simboli con ^ sono solo segnali); storia comune dal 2005-03-10. Esposizione lorda media 0,65, rotazione annua 3,03 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.",
- "esposizione_media": 0.6541831214775009,
+ "note": "Universo VGK, EWJ, EPP, EEM (i simboli con ^ sono solo segnali); storia comune dal 2005-03-10. Esposizione lorda media 0,65, rotazione annua 3,02 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.",
+ "esposizione_media": 0.6540340241664195,
  "compra_e_tieni_pari_esposizione": {
-  "rendimento_annuo": 0.05017834781039543,
-  "volatilita_annua": 0.12112311369621045,
-  "sharpe": 0.46495059282791723,
-  "max_drawdown": -0.2359690366829973,
+  "rendimento_annuo": 0.05027525408027955,
+  "volatilita_annua": 0.12108243258041168,
+  "sharpe": 0.4658282221324312,
+  "max_drawdown": -0.23591872860330443,
   "trade": 1,
   "esposizione": 1.0,
-  "giorni": 4385,
+  "giorni": 4386,
   "dal": "2009-07-17",
-  "al": "2026-12-21",
-  "quota": 0.6541831214775009
+  "al": "2026-12-23",
+  "quota": 0.6540340241664195
  },
  "compra_e_tieni_pesi_medi": {
-  "rendimento_annuo": 0.05067737652708826,
-  "volatilita_annua": 0.12048605142988653,
-  "sharpe": 0.4707132792832822,
-  "max_drawdown": -0.23491449798841424,
+  "rendimento_annuo": 0.05082105634443068,
+  "volatilita_annua": 0.12044638335982145,
+  "sharpe": 0.4719640400581033,
+  "max_drawdown": -0.23486442717164613,
   "trade": 1,
   "esposizione": 1.0,
-  "giorni": 4385,
+  "giorni": 4386,
   "dal": "2009-07-17",
-  "al": "2026-12-21",
-  "quota": 0.6541831214775009,
+  "al": "2026-12-23",
+  "quota": 0.6540340241664194,
   "pesi": {
-   "VGK": 0.17732141762286444,
-   "EWJ": 0.17122034643457398,
-   "EPP": 0.17151653065937156,
-   "EEM": 0.13412482676069096
+   "VGK": 0.17728105881975817,
+   "EWJ": 0.17118132942511818,
+   "EPP": 0.17147733964834308,
+   "EEM": 0.13409429627320002
   }
  },
- "avviso_indice": "non batte l'indice tenuto alla stessa esposizione media: pesi uguali a pari esposizione (Sharpe 0,46 contro 0,22); pesi medi fissi della strategia (Sharpe 0,47 contro 0,22)",
+ "avviso_indice": "non batte l'indice tenuto alla stessa esposizione media: pesi uguali a pari esposizione (Sharpe 0,47 contro 0,22); pesi medi fissi della strategia (Sharpe 0,47 contro 0,22)",
  "scelte_walk_forward": [
   {
    "blocco": 1,
@@ -90,7 +90,7 @@
     "ribilancio": 21,
     "finestra": 126
    },
-   "sharpe_blocco": 0.28500680352602836
+   "sharpe_blocco": 0.2850051482068998
   },
   {
    "blocco": 2,
@@ -100,32 +100,32 @@
     "ribilancio": 21,
     "finestra": 126
    },
-   "sharpe_blocco": 0.3108753238166764
+   "sharpe_blocco": 0.33342556995071604
   },
   {
    "blocco": 3,
-   "dal": "2018-04-03",
+   "dal": "2018-04-04",
    "parametri": {
     "vol_finestra": 60,
     "ribilancio": 21,
     "finestra": 126
    },
-   "sharpe_blocco": -0.26169131299750487
+   "sharpe_blocco": -0.27886678852190255
   },
   {
    "blocco": 4,
-   "dal": "2022-08-09",
+   "dal": "2022-08-10",
    "parametri": {
     "vol_finestra": 60,
     "ribilancio": 21,
     "finestra": 126
    },
-   "sharpe_blocco": 0.5718500058801105
+   "sharpe_blocco": 0.5718503218707457
   }
  ],
  "sharpe_in_campione_per_combinazione": {
-  "{\"finestra\": 126, \"ribilancio\": 21, \"vol_finestra\": 60}": 0.3519377888507649,
-  "{\"finestra\": 252, \"ribilancio\": 21, \"vol_finestra\": 60}": 0.19285598714858204
+  "{\"finestra\": 126, \"ribilancio\": 21, \"vol_finestra\": 60}": 0.35190466915646307,
+  "{\"finestra\": 252, \"ribilancio\": 21, \"vol_finestra\": 60}": 0.1948841200062862
  },
  "combinazioni": [
   {
@@ -134,7 +134,7 @@
     "ribilancio": 21,
     "finestra": 126
    },
-   "sharpe": 0.3519377888507649
+   "sharpe": 0.35190466915646307
   },
   {
    "parametri": {
@@ -142,32 +142,32 @@
     "ribilancio": 21,
     "finestra": 252
    },
-   "sharpe": 0.19285598714858204
+   "sharpe": 0.1948841200062862
   }
  ],
  "per_regime": {
-  "ultimo_dato": "2026-12-21",
+  "ultimo_dato": "2026-12-23",
   "gruppi": {
    "rialzo": {
     "giorni": 2258,
     "esito": "debole",
-    "media_bps": 1.437932176220473,
-    "sharpe": 0.2737565827491785,
-    "sharpe_confronto": 0.2949897658981135
+    "media_bps": 1.4379240004940959,
+    "sharpe": 0.2737549180567298,
+    "sharpe_confronto": 0.29498886796544493
    },
    "neutro": {
     "giorni": 1245,
     "esito": "debole",
-    "media_bps": 1.4497343039548847,
-    "sharpe": 0.32660661042429795,
-    "sharpe_confronto": 0.6295790658675874
+    "media_bps": 1.449746665058063,
+    "sharpe": 0.3266093951455299,
+    "sharpe_confronto": 0.6295804264480118
    },
    "stress": {
-    "giorni": 882,
+    "giorni": 883,
     "esito": "debole",
-    "media_bps": -0.2377117613418904,
-    "sharpe": -0.0444457115921974,
-    "sharpe_confronto": 0.6107629370789205
+    "media_bps": -0.23744063009183583,
+    "sharpe": -0.04442020442386506,
+    "sharpe_confronto": 0.6136895281992037
    }
   },
   "osservati": false,
@@ -1276,7 +1276,7 @@
    1.1468,
    1.1552,
    1.1455,
-   1.146,
+   1.1459,
    1.1458,
    1.1477,
    1.1679,
@@ -1303,7 +1303,7 @@
    1.1285,
    1.1279,
    1.1255,
-   1.1256,
+   1.1255,
    1.1014,
    1.1197,
    1.1364,
@@ -1311,7 +1311,7 @@
    1.1526,
    1.1449,
    1.1521,
-   1.1748,
+   1.1747,
    1.1729,
    1.1606,
    1.1492,
@@ -1516,7 +1516,7 @@
    1.2194,
    1.2238,
    1.233,
-   1.2343,
+   1.2342,
    1.2316,
    1.2368,
    1.2626,
@@ -1621,7 +1621,7 @@
    1.2089,
    1.2144,
    1.208,
-   1.1993,
+   1.1992,
    1.1917,
    1.2075,
    1.2135,
@@ -2089,7 +2089,7 @@
    1.3911,
    1.4034,
    1.3617,
-   1.3267,
+   1.3268,
    1.3662,
    1.4026,
    1.4122,
@@ -2106,7 +2106,7 @@
    1.3393,
    1.4179,
    1.4058,
-   1.3741,
+   1.3742,
    1.4155,
    1.3882,
    1.2662,
@@ -2188,7 +2188,7 @@
    1.4257,
    1.4319,
    1.4425,
-   1.4301,
+   1.4302,
    1.4296,
    1.431,
    1.4333,
@@ -2838,7 +2838,7 @@
    2.8358,
    2.8061,
    2.8143,
-   2.8761,
+   2.8762,
    2.7938,
    2.8877,
    2.9375,
@@ -2912,7 +2912,7 @@
    3.4079,
    3.2933,
    3.283,
-   3.3149
+   3.3249
   ]
  },
  "contributo_nucleo": {

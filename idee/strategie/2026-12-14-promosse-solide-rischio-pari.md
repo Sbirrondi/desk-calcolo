@@ -28,6 +28,14 @@ costi_bps: 5
 ## Cosa la smentirebbe
 Sharpe non migliore delle componenti a pesi uguali.
 
+
+## Ripasso del 23/12/2026 (filtro aggiuntivo e correzione per il caso)
+
+**NON DISTINGUIBILE DAL CASO.** L'esito sopra resta valido com'era: questo ripasso si aggiunge, non lo sostituisce.
+- **Dopo tasse e costi, con 1.000 €:** -16,4% l'anno dal 2020-03-13, con circa 147,1 ordini l'anno a 2,19 €. SPY tenuto fa 14,9%, SPY a pari rischio 9,2%. Filtro aggiuntivo: non passato.
+- **Contro il caso:** il rapporto d'informazione contro SPY a pari rischio è 0,36. Per distinguerlo dal caso su circa 300 varianti servirebbe almeno 1,11.
+- Calcolo: `calcoli/2026-12-23-ripasso-promosse/`, nota `analisi/claude/2026-12-23-ripasso-promosse.md`.
+
 ## Backtest (2026-12-23, `desk backtest`)
 
 **Verdetto: PROMOSSA** · supera tutte le soglie.
@@ -41,7 +49,7 @@ Sharpe non migliore delle componenti a pesi uguali.
 | Trade | 499 | 1 |
 | Esposizione | 100,0% | 100,0% |
 
-Periodo fuori campione 2020-03-12 → 2026-12-21 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,98 su 265 tentativi. Costi 5 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 7,2 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+Periodo fuori campione 2020-03-12 → 2026-12-21 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,98 su 273 tentativi. Costi 5 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 7,2 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
 
 **Contributo al nucleo: non aggiunge** · dopo le tasse +0,2 punti contro il nucleo, drawdown -16,6% contro -16,3% (nucleo) e -14,5% (nucleo con più Treasury).
 
@@ -53,7 +61,7 @@ Periodo fuori campione 2020-03-12 → 2026-12-21 (walk-forward ancorata in 5 blo
 
 Regola del CEO (22/12) in `config/contributo_nucleo.yaml`: per le schede prima del 22/12 è solo informativa. Strategia in dollari, convertiti in euro.
 
-Componenti: rsi2-sp500, tendenza-cripto-cinque, filtro-200-giorni-nasdaq-leva, settori-europa-momento, regime-macro-azioni; rendimenti fuori campione delle loro walk-forward, in comune dal 2019-09-06. Pesi medi: rsi2-sp500 46,30%, tendenza-cripto-cinque 7,40%, filtro-200-giorni-nasdaq-leva 6,80%, settori-europa-momento 16,80%, regime-macro-azioni 22,70%. Correlazione media tra le componenti 0,28. Trade = somma dei trade delle componenti nell'intero fuori campione. Lo Sharpe deflazionato conta 265 tentativi (tutte le combinazioni esaminate dal desk). Il confronto sono le stesse componenti a pesi uguali.
+Componenti: rsi2-sp500, tendenza-cripto-cinque, filtro-200-giorni-nasdaq-leva, settori-europa-momento, regime-macro-azioni; rendimenti fuori campione delle loro walk-forward, in comune dal 2019-09-06. Pesi medi: rsi2-sp500 46,30%, tendenza-cripto-cinque 7,40%, filtro-200-giorni-nasdaq-leva 6,80%, settori-europa-momento 16,80%, regime-macro-azioni 22,70%. Correlazione media tra le componenti 0,28. Trade = somma dei trade delle componenti nell'intero fuori campione. Lo Sharpe deflazionato conta 273 tentativi (tutte le combinazioni esaminate dal desk). Il confronto sono le stesse componenti a pesi uguali.
 
 ### Regime del cockpit fuori campione
 
@@ -65,12 +73,4 @@ Componenti: rsi2-sp500, tendenza-cripto-cinque, filtro-200-giorni-nasdaq-leva, s
 | Sharpe confronto | 1,36 | 1,21 | 0,88 |
 | Esito sullo Sharpe | favorevole | favorevole | debole |
 
-Storico settimanale ricostruito al 2026-12-21, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.
-
-## Ripasso del 23/12/2026 (filtro aggiuntivo e correzione per il caso)
-
-**NON DISTINGUIBILE DAL CASO.** L'esito sopra resta valido com'era: questo ripasso si aggiunge, non lo sostituisce.
-- **Dopo tasse e costi, con 1.000 €:** -16,4% l'anno dal 2020-03-13, con circa 147,1 ordini l'anno a 2,19 €. SPY tenuto fa 14,9%, SPY a pari rischio 9,2%. Filtro aggiuntivo: non passato.
-- **Contro il caso:** il rapporto d'informazione contro SPY a pari rischio è 0,36. Per distinguerlo dal caso su circa 300 varianti servirebbe almeno 1,11.
-- Calcolo: `calcoli/2026-12-23-ripasso-promosse/`, nota `analisi/claude/2026-12-23-ripasso-promosse.md`.
-
+Storico settimanale ricostruito al 2026-12-23, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.

@@ -1,5 +1,5 @@
 {
- "data": "2026-12-20",
+ "data": "2026-12-23",
  "file": "idee/strategie/2026-12-13-vendita-put-filtro-vix.md",
  "ticker": "^PUT+^VIX+^VIX3M",
  "universo": [
@@ -16,51 +16,67 @@
  "vol_obiettivo": null,
  "leva_max": 1.0,
  "tasso_privo_di_rischio": "zero (dichiarato)",
- "anni_di_storia": 19.9,
+ "anni_di_storia": 20.0,
  "tentativi": 2,
  "storia_dal": "2007-01-03",
  "verdetto": "PROMOSSA",
  "motivo": "supera tutte le soglie",
  "fuori_campione": {
-  "rendimento_annuo": 0.040733557836367895,
-  "volatilita_annua": 0.07209878374792233,
-  "sharpe": 0.5900189747508824,
+  "rendimento_annuo": 0.04103718098755649,
+  "volatilita_annua": 0.07208590163617688,
+  "sharpe": 0.5941586494435398,
   "max_drawdown": -0.17258877597650535,
   "trade": 72,
-  "esposizione": 0.8756528226809251,
-  "giorni": 4021,
+  "esposizione": 0.8757146408153119,
+  "giorni": 4023,
   "dal": "2010-12-29",
-  "al": "2026-12-18",
-  "esposizione_lorda_media": 0.8756528226809251,
-  "rotazione_annua": 8.899278786371548
+  "al": "2026-12-23",
+  "esposizione_lorda_media": 0.8757146408153119,
+  "rotazione_annua": 8.894854586129755
  },
- "sharpe_deflazionato": 0.9868627572600459,
+ "sharpe_deflazionato": 0.9874052528117474,
  "compra_e_tieni_stesso_periodo": {
-  "rendimento_annuo": 0.07999700119230546,
-  "volatilita_annua": 0.1625944932498552,
-  "sharpe": 0.5542640975510833,
+  "rendimento_annuo": 0.08029219028302603,
+  "volatilita_annua": 0.1625559756719459,
+  "sharpe": 0.5560389083150148,
   "max_drawdown": -0.3003980020354974,
   "trade": 1,
   "esposizione": 1.0,
-  "giorni": 4021,
+  "giorni": 4023,
   "dal": "2010-12-29",
-  "al": "2026-12-18"
+  "al": "2026-12-23"
  },
  "nome_confronto": "Pesi uguali",
- "note": "Universo ^PUT, ^VIX, ^VIX3M (i simboli con ^ sono solo segnali); storia comune dal 2007-01-03. Esposizione lorda media 0,88, rotazione annua 8,90 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Indici usati come investibili (proxy di ricerca, non comprabili così): ^PUT. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.",
- "esposizione_media": 0.8756528226809251,
+ "note": "Universo ^PUT, ^VIX, ^VIX3M (i simboli con ^ sono solo segnali); storia comune dal 2007-01-03. Esposizione lorda media 0,88, rotazione annua 8,89 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Indici usati come investibili (proxy di ricerca, non comprabili così): ^PUT. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.",
+ "esposizione_media": 0.8757146408153119,
  "compra_e_tieni_pari_esposizione": {
-  "rendimento_annuo": 0.07126742090821114,
-  "volatilita_annua": 0.14237632696661034,
-  "sharpe": 0.5542640975510832,
-  "max_drawdown": -0.26353163925977163,
+  "rendimento_annuo": 0.07152753952601998,
+  "volatilita_annua": 0.14235264784794074,
+  "sharpe": 0.5560389083150146,
+  "max_drawdown": -0.26355000716811994,
   "trade": 1,
   "esposizione": 1.0,
-  "giorni": 4021,
+  "giorni": 4023,
   "dal": "2010-12-29",
-  "al": "2026-12-18",
-  "quota": 0.8756528226809251
+  "al": "2026-12-23",
+  "quota": 0.8757146408153119
  },
+ "compra_e_tieni_pesi_medi": {
+  "rendimento_annuo": 0.07152753952601998,
+  "volatilita_annua": 0.14235264784794074,
+  "sharpe": 0.5560389083150146,
+  "max_drawdown": -0.26355000716811994,
+  "trade": 1,
+  "esposizione": 1.0,
+  "giorni": 4023,
+  "dal": "2010-12-29",
+  "al": "2026-12-23",
+  "quota": 0.8757146408153119,
+  "pesi": {
+   "^PUT": 0.8757146408153119
+  }
+ },
+ "avviso_indice": null,
  "scelte_walk_forward": [
   {
    "blocco": 1,
@@ -69,39 +85,39 @@
     "uscita": 1.0,
     "soglia": 0.95
    },
-   "sharpe_blocco": 0.4542059045749383
+   "sharpe_blocco": 0.4599683456517055
   },
   {
    "blocco": 2,
-   "dal": "2014-12-26",
+   "dal": "2014-12-29",
    "parametri": {
     "uscita": 1.0,
     "soglia": 0.95
    },
-   "sharpe_blocco": 0.28512225829768867
+   "sharpe_blocco": 0.2785805426078884
   },
   {
    "blocco": 3,
-   "dal": "2018-12-24",
+   "dal": "2018-12-26",
    "parametri": {
     "uscita": 1.0,
     "soglia": 0.95
    },
-   "sharpe_blocco": 0.32904875392105787
+   "sharpe_blocco": 0.3545966531861702
   },
   {
    "blocco": 4,
-   "dal": "2022-12-20",
+   "dal": "2022-12-22",
    "parametri": {
     "uscita": 1.0,
     "soglia": 0.95
    },
-   "sharpe_blocco": 1.4589804017578845
+   "sharpe_blocco": 1.4432057791287212
   }
  ],
  "sharpe_in_campione_per_combinazione": {
-  "{\"soglia\": 0.9, \"uscita\": 1.0}": 0.592364639258202,
-  "{\"soglia\": 0.95, \"uscita\": 1.0}": 0.5476072851477392
+  "{\"soglia\": 0.9, \"uscita\": 1.0}": 0.5953925240512011,
+  "{\"soglia\": 0.95, \"uscita\": 1.0}": 0.5508393531002276
  },
  "combinazioni": [
   {
@@ -109,18 +125,18 @@
     "uscita": 1.0,
     "soglia": 0.9
    },
-   "sharpe": 0.592364639258202
+   "sharpe": 0.5953925240512011
   },
   {
    "parametri": {
     "uscita": 1.0,
     "soglia": 0.95
    },
-   "sharpe": 0.5476072851477392
+   "sharpe": 0.5508393531002276
   }
  ],
  "per_regime": {
-  "ultimo_dato": "2026-12-18",
+  "ultimo_dato": "2026-12-23",
   "gruppi": {
    "rialzo": {
     "giorni": 1948,
@@ -137,13 +153,14 @@
     "sharpe_confronto": 0.9915382127472494
    },
    "stress": {
-    "giorni": 882,
+    "giorni": 884,
     "esito": "debole",
-    "media_bps": 1.2645173441104216,
-    "sharpe": 0.3672557621891815,
-    "sharpe_confronto": 0.4182148623397976
+    "media_bps": 1.3179937078816986,
+    "sharpe": 0.38313398883844296,
+    "sharpe_confronto": 0.4224262611573006
    }
   },
+  "osservati": false,
   "non_classificati": 0,
   "favorevole_solo_in": "rialzo"
  },
@@ -982,7 +999,8 @@
    "2026-11-27",
    "2026-12-04",
    "2026-12-11",
-   "2026-12-18"
+   "2026-12-18",
+   "2026-12-25"
   ],
   "strategia": [
    1.0007,
@@ -1818,7 +1836,8 @@
    1.9162,
    1.9096,
    1.8885,
-   1.8909
+   1.8909,
+   1.9004
   ],
   "confronto": [
    1.0007,
@@ -2654,28 +2673,29 @@
    3.365,
    3.3812,
    3.3615,
-   3.4143
+   3.4143,
+   3.4313
   ]
  },
  "contributo_nucleo": {
   "esito": "non aggiunge",
-  "motivo": "dopo le tasse -1,3 punti contro il nucleo, drawdown -15,9% contro -19,5% (nucleo) e -14,7% (nucleo con più Treasury)",
+  "motivo": "dopo le tasse -1,3 punti contro il nucleo, drawdown -15,9% contro -19,5% (nucleo) e -14,9% (nucleo con più Treasury)",
   "dal": "2010-12-31",
-  "al": "2026-12-18",
+  "al": "2026-12-22",
   "quota": 0.2,
   "valuta": "dollari, convertiti in euro",
   "nucleo": {
-   "resa_dopo_tasse_pct": 10.05,
+   "resa_dopo_tasse_pct": 9.84,
    "dd_pct": -19.5,
    "mese_peggiore_pct": -8.7
   },
   "nucleo_difeso": {
-   "resa_dopo_tasse_pct": 8.61,
-   "dd_pct": -14.7,
+   "resa_dopo_tasse_pct": 8.39,
+   "dd_pct": -14.9,
    "mese_peggiore_pct": -7.6
   },
   "con_strategia": {
-   "resa_dopo_tasse_pct": 8.73,
+   "resa_dopo_tasse_pct": 8.52,
    "dd_pct": -15.9,
    "mese_peggiore_pct": -7.8
   },

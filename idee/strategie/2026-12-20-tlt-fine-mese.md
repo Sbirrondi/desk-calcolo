@@ -37,36 +37,6 @@ dal: 2003-01-01
 ## Cosa la smentirebbe
 - Verdetto diverso da PROMOSSA; oppure Sharpe dell'ultimo blocco (2023-26) sotto zero: l'effetto c'era ma è sparito.
 
-## Backtest (2026-12-20, `desk backtest`)
-
-**Verdetto: PROMOSSA** · supera tutte le soglie.
-
-| | Strategia (fuori campione) | Pesi uguali |
-|---|---:|---:|
-| Rendimento annuo | 4,4% | 2,7% |
-| Volatilità annua | 5,3% | 15,2% |
-| Sharpe | 0,56 | 0,16 |
-| Max drawdown | -12,8% | -48,4% |
-| Trade | 232 | 1 |
-| Esposizione | 14,5% | 100,0% |
-
-Periodo fuori campione 2007-10-17 → 2026-12-18 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,99 su 2 tentativi. Costi 5 bps per cambio. Liquidità remunerata al tasso dei T-bill USA a 3 mesi (fred:DTB3). Sharpe e Sharpe deflazionato sull'eccesso rispetto a DTB3. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 23,9 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
-
-Pesi uguali a pari esposizione (14,5% investito, resto in liquidità a tasso fred:DTB3). Rendimento annuo 1,8%, Sharpe 0,16, max drawdown -6,7%. Il drawdown della strategia è peggiore. Il confronto è diagnostico e non cambia il verdetto.
-
-Universo TLT (i simboli con ^ sono solo segnali); storia comune dal 2003-01-02. Esposizione lorda media 0,14, rotazione annua 24,19 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
-
-### Regime del cockpit fuori campione
-
-| | Rialzo | Neutro | Stress |
-|---|---:|---:|---:|
-| Sedute | 2258 | 1292 | 1274 |
-| Media netta per seduta (pb) | 1,60 | 1,74 | 2,03 |
-| Sharpe strategia | 0,57 | 0,55 | 0,58 |
-| Sharpe confronto | 0,22 | 0,03 | 0,18 |
-| Esito sullo Sharpe | favorevole | favorevole | favorevole |
-
-Storico settimanale ricostruito al 2026-12-18, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.
 
 ## Robustezza (2026-12-20, `desk robustezza`)
 
@@ -86,3 +56,45 @@ Storico settimanale ricostruito al 2026-12-18, soggetto a revisioni. Per ogni se
 - **Contro il caso:** il rapporto d'informazione contro SPY a pari rischio è -0,08. Per distinguerlo dal caso su circa 300 varianti servirebbe almeno 0,66.
 - Calcolo: `calcoli/2026-12-23-ripasso-promosse/`, nota `analisi/claude/2026-12-23-ripasso-promosse.md`.
 
+## Backtest (2026-12-23, `desk backtest`)
+
+**Verdetto: PROMOSSA** · supera tutte le soglie.
+
+| | Strategia (fuori campione) | Pesi uguali |
+|---|---:|---:|
+| Rendimento annuo | 4,3% | 2,7% |
+| Volatilità annua | 5,4% | 15,2% |
+| Sharpe | 0,54 | 0,15 |
+| Max drawdown | -12,8% | -48,4% |
+| Trade | 232 | 1 |
+| Esposizione | 14,5% | 100,0% |
+
+Periodo fuori campione 2007-10-17 → 2026-12-23 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,99 su 2 tentativi. Costi 5 bps per cambio. Liquidità remunerata al tasso dei T-bill USA a 3 mesi (fred:DTB3). Sharpe e Sharpe deflazionato sull'eccesso rispetto a DTB3. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 23,9 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+
+Pesi uguali a pari esposizione (14,5% investito, resto in liquidità a tasso fred:DTB3). Rendimento annuo 1,8%, Sharpe 0,15, max drawdown -6,7%. Il drawdown della strategia è peggiore. Il confronto è diagnostico e non cambia il verdetto.
+
+Pesi medi fissi della strategia (14,5% investito, resto in liquidità a tasso fred:DTB3). Rendimento annuo 1,8%, Sharpe 0,15, max drawdown -6,7%. Il drawdown della strategia è peggiore. Il confronto è diagnostico e non cambia il verdetto.
+
+**Contributo al nucleo: non aggiunge** · dopo le tasse -1,0 punti contro il nucleo, drawdown -21,3% contro -27,9% (nucleo) e -17,6% (nucleo con più Treasury).
+
+| 2007-10-19 → 2026-12-22, in euro, dopo le tasse | Nucleo 70/30 | Nucleo + 20% Treasury | Nucleo + 20% strategia |
+|---|---:|---:|---:|
+| Rendimento annuo dopo le tasse | 8,7% | 7,7% | 7,7% |
+| Drawdown (settimanale) | -27,9% | -17,6% | -21,3% |
+| Mese peggiore | -8,7% | -7,6% | -8,8% |
+
+Regola del CEO (22/12) in `config/contributo_nucleo.yaml`: per le schede prima del 22/12 è solo informativa. Strategia in dollari, convertiti in euro.
+
+Universo TLT (i simboli con ^ sono solo segnali); storia comune dal 2003-01-02. Esposizione lorda media 0,14, rotazione annua 24,18 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
+
+### Regime del cockpit fuori campione
+
+| | Rialzo | Neutro | Stress |
+|---|---:|---:|---:|
+| Sedute | 2258 | 1292 | 1276 |
+| Media netta per seduta (pb) | 1,64 | 1,74 | 1,87 |
+| Sharpe strategia | 0,58 | 0,55 | 0,50 |
+| Sharpe confronto | 0,22 | 0,03 | 0,17 |
+| Esito sullo Sharpe | favorevole | favorevole | favorevole |
+
+Storico settimanale ricostruito al 2026-12-23, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.

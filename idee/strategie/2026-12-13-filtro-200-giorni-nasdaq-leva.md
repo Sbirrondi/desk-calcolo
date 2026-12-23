@@ -61,34 +61,6 @@ dal: 2010-03-01
 Verdetto del motore diverso da PROMOSSA, oppure un vantaggio che dipende solo dal 2022 (l'anno in cui il TQQQ ha perso
 quasi l'80%).
 
-## Backtest (2026-12-22, `desk backtest`)
-
-**Verdetto: PROMOSSA** · supera tutte le soglie.
-
-| | Strategia (fuori campione) | Compra e tieni |
-|---|---:|---:|
-| Rendimento annuo | 33,5% | 38,1% |
-| Volatilità annua | 44,6% | 63,3% |
-| Sharpe | 0,88 | 0,83 |
-| Max drawdown | -50,2% | -81,7% |
-| Trade | 34 | 1 |
-| Esposizione | 78,4% | 100,0% |
-
-Periodo fuori campione 2013-07-10 → 2026-12-21 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 1,00 su 3 tentativi. Costi 10 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 16,8 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
-
-Compra e tieni a pari esposizione (78,4% investito, resto in liquidità a tasso zero). Rendimento annuo 33,4%, Sharpe 0,83, max drawdown -71,2%. Il drawdown della strategia è migliore. Il confronto è diagnostico e non cambia il verdetto.
-
-### Regime del cockpit fuori campione
-
-| | Rialzo | Neutro | Stress |
-|---|---:|---:|---:|
-| Sedute | 1528 | 1095 | 761 |
-| Media netta per seduta (pb) | 18,05 | 12,67 | 14,34 |
-| Sharpe strategia | 0,98 | 0,64 | 1,14 |
-| Sharpe confronto | 1,07 | 0,52 | 0,97 |
-| Esito sullo Sharpe | favorevole | favorevole | favorevole |
-
-Storico settimanale ricostruito al 2026-12-21, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.
 
 ## Robustezza (2026-12-21, `desk robustezza`)
 
@@ -108,3 +80,41 @@ Storico settimanale ricostruito al 2026-12-21, soggetto a revisioni. Per ogni se
 - **Contro il caso:** il rapporto d'informazione contro SPY a pari rischio è 0,05. Per distinguerlo dal caso su circa 300 varianti servirebbe almeno 0,79.
 - Calcolo: `calcoli/2026-12-23-ripasso-promosse/`, nota `analisi/claude/2026-12-23-ripasso-promosse.md`.
 
+## Backtest (2026-12-23, `desk backtest`)
+
+**Verdetto: PROMOSSA** · supera tutte le soglie.
+
+| | Strategia (fuori campione) | Compra e tieni |
+|---|---:|---:|
+| Rendimento annuo | 33,5% | 37,9% |
+| Volatilità annua | 44,6% | 63,3% |
+| Sharpe | 0,87 | 0,83 |
+| Max drawdown | -50,2% | -81,7% |
+| Trade | 34 | 1 |
+| Esposizione | 78,3% | 100,0% |
+
+Periodo fuori campione 2013-07-10 → 2026-12-23 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 1,00 su 3 tentativi. Costi 10 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 16,8 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+
+Compra e tieni a pari esposizione (78,3% investito, resto in liquidità a tasso zero). Rendimento annuo 33,2%, Sharpe 0,83, max drawdown -71,2%. Il drawdown della strategia è migliore. Il confronto è diagnostico e non cambia il verdetto.
+
+**Contributo al nucleo: non aggiunge** · dopo le tasse +3,7 punti contro il nucleo, drawdown -25,7% contro -19,5% (nucleo) e -14,8% (nucleo con più Treasury).
+
+| 2013-07-12 → 2026-12-22, in euro, dopo le tasse | Nucleo 70/30 | Nucleo + 20% Treasury | Nucleo + 20% strategia |
+|---|---:|---:|---:|
+| Rendimento annuo dopo le tasse | 9,6% | 8,1% | 13,3% |
+| Drawdown (settimanale) | -19,5% | -14,8% | -25,7% |
+| Mese peggiore | -8,7% | -7,6% | -11,0% |
+
+Regola del CEO (22/12) in `config/contributo_nucleo.yaml`: per le schede prima del 22/12 è solo informativa. Strategia in dollari, convertiti in euro.
+
+### Regime del cockpit fuori campione
+
+| | Rialzo | Neutro | Stress |
+|---|---:|---:|---:|
+| Sedute | 1528 | 1095 | 762 |
+| Media netta per seduta (pb) | 18,05 | 12,67 | 14,32 |
+| Sharpe strategia | 0,98 | 0,64 | 1,14 |
+| Sharpe confronto | 1,07 | 0,52 | 0,96 |
+| Esito sullo Sharpe | favorevole | favorevole | favorevole |
+
+Storico settimanale ricostruito al 2026-12-23, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.

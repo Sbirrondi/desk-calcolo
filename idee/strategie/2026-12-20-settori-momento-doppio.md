@@ -35,36 +35,6 @@ Il confronto del motore sono i 10 ETF a pesi uguali (SHY compreso): un confronto
 ## Cosa la smentirebbe
 - Verdetto diverso da PROMOSSA; oppure promossa solo per il drawdown del 2008 (controllare il blocco 2009-2013).
 
-## Backtest (2026-12-21, `desk backtest`)
-
-**Verdetto: PROMOSSA** · supera tutte le soglie.
-
-| | Strategia (fuori campione) | Pesi uguali |
-|---|---:|---:|
-| Rendimento annuo | 8,2% | 9,4% |
-| Volatilità annua | 16,7% | 17,0% |
-| Sharpe | 0,55 | 0,61 |
-| Max drawdown | -34,7% | -47,8% |
-| Trade | 164 | 1 |
-| Esposizione | 100,0% | 100,0% |
-
-Periodo fuori campione 2007-10-17 → 2026-12-18 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,98 su 2 tentativi. Costi 10 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 23,9 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
-
-Pesi uguali a pari esposizione (100,0% investito, resto in liquidità a tasso zero). Rendimento annuo 9,4%, Sharpe 0,61, max drawdown -47,8%. Il drawdown della strategia è migliore. Il confronto è diagnostico e non cambia il verdetto.
-
-Universo XLK, XLF, XLE, XLV, XLI, XLY, XLP, XLU, XLB, SHY (i simboli con ^ sono solo segnali); storia comune dal 2003-01-02. Esposizione lorda media 1,00, rotazione annua 7,12 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
-
-### Regime del cockpit fuori campione
-
-| | Rialzo | Neutro | Stress |
-|---|---:|---:|---:|
-| Sedute | 2258 | 1292 | 1274 |
-| Media netta per seduta (pb) | 4,05 | 4,40 | 2,33 |
-| Sharpe strategia | 0,70 | 0,70 | 0,28 |
-| Sharpe confronto | 0,92 | 0,81 | 0,39 |
-| Esito sullo Sharpe | debole | debole | debole |
-
-Storico settimanale ricostruito al 2026-12-21, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.
 
 ## Robustezza (2026-12-21, `desk robustezza`)
 
@@ -84,3 +54,47 @@ Storico settimanale ricostruito al 2026-12-21, soggetto a revisioni. Per ogni se
 - **Contro il caso:** il rapporto d'informazione contro SPY a pari rischio è -0,1. Per distinguerlo dal caso su circa 300 varianti servirebbe almeno 0,66.
 - Calcolo: `calcoli/2026-12-23-ripasso-promosse/`, nota `analisi/claude/2026-12-23-ripasso-promosse.md`.
 
+## Backtest (2026-12-23, `desk backtest`)
+
+**Verdetto: PROMOSSA** · supera tutte le soglie.
+
+| | Strategia (fuori campione) | Pesi uguali |
+|---|---:|---:|
+| Rendimento annuo | 8,3% | 9,4% |
+| Volatilità annua | 16,7% | 17,0% |
+| Sharpe | 0,56 | 0,62 |
+| Max drawdown | -34,7% | -47,8% |
+| Trade | 164 | 1 |
+| Esposizione | 100,0% | 100,0% |
+
+Periodo fuori campione 2007-10-17 → 2026-12-23 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,99 su 2 tentativi. Costi 10 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 23,9 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+
+Pesi uguali a pari esposizione (100,0% investito, resto in liquidità a tasso zero). Rendimento annuo 9,4%, Sharpe 0,62, max drawdown -47,8%. Il drawdown della strategia è migliore. Il confronto è diagnostico e non cambia il verdetto.
+
+Pesi medi fissi della strategia (100,0% investito, resto in liquidità a tasso zero). Rendimento annuo 10,4%, Sharpe 0,64, max drawdown -49,6%. Il drawdown della strategia è migliore. Il confronto è diagnostico e non cambia il verdetto.
+
+**Avviso: non batte l'indice tenuto alla stessa esposizione media: pesi uguali a pari esposizione (Sharpe 0,62 contro 0,56); pesi medi fissi della strategia (Sharpe 0,64 contro 0,56).** Per la promozione conta anche questo confronto (CEO, 22/12); il verdetto non cambia da solo.
+
+**Contributo al nucleo: non aggiunge** · dopo le tasse -0,3 punti contro il nucleo, drawdown -24,7% contro -27,9% (nucleo) e -17,6% (nucleo con più Treasury).
+
+| 2007-10-19 → 2026-12-22, in euro, dopo le tasse | Nucleo 70/30 | Nucleo + 20% Treasury | Nucleo + 20% strategia |
+|---|---:|---:|---:|
+| Rendimento annuo dopo le tasse | 8,7% | 7,7% | 8,3% |
+| Drawdown (settimanale) | -27,9% | -17,6% | -24,7% |
+| Mese peggiore | -8,7% | -7,6% | -9,6% |
+
+Regola del CEO (22/12) in `config/contributo_nucleo.yaml`: per le schede prima del 22/12 è solo informativa. Strategia in dollari, convertiti in euro.
+
+Universo XLK, XLF, XLE, XLV, XLI, XLY, XLP, XLU, XLB, SHY (i simboli con ^ sono solo segnali); storia comune dal 2003-01-02. Esposizione lorda media 1,00, rotazione annua 7,11 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
+
+### Regime del cockpit fuori campione
+
+| | Rialzo | Neutro | Stress |
+|---|---:|---:|---:|
+| Sedute | 2258 | 1292 | 1276 |
+| Media netta per seduta (pb) | 4,05 | 4,40 | 2,45 |
+| Sharpe strategia | 0,70 | 0,70 | 0,30 |
+| Sharpe confronto | 0,92 | 0,81 | 0,40 |
+| Esito sullo Sharpe | debole | debole | debole |
+
+Storico settimanale ricostruito al 2026-12-23, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.

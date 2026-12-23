@@ -32,38 +32,6 @@ dal: 2010-06-01
 ## Cosa la smentirebbe
 Sharpe non vicino ai pesi uguali delle stesse 46, o non migliore della versione SUE.
 
-## Backtest (2026-12-21, `desk backtest`)
-
-**Verdetto: PROMOSSA** · supera tutte le soglie.
-
-| | Strategia (fuori campione) | Pesi uguali |
-|---|---:|---:|
-| Rendimento annuo | 17,3% | 16,3% |
-| Volatilità annua | 21,0% | 19,3% |
-| Sharpe | 0,87 | 0,88 |
-| Max drawdown | -31,0% | -34,7% |
-| Trade | 308 | 1 |
-| Esposizione | 100,0% | 100,0% |
-
-Periodo fuori campione 2016-04-19 → 2026-12-18 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 1,00 su 2 tentativi. Costi 15 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 13,8 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
-
-Pesi uguali a pari esposizione (96,9% investito, resto in liquidità a tasso zero). Rendimento annuo 15,8%, Sharpe 0,88, max drawdown -33,8%. Il drawdown della strategia è migliore. Il confronto è diagnostico e non cambia il verdetto.
-
-Universo WSM, RS, CSL, LII, TTC, SNA, MKSI, OC, DCI, GGG, NDSN, JKHY, MANH, POOL, WST, TXRH, DPZ, CHE, EXPO, ROL, FDS, MSA, AOS, ATR, BMI, CBSH, CW, EME, EXP, FIX, GATX, ITT, KNX, LECO, LSTR, MUSA, NEU, ORI, RLI, SCI, SEIC, THO, UFPI, WSO, WTS, WWD, ear:WSM, ear:RS, ear:CSL, ear:LII, ear:TTC, ear:SNA, ear:MKSI, ear:OC, ear:DCI, ear:GGG, ear:NDSN, ear:JKHY, ear:MANH, ear:POOL, ear:WST, ear:TXRH, ear:DPZ, ear:CHE, ear:EXPO, ear:ROL, ear:FDS, ear:MSA, ear:AOS, ear:ATR, ear:BMI, ear:CBSH, ear:CW, ear:EME, ear:EXP, ear:FIX, ear:GATX, ear:ITT, ear:KNX, ear:LECO, ear:LSTR, ear:MUSA, ear:NEU, ear:ORI, ear:RLI, ear:SCI, ear:SEIC, ear:THO, ear:UFPI, ear:WSO, ear:WTS, ear:WWD (i simboli con ^ sono solo segnali); storia comune dal 2013-08-19. Esposizione lorda media 0,97, rotazione annua 13,02 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
-
-### Regime del cockpit fuori campione
-
-| | Rialzo | Neutro | Stress |
-|---|---:|---:|---:|
-| Sedute | 1275 | 954 | 555 |
-| Media netta per seduta (pb) | 7,79 | 4,11 | 11,25 |
-| Sharpe strategia | 1,23 | 0,53 | 0,92 |
-| Sharpe confronto | 0,86 | 0,71 | 1,21 |
-| Esito sullo Sharpe | favorevole | debole | debole |
-
-**Sharpe favorevole solo in rialzo.**
-
-Storico settimanale ricostruito al 2026-12-21, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.
 
 ## Robustezza (2026-12-21, `desk robustezza`)
 
@@ -83,3 +51,49 @@ Storico settimanale ricostruito al 2026-12-21, soggetto a revisioni. Per ogni se
 - **Contro il caso:** il rapporto d'informazione contro SPY a pari rischio è 0,07. Per distinguerlo dal caso su circa 300 varianti servirebbe almeno 0,89.
 - Calcolo: `calcoli/2026-12-23-ripasso-promosse/`, nota `analisi/claude/2026-12-23-ripasso-promosse.md`.
 
+## Backtest (2026-12-23, `desk backtest`)
+
+**Verdetto: DA RIVEDERE** · Sharpe 0,66 sotto quello del confronto (0,90) meno 0,10; drawdown non migliore del confronto.
+
+| | Strategia (fuori campione) | Pesi uguali |
+|---|---:|---:|
+| Rendimento annuo | 12,3% | 17,0% |
+| Volatilità annua | 20,8% | 19,7% |
+| Sharpe | 0,66 | 0,90 |
+| Max drawdown | -37,6% | -34,7% |
+| Trade | 335 | 1 |
+| Esposizione | 100,0% | 100,0% |
+
+Periodo fuori campione 2016-04-19 → 2026-12-23 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,98 su 2 tentativi. Costi 15 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 13,3 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+
+Pesi uguali a pari esposizione (94,2% investito, resto in liquidità a tasso zero). Rendimento annuo 16,1%, Sharpe 0,90, max drawdown -33,0%. Il drawdown della strategia è peggiore. Il confronto è diagnostico e non cambia il verdetto.
+
+Pesi medi fissi della strategia (94,2% investito, resto in liquidità a tasso zero). Rendimento annuo 17,1%, Sharpe 0,93, max drawdown -33,7%. Il drawdown della strategia è peggiore. Il confronto è diagnostico e non cambia il verdetto.
+
+**Avviso: non batte l'indice tenuto alla stessa esposizione media: pesi uguali a pari esposizione (Sharpe 0,90 contro 0,66); pesi medi fissi della strategia (Sharpe 0,93 contro 0,66).** Per la promozione conta anche questo confronto (CEO, 22/12); il verdetto non cambia da solo.
+
+**Contributo al nucleo: non aggiunge** · dopo le tasse +0,1 punti contro il nucleo, drawdown -21,4% contro -19,5% (nucleo) e -14,7% (nucleo con più Treasury).
+
+| 2016-04-22 → 2026-12-22, in euro, dopo le tasse | Nucleo 70/30 | Nucleo + 20% Treasury | Nucleo + 20% strategia |
+|---|---:|---:|---:|
+| Rendimento annuo dopo le tasse | 8,7% | 7,0% | 8,7% |
+| Drawdown (settimanale) | -19,5% | -14,7% | -21,4% |
+| Mese peggiore | -8,7% | -7,6% | -9,2% |
+
+Regola del CEO (22/12) in `config/contributo_nucleo.yaml`: per le schede prima del 22/12 è solo informativa. Strategia in dollari, convertiti in euro.
+
+Universo WSM, RS, CSL, LII, TTC, SNA, MKSI, OC, DCI, GGG, NDSN, JKHY, MANH, POOL, WST, TXRH, DPZ, CHE, EXPO, ROL, FDS, MSA, AOS, ATR, BMI, CBSH, CW, EME, EXP, FIX, GATX, ITT, KNX, LECO, LSTR, MUSA, NEU, ORI, RLI, SCI, SEIC, THO, UFPI, WSO, WTS, WWD, ear:WSM, ear:RS, ear:CSL, ear:LII, ear:TTC, ear:SNA, ear:MKSI, ear:OC, ear:DCI, ear:GGG, ear:NDSN, ear:JKHY, ear:MANH, ear:POOL, ear:WST, ear:TXRH, ear:DPZ, ear:CHE, ear:EXPO, ear:ROL, ear:FDS, ear:MSA, ear:AOS, ear:ATR, ear:BMI, ear:CBSH, ear:CW, ear:EME, ear:EXP, ear:FIX, ear:GATX, ear:ITT, ear:KNX, ear:LECO, ear:LSTR, ear:MUSA, ear:NEU, ear:ORI, ear:RLI, ear:SCI, ear:SEIC, ear:THO, ear:UFPI, ear:WSO, ear:WTS, ear:WWD (i simboli con ^ sono solo segnali); storia comune dal 2013-08-19. Esposizione lorda media 0,94, rotazione annua 13,31 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
+
+### Regime del cockpit fuori campione
+
+| | Rialzo | Neutro | Stress |
+|---|---:|---:|---:|
+| Sedute | 1223 | 927 | 536 |
+| Media netta per seduta (pb) | 5,41 | 4,21 | 7,74 |
+| Sharpe strategia | 0,88 | 0,55 | 0,63 |
+| Sharpe confronto | 0,88 | 0,72 | 1,24 |
+| Esito sullo Sharpe | favorevole | debole | debole |
+
+**Sharpe favorevole solo in rialzo.**
+
+Storico settimanale ricostruito al 2026-12-23, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.

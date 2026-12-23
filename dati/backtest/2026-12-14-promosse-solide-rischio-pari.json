@@ -13,15 +13,15 @@
  "costi_bps": 5,
  "tasso_privo_di_rischio": "zero (dichiarato)",
  "anni_di_storia": 7.2,
- "tentativi": 265,
+ "tentativi": 273,
  "storia_dal": "2019-09-06",
  "verdetto": "PROMOSSA",
  "motivo": "supera tutte le soglie",
  "fuori_campione": {
-  "rendimento_annuo": 0.14122031129426382,
-  "volatilita_annua": 0.10519640591640958,
-  "sharpe": 1.3087537270324114,
-  "max_drawdown": -0.1357668243323057,
+  "rendimento_annuo": 0.14122030014099085,
+  "volatilita_annua": 0.10519643497255118,
+  "sharpe": 1.308753301784533,
+  "max_drawdown": -0.13576683616603147,
   "trade": 499,
   "esposizione": 1.0,
   "giorni": 1679,
@@ -35,12 +35,12 @@
    "regime-macro-azioni": 0.227
   }
  },
- "sharpe_deflazionato": 0.9845389840865151,
+ "sharpe_deflazionato": 0.9843935286214164,
  "compra_e_tieni_stesso_periodo": {
-  "rendimento_annuo": 0.23767411897432478,
-  "volatilita_annua": 0.18728972144328523,
-  "sharpe": 1.2329253554982293,
-  "max_drawdown": -0.19689274338313834,
+  "rendimento_annuo": 0.2376740463441509,
+  "volatilita_annua": 0.18728973867279908,
+  "sharpe": 1.2329249463617986,
+  "max_drawdown": -0.19689288481713563,
   "trade": 1,
   "esposizione": 1.0,
   "giorni": 1679,
@@ -48,7 +48,7 @@
   "al": "2026-12-21"
  },
  "nome_confronto": "Componenti a pesi uguali",
- "note": "Componenti: rsi2-sp500, tendenza-cripto-cinque, filtro-200-giorni-nasdaq-leva, settori-europa-momento, regime-macro-azioni; rendimenti fuori campione delle loro walk-forward, in comune dal 2019-09-06. Pesi medi: rsi2-sp500 46,30%, tendenza-cripto-cinque 7,40%, filtro-200-giorni-nasdaq-leva 6,80%, settori-europa-momento 16,80%, regime-macro-azioni 22,70%. Correlazione media tra le componenti 0,28. Trade = somma dei trade delle componenti nell'intero fuori campione. Lo Sharpe deflazionato conta 265 tentativi (tutte le combinazioni esaminate dal desk). Il confronto sono le stesse componenti a pesi uguali.",
+ "note": "Componenti: rsi2-sp500, tendenza-cripto-cinque, filtro-200-giorni-nasdaq-leva, settori-europa-momento, regime-macro-azioni; rendimenti fuori campione delle loro walk-forward, in comune dal 2019-09-06. Pesi medi: rsi2-sp500 46,30%, tendenza-cripto-cinque 7,40%, filtro-200-giorni-nasdaq-leva 6,80%, settori-europa-momento 16,80%, regime-macro-azioni 22,70%. Correlazione media tra le componenti 0,28. Trade = somma dei trade delle componenti nell'intero fuori campione. Lo Sharpe deflazionato conta 273 tentativi (tutte le combinazioni esaminate dal desk). Il confronto sono le stesse componenti a pesi uguali.",
  "correlazioni": {
   "rsi2-sp500": {
    "rsi2-sp500": 1.0,
@@ -90,28 +90,28 @@
  "combinazioni": [],
  "sharpe_in_campione_per_combinazione": {},
  "per_regime": {
-  "ultimo_dato": "2026-12-21",
+  "ultimo_dato": "2026-12-23",
   "gruppi": {
    "rialzo": {
     "giorni": 807,
     "esito": "favorevole",
-    "media_bps": 6.747973684271204,
-    "sharpe": 1.607176811524648,
-    "sharpe_confronto": 1.3640118960751526
+    "media_bps": 6.747978555219199,
+    "sharpe": 1.6071769901936916,
+    "sharpe_confronto": 1.3640118161873789
    },
    "neutro": {
     "giorni": 538,
     "esito": "favorevole",
-    "media_bps": 5.2433834967431725,
-    "sharpe": 1.2183743190893372,
-    "sharpe_confronto": 1.2137374864279253
+    "media_bps": 5.243372815588414,
+    "sharpe": 1.2183719464647313,
+    "sharpe_confronto": 1.2137365063589975
    },
    "stress": {
     "giorni": 334,
     "esito": "debole",
-    "media_bps": 2.713754877166413,
-    "sharpe": 0.6954041715885119,
-    "sharpe_confronto": 0.8823421578651741
+    "media_bps": 2.713758975142197,
+    "sharpe": 0.6954051830515086,
+    "sharpe_confronto": 0.8823417019064552
    }
   },
   "osservati": false,
@@ -1064,7 +1064,7 @@
    3.1161,
    3.0565,
    2.9694,
-   2.9454,
+   2.9453,
    3.0618,
    3.0986,
    3.0779,

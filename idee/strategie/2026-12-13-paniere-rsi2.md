@@ -26,36 +26,6 @@ dal: 2001-01-01
 ## Cosa la smentirebbe
 Sharpe fuori campione non migliore della RSI2 sul solo SPY.
 
-## Backtest (2026-12-21, `desk backtest`)
-
-**Verdetto: PROMOSSA** · supera tutte le soglie.
-
-| | Strategia (fuori campione) | Pesi uguali |
-|---|---:|---:|
-| Rendimento annuo | 3,3% | 10,2% |
-| Volatilità annua | 6,3% | 20,0% |
-| Sharpe | 0,56 | 0,58 |
-| Max drawdown | -14,9% | -55,2% |
-| Trade | 760 | 1 |
-| Esposizione | 30,7% | 100,0% |
-
-Periodo fuori campione 2006-09-21 → 2026-12-18 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,99 su 1 tentativi. Costi 5 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 25,3 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
-
-Pesi uguali a pari esposizione (14,6% investito, resto in liquidità a tasso zero). Rendimento annuo 1,7%, Sharpe 0,58, max drawdown -9,9%. Il drawdown della strategia è peggiore. Il confronto è diagnostico e non cambia il verdetto.
-
-Universo SPY, QQQ, DIA, IWM, EFA (i simboli con ^ sono solo segnali); storia comune dal 2001-08-27. Esposizione lorda media 0,15, rotazione annua 15,21 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
-
-### Regime del cockpit fuori campione
-
-| | Rialzo | Neutro | Stress |
-|---|---:|---:|---:|
-| Sedute | 2413 | 1355 | 1325 |
-| Media netta per seduta (pb) | 1,79 | 2,03 | -0,03 |
-| Sharpe strategia | 0,69 | 0,70 | -0,02 |
-| Sharpe confronto | 0,79 | 0,82 | 0,38 |
-| Esito sullo Sharpe | debole | debole | debole |
-
-Storico settimanale ricostruito al 2026-12-21, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.
 
 ## Robustezza (2026-12-21, `desk robustezza`)
 
@@ -75,3 +45,47 @@ Storico settimanale ricostruito al 2026-12-21, soggetto a revisioni. Per ogni se
 - **Contro il caso:** il rapporto d'informazione contro SPY a pari rischio è -0,23. Per distinguerlo dal caso su circa 300 varianti servirebbe almeno 0,64.
 - Calcolo: `calcoli/2026-12-23-ripasso-promosse/`, nota `analisi/claude/2026-12-23-ripasso-promosse.md`.
 
+## Backtest (2026-12-23, `desk backtest`)
+
+**Verdetto: PROMOSSA** · supera tutte le soglie.
+
+| | Strategia (fuori campione) | Pesi uguali |
+|---|---:|---:|
+| Rendimento annuo | 3,3% | 10,2% |
+| Volatilità annua | 6,3% | 20,0% |
+| Sharpe | 0,56 | 0,58 |
+| Max drawdown | -14,9% | -55,2% |
+| Trade | 760 | 1 |
+| Esposizione | 30,7% | 100,0% |
+
+Periodo fuori campione 2006-09-21 → 2026-12-23 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,99 su 1 tentativi. Costi 5 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 25,3 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+
+Pesi uguali a pari esposizione (14,6% investito, resto in liquidità a tasso zero). Rendimento annuo 1,7%, Sharpe 0,58, max drawdown -9,9%. Il drawdown della strategia è peggiore. Il confronto è diagnostico e non cambia il verdetto.
+
+Pesi medi fissi della strategia (14,6% investito, resto in liquidità a tasso zero). Rendimento annuo 1,7%, Sharpe 0,59, max drawdown -9,9%. Il drawdown della strategia è peggiore. Il confronto è diagnostico e non cambia il verdetto.
+
+**Avviso: non batte l'indice tenuto alla stessa esposizione media: pesi uguali a pari esposizione (Sharpe 0,58 contro 0,56); pesi medi fissi della strategia (Sharpe 0,59 contro 0,56).** Per la promozione conta anche questo confronto (CEO, 22/12); il verdetto non cambia da solo.
+
+**Contributo al nucleo: non aggiunge** · dopo le tasse -1,2 punti contro il nucleo, drawdown -25,5% contro -31,2% (nucleo) e -20,8% (nucleo con più Treasury).
+
+| 2006-09-22 → 2026-12-22, in euro, dopo le tasse | Nucleo 70/30 | Nucleo + 20% Treasury | Nucleo + 20% strategia |
+|---|---:|---:|---:|
+| Rendimento annuo dopo le tasse | 8,2% | 7,3% | 7,0% |
+| Drawdown (settimanale) | -31,2% | -20,8% | -25,5% |
+| Mese peggiore | -8,7% | -7,6% | -8,7% |
+
+Regola del CEO (22/12) in `config/contributo_nucleo.yaml`: per le schede prima del 22/12 è solo informativa. Strategia in dollari, convertiti in euro.
+
+Universo SPY, QQQ, DIA, IWM, EFA (i simboli con ^ sono solo segnali); storia comune dal 2001-08-27. Esposizione lorda media 0,15, rotazione annua 15,21 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
+
+### Regime del cockpit fuori campione
+
+| | Rialzo | Neutro | Stress |
+|---|---:|---:|---:|
+| Sedute | 2413 | 1355 | 1327 |
+| Media netta per seduta (pb) | 1,79 | 2,03 | -0,03 |
+| Sharpe strategia | 0,69 | 0,70 | -0,02 |
+| Sharpe confronto | 0,79 | 0,82 | 0,38 |
+| Esito sullo Sharpe | debole | debole | debole |
+
+Storico settimanale ricostruito al 2026-12-23, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.

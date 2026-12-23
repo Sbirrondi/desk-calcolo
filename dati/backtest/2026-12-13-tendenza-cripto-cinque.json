@@ -1,5 +1,5 @@
 {
- "data": "2026-12-22",
+ "data": "2026-12-23",
  "file": "idee/strategie/2026-12-13-tendenza-cripto-cinque.md",
  "ticker": "BTC-USD+ETH-USD+XRP-USD+LTC-USD+ADA-USD",
  "universo": [
@@ -24,62 +24,62 @@
  "verdetto": "PROMOSSA",
  "motivo": "supera tutte le soglie",
  "fuori_campione": {
-  "rendimento_annuo": 0.34480086749580274,
-  "volatilita_annua": 0.4771922648327226,
-  "sharpe": 0.862541755445341,
+  "rendimento_annuo": 0.3445915344425847,
+  "volatilita_annua": 0.47706717372807184,
+  "sharpe": 0.8623145487631813,
   "max_drawdown": -0.5497531586033029,
   "trade": 82,
-  "esposizione": 0.6834910620399579,
-  "giorni": 1902,
+  "esposizione": 0.6831318970047294,
+  "giorni": 1903,
   "dal": "2019-09-06",
-  "al": "2026-12-21",
-  "esposizione_lorda_media": 0.47193089213253436,
-  "rotazione_annua": 6.998270253192372
+  "al": "2026-12-22",
+  "esposizione_lorda_media": 0.4716828990205362,
+  "rotazione_annua": 6.994592759627898
  },
- "sharpe_deflazionato": 0.985015225750363,
+ "sharpe_deflazionato": 0.9850147601778149,
  "compra_e_tieni_stesso_periodo": {
-  "rendimento_annuo": 0.25428032217885566,
-  "volatilita_annua": 0.7038346523876308,
-  "sharpe": 0.6798146839034148,
+  "rendimento_annuo": 0.26057390226056665,
+  "volatilita_annua": 0.7037823063107129,
+  "sharpe": 0.6869316244853231,
   "max_drawdown": -0.7775874707658003,
   "trade": 1,
   "esposizione": 1.0,
-  "giorni": 1902,
+  "giorni": 1903,
   "dal": "2019-09-06",
-  "al": "2026-12-21"
+  "al": "2026-12-22"
  },
  "nome_confronto": "Pesi uguali",
- "note": "Universo BTC-USD, ETH-USD, XRP-USD, LTC-USD, ADA-USD (i simboli con ^ sono solo segnali); storia comune dal 2017-11-10. Esposizione lorda media 0,47, rotazione annua 7,00 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.",
- "esposizione_media": 0.47193089213253436,
+ "note": "Universo BTC-USD, ETH-USD, XRP-USD, LTC-USD, ADA-USD (i simboli con ^ sono solo segnali); storia comune dal 2017-11-10. Esposizione lorda media 0,47, rotazione annua 6,99 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.",
+ "esposizione_media": 0.4716828990205362,
  "compra_e_tieni_pari_esposizione": {
-  "rendimento_annuo": 0.18568394083912332,
-  "volatilita_annua": 0.3321613154150868,
-  "sharpe": 0.6798146839034148,
-  "max_drawdown": -0.47037689429934715,
+  "rendimento_annuo": 0.1884047508549722,
+  "volatilita_annua": 0.3319620785199961,
+  "sharpe": 0.6869316244853229,
+  "max_drawdown": -0.47018612834782514,
   "trade": 1,
   "esposizione": 1.0,
-  "giorni": 1902,
+  "giorni": 1903,
   "dal": "2019-09-06",
-  "al": "2026-12-21",
-  "quota": 0.47193089213253436
+  "al": "2026-12-22",
+  "quota": 0.4716828990205362
  },
  "compra_e_tieni_pesi_medi": {
-  "rendimento_annuo": 0.18497881437226416,
-  "volatilita_annua": 0.3170778833918808,
-  "sharpe": 0.6950059948869494,
-  "max_drawdown": -0.46356622545072024,
+  "rendimento_annuo": 0.18801411882876473,
+  "volatilita_annua": 0.31690985729720944,
+  "sharpe": 0.7032824271644963,
+  "max_drawdown": -0.46337292960075716,
   "trade": 1,
   "esposizione": 1.0,
-  "giorni": 1902,
+  "giorni": 1903,
   "dal": "2019-09-06",
-  "al": "2026-12-21",
-  "quota": 0.47193089213253436,
+  "al": "2026-12-22",
+  "quota": 0.4716828990205361,
   "pesi": {
-   "BTC-USD": 0.1481788653849414,
-   "ETH-USD": 0.10763570414510679,
-   "XRP-USD": 0.07622840747836085,
-   "LTC-USD": 0.07550623137215717,
-   "ADA-USD": 0.06438168375196812
+   "BTC-USD": 0.14810099945462876,
+   "ETH-USD": 0.10757914308144671,
+   "XRP-USD": 0.07618835051174058,
+   "LTC-USD": 0.07546655389902414,
+   "ADA-USD": 0.06434785207369594
   }
  },
  "avviso_indice": null,
@@ -92,17 +92,17 @@
     "ribilancio": 5,
     "media": 100
    },
-   "sharpe_blocco": 1.626986068968773
+   "sharpe_blocco": 1.624854162795958
   },
   {
    "blocco": 2,
-   "dal": "2021-07-02",
+   "dal": "2021-07-05",
    "parametri": {
     "vol_finestra": 60,
     "ribilancio": 5,
     "media": 100
    },
-   "sharpe_blocco": 0.45448146523091565
+   "sharpe_blocco": 0.45579001367528893
   },
   {
    "blocco": 3,
@@ -112,23 +112,23 @@
     "ribilancio": 5,
     "media": 100
    },
-   "sharpe_blocco": 0.9544968478077402
+   "sharpe_blocco": 0.8778752086372956
   },
   {
    "blocco": 4,
-   "dal": "2025-02-24",
+   "dal": "2025-02-25",
    "parametri": {
     "vol_finestra": 60,
     "ribilancio": 5,
     "media": 100
    },
-   "sharpe_blocco": -0.3705654472235442
+   "sharpe_blocco": -0.2583648048057227
   }
  ],
  "sharpe_in_campione_per_combinazione": {
-  "{\"media\": 50, \"ribilancio\": 5, \"vol_finestra\": 60}": 0.7856716030458495,
-  "{\"media\": 100, \"ribilancio\": 5, \"vol_finestra\": 60}": 0.8528359391513752,
-  "{\"media\": 200, \"ribilancio\": 5, \"vol_finestra\": 60}": 0.705946898377751
+  "{\"media\": 50, \"ribilancio\": 5, \"vol_finestra\": 60}": 0.7855016975604227,
+  "{\"media\": 100, \"ribilancio\": 5, \"vol_finestra\": 60}": 0.8526482708139592,
+  "{\"media\": 200, \"ribilancio\": 5, \"vol_finestra\": 60}": 0.7057845705504057
  },
  "combinazioni": [
   {
@@ -137,7 +137,7 @@
     "ribilancio": 5,
     "media": 50
    },
-   "sharpe": 0.7856716030458495
+   "sharpe": 0.7855016975604227
   },
   {
    "parametri": {
@@ -145,7 +145,7 @@
     "ribilancio": 5,
     "media": 100
    },
-   "sharpe": 0.8528359391513752
+   "sharpe": 0.8526482708139592
   },
   {
    "parametri": {
@@ -153,11 +153,11 @@
     "ribilancio": 5,
     "media": 200
    },
-   "sharpe": 0.705946898377751
+   "sharpe": 0.7057845705504057
   }
  ],
  "per_regime": {
-  "ultimo_dato": "2026-12-21",
+  "ultimo_dato": "2026-12-23",
   "gruppi": {
    "rialzo": {
     "giorni": 915,
@@ -174,11 +174,11 @@
     "sharpe_confronto": 0.15872606152261917
    },
    "stress": {
-    "giorni": 397,
+    "giorni": 398,
     "esito": "debole",
-    "media_bps": -5.063553630132924,
-    "sharpe": -0.36887676264852043,
-    "sharpe_confronto": 0.05161598613324464
+    "media_bps": -5.0508311335748015,
+    "sharpe": -0.3684139763954089,
+    "sharpe_confronto": 0.08275891618832766
    }
   },
   "osservati": false,
@@ -1336,32 +1336,32 @@
    5.1699,
    5.4819,
    5.6374,
-   5.529
+   5.7471
   ]
  },
  "contributo_nucleo": {
   "esito": "non aggiunge",
-  "motivo": "dopo le tasse +5,0 punti contro il nucleo, drawdown -28,0% contro -19,5% (nucleo) e -14,4% (nucleo con più Treasury)",
+  "motivo": "dopo le tasse +5,0 punti contro il nucleo, drawdown -28,0% contro -19,5% (nucleo) e -14,5% (nucleo con più Treasury)",
   "dal": "2019-09-06",
   "al": "2026-12-22",
   "quota": 0.2,
   "valuta": "dollari, convertiti in euro",
   "nucleo": {
-   "resa_dopo_tasse_pct": 8.54,
+   "resa_dopo_tasse_pct": 8.32,
    "dd_pct": -19.5,
    "mese_peggiore_pct": -8.7
   },
   "nucleo_difeso": {
-   "resa_dopo_tasse_pct": 6.77,
-   "dd_pct": -14.4,
+   "resa_dopo_tasse_pct": 6.56,
+   "dd_pct": -14.5,
    "mese_peggiore_pct": -7.6
   },
   "con_strategia": {
-   "resa_dopo_tasse_pct": 13.51,
+   "resa_dopo_tasse_pct": 13.28,
    "dd_pct": -28.0,
    "mese_peggiore_pct": -15.3
   },
-  "differenza_resa_punti": 4.97,
+  "differenza_resa_punti": 4.96,
   "vincolante": false
  }
 }

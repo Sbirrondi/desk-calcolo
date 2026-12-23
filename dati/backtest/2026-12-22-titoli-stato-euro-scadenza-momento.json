@@ -1,5 +1,5 @@
 {
- "data": "2026-12-22",
+ "data": "2026-12-23",
  "file": "idee/strategie/2026-12-22-titoli-stato-euro-scadenza-momento.md",
  "ticker": "IBGS.AS+IBGM.AS+IBGL.AS",
  "universo": [
@@ -22,60 +22,60 @@
  "verdetto": "DA RIVEDERE",
  "motivo": "Sharpe fuori campione 0,41 sotto 0,50; Sharpe deflazionato 0,95 sotto 0,95 (può essere fortuna)",
  "fuori_campione": {
-  "rendimento_annuo": 0.026627363389792214,
-  "volatilita_annua": 0.06989468595570283,
-  "sharpe": 0.4109768654345092,
-  "max_drawdown": -0.17676971150198306,
+  "rendimento_annuo": 0.026629998824916123,
+  "volatilita_annua": 0.06988566864667625,
+  "sharpe": 0.4110576067635748,
+  "max_drawdown": -0.1767694121229494,
   "trade": 43,
   "esposizione": 1.0,
-  "giorni": 3885,
+  "giorni": 3886,
   "dal": "2011-10-14",
-  "al": "2026-12-22",
+  "al": "2026-12-23",
   "esposizione_lorda_media": 1.0,
-  "rotazione_annua": 5.448648648648649
+  "rotazione_annua": 5.447246525990736
  },
- "sharpe_deflazionato": 0.9456724926225506,
+ "sharpe_deflazionato": 0.9457295632065932,
  "compra_e_tieni_stesso_periodo": {
-  "rendimento_annuo": 0.015459626664045434,
-  "volatilita_annua": 0.055934174156269494,
-  "sharpe": 0.3022417273978027,
-  "max_drawdown": -0.25039899305203017,
+  "rendimento_annuo": 0.015181127992161425,
+  "volatilita_annua": 0.055936245817895504,
+  "sharpe": 0.29732857031087495,
+  "max_drawdown": -0.2503990692293714,
   "trade": 1,
   "esposizione": 1.0,
-  "giorni": 3885,
+  "giorni": 3886,
   "dal": "2011-10-14",
-  "al": "2026-12-22"
+  "al": "2026-12-23"
  },
  "nome_confronto": "Pesi uguali",
  "note": "Universo IBGS.AS, IBGM.AS, IBGL.AS (i simboli con ^ sono solo segnali); storia comune dal 2008-01-02. Esposizione lorda media 1,00, rotazione annua 5,45 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.",
  "esposizione_media": 1.0,
  "compra_e_tieni_pari_esposizione": {
-  "rendimento_annuo": 0.015459626664045434,
-  "volatilita_annua": 0.055934174156269494,
-  "sharpe": 0.3022417273978027,
-  "max_drawdown": -0.25039899305203017,
+  "rendimento_annuo": 0.015181127992161425,
+  "volatilita_annua": 0.055936245817895504,
+  "sharpe": 0.29732857031087495,
+  "max_drawdown": -0.2503990692293714,
   "trade": 1,
   "esposizione": 1.0,
-  "giorni": 3885,
+  "giorni": 3886,
   "dal": "2011-10-14",
-  "al": "2026-12-22",
+  "al": "2026-12-23",
   "quota": 1.0
  },
  "compra_e_tieni_pesi_medi": {
-  "rendimento_annuo": 0.01579717471373754,
-  "volatilita_annua": 0.0651920906058553,
-  "sharpe": 0.27301784353540687,
-  "max_drawdown": -0.2901940623054733,
+  "rendimento_annuo": 0.015450244415381897,
+  "volatilita_annua": 0.06518049343263453,
+  "sharpe": 0.26781375852854933,
+  "max_drawdown": -0.29013755811177855,
   "trade": 1,
   "esposizione": 1.0,
-  "giorni": 3885,
+  "giorni": 3886,
   "dal": "2011-10-14",
-  "al": "2026-12-22",
+  "al": "2026-12-23",
   "quota": 1.0,
   "pesi": {
-   "IBGS.AS": 0.3361647361647362,
-   "IBGM.AS": 0.15032175032175032,
-   "IBGL.AS": 0.5135135135135135
+   "IBGS.AS": 0.33633556356150285,
+   "IBGM.AS": 0.15028306742151312,
+   "IBGL.AS": 0.5133813690169841
   }
  },
  "avviso_indice": null,
@@ -89,7 +89,7 @@
     "primi": 1,
     "ribilancio": 21
    },
-   "sharpe_blocco": 1.1873696400238303
+   "sharpe_blocco": 1.1873634294181998
   },
   {
    "blocco": 2,
@@ -100,33 +100,33 @@
     "primi": 1,
     "ribilancio": 21
    },
-   "sharpe_blocco": 0.03802251743878682
+   "sharpe_blocco": 0.04786389642894967
   },
   {
    "blocco": 3,
-   "dal": "2019-05-24",
+   "dal": "2019-05-27",
    "parametri": {
     "finestra": 252,
     "salto": 21,
     "primi": 1,
     "ribilancio": 21
    },
-   "sharpe_blocco": -0.004675993651386279
+   "sharpe_blocco": -0.01389465144189569
   },
   {
    "blocco": 4,
-   "dal": "2023-03-02",
+   "dal": "2023-03-03",
    "parametri": {
     "finestra": 252,
     "salto": 21,
     "primi": 1,
     "ribilancio": 21
    },
-   "sharpe_blocco": 0.42377786874976653
+   "sharpe_blocco": 0.42413125277281827
   }
  ],
  "sharpe_in_campione_per_combinazione": {
-  "{\"finestra\": 252, \"primi\": 1, \"ribilancio\": 21, \"salto\": 21}": 0.3267445670916379
+  "{\"finestra\": 252, \"primi\": 1, \"ribilancio\": 21, \"salto\": 21}": 0.3268237097952116
  },
  "combinazioni": [
   {
@@ -136,32 +136,32 @@
     "primi": 1,
     "ribilancio": 21
    },
-   "sharpe": 0.3267445670916379
+   "sharpe": 0.3268237097952116
   }
  ],
  "per_regime": {
-  "ultimo_dato": "2026-12-21",
+  "ultimo_dato": "2026-12-23",
   "gruppi": {
    "rialzo": {
     "giorni": 1832,
     "esito": "debole",
-    "media_bps": 0.531293229519897,
-    "sharpe": 0.22372980381340368,
-    "sharpe_confronto": 0.5582990652308031
+    "media_bps": 0.5313015557443116,
+    "sharpe": 0.22373282396995806,
+    "sharpe_confronto": 0.5582957013921154
    },
    "neutro": {
     "giorni": 1200,
     "esito": "favorevole",
-    "media_bps": 2.227948219311404,
-    "sharpe": 0.7889212706022702,
-    "sharpe_confronto": 0.10459943371936588
+    "media_bps": 2.22795128260527,
+    "sharpe": 0.7889219642783541,
+    "sharpe_confronto": 0.1046012052607732
    },
    "stress": {
-    "giorni": 853,
+    "giorni": 854,
     "esito": "debole",
-    "media_bps": 0.9162786568647959,
-    "sharpe": 0.2676835163172738,
-    "sharpe_confronto": 0.18837514858003251
+    "media_bps": 0.9168680441661567,
+    "sharpe": 0.2680138111598053,
+    "sharpe_confronto": 0.17155702503471326
    }
   },
   "osservati": false,
@@ -1016,7 +1016,7 @@
    1.0546,
    1.0446,
    1.0502,
-   1.0594,
+   1.0593,
    1.0542,
    1.0698,
    1.0687,
@@ -1039,7 +1039,7 @@
    1.0744,
    1.0749,
    1.0822,
-   1.0797,
+   1.0796,
    1.079,
    1.0957,
    1.0913,
@@ -1080,14 +1080,14 @@
    1.0944,
    1.0858,
    1.0935,
-   1.091,
+   1.0909,
    1.0836,
    1.0879,
    1.0883,
    1.0886,
    1.088,
    1.0958,
-   1.0974,
+   1.0973,
    1.0959,
    1.099,
    1.1077,
@@ -1163,7 +1163,7 @@
    1.3218,
    1.3297,
    1.3655,
-   1.3869,
+   1.3868,
    1.405,
    1.392,
    1.4028,
@@ -1358,7 +1358,7 @@
    1.3979,
    1.3858,
    1.3866,
-   1.3863,
+   1.3864,
    1.389,
    1.3896,
    1.3882,
@@ -1411,7 +1411,7 @@
    1.5566,
    1.5389,
    1.556,
-   1.548,
+   1.5481,
    1.5793,
    1.5497,
    1.5526,
@@ -1455,7 +1455,7 @@
    1.6173,
    1.6104,
    1.5736,
-   1.5603,
+   1.5604,
    1.5594,
    1.5667,
    1.5533,
@@ -1488,7 +1488,7 @@
    1.4672,
    1.4652,
    1.4576,
-   1.4595,
+   1.4596,
    1.455,
    1.4524,
    1.458,
@@ -1502,7 +1502,7 @@
    1.453,
    1.451,
    1.4508,
-   1.4518,
+   1.4519,
    1.451,
    1.4421,
    1.4431,
@@ -1577,8 +1577,8 @@
    1.4029,
    1.3999,
    1.3995,
-   1.3974,
-   1.3974,
+   1.3975,
+   1.3975,
    1.4003,
    1.4026,
    1.404,
@@ -1603,7 +1603,7 @@
    1.4227,
    1.4289,
    1.4337,
-   1.432,
+   1.4321,
    1.4293,
    1.4311,
    1.4277,
@@ -1634,7 +1634,7 @@
    1.4435,
    1.4474,
    1.4523,
-   1.4737,
+   1.4738,
    1.4709,
    1.4689,
    1.4768,
@@ -1759,7 +1759,7 @@
    1.4981,
    1.5009,
    1.5005,
-   1.4995
+   1.4997
   ],
   "confronto": [
    0.994,
@@ -1833,7 +1833,7 @@
    1.0713,
    1.0685,
    1.0696,
-   1.0717,
+   1.0716,
    1.0762,
    1.076,
    1.0771,
@@ -1920,7 +1920,7 @@
    1.227,
    1.2285,
    1.2229,
-   1.221,
+   1.2209,
    1.2297,
    1.2285,
    1.233,
@@ -1942,7 +1942,7 @@
    1.3182,
    1.3435,
    1.3439,
-   1.3373,
+   1.3372,
    1.3413,
    1.3426,
    1.3407,
@@ -2043,7 +2043,7 @@
    1.3085,
    1.3143,
    1.3233,
-   1.3177,
+   1.3176,
    1.2986,
    1.3024,
    1.3133,
@@ -2056,7 +2056,7 @@
    1.3219,
    1.3281,
    1.333,
-   1.3309,
+   1.3308,
    1.3381,
    1.3421,
    1.349,
@@ -2555,32 +2555,32 @@
    1.2713,
    1.2785,
    1.2719,
-   1.2668
+   1.2616
   ]
  },
  "contributo_nucleo": {
   "esito": "non aggiunge",
-  "motivo": "dopo le tasse -1,9 punti contro il nucleo, drawdown -16,4% contro -19,5% (nucleo) e -14,7% (nucleo con più Treasury)",
+  "motivo": "dopo le tasse -1,9 punti contro il nucleo, drawdown -16,4% contro -19,5% (nucleo) e -14,9% (nucleo con più Treasury)",
   "dal": "2011-10-14",
   "al": "2026-12-22",
   "quota": 0.2,
   "valuta": "euro",
   "nucleo": {
-   "resa_dopo_tasse_pct": 10.66,
+   "resa_dopo_tasse_pct": 10.42,
    "dd_pct": -19.5,
    "mese_peggiore_pct": -8.7
   },
   "nucleo_difeso": {
-   "resa_dopo_tasse_pct": 9.01,
-   "dd_pct": -14.7,
+   "resa_dopo_tasse_pct": 8.77,
+   "dd_pct": -14.9,
    "mese_peggiore_pct": -7.6
   },
   "con_strategia": {
-   "resa_dopo_tasse_pct": 8.75,
+   "resa_dopo_tasse_pct": 8.52,
    "dd_pct": -16.4,
    "mese_peggiore_pct": -7.6
   },
-  "differenza_resa_punti": -1.91,
-  "vincolante": false
+  "differenza_resa_punti": -1.9,
+  "vincolante": true
  }
 }

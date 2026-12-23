@@ -44,37 +44,49 @@ investiti, non serve.
   verdetto è peggiore della media di questi casi, ma nessuno di loro batte la rotazione senza filtro. Prova informativa: nessuna di
   queste varianti è candidata.
 
-## Backtest (2026-12-22, `desk backtest`)
+## Backtest (2026-12-23, `desk backtest`)
 
-**Verdetto: BOCCIATA** · Sharpe fuori campione 0,18 sotto 0,50; Sharpe deflazionato 0,73 sotto 0,95 (può essere fortuna); Sharpe 0,18 sotto quello del confronto (0,65) meno 0,10; drawdown non migliore del confronto.
+**Verdetto: DA RIVEDERE** · Sharpe 0,55 sotto quello del confronto (0,66) meno 0,10.
 
 | | Strategia (fuori campione) | Pesi uguali |
 |---|---:|---:|
-| Rendimento annuo | 1,5% | 9,6% |
-| Volatilità annua | 14,7% | 16,1% |
-| Sharpe | 0,18 | 0,65 |
-| Max drawdown | -42,8% | -36,9% |
-| Trade | 185 | 1 |
-| Esposizione | 78,5% | 100,0% |
+| Rendimento annuo | 7,0% | 9,8% |
+| Volatilità annua | 14,0% | 16,2% |
+| Sharpe | 0,55 | 0,66 |
+| Max drawdown | -19,9% | -36,9% |
+| Trade | 116 | 1 |
+| Esposizione | 78,1% | 100,0% |
 
-Periodo fuori campione 2011-10-17 → 2026-12-22 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,73 su 2 tentativi. Costi 15 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 19,3 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
+Periodo fuori campione 2011-10-13 → 2026-12-23 (walk-forward ancorata in 5 blocchi). Sharpe deflazionato 0,96 su 2 tentativi. Costi 15 bps per cambio. Tasso privo di rischio zero. Esecuzione alla chiusura del segnale (serve un ordine a fine seduta). Storia 19,1 anni, dati Yahoo Finance (prezzi rettificati) scaricati da GitHub Actions.
 
-Pesi uguali a pari esposizione (78,5% investito, resto in liquidità a tasso zero). Rendimento annuo 7,7%, Sharpe 0,65, max drawdown -30,1%. Il drawdown della strategia è peggiore. Il confronto è diagnostico e non cambia il verdetto.
+Pesi uguali a pari esposizione (78,1% investito, resto in liquidità a tasso zero). Rendimento annuo 7,8%, Sharpe 0,66, max drawdown -30,0%. Il drawdown della strategia è migliore. Il confronto è diagnostico e non cambia il verdetto.
 
-Pesi medi fissi della strategia (78,5% investito, resto in liquidità a tasso zero). Rendimento annuo 8,0%, Sharpe 0,64, max drawdown -31,2%. Il drawdown della strategia è peggiore. Il confronto è diagnostico e non cambia il verdetto.
+Pesi medi fissi della strategia (78,1% investito, resto in liquidità a tasso zero). Rendimento annuo 8,2%, Sharpe 0,65, max drawdown -31,4%. Il drawdown della strategia è migliore. Il confronto è diagnostico e non cambia il verdetto.
 
-**Avviso: non batte l'indice tenuto alla stessa esposizione media: pesi uguali a pari esposizione (Sharpe 0,65 contro 0,18); pesi medi fissi della strategia (Sharpe 0,64 contro 0,18).** Per la promozione conta anche questo confronto (CEO, 22/12); il verdetto non cambia da solo.
+**Avviso: non batte l'indice tenuto alla stessa esposizione media: pesi uguali a pari esposizione (Sharpe 0,66 contro 0,55); pesi medi fissi della strategia (Sharpe 0,65 contro 0,55).** Per la promozione conta anche questo confronto (CEO, 22/12); il verdetto non cambia da solo.
 
-Universo EXV1.DE, EXV3.DE, EXV4.DE, EXV6.DE, EXH1.DE, EXH3.DE, EXH4.DE, EXH9.DE, EXV2.DE, EXV5.DE, EXH5.DE, EXH7.DE, ampiezza:EUROZONA (i simboli con ^ sono solo segnali); storia comune dal 2008-01-02. Esposizione lorda media 0,79, rotazione annua 8,83 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
+**Contributo al nucleo: non aggiunge** · dopo le tasse -1,1 punti contro il nucleo, drawdown -17,9% contro -19,5% (nucleo) e -14,9% (nucleo con più Treasury).
+
+| 2011-10-14 → 2026-12-22, in euro, dopo le tasse | Nucleo 70/30 | Nucleo + 20% Treasury | Nucleo + 20% strategia |
+|---|---:|---:|---:|
+| Rendimento annuo dopo le tasse | 10,4% | 8,8% | 9,3% |
+| Drawdown (settimanale) | -19,5% | -14,9% | -17,9% |
+| Mese peggiore | -8,7% | -7,6% | -6,8% |
+
+Regola del CEO (22/12) in `config/contributo_nucleo.yaml`: vincola la promozione. Strategia in euro.
+
+Universo EXV1.DE, EXV3.DE, EXV4.DE, EXV6.DE, EXH1.DE, EXH3.DE, EXH4.DE, EXH9.DE, EXV2.DE, EXV5.DE, EXH5.DE, EXH7.DE, ampiezza:EUROZONA (i simboli con ^ sono solo segnali); storia comune dal 2008-01-02. Esposizione lorda media 0,78, rotazione annua 5,88 volte il capitale. Il confronto è il portafoglio a pesi uguali dei simboli negoziabili, senza costi. Costi sullo scarto tra pesi effettivi e obiettivo a ogni barra, anche a segnale invariato.
 
 ### Regime del cockpit fuori campione
 
 | | Rialzo | Neutro | Stress |
 |---|---:|---:|---:|
-| Sedute | 1834 | 1201 | 854 |
-| Media netta per seduta (pb) | 1,89 | 1,53 | -1,50 |
-| Sharpe strategia | 0,33 | 0,27 | -0,24 |
-| Sharpe confronto | 0,51 | 0,64 | 0,90 |
-| Esito sullo Sharpe | debole | debole | debole |
+| Sedute | 1815 | 1192 | 849 |
+| Media netta per seduta (pb) | 3,75 | 1,56 | 3,82 |
+| Sharpe strategia | 0,65 | 0,27 | 0,80 |
+| Sharpe confronto | 0,51 | 0,64 | 0,91 |
+| Esito sullo Sharpe | favorevole | debole | debole |
 
-Storico settimanale ricostruito al 2026-12-21, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.
+**Sharpe favorevole solo in rialzo.**
+
+Storico settimanale ricostruito al 2026-12-23, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.
