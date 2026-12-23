@@ -1,0 +1,935 @@
+{
+ "generato": "2026-12-23 09:38 UTC",
+ "candidati": 96,
+ "sintesi": {
+  "eventi": 86,
+  "mesi": 58,
+  "eccesso_medio": 0.05623,
+  "eccesso_mediano": -0.00926,
+  "t_per_mese": 1.88,
+  "quota_positivi": 0.488,
+  "verdetto": "bocciata"
+ },
+ "eventi": [
+  {
+   "ticker": "UNIT",
+   "deposito": "2015-02-10",
+   "fatto": true,
+   "primo_giorno": "2015-04-20",
+   "giorno": "2015-05-15",
+   "rendimento": -0.25609,
+   "spy": -0.05187,
+   "eccesso": -0.20722
+  },
+  {
+   "ticker": "CABO",
+   "deposito": "2015-02-27",
+   "fatto": true,
+   "primo_giorno": "2015-06-11",
+   "giorno": "2015-07-09",
+   "rendimento": 0.16969,
+   "spy": 0.02379,
+   "eccesso": 0.1429
+  },
+  {
+   "ticker": "FCPT",
+   "deposito": "2015-08-11",
+   "fatto": true,
+   "primo_giorno": "2015-11-10",
+   "giorno": "2015-12-08",
+   "rendimento": 0.34712,
+   "spy": 0.00728,
+   "eccesso": 0.33684
+  },
+  {
+   "ticker": "PJT",
+   "deposito": "2015-03-04",
+   "fatto": true,
+   "primo_giorno": "2015-09-22",
+   "giorno": "2015-10-19",
+   "rendimento": 0.23476,
+   "spy": 0.00165,
+   "eccesso": 0.23011
+  },
+  {
+   "ticker": "BW",
+   "deposito": "2015-03-16",
+   "fatto": true,
+   "primo_giorno": "2015-06-16",
+   "giorno": "2015-07-14",
+   "rendimento": 0.05057,
+   "spy": -0.01899,
+   "eccesso": 0.06656
+  },
+  {
+   "ticker": "AC",
+   "deposito": "2015-05-12",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "NXRT",
+   "deposito": "2015-01-09",
+   "fatto": true,
+   "primo_giorno": "2015-03-19",
+   "giorno": "2015-04-16",
+   "rendimento": -0.03259,
+   "spy": -0.05695,
+   "eccesso": 0.02135
+  },
+  {
+   "ticker": "PYPL",
+   "deposito": "2015-05-14",
+   "fatto": true,
+   "primo_giorno": "2015-07-06",
+   "giorno": "2015-07-31",
+   "rendimento": -0.04897,
+   "spy": -0.02244,
+   "eccesso": -0.02952
+  },
+  {
+   "ticker": "ASIX",
+   "deposito": "2016-05-12",
+   "fatto": true,
+   "primo_giorno": "2016-09-15",
+   "giorno": "2016-10-12",
+   "rendimento": 0.76101,
+   "spy": 0.11344,
+   "eccesso": 0.64457
+  },
+  {
+   "ticker": "PK",
+   "deposito": "2016-06-02",
+   "fatto": true,
+   "primo_giorno": "2017-01-04",
+   "giorno": "2017-02-01",
+   "rendimento": 0.05167,
+   "spy": 0.07873,
+   "eccesso": -0.03006
+  },
+  {
+   "ticker": "HGV",
+   "deposito": "2016-06-02",
+   "fatto": true,
+   "primo_giorno": "2017-01-04",
+   "giorno": "2017-02-01",
+   "rendimento": 0.25085,
+   "spy": 0.07873,
+   "eccesso": 0.16913
+  },
+  {
+   "ticker": "ADNT",
+   "deposito": "2016-08-16",
+   "fatto": true,
+   "primo_giorno": "2016-10-17",
+   "giorno": "2016-11-11",
+   "rendimento": 0.44097,
+   "spy": 0.09794,
+   "eccesso": 0.34003
+  },
+  {
+   "ticker": "CNDT",
+   "deposito": "2016-06-30",
+   "fatto": true,
+   "primo_giorno": "2016-12-13",
+   "giorno": "2017-01-11",
+   "rendimento": 0.26221,
+   "spy": 0.0756,
+   "eccesso": 0.18361
+  },
+  {
+   "ticker": "VREX",
+   "deposito": "2016-10-11",
+   "fatto": true,
+   "primo_giorno": "2017-01-23",
+   "giorno": "2017-02-17",
+   "rendimento": -0.00551,
+   "spy": 0.0493,
+   "eccesso": -0.05781
+  },
+  {
+   "ticker": "INSW",
+   "deposito": "2016-07-15",
+   "fatto": true,
+   "primo_giorno": "2016-11-16",
+   "giorno": "2016-12-14",
+   "rendimento": 0.5275,
+   "spy": 0.07284,
+   "eccesso": 0.45165
+  },
+  {
+   "ticker": "SMHI",
+   "deposito": "2016-12-14",
+   "fatto": true,
+   "primo_giorno": "2017-06-02",
+   "giorno": "2017-06-29",
+   "rendimento": -0.35887,
+   "spy": 0.07554,
+   "eccesso": -0.43741
+  },
+  {
+   "ticker": "JBGS",
+   "deposito": "2017-01-24",
+   "fatto": true,
+   "primo_giorno": "2017-07-06",
+   "giorno": "2017-08-02",
+   "rendimento": -0.02645,
+   "spy": 0.09203,
+   "eccesso": -0.12148
+  },
+  {
+   "ticker": "CARS",
+   "deposito": "2017-02-03",
+   "fatto": true,
+   "primo_giorno": "2017-06-01",
+   "giorno": "2017-06-28",
+   "rendimento": -0.12917,
+   "spy": 0.06427,
+   "eccesso": -0.19645
+  },
+  {
+   "ticker": "BHF",
+   "deposito": "2017-04-18",
+   "fatto": true,
+   "primo_giorno": "2017-07-17",
+   "giorno": "2017-08-11",
+   "rendimento": 0.02622,
+   "spy": 0.12385,
+   "eccesso": -0.10062
+  },
+  {
+   "ticker": "NVT",
+   "deposito": "2017-10-30",
+   "fatto": true,
+   "primo_giorno": "2018-04-24",
+   "giorno": "2018-05-21",
+   "rendimento": -0.02397,
+   "spy": 0.00461,
+   "eccesso": -0.03158
+  },
+  {
+   "ticker": "REZI",
+   "deposito": "2018-08-23",
+   "fatto": true,
+   "primo_giorno": "2018-10-29",
+   "giorno": "2018-11-26",
+   "rendimento": 0.08388,
+   "spy": 0.10612,
+   "eccesso": -0.02525
+  },
+  {
+   "ticker": "KLXE",
+   "deposito": "2018-07-25",
+   "fatto": true,
+   "primo_giorno": "2018-08-29",
+   "giorno": "2018-09-26",
+   "rendimento": -0.05957,
+   "spy": -0.03739,
+   "eccesso": -0.02518
+  },
+  {
+   "ticker": "WH",
+   "deposito": "2018-03-19",
+   "fatto": true,
+   "primo_giorno": "2018-05-21",
+   "giorno": "2018-06-18",
+   "rendimento": -0.19705,
+   "spy": 0.02069,
+   "eccesso": -0.22074
+  },
+  {
+   "ticker": "GTX",
+   "deposito": "2018-08-23",
+   "fatto": true,
+   "primo_giorno": "2018-09-17",
+   "giorno": "2018-10-12",
+   "rendimento": 0.00131,
+   "spy": 0.01492,
+   "eccesso": -0.0166
+  },
+  {
+   "ticker": "RDVT",
+   "deposito": "2018-02-28",
+   "fatto": true,
+   "primo_giorno": "2018-03-27",
+   "giorno": "2018-04-24",
+   "rendimento": -0.16842,
+   "spy": 0.11106,
+   "eccesso": -0.28248
+  },
+  {
+   "ticker": "ACA",
+   "deposito": "2018-05-15",
+   "fatto": false,
+   "motivo": "primo prezzo oltre 2 anni dal deposito"
+  },
+  {
+   "ticker": "FTDR",
+   "deposito": "2018-08-01",
+   "fatto": true,
+   "primo_giorno": "2018-09-13",
+   "giorno": "2018-10-10",
+   "rendimento": -0.17304,
+   "spy": -0.00605,
+   "eccesso": -0.16999
+  },
+  {
+   "ticker": "AMTB",
+   "deposito": "2018-06-15",
+   "fatto": true,
+   "primo_giorno": "2018-10-18",
+   "giorno": "2018-11-14",
+   "rendimento": -0.07109,
+   "spy": 0.07761,
+   "eccesso": -0.1517
+  },
+  {
+   "ticker": "FOXA",
+   "deposito": "2019-01-07",
+   "fatto": true,
+   "primo_giorno": "2019-03-12",
+   "giorno": "2019-04-08",
+   "rendimento": -0.12073,
+   "spy": 0.01805,
+   "eccesso": -0.14178
+  },
+  {
+   "ticker": "CYCN",
+   "deposito": "2019-01-28",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "DOW",
+   "deposito": "2019-02-12",
+   "fatto": true,
+   "primo_giorno": "2019-03-20",
+   "giorno": "2019-04-16",
+   "rendimento": -0.21619,
+   "spy": 0.03271,
+   "eccesso": -0.2519
+  },
+  {
+   "ticker": "CTVA",
+   "deposito": "2019-03-19",
+   "fatto": true,
+   "primo_giorno": "2019-05-24",
+   "giorno": "2019-06-21",
+   "rendimento": -0.01355,
+   "spy": 0.05587,
+   "eccesso": -0.07243
+  },
+  {
+   "ticker": "KTB",
+   "deposito": "2019-04-01",
+   "fatto": true,
+   "primo_giorno": "2019-05-28",
+   "giorno": "2019-06-24",
+   "rendimento": 0.3395,
+   "spy": 0.05751,
+   "eccesso": 0.27898
+  },
+  {
+   "ticker": "PNTG",
+   "deposito": "2019-05-06",
+   "fatto": true,
+   "primo_giorno": "2019-10-01",
+   "giorno": "2019-10-28",
+   "rendimento": -0.2084,
+   "spy": -0.25696,
+   "eccesso": 0.04556
+  },
+  {
+   "ticker": "MDIA",
+   "deposito": "2019-08-13",
+   "fatto": true,
+   "primo_giorno": "2020-01-06",
+   "giorno": "2020-02-03",
+   "rendimento": -0.09847,
+   "spy": -0.04197,
+   "eccesso": -0.05951
+  },
+  {
+   "ticker": "CRNC",
+   "deposito": "2019-08-21",
+   "fatto": true,
+   "primo_giorno": "2019-09-16",
+   "giorno": "2019-10-11",
+   "rendimento": 0.26138,
+   "spy": 0.00892,
+   "eccesso": 0.24946
+  },
+  {
+   "ticker": "OTIS",
+   "deposito": "2020-02-07",
+   "fatto": true,
+   "primo_giorno": "2020-03-19",
+   "giorno": "2020-04-16",
+   "rendimento": 0.33829,
+   "spy": 0.19913,
+   "eccesso": 0.13617
+  },
+  {
+   "ticker": "CARR",
+   "deposito": "2020-02-07",
+   "fatto": true,
+   "primo_giorno": "2020-03-19",
+   "giorno": "2020-04-16",
+   "rendimento": 1.30247,
+   "spy": 0.19913,
+   "eccesso": 1.10034
+  },
+  {
+   "ticker": "LNSR",
+   "deposito": "2020-08-26",
+   "fatto": true,
+   "primo_giorno": "2020-10-02",
+   "giorno": "2020-10-29",
+   "rendimento": -0.03186,
+   "spy": 0.1899,
+   "eccesso": -0.22476
+  },
+  {
+   "ticker": "CNXC",
+   "deposito": "2020-09-08",
+   "fatto": true,
+   "primo_giorno": "2020-11-24",
+   "giorno": "2020-12-22",
+   "rendimento": 0.52728,
+   "spy": 0.12539,
+   "eccesso": 0.39889
+  },
+  {
+   "ticker": "SPHR",
+   "deposito": "2020-03-06",
+   "fatto": true,
+   "primo_giorno": "2020-04-09",
+   "giorno": "2020-05-07",
+   "rendimento": -0.12675,
+   "spy": 0.16508,
+   "eccesso": -0.29483
+  },
+  {
+   "ticker": "VNT",
+   "deposito": "2020-09-01",
+   "fatto": true,
+   "primo_giorno": "2020-09-24",
+   "giorno": "2020-10-21",
+   "rendimento": 0.11419,
+   "spy": 0.16405,
+   "eccesso": -0.05286
+  },
+  {
+   "ticker": "AOUT",
+   "deposito": "2020-07-02",
+   "fatto": true,
+   "primo_giorno": "2020-08-21",
+   "giorno": "2020-09-18",
+   "rendimento": 0.61406,
+   "spy": 0.18668,
+   "eccesso": 0.42438
+  },
+  {
+   "ticker": "DTM",
+   "deposito": "2021-05-07",
+   "fatto": true,
+   "primo_giorno": "2021-07-01",
+   "giorno": "2021-07-29",
+   "rendimento": 0.09134,
+   "spy": 0.03947,
+   "eccesso": 0.04888
+  },
+  {
+   "ticker": "KD",
+   "deposito": "2021-09-28",
+   "fatto": true,
+   "primo_giorno": "2021-10-22",
+   "giorno": "2021-11-18",
+   "rendimento": -0.28266,
+   "spy": -0.04999,
+   "eccesso": -0.23567
+  },
+  {
+   "ticker": "CCSI",
+   "deposito": "2021-08-18",
+   "fatto": true,
+   "primo_giorno": "2021-09-30",
+   "giorno": "2021-10-27",
+   "rendimento": -0.07202,
+   "spy": -0.00302,
+   "eccesso": -0.072
+  },
+  {
+   "ticker": "GXO",
+   "deposito": "2021-06-09",
+   "fatto": true,
+   "primo_giorno": "2021-07-22",
+   "giorno": "2021-08-18",
+   "rendimento": 0.12183,
+   "spy": 0.06708,
+   "eccesso": 0.05175
+  },
+  {
+   "ticker": "OGN",
+   "deposito": "2021-03-17",
+   "fatto": false,
+   "motivo": "primo prezzo oltre 2 anni dal deposito"
+  },
+  {
+   "ticker": "EMBC",
+   "deposito": "2021-12-21",
+   "fatto": true,
+   "primo_giorno": "2022-03-22",
+   "giorno": "2022-04-19",
+   "rendimento": 0.07418,
+   "spy": -0.07257,
+   "eccesso": 0.14375
+  },
+  {
+   "ticker": "SLVM",
+   "deposito": "2021-08-09",
+   "fatto": true,
+   "primo_giorno": "2021-09-23",
+   "giorno": "2021-10-20",
+   "rendimento": 0.23636,
+   "spy": -0.05469,
+   "eccesso": 0.28805
+  },
+  {
+   "ticker": "NABL",
+   "deposito": "2021-03-29",
+   "fatto": true,
+   "primo_giorno": "2021-07-19",
+   "giorno": "2021-08-13",
+   "rendimento": -0.21614,
+   "spy": 0.05743,
+   "eccesso": -0.27657
+  },
+  {
+   "ticker": "VSCO",
+   "deposito": "2021-06-21",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "ONL",
+   "deposito": "2021-10-04",
+   "fatto": true,
+   "primo_giorno": "2021-11-23",
+   "giorno": "2021-12-21",
+   "rendimento": -0.31072,
+   "spy": -0.1333,
+   "eccesso": -0.18041
+  },
+  {
+   "ticker": "CEG",
+   "deposito": "2021-12-08",
+   "fatto": true,
+   "primo_giorno": "2022-01-19",
+   "giorno": "2022-02-15",
+   "rendimento": 0.24106,
+   "spy": -0.13996,
+   "eccesso": 0.37802
+  },
+  {
+   "ticker": "DOUG",
+   "deposito": "2021-11-10",
+   "fatto": true,
+   "primo_giorno": "2021-12-30",
+   "giorno": "2022-01-27",
+   "rendimento": -0.34301,
+   "spy": -0.12537,
+   "eccesso": -0.22064
+  },
+  {
+   "ticker": "JXN",
+   "deposito": "2021-03-22",
+   "fatto": true,
+   "primo_giorno": "2021-09-01",
+   "giorno": "2021-09-29",
+   "rendimento": 0.5393,
+   "spy": -0.00776,
+   "eccesso": 0.54406
+  },
+  {
+   "ticker": "GEHC",
+   "deposito": "2022-10-11",
+   "fatto": true,
+   "primo_giorno": "2022-12-15",
+   "giorno": "2023-01-13",
+   "rendimento": 0.18856,
+   "spy": 0.08097,
+   "eccesso": 0.10459
+  },
+  {
+   "ticker": "ESAB",
+   "deposito": "2022-02-22",
+   "fatto": true,
+   "primo_giorno": "2022-03-29",
+   "giorno": "2022-04-26",
+   "rendimento": -0.21685,
+   "spy": -0.05832,
+   "eccesso": -0.16152
+  },
+  {
+   "ticker": "MPTI",
+   "deposito": "2022-05-11",
+   "fatto": true,
+   "primo_giorno": "2022-10-03",
+   "giorno": "2022-10-28",
+   "rendimento": -0.06103,
+   "spy": 0.02587,
+   "eccesso": -0.0899
+  },
+  {
+   "ticker": "FIP",
+   "deposito": "2022-04-29",
+   "fatto": true,
+   "primo_giorno": "2022-07-20",
+   "giorno": "2022-08-16",
+   "rendimento": 0.11352,
+   "spy": -0.0895,
+   "eccesso": 0.20002
+  },
+  {
+   "ticker": "VTS",
+   "deposito": "2022-10-31",
+   "fatto": true,
+   "primo_giorno": "2023-01-10",
+   "giorno": "2023-02-07",
+   "rendimento": 0.39621,
+   "spy": 0.07695,
+   "eccesso": 0.31626
+  },
+  {
+   "ticker": "XPER",
+   "deposito": "2022-08-26",
+   "fatto": true,
+   "primo_giorno": "2022-09-20",
+   "giorno": "2022-10-17",
+   "rendimento": -0.19325,
+   "spy": 0.05537,
+   "eccesso": -0.25162
+  },
+  {
+   "ticker": "FG",
+   "deposito": "2022-08-31",
+   "fatto": true,
+   "primo_giorno": "2022-11-22",
+   "giorno": "2022-12-20",
+   "rendimento": -0.07636,
+   "spy": 0.08219,
+   "eccesso": -0.16155
+  },
+  {
+   "ticker": "BHVN",
+   "deposito": "2022-08-10",
+   "fatto": true,
+   "primo_giorno": "2022-09-23",
+   "giorno": "2022-10-20",
+   "rendimento": 0.20819,
+   "spy": 0.08899,
+   "eccesso": 0.1162
+  },
+  {
+   "ticker": "MBC",
+   "deposito": "2022-11-15",
+   "fatto": true,
+   "primo_giorno": "2022-12-09",
+   "giorno": "2023-01-09",
+   "rendimento": 0.38562,
+   "spy": 0.1075,
+   "eccesso": 0.27513
+  },
+  {
+   "ticker": "ZIMV",
+   "deposito": "2022-01-21",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "STHO",
+   "deposito": "2022-12-16",
+   "fatto": true,
+   "primo_giorno": "2023-03-28",
+   "giorno": "2023-04-25",
+   "rendimento": -0.25714,
+   "spy": 0.1004,
+   "eccesso": -0.36054
+  },
+  {
+   "ticker": "EHAB",
+   "deposito": "2022-05-25",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "CR",
+   "deposito": "2022-12-15",
+   "fatto": true,
+   "primo_giorno": "2023-03-29",
+   "giorno": "2023-04-26",
+   "rendimento": 0.21626,
+   "spy": 0.10278,
+   "eccesso": 0.11047
+  },
+  {
+   "ticker": "RXO",
+   "deposito": "2022-09-28",
+   "fatto": true,
+   "primo_giorno": "2022-10-27",
+   "giorno": "2022-11-23",
+   "rendimento": -0.0163,
+   "spy": 0.03213,
+   "eccesso": -0.05143
+  },
+  {
+   "ticker": "SGD",
+   "deposito": "2022-12-23",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "MSGE",
+   "deposito": "2023-02-16",
+   "fatto": true,
+   "primo_giorno": "2023-04-17",
+   "giorno": "2023-05-12",
+   "rendimento": 0.14181,
+   "spy": 0.03885,
+   "eccesso": 0.09996
+  },
+  {
+   "ticker": "PHIN",
+   "deposito": "2023-05-18",
+   "fatto": true,
+   "primo_giorno": "2023-06-28",
+   "giorno": "2023-07-26",
+   "rendimento": 0.01635,
+   "spy": 0.03817,
+   "eccesso": -0.02482
+  },
+  {
+   "ticker": "VLTO",
+   "deposito": "2023-08-03",
+   "fatto": true,
+   "primo_giorno": "2023-10-04",
+   "giorno": "2023-10-31",
+   "rendimento": 0.29502,
+   "spy": 0.24948,
+   "eccesso": 0.04255
+  },
+  {
+   "ticker": "WS",
+   "deposito": "2023-11-13",
+   "fatto": true,
+   "primo_giorno": "2023-11-28",
+   "giorno": "2023-12-26",
+   "rendimento": 0.00058,
+   "spy": 0.11785,
+   "eccesso": -0.12027
+  },
+  {
+   "ticker": "KNF",
+   "deposito": "2023-04-07",
+   "fatto": true,
+   "primo_giorno": "2023-06-06",
+   "giorno": "2023-07-05",
+   "rendimento": 0.35462,
+   "spy": 0.03109,
+   "eccesso": 0.32054
+  },
+  {
+   "ticker": "NATL",
+   "deposito": "2023-06-26",
+   "fatto": true,
+   "primo_giorno": "2023-10-11",
+   "giorno": "2023-11-07",
+   "rendimento": -0.19876,
+   "spy": 0.1973,
+   "eccesso": -0.39906
+  },
+  {
+   "ticker": "VSTS",
+   "deposito": "2023-08-15",
+   "fatto": true,
+   "primo_giorno": "2023-09-27",
+   "giorno": "2023-10-24",
+   "rendimento": 0.16986,
+   "spy": 0.22609,
+   "eccesso": -0.05923
+  },
+  {
+   "ticker": "MURA",
+   "deposito": "2023-10-10",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "NLOP",
+   "deposito": "2023-09-21",
+   "fatto": true,
+   "primo_giorno": "2023-10-27",
+   "giorno": "2023-11-24",
+   "rendimento": 0.47538,
+   "spy": 0.09535,
+   "eccesso": 0.37703
+  },
+  {
+   "ticker": "SNDK",
+   "deposito": "2024-11-25",
+   "fatto": true,
+   "primo_giorno": "2025-02-13",
+   "giorno": "2025-03-13",
+   "rendimento": -0.13088,
+   "spy": 0.1544,
+   "eccesso": -0.28828
+  },
+  {
+   "ticker": "GEV",
+   "deposito": "2024-02-15",
+   "fatto": true,
+   "primo_giorno": "2024-03-27",
+   "giorno": "2024-04-24",
+   "rendimento": 0.62232,
+   "spy": 0.11768,
+   "eccesso": 0.50164
+  },
+  {
+   "ticker": "TWNP",
+   "deposito": "2024-11-01",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "GRAL",
+   "deposito": "2024-05-06",
+   "fatto": true,
+   "primo_giorno": "2024-06-12",
+   "giorno": "2024-07-11",
+   "rendimento": 0.28552,
+   "spy": 0.08806,
+   "eccesso": 0.19446
+  },
+  {
+   "ticker": "SUNS",
+   "deposito": "2024-02-22",
+   "fatto": true,
+   "primo_giorno": "2024-07-09",
+   "giorno": "2024-08-05",
+   "rendimento": 0.20492,
+   "spy": 0.16977,
+   "eccesso": 0.03215
+  },
+  {
+   "ticker": "SEG",
+   "deposito": "2024-07-12",
+   "fatto": true,
+   "primo_giorno": "2024-07-30",
+   "giorno": "2024-08-26",
+   "rendimento": -0.14244,
+   "spy": 0.08229,
+   "eccesso": -0.22773
+  },
+  {
+   "ticker": "INBX",
+   "deposito": "2024-04-25",
+   "fatto": true,
+   "primo_giorno": "2024-05-29",
+   "giorno": "2024-06-26",
+   "rendimento": -0.05404,
+   "spy": 0.07706,
+   "eccesso": -0.13409
+  },
+  {
+   "ticker": "SOLV",
+   "deposito": "2024-02-20",
+   "fatto": true,
+   "primo_giorno": "2024-03-26",
+   "giorno": "2024-04-23",
+   "rendimento": 0.13055,
+   "spy": 0.11669,
+   "eccesso": 0.01086
+  },
+  {
+   "ticker": "ECG",
+   "deposito": "2024-09-12",
+   "fatto": true,
+   "primo_giorno": "2024-10-28",
+   "giorno": "2024-11-22",
+   "rendimento": -0.4323,
+   "spy": -0.10897,
+   "eccesso": -0.32633
+  },
+  {
+   "ticker": "CURB",
+   "deposito": "2024-09-03",
+   "fatto": true,
+   "primo_giorno": "2024-09-26",
+   "giorno": "2024-10-23",
+   "rendimento": 0.0435,
+   "spy": -0.01833,
+   "eccesso": 0.05883
+  },
+  {
+   "ticker": "SOLS",
+   "deposito": "2025-08-21",
+   "fatto": true,
+   "primo_giorno": "2025-10-20",
+   "giorno": "2025-11-14",
+   "rendimento": 0.88449,
+   "spy": 0.0269,
+   "eccesso": 0.85459
+  },
+  {
+   "ticker": "AMRZ",
+   "deposito": "2025-02-28",
+   "fatto": true,
+   "primo_giorno": "2025-06-23",
+   "giorno": "2025-07-21",
+   "rendimento": 0.09762,
+   "spy": 0.09655,
+   "eccesso": -0.00192
+  },
+  {
+   "ticker": "VSNT",
+   "deposito": "2025-09-18",
+   "fatto": true,
+   "primo_giorno": "2025-12-15",
+   "giorno": "2026-01-13",
+   "rendimento": 0.22792,
+   "spy": 0.06842,
+   "eccesso": 0.1565
+  },
+  {
+   "ticker": "RHLD",
+   "deposito": "2025-01-24",
+   "fatto": true,
+   "primo_giorno": "2025-02-24",
+   "giorno": "2025-03-21",
+   "rendimento": 0.66431,
+   "spy": 0.14695,
+   "eccesso": 0.51436
+  },
+  {
+   "ticker": "RAL",
+   "deposito": "2025-05-05",
+   "fatto": true,
+   "primo_giorno": "2025-06-25",
+   "giorno": "2025-07-23",
+   "rendimento": 0.06172,
+   "spy": 0.07796,
+   "eccesso": -0.01923
+  },
+  {
+   "ticker": "Q",
+   "deposito": "2025-04-24",
+   "fatto": true,
+   "primo_giorno": "2025-10-27",
+   "giorno": "2025-11-21",
+   "rendimento": 0.82445,
+   "spy": 0.08152,
+   "eccesso": 0.73993
+  }
+ ]
+}

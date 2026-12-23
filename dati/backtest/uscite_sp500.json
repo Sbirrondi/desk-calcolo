@@ -1,0 +1,2162 @@
+{
+ "generato": "2026-12-23 09:31 UTC",
+ "uscite": 826,
+ "con_prezzi": 316,
+ "risultati": {
+  "sedute_20": {
+   "tutto": {
+    "eventi": 150,
+    "giorni": 109,
+    "eccesso_medio": 0.02319,
+    "eccesso_mediano": 0.00595,
+    "t_per_giorno": 0.74,
+    "quota_positivi": 0.52,
+    "verdetto": "bocciata"
+   },
+   "fino_2009": {
+    "eventi": 35,
+    "giorni": 31,
+    "eccesso_medio": 0.11451,
+    "eccesso_mediano": 0.05475,
+    "t_per_giorno": 0.79,
+    "quota_positivi": 0.571,
+    "verdetto": "eventi insufficienti"
+   },
+   "dal_2010": {
+    "eventi": 115,
+    "giorni": 78,
+    "eccesso_medio": -0.0046,
+    "eccesso_mediano": 0.00082,
+    "t_per_giorno": 0.08,
+    "quota_positivi": 0.504,
+    "verdetto": "bocciata"
+   },
+   "eventi": [
+    {
+     "ticker": "AA",
+     "giorno": "2016-10-31",
+     "rendimento": 0.29742,
+     "spy": 0.03933,
+     "eccesso": 0.25509
+    },
+    {
+     "ticker": "AAL",
+     "giorno": "2024-09-20",
+     "rendimento": 0.18892,
+     "spy": 0.02875,
+     "eccesso": 0.15716
+    },
+    {
+     "ticker": "AAP",
+     "giorno": "2023-08-24",
+     "rendimento": -0.15182,
+     "spy": -0.01133,
+     "eccesso": -0.14348
+    },
+    {
+     "ticker": "AIT",
+     "giorno": "1999-10-08",
+     "rendimento": 0.02662,
+     "spy": 0.02988,
+     "eccesso": -0.00626
+    },
+    {
+     "ticker": "AIV",
+     "giorno": "2020-12-18",
+     "rendimento": 0.05973,
+     "spy": 0.03985,
+     "eccesso": 0.01689
+    },
+    {
+     "ticker": "ALK",
+     "giorno": "2023-12-15",
+     "rendimento": -0.1371,
+     "spy": 0.00631,
+     "eccesso": -0.14641
+    },
+    {
+     "ticker": "AMD",
+     "giorno": "2013-09-20",
+     "rendimento": -0.07833,
+     "spy": 0.0215,
+     "eccesso": -0.10283
+    },
+    {
+     "ticker": "AMG",
+     "giorno": "2019-12-20",
+     "rendimento": 0.01822,
+     "spy": 0.03308,
+     "eccesso": -0.01786
+    },
+    {
+     "ticker": "AMTM",
+     "giorno": "2024-12-20",
+     "rendimento": 0.13198,
+     "spy": 0.03146,
+     "eccesso": 0.09751
+    },
+    {
+     "ticker": "AN",
+     "giorno": "2017-08-07",
+     "rendimento": 0.14056,
+     "spy": -0.0073,
+     "eccesso": 0.14486
+    },
+    {
+     "ticker": "ANF",
+     "giorno": "2013-12-20",
+     "rendimento": 0.07445,
+     "spy": 0.01509,
+     "eccesso": 0.05635
+    },
+    {
+     "ticker": "ASH",
+     "giorno": "2008-11-13",
+     "rendimento": -0.46936,
+     "spy": -0.02391,
+     "eccesso": -0.44844
+    },
+    {
+     "ticker": "ATI",
+     "giorno": "2015-07-01",
+     "rendimento": -0.27523,
+     "spy": 0.016,
+     "eccesso": -0.29423
+    },
+    {
+     "ticker": "AYI",
+     "giorno": "2018-06-15",
+     "rendimento": 0.08281,
+     "spy": 0.00797,
+     "eccesso": 0.07183
+    },
+    {
+     "ticker": "BBT",
+     "giorno": "2019-12-06",
+     "rendimento": -0.01319,
+     "spy": 0.03,
+     "eccesso": -0.04619
+    },
+    {
+     "ticker": "BBWI",
+     "giorno": "2024-09-30",
+     "rendimento": -0.07738,
+     "spy": 0.01232,
+     "eccesso": -0.0927
+    },
+    {
+     "ticker": "BC",
+     "giorno": "2008-06-20",
+     "rendimento": -0.02612,
+     "spy": -0.04203,
+     "eccesso": 0.01291
+    },
+    {
+     "ticker": "BHF",
+     "giorno": "2019-04-01",
+     "rendimento": 0.09283,
+     "spy": 0.02865,
+     "eccesso": 0.06118
+    },
+    {
+     "ticker": "BIO",
+     "giorno": "2024-09-20",
+     "rendimento": 0.04957,
+     "spy": 0.02875,
+     "eccesso": 0.01782
+    },
+    {
+     "ticker": "BLDR",
+     "giorno": "2026-09-18",
+     "rendimento": -0.0597,
+     "spy": 0.00205,
+     "eccesso": -0.06475
+    },
+    {
+     "ticker": "BWA",
+     "giorno": "2025-03-21",
+     "rendimento": -0.08502,
+     "spy": -0.08883,
+     "eccesso": 0.00082
+    },
+    {
+     "ticker": "CAG",
+     "giorno": "2026-06-29",
+     "rendimento": 0.10372,
+     "spy": -0.00019,
+     "eccesso": 0.10091
+    },
+    {
+     "ticker": "CCK",
+     "giorno": "2000-12-08",
+     "rendimento": 2.08,
+     "spy": -0.02782,
+     "eccesso": 2.10482
+    },
+    {
+     "ticker": "CCU",
+     "giorno": "2008-07-30",
+     "rendimento": 0.06681,
+     "spy": 0.00078,
+     "eccesso": 0.06303
+    },
+    {
+     "ticker": "CE",
+     "giorno": "2025-03-21",
+     "rendimento": -0.31156,
+     "spy": -0.08883,
+     "eccesso": -0.22573
+    },
+    {
+     "ticker": "CIEN",
+     "giorno": "2009-12-18",
+     "rendimento": 0.18009,
+     "spy": 0.03339,
+     "eccesso": 0.1437
+    },
+    {
+     "ticker": "CLF",
+     "giorno": "2014-04-01",
+     "rendimento": -0.11577,
+     "spy": 0.00032,
+     "eccesso": -0.11909
+    },
+    {
+     "ticker": "CNX",
+     "giorno": "2016-03-03",
+     "rendimento": 0.04757,
+     "spy": 0.04108,
+     "eccesso": 0.00349
+    },
+    {
+     "ticker": "COTY",
+     "giorno": "2020-09-18",
+     "rendimento": 0.06885,
+     "spy": 0.05033,
+     "eccesso": 0.01553
+    },
+    {
+     "ticker": "CPB",
+     "giorno": "2026-06-18",
+     "rendimento": 0.06209,
+     "spy": -0.00623,
+     "eccesso": 0.06532
+    },
+    {
+     "ticker": "CPRI",
+     "giorno": "2020-05-11",
+     "rendimento": 0.4689,
+     "spy": 0.09672,
+     "eccesso": 0.36918
+    },
+    {
+     "ticker": "CPWR",
+     "giorno": "2011-12-30",
+     "rendimento": 0.0,
+     "spy": 0.04637,
+     "eccesso": -0.04937
+    },
+    {
+     "ticker": "CSR",
+     "giorno": "2000-06-15",
+     "rendimento": -0.00391,
+     "spy": 0.02329,
+     "eccesso": -0.03019
+    },
+    {
+     "ticker": "CTVA",
+     "giorno": "2026-10-05",
+     "rendimento": -0.03793,
+     "spy": -0.02934,
+     "eccesso": -0.0116
+    },
+    {
+     "ticker": "CZR",
+     "giorno": "2025-09-19",
+     "rendimento": -0.1608,
+     "spy": 0.00104,
+     "eccesso": -0.16484
+    },
+    {
+     "ticker": "DD",
+     "giorno": "2017-08-31",
+     "rendimento": 0.03871,
+     "spy": 0.02015,
+     "eccesso": 0.01556
+    },
+    {
+     "ticker": "DDS",
+     "giorno": "2008-10-21",
+     "rendimento": -0.4765,
+     "spy": -0.09159,
+     "eccesso": -0.38791
+    },
+    {
+     "ticker": "DLX",
+     "giorno": "2004-12-17",
+     "rendimento": -0.02543,
+     "spy": 0.00025,
+     "eccesso": -0.02868
+    },
+    {
+     "ticker": "DXC",
+     "giorno": "2023-10-02",
+     "rendimento": -0.06998,
+     "spy": -0.02743,
+     "eccesso": -0.04555
+    },
+    {
+     "ticker": "EMN",
+     "giorno": "2025-11-03",
+     "rendimento": 0.05355,
+     "spy": -0.00265,
+     "eccesso": 0.0532
+    },
+    {
+     "ticker": "ENPH",
+     "giorno": "2025-09-19",
+     "rendimento": -0.04841,
+     "spy": 0.00104,
+     "eccesso": -0.05245
+    },
+    {
+     "ticker": "EP",
+     "giorno": "2012-05-24",
+     "rendimento": 0.25,
+     "spy": 0.01223,
+     "eccesso": 0.23477
+    },
+    {
+     "ticker": "EPAM",
+     "giorno": "2026-06-01",
+     "rendimento": -0.27041,
+     "spy": -0.01298,
+     "eccesso": -0.26043
+    },
+    {
+     "ticker": "EQT",
+     "giorno": "2018-11-12",
+     "rendimento": 0.06196,
+     "spy": -0.02608,
+     "eccesso": 0.08504
+    },
+    {
+     "ticker": "ETSY",
+     "giorno": "2024-09-20",
+     "rendimento": -0.04359,
+     "spy": 0.02875,
+     "eccesso": -0.07535
+    },
+    {
+     "ticker": "FBIN",
+     "giorno": "2022-12-16",
+     "rendimento": 0.08017,
+     "spy": 0.02145,
+     "eccesso": 0.05572
+    },
+    {
+     "ticker": "FCN",
+     "giorno": "1998-10-01",
+     "rendimento": -0.2125,
+     "spy": 0.10721,
+     "eccesso": -0.32271
+    },
+    {
+     "ticker": "FCPT",
+     "giorno": "2015-11-10",
+     "rendimento": 0.05348,
+     "spy": -0.01544,
+     "eccesso": 0.06592
+    },
+    {
+     "ticker": "FHN",
+     "giorno": "2013-06-21",
+     "rendimento": 0.14326,
+     "spy": 0.06557,
+     "eccesso": 0.07469
+    },
+    {
+     "ticker": "FLR",
+     "giorno": "2019-05-31",
+     "rendimento": 0.21537,
+     "spy": 0.06959,
+     "eccesso": 0.14278
+    },
+    {
+     "ticker": "FLS",
+     "giorno": "2021-03-19",
+     "rendimento": 0.00356,
+     "spy": 0.06606,
+     "eccesso": -0.0655
+    },
+    {
+     "ticker": "FMC",
+     "giorno": "2001-12-31",
+     "rendimento": 0.13869,
+     "spy": -0.02126,
+     "eccesso": 0.15695
+    },
+    {
+     "ticker": "FMC",
+     "giorno": "2025-03-21",
+     "rendimento": -0.07058,
+     "spy": -0.08883,
+     "eccesso": 0.01525
+    },
+    {
+     "ticker": "FOSL",
+     "giorno": "2016-01-04",
+     "rendimento": -0.04374,
+     "spy": -0.05402,
+     "eccesso": 0.00728
+    },
+    {
+     "ticker": "FSLR",
+     "giorno": "2017-03-17",
+     "rendimento": -0.14106,
+     "spy": -0.01038,
+     "eccesso": -0.13368
+    },
+    {
+     "ticker": "FTI",
+     "giorno": "2021-02-11",
+     "rendimento": 0.13753,
+     "spy": 0.00857,
+     "eccesso": 0.12596
+    },
+    {
+     "ticker": "GAP",
+     "giorno": "2000-08-29",
+     "rendimento": -0.25402,
+     "spy": -0.05455,
+     "eccesso": -0.20246
+    },
+    {
+     "ticker": "GENZ",
+     "giorno": "2011-04-01",
+     "rendimento": 0.07803,
+     "spy": 0.02306,
+     "eccesso": 0.05197
+    },
+    {
+     "ticker": "GHC",
+     "giorno": "2014-09-19",
+     "rendimento": -0.03081,
+     "spy": -0.06094,
+     "eccesso": 0.02712
+    },
+    {
+     "ticker": "GIC",
+     "giorno": "1997-07-25",
+     "rendimento": -0.13725,
+     "spy": -0.01562,
+     "eccesso": -0.12464
+    },
+    {
+     "ticker": "GIC",
+     "giorno": "2000-01-05",
+     "rendimento": 0.10448,
+     "spy": 0.02277,
+     "eccesso": 0.07871
+    },
+    {
+     "ticker": "GME",
+     "giorno": "2016-04-22",
+     "rendimento": -0.13171,
+     "spy": -0.01665,
+     "eccesso": -0.11805
+    },
+    {
+     "ticker": "GNW",
+     "giorno": "2015-11-17",
+     "rendimento": -0.13823,
+     "spy": 0.01246,
+     "eccesso": -0.15369
+    },
+    {
+     "ticker": "GT",
+     "giorno": "2019-02-26",
+     "rendimento": -0.09247,
+     "spy": 0.01088,
+     "eccesso": -0.10635
+    },
+    {
+     "ticker": "HOG",
+     "giorno": "2020-06-19",
+     "rendimento": 0.12812,
+     "spy": 0.0508,
+     "eccesso": 0.07432
+    },
+    {
+     "ticker": "HP",
+     "giorno": "1999-12-30",
+     "rendimento": 0.06549,
+     "spy": -0.07342,
+     "eccesso": 0.1359
+    },
+    {
+     "ticker": "HP",
+     "giorno": "2020-05-21",
+     "rendimento": 0.14853,
+     "spy": 0.05127,
+     "eccesso": 0.09426
+    },
+    {
+     "ticker": "HRB",
+     "giorno": "2020-09-18",
+     "rendimento": 0.25468,
+     "spy": 0.05033,
+     "eccesso": 0.20135
+    },
+    {
+     "ticker": "IPGP",
+     "giorno": "2022-06-17",
+     "rendimento": 0.11393,
+     "spy": 0.07219,
+     "eccesso": 0.03875
+    },
+    {
+     "ticker": "ITT",
+     "giorno": "2011-10-31",
+     "rendimento": 0.30272,
+     "spy": -0.04343,
+     "eccesso": 0.34315
+    },
+    {
+     "ticker": "JEF",
+     "giorno": "2019-09-25",
+     "rendimento": 0.03652,
+     "spy": 0.00759,
+     "eccesso": 0.02593
+    },
+    {
+     "ticker": "KBH",
+     "giorno": "2009-12-18",
+     "rendimento": 0.17036,
+     "spy": 0.03339,
+     "eccesso": 0.13397
+    },
+    {
+     "ticker": "KG",
+     "giorno": "2010-12-17",
+     "rendimento": 0.05811,
+     "spy": 0.042,
+     "eccesso": 0.01311
+    },
+    {
+     "ticker": "KMX",
+     "giorno": "2025-10-30",
+     "rendimento": -0.07667,
+     "spy": 0.00524,
+     "eccesso": -0.0849
+    },
+    {
+     "ticker": "KSS",
+     "giorno": "2020-09-18",
+     "rendimento": -0.13633,
+     "spy": 0.05033,
+     "eccesso": -0.18965
+    },
+    {
+     "ticker": "LKQ",
+     "giorno": "2025-12-19",
+     "rendimento": 0.13618,
+     "spy": 0.00707,
+     "eccesso": 0.12611
+    },
+    {
+     "ticker": "LNC",
+     "giorno": "2023-09-15",
+     "rendimento": -0.09505,
+     "spy": -0.02677,
+     "eccesso": -0.07127
+    },
+    {
+     "ticker": "LPX",
+     "giorno": "2006-11-09",
+     "rendimento": 0.15554,
+     "spy": 0.02345,
+     "eccesso": 0.1291
+    },
+    {
+     "ticker": "LUMN",
+     "giorno": "2023-03-17",
+     "rendimento": -0.08065,
+     "spy": 0.06141,
+     "eccesso": -0.14506
+    },
+    {
+     "ticker": "LW",
+     "giorno": "2026-03-20",
+     "rendimento": 0.15,
+     "spy": 0.09274,
+     "eccesso": 0.05426
+    },
+    {
+     "ticker": "M",
+     "giorno": "2020-04-03",
+     "rendimento": 0.09563,
+     "spy": 0.14255,
+     "eccesso": -0.04992
+    },
+    {
+     "ticker": "MAC",
+     "giorno": "2019-12-20",
+     "rendimento": -0.03211,
+     "spy": 0.03308,
+     "eccesso": -0.06819
+    },
+    {
+     "ticker": "MAT",
+     "giorno": "2019-06-06",
+     "rendimento": 0.07785,
+     "spy": 0.05306,
+     "eccesso": 0.02179
+    },
+    {
+     "ticker": "MBC",
+     "giorno": "2022-12-16",
+     "rendimento": -0.12151,
+     "spy": 0.02145,
+     "eccesso": -0.14595
+    },
+    {
+     "ticker": "MBI",
+     "giorno": "2009-12-18",
+     "rendimento": 0.61671,
+     "spy": 0.03339,
+     "eccesso": 0.58032
+    },
+    {
+     "ticker": "MCIC",
+     "giorno": "1998-09-14",
+     "rendimento": 0.22093,
+     "spy": -0.03012,
+     "eccesso": 0.24805
+    },
+    {
+     "ticker": "MD",
+     "giorno": "1997-07-31",
+     "rendimento": 0.02165,
+     "spy": -0.05557,
+     "eccesso": 0.07422
+    },
+    {
+     "ticker": "MHK",
+     "giorno": "2025-12-19",
+     "rendimento": 0.1459,
+     "spy": 0.00707,
+     "eccesso": 0.13584
+    },
+    {
+     "ticker": "MOH",
+     "giorno": "2026-03-20",
+     "rendimento": 0.07682,
+     "spy": 0.09274,
+     "eccesso": -0.01892
+    },
+    {
+     "ticker": "MTCH",
+     "giorno": "2026-03-20",
+     "rendimento": 0.16987,
+     "spy": 0.09274,
+     "eccesso": 0.07413
+    },
+    {
+     "ticker": "MTG",
+     "giorno": "2008-10-30",
+     "rendimento": 0.12863,
+     "spy": -0.06449,
+     "eccesso": 0.19012
+    },
+    {
+     "ticker": "MTW",
+     "giorno": "2009-08-31",
+     "rendimento": 0.45934,
+     "spy": 0.03948,
+     "eccesso": 0.41686
+    },
+    {
+     "ticker": "MUR",
+     "giorno": "2017-07-25",
+     "rendimento": -0.0928,
+     "spy": -0.008,
+     "eccesso": -0.0878
+    },
+    {
+     "ticker": "NAVI",
+     "giorno": "2018-06-04",
+     "rendimento": -0.07933,
+     "spy": -0.00662,
+     "eccesso": -0.07571
+    },
+    {
+     "ticker": "NBR",
+     "giorno": "2015-03-20",
+     "rendimento": 0.13156,
+     "spy": -0.00266,
+     "eccesso": 0.13122
+    },
+    {
+     "ticker": "NC",
+     "giorno": "2000-06-02",
+     "rendimento": -0.0602,
+     "spy": -0.01502,
+     "eccesso": -0.04818
+    },
+    {
+     "ticker": "NKTR",
+     "giorno": "2019-10-02",
+     "rendimento": 0.01269,
+     "spy": 0.05582,
+     "eccesso": -0.04613
+    },
+    {
+     "ticker": "NOV",
+     "giorno": "2021-09-17",
+     "rendimento": 0.11949,
+     "spy": 0.01013,
+     "eccesso": 0.10637
+    },
+    {
+     "ticker": "NSP",
+     "giorno": "2000-08-18",
+     "rendimento": 0.14594,
+     "spy": -0.03118,
+     "eccesso": 0.17412
+    },
+    {
+     "ticker": "NWL",
+     "giorno": "2023-09-15",
+     "rendimento": -0.28451,
+     "spy": -0.02677,
+     "eccesso": -0.26074
+    },
+    {
+     "ticker": "NYT",
+     "giorno": "2010-12-17",
+     "rendimento": 0.06122,
+     "spy": 0.042,
+     "eccesso": 0.01623
+    },
+    {
+     "ticker": "OI",
+     "giorno": "2000-12-08",
+     "rendimento": 1.40741,
+     "spy": -0.02782,
+     "eccesso": 1.43223
+    },
+    {
+     "ticker": "OI",
+     "giorno": "2016-12-01",
+     "rendimento": -0.05226,
+     "spy": 0.02404,
+     "eccesso": -0.07929
+    },
+    {
+     "ticker": "OKE",
+     "giorno": "2001-08-29",
+     "rendimento": 0.02643,
+     "spy": -0.0674,
+     "eccesso": 0.09082
+    },
+    {
+     "ticker": "PARA",
+     "giorno": "2025-08-07",
+     "rendimento": -0.19608,
+     "spy": 0.02371,
+     "eccesso": -0.22279
+    },
+    {
+     "ticker": "PAYC",
+     "giorno": "2026-03-20",
+     "rendimento": 0.06537,
+     "spy": 0.09274,
+     "eccesso": -0.03037
+    },
+    {
+     "ticker": "PBI",
+     "giorno": "2017-02-28",
+     "rendimento": -0.07405,
+     "spy": -0.00053,
+     "eccesso": -0.07651
+    },
+    {
+     "ticker": "PENN",
+     "giorno": "2022-09-16",
+     "rendimento": -0.08148,
+     "spy": -0.07244,
+     "eccesso": -0.01204
+    },
+    {
+     "ticker": "POOL",
+     "giorno": "2026-06-18",
+     "rendimento": 0.01025,
+     "spy": -0.00623,
+     "eccesso": 0.01348
+    },
+    {
+     "ticker": "PRGO",
+     "giorno": "2021-09-17",
+     "rendimento": 0.01775,
+     "spy": 0.01013,
+     "eccesso": 0.00462
+    },
+    {
+     "ticker": "PVH",
+     "giorno": "2022-09-16",
+     "rendimento": -0.10292,
+     "spy": -0.07244,
+     "eccesso": -0.03348
+    },
+    {
+     "ticker": "R",
+     "giorno": "2017-06-16",
+     "rendimento": 0.08905,
+     "spy": 0.01191,
+     "eccesso": 0.07414
+    },
+    {
+     "ticker": "RHI",
+     "giorno": "2024-06-21",
+     "rendimento": 0.01368,
+     "spy": 0.01862,
+     "eccesso": -0.00794
+    },
+    {
+     "ticker": "RIG",
+     "giorno": "2017-07-25",
+     "rendimento": -0.14253,
+     "spy": -0.008,
+     "eccesso": -0.13753
+    },
+    {
+     "ticker": "RRC",
+     "giorno": "2018-06-15",
+     "rendimento": 0.01001,
+     "spy": 0.00797,
+     "eccesso": -0.00096
+    },
+    {
+     "ticker": "SANM",
+     "giorno": "2007-06-29",
+     "rendimento": -0.13099,
+     "spy": -0.02027,
+     "eccesso": -0.11372
+    },
+    {
+     "ticker": "SEDG",
+     "giorno": "2023-12-15",
+     "rendimento": -0.29757,
+     "spy": 0.00631,
+     "eccesso": -0.30688
+    },
+    {
+     "ticker": "SIG",
+     "giorno": "2018-03-16",
+     "rendimento": 0.02456,
+     "spy": -0.02505,
+     "eccesso": 0.04662
+    },
+    {
+     "ticker": "SII",
+     "giorno": "2010-08-26",
+     "rendimento": 0.31421,
+     "spy": 0.09698,
+     "eccesso": 0.21423
+    },
+    {
+     "ticker": "SLG",
+     "giorno": "2021-03-19",
+     "rendimento": -0.02832,
+     "spy": 0.06606,
+     "eccesso": -0.09739
+    },
+    {
+     "ticker": "SLM",
+     "giorno": "2014-04-30",
+     "rendimento": -0.06878,
+     "spy": 0.02156,
+     "eccesso": -0.09334
+    },
+    {
+     "ticker": "SNT",
+     "giorno": "1999-10-25",
+     "rendimento": 0.10204,
+     "spy": 0.10068,
+     "eccesso": -0.00163
+    },
+    {
+     "ticker": "SOLS",
+     "giorno": "2025-12-19",
+     "rendimento": 0.25978,
+     "spy": 0.00707,
+     "eccesso": 0.24971
+    },
+    {
+     "ticker": "SSP",
+     "giorno": "2008-06-30",
+     "rendimento": -0.26855,
+     "spy": -0.01328,
+     "eccesso": -0.25826
+    },
+    {
+     "ticker": "SUN",
+     "giorno": "2012-10-04",
+     "rendimento": 0.00294,
+     "spy": -0.02929,
+     "eccesso": 0.02922
+    },
+    {
+     "ticker": "TAP",
+     "giorno": "2026-09-18",
+     "rendimento": 0.05302,
+     "spy": 0.00205,
+     "eccesso": 0.04798
+    },
+    {
+     "ticker": "TDC",
+     "giorno": "2017-06-16",
+     "rendimento": 0.04134,
+     "spy": 0.01191,
+     "eccesso": 0.02643
+    },
+    {
+     "ticker": "TER",
+     "giorno": "2013-12-20",
+     "rendimento": 0.17035,
+     "spy": 0.01509,
+     "eccesso": 0.15226
+    },
+    {
+     "ticker": "TEX",
+     "giorno": "2008-11-05",
+     "rendimento": -0.22438,
+     "spy": -0.11321,
+     "eccesso": -0.11416
+    },
+    {
+     "ticker": "TFX",
+     "giorno": "2025-03-21",
+     "rendimento": -0.08767,
+     "spy": -0.08883,
+     "eccesso": -0.00183
+    },
+    {
+     "ticker": "THC",
+     "giorno": "2016-04-15",
+     "rendimento": -0.10032,
+     "spy": -0.01453,
+     "eccesso": -0.08878
+    },
+    {
+     "ticker": "TKR",
+     "giorno": "2001-08-06",
+     "rendimento": 0.0893,
+     "spy": -0.05719,
+     "eccesso": 0.14349
+    },
+    {
+     "ticker": "TRIP",
+     "giorno": "2019-12-20",
+     "rendimento": 0.00665,
+     "spy": 0.03308,
+     "eccesso": -0.02943
+    },
+    {
+     "ticker": "TTD",
+     "giorno": "2026-09-18",
+     "rendimento": -0.12141,
+     "spy": 0.00205,
+     "eccesso": -0.12646
+    },
+    {
+     "ticker": "UA",
+     "giorno": "2022-06-17",
+     "rendimento": -0.06205,
+     "spy": 0.07219,
+     "eccesso": -0.13724
+    },
+    {
+     "ticker": "UAA",
+     "giorno": "2022-06-17",
+     "rendimento": -0.04585,
+     "spy": 0.07219,
+     "eccesso": -0.12104
+    },
+    {
+     "ticker": "UIS",
+     "giorno": "2008-11-10",
+     "rendimento": -0.01639,
+     "spy": -0.03379,
+     "eccesso": 0.0144
+    },
+    {
+     "ticker": "UNM",
+     "giorno": "2021-09-17",
+     "rendimento": 0.13226,
+     "spy": 0.01013,
+     "eccesso": 0.11913
+    },
+    {
+     "ticker": "URBN",
+     "giorno": "2017-03-17",
+     "rendimento": -0.0377,
+     "spy": -0.01038,
+     "eccesso": -0.03032
+    },
+    {
+     "ticker": "USB",
+     "giorno": "2001-02-23",
+     "rendimento": -0.08634,
+     "spy": -0.0814,
+     "eccesso": -0.00794
+    },
+    {
+     "ticker": "VFC",
+     "giorno": "2024-04-02",
+     "rendimento": -0.12745,
+     "spy": -0.0325,
+     "eccesso": -0.09796
+    },
+    {
+     "ticker": "VNO",
+     "giorno": "2023-01-04",
+     "rendimento": 0.26142,
+     "spy": 0.08604,
+     "eccesso": 0.17238
+    },
+    {
+     "ticker": "VNT",
+     "giorno": "2021-03-19",
+     "rendimento": -0.0165,
+     "spy": 0.06606,
+     "eccesso": -0.08556
+    },
+    {
+     "ticker": "WEN",
+     "giorno": "2008-09-29",
+     "rendimento": -0.51864,
+     "spy": -0.24627,
+     "eccesso": -0.27537
+    },
+    {
+     "ticker": "WHR",
+     "giorno": "2024-03-15",
+     "rendimento": 0.01341,
+     "spy": -0.01055,
+     "eccesso": 0.02097
+    },
+    {
+     "ticker": "WOR",
+     "giorno": "2004-12-17",
+     "rendimento": 0.058,
+     "spy": 0.00025,
+     "eccesso": 0.05475
+    },
+    {
+     "ticker": "WU",
+     "giorno": "2021-12-17",
+     "rendimento": 0.04258,
+     "spy": -0.00735,
+     "eccesso": 0.04693
+    },
+    {
+     "ticker": "XRAY",
+     "giorno": "2024-04-02",
+     "rendimento": -0.05718,
+     "spy": -0.0325,
+     "eccesso": -0.02768
+    },
+    {
+     "ticker": "XRX",
+     "giorno": "2021-03-19",
+     "rendimento": 0.03202,
+     "spy": 0.06606,
+     "eccesso": -0.03704
+    },
+    {
+     "ticker": "ZION",
+     "giorno": "2024-03-15",
+     "rendimento": 0.01558,
+     "spy": -0.01055,
+     "eccesso": 0.02313
+    }
+   ]
+  },
+  "sedute_60": {
+   "tutto": {
+    "eventi": 149,
+    "giorni": 108,
+    "eccesso_medio": 0.03084,
+    "eccesso_mediano": -0.01003,
+    "t_per_giorno": 0.78,
+    "quota_positivi": 0.463,
+    "verdetto": "bocciata"
+   },
+   "fino_2009": {
+    "eventi": 35,
+    "giorni": 31,
+    "eccesso_medio": 0.14006,
+    "eccesso_mediano": 0.03866,
+    "t_per_giorno": 1.2,
+    "quota_positivi": 0.657,
+    "verdetto": "eventi insufficienti"
+   },
+   "dal_2010": {
+    "eventi": 114,
+    "giorni": 77,
+    "eccesso_medio": -0.00269,
+    "eccesso_mediano": -0.02969,
+    "t_per_giorno": -0.13,
+    "quota_positivi": 0.404,
+    "verdetto": "bocciata"
+   },
+   "eventi": [
+    {
+     "ticker": "AA",
+     "giorno": "2016-10-31",
+     "rendimento": 0.60028,
+     "spy": 0.0836,
+     "eccesso": 0.51368
+    },
+    {
+     "ticker": "AAL",
+     "giorno": "2024-09-20",
+     "rendimento": 0.50045,
+     "spy": 0.06782,
+     "eccesso": 0.42963
+    },
+    {
+     "ticker": "AAP",
+     "giorno": "2023-08-24",
+     "rendimento": -0.25524,
+     "spy": 0.03546,
+     "eccesso": -0.2937
+    },
+    {
+     "ticker": "AIT",
+     "giorno": "1999-10-08",
+     "rendimento": 0.00336,
+     "spy": 0.04645,
+     "eccesso": -0.04609
+    },
+    {
+     "ticker": "AIV",
+     "giorno": "2020-12-18",
+     "rendimento": 0.25221,
+     "spy": 0.0604,
+     "eccesso": 0.18881
+    },
+    {
+     "ticker": "ALK",
+     "giorno": "2023-12-15",
+     "rendimento": -0.02028,
+     "spy": 0.0972,
+     "eccesso": -0.12048
+    },
+    {
+     "ticker": "AMD",
+     "giorno": "2013-09-20",
+     "rendimento": -0.06266,
+     "spy": 0.04979,
+     "eccesso": -0.11545
+    },
+    {
+     "ticker": "AMG",
+     "giorno": "2019-12-20",
+     "rendimento": -0.34267,
+     "spy": -0.25012,
+     "eccesso": -0.09556
+    },
+    {
+     "ticker": "AMTM",
+     "giorno": "2024-12-20",
+     "rendimento": -0.04434,
+     "spy": -0.04309,
+     "eccesso": -0.00425
+    },
+    {
+     "ticker": "AN",
+     "giorno": "2017-08-07",
+     "rendimento": 0.17501,
+     "spy": 0.04259,
+     "eccesso": 0.12942
+    },
+    {
+     "ticker": "ANF",
+     "giorno": "2013-12-20",
+     "rendimento": 0.20455,
+     "spy": 0.03409,
+     "eccesso": 0.16746
+    },
+    {
+     "ticker": "ASH",
+     "giorno": "2008-11-13",
+     "rendimento": -0.55104,
+     "spy": -0.07559,
+     "eccesso": -0.47845
+    },
+    {
+     "ticker": "ATI",
+     "giorno": "2015-07-01",
+     "rendimento": -0.49148,
+     "spy": -0.06577,
+     "eccesso": -0.42871
+    },
+    {
+     "ticker": "AYI",
+     "giorno": "2018-06-15",
+     "rendimento": 0.29585,
+     "spy": 0.04301,
+     "eccesso": 0.24984
+    },
+    {
+     "ticker": "BBT",
+     "giorno": "2019-12-06",
+     "rendimento": -0.27156,
+     "spy": -0.03469,
+     "eccesso": -0.23987
+    },
+    {
+     "ticker": "BBWI",
+     "giorno": "2024-09-30",
+     "rendimento": 0.23264,
+     "spy": 0.05153,
+     "eccesso": 0.17811
+    },
+    {
+     "ticker": "BC",
+     "giorno": "2008-06-20",
+     "rendimento": 0.14996,
+     "spy": -0.07205,
+     "eccesso": 0.21901
+    },
+    {
+     "ticker": "BHF",
+     "giorno": "2019-04-01",
+     "rendimento": -0.10146,
+     "spy": 0.02118,
+     "eccesso": -0.12564
+    },
+    {
+     "ticker": "BIO",
+     "giorno": "2024-09-20",
+     "rendimento": 0.03921,
+     "spy": 0.06782,
+     "eccesso": -0.03161
+    },
+    {
+     "ticker": "BLDR",
+     "giorno": "2026-09-18",
+     "rendimento": -0.12818,
+     "spy": -0.08436,
+     "eccesso": -0.04682
+    },
+    {
+     "ticker": "BWA",
+     "giorno": "2025-03-21",
+     "rendimento": 0.14772,
+     "spy": 0.05949,
+     "eccesso": 0.08523
+    },
+    {
+     "ticker": "CAG",
+     "giorno": "2026-06-29",
+     "rendimento": 0.0693,
+     "spy": 0.03875,
+     "eccesso": 0.02754
+    },
+    {
+     "ticker": "CCK",
+     "giorno": "2000-12-08",
+     "rendimento": 1.1184,
+     "spy": -0.04821,
+     "eccesso": 1.16361
+    },
+    {
+     "ticker": "CCU",
+     "giorno": "2008-07-30",
+     "rendimento": -0.16936,
+     "spy": -0.2825,
+     "eccesso": 0.11014
+    },
+    {
+     "ticker": "CE",
+     "giorno": "2025-03-21",
+     "rendimento": -0.04523,
+     "spy": 0.05949,
+     "eccesso": -0.10771
+    },
+    {
+     "ticker": "CIEN",
+     "giorno": "2009-12-18",
+     "rendimento": 0.37285,
+     "spy": 0.06197,
+     "eccesso": 0.30788
+    },
+    {
+     "ticker": "CLF",
+     "giorno": "2014-04-01",
+     "rendimento": -0.24343,
+     "spy": 0.04317,
+     "eccesso": -0.2896
+    },
+    {
+     "ticker": "CNX",
+     "giorno": "2016-03-03",
+     "rendimento": 0.44175,
+     "spy": 0.05779,
+     "eccesso": 0.38096
+    },
+    {
+     "ticker": "COTY",
+     "giorno": "2020-09-18",
+     "rendimento": 1.18361,
+     "spy": 0.10286,
+     "eccesso": 1.07775
+    },
+    {
+     "ticker": "CPB",
+     "giorno": "2026-06-18",
+     "rendimento": 0.02699,
+     "spy": 0.01426,
+     "eccesso": 0.00973
+    },
+    {
+     "ticker": "CPRI",
+     "giorno": "2020-05-11",
+     "rendimento": 0.09294,
+     "spy": 0.14042,
+     "eccesso": -0.05047
+    },
+    {
+     "ticker": "CPWR",
+     "giorno": "2011-12-30",
+     "rendimento": 0.0,
+     "spy": 0.12419,
+     "eccesso": -0.12719
+    },
+    {
+     "ticker": "CSR",
+     "giorno": "2000-06-15",
+     "rendimento": 0.01953,
+     "spy": 0.01208,
+     "eccesso": 0.00445
+    },
+    {
+     "ticker": "CZR",
+     "giorno": "2025-09-19",
+     "rendimento": -0.06064,
+     "spy": 0.02566,
+     "eccesso": -0.0893
+    },
+    {
+     "ticker": "DD",
+     "giorno": "2017-08-31",
+     "rendimento": 0.05792,
+     "spy": 0.0567,
+     "eccesso": -0.00178
+    },
+    {
+     "ticker": "DDS",
+     "giorno": "2008-10-21",
+     "rendimento": -0.3244,
+     "spy": -0.10546,
+     "eccesso": -0.22194
+    },
+    {
+     "ticker": "DLX",
+     "giorno": "2004-12-17",
+     "rendimento": 0.06072,
+     "spy": -0.00268,
+     "eccesso": 0.0604
+    },
+    {
+     "ticker": "DXC",
+     "giorno": "2023-10-02",
+     "rendimento": 0.08038,
+     "spy": 0.11966,
+     "eccesso": -0.04228
+    },
+    {
+     "ticker": "EMN",
+     "giorno": "2025-11-03",
+     "rendimento": 0.21309,
+     "spy": 0.01562,
+     "eccesso": 0.19447
+    },
+    {
+     "ticker": "ENPH",
+     "giorno": "2025-09-19",
+     "rendimento": -0.1835,
+     "spy": 0.02566,
+     "eccesso": -0.21216
+    },
+    {
+     "ticker": "EP",
+     "giorno": "2012-05-24",
+     "rendimento": 0.0,
+     "spy": 0.07845,
+     "eccesso": -0.08145
+    },
+    {
+     "ticker": "EPAM",
+     "giorno": "2026-06-01",
+     "rendimento": 0.00552,
+     "spy": 0.01254,
+     "eccesso": -0.01003
+    },
+    {
+     "ticker": "EQT",
+     "giorno": "2018-11-12",
+     "rendimento": -0.02357,
+     "spy": -0.00136,
+     "eccesso": -0.02522
+    },
+    {
+     "ticker": "ETSY",
+     "giorno": "2024-09-20",
+     "rendimento": 0.14283,
+     "spy": 0.06782,
+     "eccesso": 0.07201
+    },
+    {
+     "ticker": "FBIN",
+     "giorno": "2022-12-16",
+     "rendimento": 0.00758,
+     "spy": 0.0335,
+     "eccesso": -0.02892
+    },
+    {
+     "ticker": "FCN",
+     "giorno": "1998-10-01",
+     "rendimento": -0.275,
+     "spy": 0.24257,
+     "eccesso": -0.52057
+    },
+    {
+     "ticker": "FCPT",
+     "giorno": "2015-11-10",
+     "rendimento": 0.16594,
+     "spy": -0.10566,
+     "eccesso": 0.2686
+    },
+    {
+     "ticker": "FHN",
+     "giorno": "2013-06-21",
+     "rendimento": 0.07456,
+     "spy": 0.07544,
+     "eccesso": -0.00387
+    },
+    {
+     "ticker": "FLR",
+     "giorno": "2019-05-31",
+     "rendimento": -0.38961,
+     "spy": 0.05133,
+     "eccesso": -0.44394
+    },
+    {
+     "ticker": "FLS",
+     "giorno": "2021-03-19",
+     "rendimento": 0.07133,
+     "spy": 0.08986,
+     "eccesso": -0.02153
+    },
+    {
+     "ticker": "FMC",
+     "giorno": "2001-12-31",
+     "rendimento": 0.34273,
+     "spy": 0.00479,
+     "eccesso": 0.33493
+    },
+    {
+     "ticker": "FMC",
+     "giorno": "2025-03-21",
+     "rendimento": 0.02248,
+     "spy": 0.05949,
+     "eccesso": -0.04001
+    },
+    {
+     "ticker": "FOSL",
+     "giorno": "2016-01-04",
+     "rendimento": 0.29542,
+     "spy": 0.02766,
+     "eccesso": 0.26476
+    },
+    {
+     "ticker": "FSLR",
+     "giorno": "2017-03-17",
+     "rendimento": 0.14546,
+     "spy": 0.03173,
+     "eccesso": 0.11073
+    },
+    {
+     "ticker": "FTI",
+     "giorno": "2021-02-11",
+     "rendimento": 0.0791,
+     "spy": 0.0732,
+     "eccesso": 0.0029
+    },
+    {
+     "ticker": "GAP",
+     "giorno": "2000-08-29",
+     "rendimento": -0.08564,
+     "spy": -0.1273,
+     "eccesso": 0.03866
+    },
+    {
+     "ticker": "GENZ",
+     "giorno": "2011-04-01",
+     "rendimento": 0.02203,
+     "spy": -0.02176,
+     "eccesso": 0.04079
+    },
+    {
+     "ticker": "GHC",
+     "giorno": "2014-09-19",
+     "rendimento": 0.22966,
+     "spy": -0.00593,
+     "eccesso": 0.23259
+    },
+    {
+     "ticker": "GIC",
+     "giorno": "1997-07-25",
+     "rendimento": -0.23039,
+     "spy": 0.02068,
+     "eccesso": -0.25407
+    },
+    {
+     "ticker": "GIC",
+     "giorno": "2000-01-05",
+     "rendimento": 0.08955,
+     "spy": 0.07684,
+     "eccesso": 0.00972
+    },
+    {
+     "ticker": "GME",
+     "giorno": "2016-04-22",
+     "rendimento": -0.06752,
+     "spy": 0.03993,
+     "eccesso": -0.11045
+    },
+    {
+     "ticker": "GNW",
+     "giorno": "2015-11-17",
+     "rendimento": -0.61339,
+     "spy": -0.07086,
+     "eccesso": -0.54553
+    },
+    {
+     "ticker": "GT",
+     "giorno": "2019-02-26",
+     "rendimento": -0.23924,
+     "spy": 0.0271,
+     "eccesso": -0.26933
+    },
+    {
+     "ticker": "HOG",
+     "giorno": "2020-06-19",
+     "rendimento": 0.0999,
+     "spy": 0.10216,
+     "eccesso": -0.00526
+    },
+    {
+     "ticker": "HP",
+     "giorno": "1999-12-30",
+     "rendimento": 0.34608,
+     "spy": 0.03875,
+     "eccesso": 0.30432
+    },
+    {
+     "ticker": "HP",
+     "giorno": "2020-05-21",
+     "rendimento": 0.00935,
+     "spy": 0.15097,
+     "eccesso": -0.14462
+    },
+    {
+     "ticker": "HRB",
+     "giorno": "2020-09-18",
+     "rendimento": 0.14884,
+     "spy": 0.10286,
+     "eccesso": 0.04298
+    },
+    {
+     "ticker": "IPGP",
+     "giorno": "2022-06-17",
+     "rendimento": -0.01095,
+     "spy": 0.07855,
+     "eccesso": -0.09251
+    },
+    {
+     "ticker": "ITT",
+     "giorno": "2011-10-31",
+     "rendimento": 0.43891,
+     "spy": 0.05702,
+     "eccesso": 0.37889
+    },
+    {
+     "ticker": "JEF",
+     "giorno": "2019-09-25",
+     "rendimento": 0.16241,
+     "spy": 0.07822,
+     "eccesso": 0.08119
+    },
+    {
+     "ticker": "KBH",
+     "giorno": "2009-12-18",
+     "rendimento": 0.35317,
+     "spy": 0.06197,
+     "eccesso": 0.2882
+    },
+    {
+     "ticker": "KG",
+     "giorno": "2010-12-17",
+     "rendimento": -0.07337,
+     "spy": 0.01513,
+     "eccesso": -0.09149
+    },
+    {
+     "ticker": "KMX",
+     "giorno": "2025-10-30",
+     "rendimento": 0.12157,
+     "spy": 0.02595,
+     "eccesso": 0.09261
+    },
+    {
+     "ticker": "KSS",
+     "giorno": "2020-09-18",
+     "rendimento": 0.57778,
+     "spy": 0.10286,
+     "eccesso": 0.47192
+    },
+    {
+     "ticker": "LKQ",
+     "giorno": "2025-12-19",
+     "rendimento": -0.03028,
+     "spy": -0.03055,
+     "eccesso": -0.00273
+    },
+    {
+     "ticker": "LNC",
+     "giorno": "2023-09-15",
+     "rendimento": -0.03942,
+     "spy": 0.042,
+     "eccesso": -0.08441
+    },
+    {
+     "ticker": "LPX",
+     "giorno": "2006-11-09",
+     "rendimento": 0.13974,
+     "spy": 0.05535,
+     "eccesso": 0.08139
+    },
+    {
+     "ticker": "LUMN",
+     "giorno": "2023-03-17",
+     "rendimento": -0.14113,
+     "spy": 0.11967,
+     "eccesso": -0.2638
+    },
+    {
+     "ticker": "LW",
+     "giorno": "2026-03-20",
+     "rendimento": 0.13729,
+     "spy": 0.1569,
+     "eccesso": -0.02261
+    },
+    {
+     "ticker": "M",
+     "giorno": "2020-04-03",
+     "rendimento": 0.43035,
+     "spy": 0.2479,
+     "eccesso": 0.17945
+    },
+    {
+     "ticker": "MAC",
+     "giorno": "2019-12-20",
+     "rendimento": -0.69911,
+     "spy": -0.25012,
+     "eccesso": -0.45199
+    },
+    {
+     "ticker": "MAT",
+     "giorno": "2019-06-06",
+     "rendimento": -0.09175,
+     "spy": 0.03186,
+     "eccesso": -0.12661
+    },
+    {
+     "ticker": "MBC",
+     "giorno": "2022-12-16",
+     "rendimento": -0.10215,
+     "spy": 0.0335,
+     "eccesso": -0.13865
+    },
+    {
+     "ticker": "MBI",
+     "giorno": "2009-12-18",
+     "rendimento": 0.74063,
+     "spy": 0.06197,
+     "eccesso": 0.67566
+    },
+    {
+     "ticker": "MCIC",
+     "giorno": "1998-09-14",
+     "rendimento": -0.00291,
+     "spy": 0.14876,
+     "eccesso": -0.15466
+    },
+    {
+     "ticker": "MD",
+     "giorno": "1997-07-31",
+     "rendimento": -0.00144,
+     "spy": -0.01015,
+     "eccesso": 0.00571
+    },
+    {
+     "ticker": "MHK",
+     "giorno": "2025-12-19",
+     "rendimento": -0.08945,
+     "spy": -0.03055,
+     "eccesso": -0.0619
+    },
+    {
+     "ticker": "MOH",
+     "giorno": "2026-03-20",
+     "rendimento": 0.43612,
+     "spy": 0.1569,
+     "eccesso": 0.27622
+    },
+    {
+     "ticker": "MTCH",
+     "giorno": "2026-03-20",
+     "rendimento": 0.18315,
+     "spy": 0.1569,
+     "eccesso": 0.02325
+    },
+    {
+     "ticker": "MTG",
+     "giorno": "2008-10-30",
+     "rendimento": 0.37759,
+     "spy": -0.08516,
+     "eccesso": 0.45975
+    },
+    {
+     "ticker": "MTW",
+     "giorno": "2009-08-31",
+     "rendimento": 0.53163,
+     "spy": 0.08841,
+     "eccesso": 0.44021
+    },
+    {
+     "ticker": "MUR",
+     "giorno": "2017-07-25",
+     "rendimento": 0.01123,
+     "spy": 0.03868,
+     "eccesso": -0.03045
+    },
+    {
+     "ticker": "NAVI",
+     "giorno": "2018-06-04",
+     "rendimento": -0.06611,
+     "spy": 0.05937,
+     "eccesso": -0.12848
+    },
+    {
+     "ticker": "NBR",
+     "giorno": "2015-03-20",
+     "rendimento": 0.10414,
+     "spy": -0.00076,
+     "eccesso": 0.1019
+    },
+    {
+     "ticker": "NC",
+     "giorno": "2000-06-02",
+     "rendimento": 0.2291,
+     "spy": 0.02894,
+     "eccesso": 0.19715
+    },
+    {
+     "ticker": "NKTR",
+     "giorno": "2019-10-02",
+     "rendimento": 0.24466,
+     "spy": 0.12632,
+     "eccesso": 0.11534
+    },
+    {
+     "ticker": "NOV",
+     "giorno": "2021-09-17",
+     "rendimento": -0.01972,
+     "spy": 0.05702,
+     "eccesso": -0.07974
+    },
+    {
+     "ticker": "NSP",
+     "giorno": "2000-08-18",
+     "rendimento": -0.14348,
+     "spy": -0.09209,
+     "eccesso": -0.05439
+    },
+    {
+     "ticker": "NWL",
+     "giorno": "2023-09-15",
+     "rendimento": -0.11619,
+     "spy": 0.042,
+     "eccesso": -0.16119
+    },
+    {
+     "ticker": "NYT",
+     "giorno": "2010-12-17",
+     "rendimento": -0.09592,
+     "spy": 0.01513,
+     "eccesso": -0.11404
+    },
+    {
+     "ticker": "OI",
+     "giorno": "2000-12-08",
+     "rendimento": 1.85037,
+     "spy": -0.04821,
+     "eccesso": 1.89558
+    },
+    {
+     "ticker": "OI",
+     "giorno": "2016-12-01",
+     "rendimento": 0.11377,
+     "spy": 0.09848,
+     "eccesso": 0.01229
+    },
+    {
+     "ticker": "OKE",
+     "giorno": "2001-08-29",
+     "rendimento": 0.04274,
+     "spy": -0.00207,
+     "eccesso": 0.04181
+    },
+    {
+     "ticker": "PARA",
+     "giorno": "2025-08-07",
+     "rendimento": -0.25887,
+     "spy": 0.08177,
+     "eccesso": -0.34365
+    },
+    {
+     "ticker": "PAYC",
+     "giorno": "2026-03-20",
+     "rendimento": 0.03735,
+     "spy": 0.1569,
+     "eccesso": -0.12255
+    },
+    {
+     "ticker": "PBI",
+     "giorno": "2017-02-28",
+     "rendimento": 0.11344,
+     "spy": 0.02193,
+     "eccesso": 0.08851
+    },
+    {
+     "ticker": "PENN",
+     "giorno": "2022-09-16",
+     "rendimento": 0.13285,
+     "spy": 0.03473,
+     "eccesso": 0.09512
+    },
+    {
+     "ticker": "POOL",
+     "giorno": "2026-06-18",
+     "rendimento": -0.15596,
+     "spy": 0.01426,
+     "eccesso": -0.17322
+    },
+    {
+     "ticker": "PRGO",
+     "giorno": "2021-09-17",
+     "rendimento": -0.1722,
+     "spy": 0.05702,
+     "eccesso": -0.23222
+    },
+    {
+     "ticker": "PVH",
+     "giorno": "2022-09-16",
+     "rendimento": 0.34469,
+     "spy": 0.03473,
+     "eccesso": 0.30696
+    },
+    {
+     "ticker": "R",
+     "giorno": "2017-06-16",
+     "rendimento": 0.19464,
+     "spy": 0.03054,
+     "eccesso": 0.1611
+    },
+    {
+     "ticker": "RHI",
+     "giorno": "2024-06-21",
+     "rendimento": -0.00984,
+     "spy": 0.03409,
+     "eccesso": -0.04693
+    },
+    {
+     "ticker": "RIG",
+     "giorno": "2017-07-25",
+     "rendimento": 0.1756,
+     "spy": 0.03868,
+     "eccesso": 0.13392
+    },
+    {
+     "ticker": "RRC",
+     "giorno": "2018-06-15",
+     "rendimento": -0.06258,
+     "spy": 0.04301,
+     "eccesso": -0.10859
+    },
+    {
+     "ticker": "SANM",
+     "giorno": "2007-06-29",
+     "rendimento": -0.31949,
+     "spy": 0.01116,
+     "eccesso": -0.33365
+    },
+    {
+     "ticker": "SEDG",
+     "giorno": "2023-12-15",
+     "rendimento": -0.33515,
+     "spy": 0.0972,
+     "eccesso": -0.43535
+    },
+    {
+     "ticker": "SIG",
+     "giorno": "2018-03-16",
+     "rendimento": 0.51216,
+     "spy": 0.01721,
+     "eccesso": 0.49194
+    },
+    {
+     "ticker": "SII",
+     "giorno": "2010-08-26",
+     "rendimento": 0.80601,
+     "spy": 0.14923,
+     "eccesso": 0.65378
+    },
+    {
+     "ticker": "SLG",
+     "giorno": "2021-03-19",
+     "rendimento": 0.11086,
+     "spy": 0.08986,
+     "eccesso": 0.018
+    },
+    {
+     "ticker": "SLM",
+     "giorno": "2014-04-30",
+     "rendimento": -0.0514,
+     "spy": 0.055,
+     "eccesso": -0.1094
+    },
+    {
+     "ticker": "SNT",
+     "giorno": "1999-10-25",
+     "rendimento": 0.36735,
+     "spy": 0.12104,
+     "eccesso": 0.2433
+    },
+    {
+     "ticker": "SOLS",
+     "giorno": "2025-12-19",
+     "rendimento": 0.45283,
+     "spy": -0.03055,
+     "eccesso": 0.48037
+    },
+    {
+     "ticker": "SSP",
+     "giorno": "2008-06-30",
+     "rendimento": -0.24965,
+     "spy": -0.06534,
+     "eccesso": -0.18731
+    },
+    {
+     "ticker": "SUN",
+     "giorno": "2012-10-04",
+     "rendimento": 0.128,
+     "spy": 0.00434,
+     "eccesso": 0.12067
+    },
+    {
+     "ticker": "TAP",
+     "giorno": "2026-09-18",
+     "rendimento": 0.01742,
+     "spy": -0.08436,
+     "eccesso": 0.09878
+    },
+    {
+     "ticker": "TDC",
+     "giorno": "2017-06-16",
+     "rendimento": 0.12862,
+     "spy": 0.03054,
+     "eccesso": 0.09508
+    },
+    {
+     "ticker": "TER",
+     "giorno": "2013-12-20",
+     "rendimento": 0.20801,
+     "spy": 0.03409,
+     "eccesso": 0.17092
+    },
+    {
+     "ticker": "TEX",
+     "giorno": "2008-11-05",
+     "rendimento": -0.24938,
+     "spy": -0.12236,
+     "eccesso": -0.13001
+    },
+    {
+     "ticker": "TFX",
+     "giorno": "2025-03-21",
+     "rendimento": -0.16754,
+     "spy": 0.05949,
+     "eccesso": -0.23003
+    },
+    {
+     "ticker": "THC",
+     "giorno": "2016-04-15",
+     "rendimento": -0.05854,
+     "spy": 0.03989,
+     "eccesso": -0.10143
+    },
+    {
+     "ticker": "TKR",
+     "giorno": "2001-08-06",
+     "rendimento": -0.04257,
+     "spy": -0.07652,
+     "eccesso": 0.03095
+    },
+    {
+     "ticker": "TRIP",
+     "giorno": "2019-12-20",
+     "rendimento": -0.47804,
+     "spy": -0.25012,
+     "eccesso": -0.23093
+    },
+    {
+     "ticker": "TTD",
+     "giorno": "2026-09-18",
+     "rendimento": 0.04957,
+     "spy": -0.08436,
+     "eccesso": 0.13093
+    },
+    {
+     "ticker": "UA",
+     "giorno": "2022-06-17",
+     "rendimento": -0.08115,
+     "spy": 0.07855,
+     "eccesso": -0.1627
+    },
+    {
+     "ticker": "UAA",
+     "giorno": "2022-06-17",
+     "rendimento": -0.05349,
+     "spy": 0.07855,
+     "eccesso": -0.13505
+    },
+    {
+     "ticker": "UIS",
+     "giorno": "2008-11-10",
+     "rendimento": 0.39344,
+     "spy": -0.05337,
+     "eccesso": 0.44382
+    },
+    {
+     "ticker": "UNM",
+     "giorno": "2021-09-17",
+     "rendimento": -0.0246,
+     "spy": 0.05702,
+     "eccesso": -0.08462
+    },
+    {
+     "ticker": "URBN",
+     "giorno": "2017-03-17",
+     "rendimento": -0.23931,
+     "spy": 0.03173,
+     "eccesso": -0.27403
+    },
+    {
+     "ticker": "USB",
+     "giorno": "2001-02-23",
+     "rendimento": -0.02743,
+     "spy": 0.05637,
+     "eccesso": -0.0868
+    },
+    {
+     "ticker": "VFC",
+     "giorno": "2024-04-02",
+     "rendimento": -0.02717,
+     "spy": 0.05646,
+     "eccesso": -0.08662
+    },
+    {
+     "ticker": "VNO",
+     "giorno": "2023-01-04",
+     "rendimento": -0.26365,
+     "spy": 0.07086,
+     "eccesso": -0.33751
+    },
+    {
+     "ticker": "VNT",
+     "giorno": "2021-03-19",
+     "rendimento": 0.04277,
+     "spy": 0.08986,
+     "eccesso": -0.05009
+    },
+    {
+     "ticker": "WEN",
+     "giorno": "2008-09-29",
+     "rendimento": -0.23088,
+     "spy": -0.22015,
+     "eccesso": -0.01373
+    },
+    {
+     "ticker": "WHR",
+     "giorno": "2024-03-15",
+     "rendimento": -0.14191,
+     "spy": 0.05319,
+     "eccesso": -0.1981
+    },
+    {
+     "ticker": "WOR",
+     "giorno": "2004-12-17",
+     "rendimento": 0.02734,
+     "spy": -0.00268,
+     "eccesso": 0.02702
+    },
+    {
+     "ticker": "WU",
+     "giorno": "2021-12-17",
+     "rendimento": 0.04333,
+     "spy": -0.05273,
+     "eccesso": 0.09306
+    },
+    {
+     "ticker": "XRAY",
+     "giorno": "2024-04-02",
+     "rendimento": -0.20547,
+     "spy": 0.05646,
+     "eccesso": -0.26492
+    },
+    {
+     "ticker": "XRX",
+     "giorno": "2021-03-19",
+     "rendimento": 0.00063,
+     "spy": 0.08986,
+     "eccesso": -0.09223
+    },
+    {
+     "ticker": "ZION",
+     "giorno": "2024-03-15",
+     "rendimento": 0.03237,
+     "spy": 0.05319,
+     "eccesso": -0.02382
+    }
+   ]
+  }
+ }
+}
