@@ -1,0 +1,542 @@
+{
+ "generato": "2026-12-23 18:58 UTC",
+ "titoli_con_prezzo": 756,
+ "titoli_nell_elenco": 1193,
+ "forze_dal": {
+  "petrolio": "2000-08-23",
+  "tassi": "2002-07-30",
+  "euro": "2003-12-01",
+  "bitcoin": "2014-09-17",
+  "chip": "2000-06-05"
+ },
+ "sp500": {
+  "rendimento_dopo_26": 0.0758107067868354,
+  "sharpe_dopo_26": 0.39735395189684136,
+  "perdita_massima": -0.7000447394658327
+ },
+ "passi": 311,
+ "sequenze": 300,
+ "scenari": {
+  "sparso": {
+   "uguale": {
+    "periodi": {
+     "tutto": {
+      "rendimento": 0.09010732789570278,
+      "sharpe": 0.43741120086037966,
+      "perdita_massima": -0.6848933894987772,
+      "investito": 14842.032545287075,
+      "d_rendimento": 0.0,
+      "d_sharpe": 0.0,
+      "d_perdita_massima": 0.0,
+      "meglio": 0.0
+     },
+     "2001-2007": {
+      "rendimento": 0.08380958543471187,
+      "sharpe": 0.4651475268168412,
+      "perdita_massima": -0.35972638492172865,
+      "investito": 14408.620689655172,
+      "d_rendimento": 0.0,
+      "d_sharpe": 0.0,
+      "d_perdita_massima": 0.0,
+      "meglio": 0.0
+     },
+     "2008-2012": {
+      "rendimento": 0.06490664056007223,
+      "sharpe": 0.2373167060389829,
+      "perdita_massima": -0.6078955366288437,
+      "investito": 15000.0,
+      "d_rendimento": 0.0,
+      "d_sharpe": 0.0,
+      "d_perdita_massima": 0.0,
+      "meglio": 0.0
+     },
+     "2013-2019": {
+      "rendimento": 0.10785169158926436,
+      "sharpe": 0.7275324249298906,
+      "perdita_massima": -0.23029837742914155,
+      "investito": 15000.0,
+      "d_rendimento": 0.0,
+      "d_sharpe": 0.0,
+      "d_perdita_massima": 0.0,
+      "meglio": 0.0
+     },
+     "2020-2026": {
+      "rendimento": 0.09140291714823687,
+      "sharpe": 0.419630340706612,
+      "perdita_massima": -0.4518085400289695,
+      "investito": 15000.0,
+      "d_rendimento": 0.0,
+      "d_sharpe": 0.0,
+      "d_perdita_massima": 0.0,
+      "meglio": 0.0
+     }
+    },
+    "oltre_meta": 0.02432,
+    "p5_idea": -373.21824085487896,
+    "idee": 375.0,
+    "saltate": 0.0
+   },
+   "volatilita": {
+    "periodi": {
+     "tutto": {
+      "rendimento": 0.07709737924216026,
+      "sharpe": 0.41279533803272384,
+      "perdita_massima": -0.6372067322829991,
+      "investito": 12183.607815437514,
+      "d_rendimento": -0.013702303924525462,
+      "d_sharpe": -0.02786529712459429,
+      "d_perdita_massima": 0.04506032076169092,
+      "meglio": 0.05333333333333334
+     },
+     "2001-2007": {
+      "rendimento": 0.07700998869806996,
+      "sharpe": 0.47303557103265087,
+      "perdita_massima": -0.29523891177999134,
+      "investito": 11671.045618047885,
+      "d_rendimento": -0.005898670522924608,
+      "d_sharpe": 0.008476112043575207,
+      "d_perdita_massima": 0.06681743971576426,
+      "meglio": 0.5833333333333334
+     },
+     "2008-2012": {
+      "rendimento": 0.03318550988678379,
+      "sharpe": 0.13657696563086796,
+      "perdita_massima": -0.6154671883047933,
+      "investito": 11029.71359742112,
+      "d_rendimento": -0.032956337042566106,
+      "d_sharpe": -0.10850617633868634,
+      "d_perdita_massima": -0.0032906941424755143,
+      "meglio": 0.01
+     },
+     "2013-2019": {
+      "rendimento": 0.10441286121847923,
+      "sharpe": 0.7204008138787531,
+      "perdita_massima": -0.23042509227246705,
+      "investito": 13828.783163595332,
+      "d_rendimento": -0.0038776737352213403,
+      "d_sharpe": -0.00543943489692017,
+      "d_perdita_massima": -0.0016639079557967118,
+      "meglio": 0.42333333333333334
+     },
+     "2020-2026": {
+      "rendimento": 0.07056055823230492,
+      "sharpe": 0.3335126565820801,
+      "perdita_massima": -0.5078058809554256,
+      "investito": 11889.10778159567,
+      "d_rendimento": -0.021611827077609093,
+      "d_sharpe": -0.09081948001195633,
+      "d_perdita_massima": -0.0535617347753124,
+      "meglio": 0.0
+     }
+    },
+    "oltre_meta": 0.007973333333333334,
+    "p5_idea": -286.0815935266516,
+    "idee": 375.0,
+    "saltate": 0.0
+   },
+   "tetto": {
+    "periodi": {
+     "tutto": {
+      "rendimento": 0.09070965824823612,
+      "sharpe": 0.43975718719546397,
+      "perdita_massima": -0.6861321295208629,
+      "investito": 14842.032545287075,
+      "d_rendimento": 0.0005949385195483728,
+      "d_sharpe": 0.0024723263727986777,
+      "d_perdita_massima": 0.0,
+      "meglio": 0.58
+     },
+     "2001-2007": {
+      "rendimento": 0.08369119733872497,
+      "sharpe": 0.4687713786774411,
+      "perdita_massima": -0.35528098585296974,
+      "investito": 14408.620689655172,
+      "d_rendimento": 0.0,
+      "d_sharpe": 0.0,
+      "d_perdita_massima": 0.0,
+      "meglio": 0.37666666666666665
+     },
+     "2008-2012": {
+      "rendimento": 0.06570589998488705,
+      "sharpe": 0.24083734023247194,
+      "perdita_massima": -0.605891716041977,
+      "investito": 15000.0,
+      "d_rendimento": 0.0,
+      "d_sharpe": 0.0,
+      "d_perdita_massima": 0.0,
+      "meglio": 0.32
+     },
+     "2013-2019": {
+      "rendimento": 0.1098373619117276,
+      "sharpe": 0.735326067574199,
+      "perdita_massima": -0.22746640164652132,
+      "investito": 15000.0,
+      "d_rendimento": 0.0003393760726419989,
+      "d_sharpe": 0.0003859483126872343,
+      "d_perdita_massima": 0.0,
+      "meglio": 0.5033333333333333
+     },
+     "2020-2026": {
+      "rendimento": 0.09321579636007904,
+      "sharpe": 0.42564386788585745,
+      "perdita_massima": -0.451722033695633,
+      "investito": 15000.0,
+      "d_rendimento": 0.0013256514981669215,
+      "d_sharpe": 0.0026208445546602732,
+      "d_perdita_massima": 0.0,
+      "meglio": 0.5266666666666666
+     }
+    },
+    "oltre_meta": 0.02433777777777778,
+    "p5_idea": -372.99397641806735,
+    "idee": 375.0,
+    "saltate": 14.73
+   },
+   "volatilita_e_tetto": {
+    "periodi": {
+     "tutto": {
+      "rendimento": 0.07773184790271426,
+      "sharpe": 0.4152375951398487,
+      "perdita_massima": -0.6437633821410742,
+      "investito": 12172.959541603868,
+      "d_rendimento": -0.01268690164621488,
+      "d_sharpe": -0.026784779053788177,
+      "d_perdita_massima": 0.04372151711814792,
+      "meglio": 0.12
+     },
+     "2001-2007": {
+      "rendimento": 0.07725145047087426,
+      "sharpe": 0.4771298154641847,
+      "perdita_massima": -0.29442684126212604,
+      "investito": 11712.543266407805,
+      "d_rendimento": -0.006356998906553765,
+      "d_sharpe": 0.010760360228777799,
+      "d_perdita_massima": 0.06721998276154481,
+      "meglio": 0.5866666666666667
+     },
+     "2008-2012": {
+      "rendimento": 0.03450222644441757,
+      "sharpe": 0.1385772200951741,
+      "perdita_massima": -0.6143223935227621,
+      "investito": 11032.241006572374,
+      "d_rendimento": -0.031654080382982966,
+      "d_sharpe": -0.10419737761856158,
+      "d_perdita_massima": 0.0004360377503928592,
+      "meglio": 0.006666666666666667
+     },
+     "2013-2019": {
+      "rendimento": 0.10548297447065508,
+      "sharpe": 0.729126745790754,
+      "perdita_massima": -0.23058113898066435,
+      "investito": 13833.27775820046,
+      "d_rendimento": -0.002767665354035373,
+      "d_sharpe": -0.0019739925723715745,
+      "d_perdita_massima": -0.0018621822726443554,
+      "meglio": 0.47333333333333333
+     },
+     "2020-2026": {
+      "rendimento": 0.07277035896577504,
+      "sharpe": 0.34193106235707293,
+      "perdita_massima": -0.5079040760178234,
+      "investito": 11796.802635590564,
+      "d_rendimento": -0.020917070613115724,
+      "d_sharpe": -0.09024371142247127,
+      "d_perdita_massima": -0.056306715266134955,
+      "meglio": 0.04666666666666667
+     }
+    },
+    "oltre_meta": 0.008053333333333332,
+    "p5_idea": -286.259185376378,
+    "idee": 375.0,
+    "saltate": 14.73
+   }
+  },
+  "grappoli": {
+   "uguale": {
+    "periodi": {
+     "tutto": {
+      "rendimento": 0.08934330520191326,
+      "sharpe": 0.42682795107754085,
+      "perdita_massima": -0.6933484509619496,
+      "investito": 14842.032545287075,
+      "d_rendimento": 0.0,
+      "d_sharpe": 0.0,
+      "d_perdita_massima": 0.0,
+      "meglio": 0.0
+     },
+     "2001-2007": {
+      "rendimento": 0.08234771728379958,
+      "sharpe": 0.4596970421683506,
+      "perdita_massima": -0.37524737238764627,
+      "investito": 14408.620689655172,
+      "d_rendimento": 0.0,
+      "d_sharpe": 0.0,
+      "d_perdita_massima": 0.0,
+      "meglio": 0.0
+     },
+     "2008-2012": {
+      "rendimento": 0.06830244962393739,
+      "sharpe": 0.24189575834965182,
+      "perdita_massima": -0.6150632045137385,
+      "investito": 15000.0,
+      "d_rendimento": 0.0,
+      "d_sharpe": 0.0,
+      "d_perdita_massima": 0.0,
+      "meglio": 0.0
+     },
+     "2013-2019": {
+      "rendimento": 0.1090802323440282,
+      "sharpe": 0.7229046904326037,
+      "perdita_massima": -0.24957783901351352,
+      "investito": 15000.0,
+      "d_rendimento": 0.0,
+      "d_sharpe": 0.0,
+      "d_perdita_massima": 0.0,
+      "meglio": 0.0
+     },
+     "2020-2026": {
+      "rendimento": 0.08860328493943989,
+      "sharpe": 0.39244712195125186,
+      "perdita_massima": -0.45392141069608916,
+      "investito": 15000.0,
+      "d_rendimento": 0.0,
+      "d_sharpe": 0.0,
+      "d_perdita_massima": 0.0,
+      "meglio": 0.0
+     }
+    },
+    "oltre_meta": 0.022648888888888892,
+    "p5_idea": -367.9242899133201,
+    "idee": 375.0,
+    "saltate": 0.0
+   },
+   "volatilita": {
+    "periodi": {
+     "tutto": {
+      "rendimento": 0.07578923981163144,
+      "sharpe": 0.3966921756057301,
+      "perdita_massima": -0.6435341789354201,
+      "investito": 12233.383163219307,
+      "d_rendimento": -0.013644810334866524,
+      "d_sharpe": -0.0282717527122249,
+      "d_perdita_massima": 0.054196493449251926,
+      "meglio": 0.11333333333333333
+     },
+     "2001-2007": {
+      "rendimento": 0.07915100499903047,
+      "sharpe": 0.48003795588650894,
+      "perdita_massima": -0.3066733183936814,
+      "investito": 11751.559430492875,
+      "d_rendimento": -0.0029825570653339434,
+      "d_sharpe": 0.016507294766489544,
+      "d_perdita_massima": 0.06178087137661349,
+      "meglio": 0.65
+     },
+     "2008-2012": {
+      "rendimento": 0.03603814292496324,
+      "sharpe": 0.14377775250024688,
+      "perdita_massima": -0.6144161769762229,
+      "investito": 11010.062974735274,
+      "d_rendimento": -0.03172339770655686,
+      "d_sharpe": -0.10124123549491869,
+      "d_perdita_massima": 0.0011913069539905563,
+      "meglio": 0.016666666666666666
+     },
+     "2013-2019": {
+      "rendimento": 0.10412323754505723,
+      "sharpe": 0.7095724709060821,
+      "perdita_massima": -0.2507630705375685,
+      "investito": 13879.442060253848,
+      "d_rendimento": -0.004007236448427272,
+      "d_sharpe": -0.0070199395645876295,
+      "d_perdita_massima": -0.000687925984981963,
+      "meglio": 0.43
+     },
+     "2020-2026": {
+      "rendimento": 0.06357344064776677,
+      "sharpe": 0.29433008118140896,
+      "perdita_massima": -0.5102332537354215,
+      "investito": 11911.197964360616,
+      "d_rendimento": -0.02410055623256433,
+      "d_sharpe": -0.0953143400457369,
+      "d_perdita_massima": -0.055828977752449466,
+      "meglio": 0.0033333333333333335
+     }
+    },
+    "oltre_meta": 0.007431111111111111,
+    "p5_idea": -284.6833337916958,
+    "idee": 375.0,
+    "saltate": 0.0
+   },
+   "tetto": {
+    "periodi": {
+     "tutto": {
+      "rendimento": 0.0901839815820656,
+      "sharpe": 0.4301048230800213,
+      "perdita_massima": -0.696897184129657,
+      "investito": 14842.032545287075,
+      "d_rendimento": 0.0015149161726638605,
+      "d_sharpe": 0.008948645062113986,
+      "d_perdita_massima": 0.0,
+      "meglio": 0.6666666666666666
+     },
+     "2001-2007": {
+      "rendimento": 0.08212422344284676,
+      "sharpe": 0.46342263120359417,
+      "perdita_massima": -0.36881303386874076,
+      "investito": 14408.620689655172,
+      "d_rendimento": 0.0,
+      "d_sharpe": 0.0,
+      "d_perdita_massima": 0.0,
+      "meglio": 0.4766666666666667
+     },
+     "2008-2012": {
+      "rendimento": 0.06932940622559453,
+      "sharpe": 0.24757925590116175,
+      "perdita_massima": -0.6134012668634969,
+      "investito": 15000.0,
+      "d_rendimento": 0.0,
+      "d_sharpe": 0.0,
+      "d_perdita_massima": 0.0,
+      "meglio": 0.37333333333333335
+     },
+     "2013-2019": {
+      "rendimento": 0.10948042020736146,
+      "sharpe": 0.7279444472524579,
+      "perdita_massima": -0.24101120793493658,
+      "investito": 15000.0,
+      "d_rendimento": 0.0008029040154302683,
+      "d_sharpe": 0.007445331859407489,
+      "d_perdita_massima": 0.0,
+      "meglio": 0.56
+     },
+     "2020-2026": {
+      "rendimento": 0.09263225091266011,
+      "sharpe": 0.4078956983931412,
+      "perdita_massima": -0.4517062335836449,
+      "investito": 15000.0,
+      "d_rendimento": 0.003303809295970718,
+      "d_sharpe": 0.011911533443895228,
+      "d_perdita_massima": 0.0,
+      "meglio": 0.6
+     }
+    },
+    "oltre_meta": 0.022595555555555556,
+    "p5_idea": -367.1735435870546,
+    "idee": 375.0,
+    "saltate": 45.28333333333333
+   },
+   "volatilita_e_tetto": {
+    "periodi": {
+     "tutto": {
+      "rendimento": 0.07697681489718824,
+      "sharpe": 0.4034617234917601,
+      "perdita_massima": -0.6443216238696248,
+      "investito": 12236.297058076214,
+      "d_rendimento": -0.012861792713381871,
+      "d_sharpe": -0.02490385929203981,
+      "d_perdita_massima": 0.050060761407580645,
+      "meglio": 0.21666666666666667
+     },
+     "2001-2007": {
+      "rendimento": 0.07807630887187011,
+      "sharpe": 0.47788457470579115,
+      "perdita_massima": -0.3049719782736235,
+      "investito": 11841.805852192565,
+      "d_rendimento": -0.0035996969127280384,
+      "d_sharpe": 0.017821838919499775,
+      "d_perdita_massima": 0.06334598531592275,
+      "meglio": 0.64
+     },
+     "2008-2012": {
+      "rendimento": 0.037340751829192304,
+      "sharpe": 0.14797847400035086,
+      "perdita_massima": -0.6135031783752497,
+      "investito": 11051.085134409328,
+      "d_rendimento": -0.03212263087392971,
+      "d_sharpe": -0.09987907372558064,
+      "d_perdita_massima": 0.001444011144749735,
+      "meglio": 0.016666666666666666
+     },
+     "2013-2019": {
+      "rendimento": 0.1043668718425492,
+      "sharpe": 0.7152079696689421,
+      "perdita_massima": -0.24070168070221243,
+      "investito": 13896.15088178411,
+      "d_rendimento": -0.0033688857629175298,
+      "d_sharpe": -0.0003642759180400579,
+      "d_perdita_massima": 0.00025520369478135296,
+      "meglio": 0.49666666666666665
+     },
+     "2020-2026": {
+      "rendimento": 0.06734058129685028,
+      "sharpe": 0.30643686256091807,
+      "perdita_massima": -0.5095626076944126,
+      "investito": 11825.54892810791,
+      "d_rendimento": -0.02210441785541785,
+      "d_sharpe": -0.09136561654881661,
+      "d_perdita_massima": -0.057673215411981144,
+      "meglio": 0.12666666666666668
+     }
+    },
+    "oltre_meta": 0.007662222222222222,
+    "p5_idea": -285.6780129256469,
+    "idee": 375.0,
+    "saltate": 45.28333333333333
+   }
+  }
+ },
+ "verdetto": {
+  "volatilita": {
+   "scenari": {
+    "sparso": {
+     "sharpe": false,
+     "perdita": true,
+     "rendimento": false,
+     "periodi": false
+    },
+    "grappoli": {
+     "sharpe": false,
+     "perdita": true,
+     "rendimento": false,
+     "periodi": false
+    }
+   },
+   "chiaramente_migliore": false
+  },
+  "tetto": {
+   "scenari": {
+    "sparso": {
+     "sharpe": false,
+     "perdita": false,
+     "rendimento": true,
+     "periodi": false
+    },
+    "grappoli": {
+     "sharpe": false,
+     "perdita": false,
+     "rendimento": true,
+     "periodi": false
+    }
+   },
+   "chiaramente_migliore": false
+  },
+  "volatilita_e_tetto": {
+   "scenari": {
+    "sparso": {
+     "sharpe": false,
+     "perdita": true,
+     "rendimento": false,
+     "periodi": false
+    },
+    "grappoli": {
+     "sharpe": false,
+     "perdita": true,
+     "rendimento": false,
+     "periodi": false
+    }
+   },
+   "chiaramente_migliore": false
+  }
+ }
+}
