@@ -1,5 +1,5 @@
 {
- "data": "2026-12-22",
+ "data": "2026-12-23",
  "capitale_per_strategia": 1000.0,
  "leghe": {
   "promosse": "Promosse",
@@ -11,53 +11,200 @@
  },
  "nota": "Soldi virtuali, nessun ordine. Rendimenti nella valuta dello strumento, cambio escluso.",
  "chiusure_stimate": {
+  "ETH-USD": [
+   "2026-12-22"
+  ],
+  "BTC-USD": [
+   "2026-12-22"
+  ],
+  "XRP-USD": [
+   "2026-12-22"
+  ],
+  "LTC-USD": [
+   "2026-12-22"
+  ],
+  "ADA-USD": [
+   "2026-12-22"
+  ],
   "EXV1.DE": [
    "2026-12-18",
-   "2026-12-21"
+   "2026-12-21",
+   "2026-12-22"
   ],
   "EXV3.DE": [
    "2026-12-18",
-   "2026-12-21"
+   "2026-12-21",
+   "2026-12-22"
   ],
   "EXV4.DE": [
    "2026-12-18",
-   "2026-12-21"
+   "2026-12-21",
+   "2026-12-22"
   ],
   "EXV6.DE": [
    "2026-12-18",
-   "2026-12-21"
+   "2026-12-21",
+   "2026-12-22"
   ],
   "EXH1.DE": [
    "2026-12-18",
-   "2026-12-21"
+   "2026-12-21",
+   "2026-12-22"
   ],
   "EXH3.DE": [
    "2026-12-18",
-   "2026-12-21"
+   "2026-12-21",
+   "2026-12-22"
   ],
   "EXH4.DE": [
    "2026-12-18",
-   "2026-12-21"
+   "2026-12-21",
+   "2026-12-22"
   ],
   "EXH9.DE": [
    "2026-12-18",
-   "2026-12-21"
+   "2026-12-21",
+   "2026-12-22"
   ],
   "EXV2.DE": [
    "2026-12-18",
-   "2026-12-21"
+   "2026-12-21",
+   "2026-12-22"
   ],
   "EXV5.DE": [
    "2026-12-18",
-   "2026-12-21"
+   "2026-12-21",
+   "2026-12-22"
   ],
   "EXH5.DE": [
    "2026-12-18",
-   "2026-12-21"
+   "2026-12-21",
+   "2026-12-22"
   ],
   "EXH7.DE": [
    "2026-12-18",
-   "2026-12-21"
+   "2026-12-21",
+   "2026-12-22"
+  ],
+  "ASML.AS": [
+   "2026-12-22"
+  ],
+  "SAP.DE": [
+   "2026-12-22"
+  ],
+  "MC.PA": [
+   "2026-12-22"
+  ],
+  "SIE.DE": [
+   "2026-12-22"
+  ],
+  "TTE.PA": [
+   "2026-12-22"
+  ],
+  "ALV.DE": [
+   "2026-12-22"
+  ],
+  "SAN.PA": [
+   "2026-12-22"
+  ],
+  "OR.PA": [
+   "2026-12-22"
+  ],
+  "AIR.PA": [
+   "2026-12-22"
+  ],
+  "SU.PA": [
+   "2026-12-22"
+  ],
+  "DTE.DE": [
+   "2026-12-22"
+  ],
+  "IBE.MC": [
+   "2026-12-22"
+  ],
+  "BNP.PA": [
+   "2026-12-22"
+  ],
+  "ENEL.MI": [
+   "2026-12-22"
+  ],
+  "ISP.MI": [
+   "2026-12-22"
+  ],
+  "BBVA.MC": [
+   "2026-12-22"
+  ],
+  "AI.PA": [
+   "2026-12-22"
+  ],
+  "CS.PA": [
+   "2026-12-22"
+  ],
+  "MUV2.DE": [
+   "2026-12-22"
+  ],
+  "ITX.MC": [
+   "2026-12-22"
+  ],
+  "EL.PA": [
+   "2026-12-22"
+  ],
+  "RMS.PA": [
+   "2026-12-22"
+  ],
+  "DG.PA": [
+   "2026-12-22"
+  ],
+  "SAF.PA": [
+   "2026-12-22"
+  ],
+  "BAS.DE": [
+   "2026-12-22"
+  ],
+  "BAYN.DE": [
+   "2026-12-22"
+  ],
+  "BMW.DE": [
+   "2026-12-22"
+  ],
+  "MBG.DE": [
+   "2026-12-22"
+  ],
+  "VOW3.DE": [
+   "2026-12-22"
+  ],
+  "ADS.DE": [
+   "2026-12-22"
+  ],
+  "DB1.DE": [
+   "2026-12-22"
+  ],
+  "IFX.DE": [
+   "2026-12-22"
+  ],
+  "ENI.MI": [
+   "2026-12-22"
+  ],
+  "UCG.MI": [
+   "2026-12-22"
+  ],
+  "INGA.AS": [
+   "2026-12-22"
+  ],
+  "AD.AS": [
+   "2026-12-22"
+  ],
+  "KER.PA": [
+   "2026-12-22"
+  ],
+  "RI.PA": [
+   "2026-12-22"
+  ],
+  "BN.PA": [
+   "2026-12-22"
+  ],
+  "GLE.PA": [
+   "2026-12-22"
   ]
  },
  "strategie": [
@@ -80,13 +227,13 @@
    "regola": "momento_relativo",
    "esecuzione": "chiusura",
    "giorni": 7,
-   "valore": 1024.82,
-   "rendimento": 0.024815740484914972,
-   "rendimento_oggi": 0.012510885067805018,
+   "valore": 1024.29,
+   "rendimento": 0.02429299743428026,
+   "rendimento_oggi": 0.011994418538308911,
    "max_drawdown": -0.02409794366684348,
    "sharpe": null,
-   "compra_e_tieni": 0.01620957467954054,
-   "contro_compra_e_tieni": 0.00860616580537453,
+   "compra_e_tieni": 0.015693048978445923,
+   "contro_compra_e_tieni": 0.00859994845583435,
    "curva": {
     "2026-12-14": 999.05,
     "2026-12-15": 983.73,
@@ -94,7 +241,7 @@
     "2026-12-17": 993.8,
     "2026-12-18": 1006.6,
     "2026-12-21": 1012.15,
-    "2026-12-22": 1024.82
+    "2026-12-22": 1024.29
    },
    "trade": 3,
    "ultimo_prezzo_del": "2026-12-22",
@@ -104,51 +251,63 @@
    "chiusure_stimate": {
     "EXV1.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXV3.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXV4.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXV6.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXH1.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXH3.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXH4.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXH9.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXV2.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXV5.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXH5.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXH7.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ]
    }
   },
@@ -170,15 +329,15 @@
    "regola": "bassa_volatilita",
    "esecuzione": "chiusura",
    "giorni": 1,
-   "valore": 1007.54,
-   "rendimento": 0.007544972781050152,
-   "rendimento_oggi": 0.007544972781050183,
+   "valore": 1006.88,
+   "rendimento": 0.006879359488831227,
+   "rendimento_oggi": 0.006879359488831331,
    "max_drawdown": 0.0,
    "sharpe": null,
-   "compra_e_tieni": 0.007601197201310583,
-   "contro_compra_e_tieni": -5.6224420260377885e-05,
+   "compra_e_tieni": 0.007049602554090262,
+   "contro_compra_e_tieni": -0.00017024306525900102,
    "curva": {
-    "2026-12-22": 1007.54
+    "2026-12-22": 1006.88
    },
    "trade": 3,
    "ultimo_prezzo_del": "2026-12-22",
@@ -188,87 +347,65 @@
    "chiusure_stimate": {
     "EXV1.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXV3.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXV4.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXV6.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXH1.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXH3.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXH4.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXH9.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXV2.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXV5.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXH5.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXH7.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ]
    }
-  },
-  {
-   "nome": "2026-12-20-settori-bassa-volatilita",
-   "lega": "promosse",
-   "file": "idee/strategie/2026-12-20-settori-bassa-volatilita.md",
-   "dal": "2026-12-21",
-   "parametri": {
-    "finestra": 126,
-    "primi": 3,
-    "ribilancio": 21
-   },
-   "stato": "attiva",
-   "sospesa_il": null,
-   "favorevole_solo_in": null,
-   "non_aggiunge_nucleo": "non aggiunge al nucleo dopo le tasse",
-   "ticker": "XLK+XLF+XLE+XLV+XLI+XLY+XLP+XLU+XLB",
-   "regola": "bassa_volatilita",
-   "esecuzione": "chiusura",
-   "giorni": 1,
-   "valore": 1006.26,
-   "rendimento": 0.00626365147925112,
-   "rendimento_oggi": 0.006263651479251174,
-   "max_drawdown": 0.0,
-   "sharpe": null,
-   "compra_e_tieni": 0.001507119327951445,
-   "contro_compra_e_tieni": 0.004756532151299666,
-   "curva": {
-    "2026-12-22": 1006.26
-   },
-   "trade": 3,
-   "ultimo_prezzo_del": "2026-12-22",
-   "posizione_attuale": "lungo XLF 33%, lungo XLP 33%, lungo XLU 33%",
-   "prossima_seduta": "lungo XLF 33%, lungo XLP 33%, lungo XLU 33%",
-   "cambia": false
   },
   {
    "nome": "2026-12-13-filtro-200-giorni-nasdaq-leva",
@@ -286,25 +423,24 @@
    "ticker": "TQQQ",
    "regola": "sopra_media",
    "esecuzione": "chiusura",
-   "giorni": 7,
+   "giorni": 6,
    "valore": 1000.0,
    "rendimento": 0.0,
-   "rendimento_oggi": -0.0,
+   "rendimento_oggi": 0.0,
    "max_drawdown": 0.0,
    "sharpe": null,
-   "compra_e_tieni": 0.12761325879831076,
-   "contro_compra_e_tieni": -0.12761325879831065,
+   "compra_e_tieni": 0.18009583596535306,
+   "contro_compra_e_tieni": -0.180095835965353,
    "curva": {
     "2026-12-14": 1000.0,
     "2026-12-15": 1000.0,
     "2026-12-16": 1000.0,
     "2026-12-17": 1000.0,
     "2026-12-18": 1000.0,
-    "2026-12-21": 1000.0,
-    "2026-12-22": 1000.0
+    "2026-12-21": 1000.0
    },
    "trade": 0,
-   "ultimo_prezzo_del": "2026-12-22",
+   "ultimo_prezzo_del": "2026-12-21",
    "posizione_attuale": "liquidità",
    "prossima_seduta": "liquidità",
    "cambia": false
@@ -327,25 +463,24 @@
    "ticker": "SPY",
    "regola": "rsi_ritorno",
    "esecuzione": "chiusura",
-   "giorni": 7,
+   "giorni": 6,
    "valore": 1000.0,
    "rendimento": 0.0,
-   "rendimento_oggi": -0.0,
+   "rendimento_oggi": 0.0,
    "max_drawdown": 0.0,
    "sharpe": null,
-   "compra_e_tieni": 0.03530880882214937,
-   "contro_compra_e_tieni": -0.03530880882214933,
+   "compra_e_tieni": 0.04051504442773046,
+   "contro_compra_e_tieni": -0.04051504442773057,
    "curva": {
     "2026-12-14": 1000.0,
     "2026-12-15": 1000.0,
     "2026-12-16": 1000.0,
     "2026-12-17": 1000.0,
     "2026-12-18": 1000.0,
-    "2026-12-21": 1000.0,
-    "2026-12-22": 1000.0
+    "2026-12-21": 1000.0
    },
    "trade": 0,
-   "ultimo_prezzo_del": "2026-12-22",
+   "ultimo_prezzo_del": "2026-12-21",
    "posizione_attuale": "liquidità",
    "prossima_seduta": "liquidità",
    "cambia": false
@@ -367,26 +502,76 @@
    "ticker": "BTC-USD+ETH-USD+XRP-USD+LTC-USD+ADA-USD",
    "regola": "tendenza",
    "esecuzione": "chiusura",
-   "giorni": 6,
+   "giorni": 7,
    "valore": 1000.0,
    "rendimento": 0.0,
    "rendimento_oggi": 0.0,
    "max_drawdown": 0.0,
    "sharpe": null,
-   "compra_e_tieni": 0.00859261210337059,
-   "contro_compra_e_tieni": -0.008592612103370584,
+   "compra_e_tieni": 0.047415026834127794,
+   "contro_compra_e_tieni": -0.04741502683412773,
    "curva": {
     "2026-12-14": 1000.0,
     "2026-12-15": 1000.0,
     "2026-12-16": 1000.0,
     "2026-12-17": 1000.0,
     "2026-12-18": 1000.0,
-    "2026-12-21": 1000.0
+    "2026-12-21": 1000.0,
+    "2026-12-22": 1000.0
    },
    "trade": 0,
-   "ultimo_prezzo_del": "2026-12-21",
+   "ultimo_prezzo_del": "2026-12-22",
    "posizione_attuale": "liquidità",
    "prossima_seduta": "liquidità",
+   "cambia": false,
+   "chiusure_stimate": {
+    "BTC-USD": [
+     "2026-12-22"
+    ],
+    "ETH-USD": [
+     "2026-12-22"
+    ],
+    "XRP-USD": [
+     "2026-12-22"
+    ],
+    "LTC-USD": [
+     "2026-12-22"
+    ],
+    "ADA-USD": [
+     "2026-12-22"
+    ]
+   }
+  },
+  {
+   "nome": "2026-12-20-settori-bassa-volatilita",
+   "lega": "promosse",
+   "file": "idee/strategie/2026-12-20-settori-bassa-volatilita.md",
+   "dal": "2026-12-21",
+   "parametri": {
+    "finestra": 126,
+    "primi": 3,
+    "ribilancio": 21
+   },
+   "stato": "attiva",
+   "sospesa_il": null,
+   "favorevole_solo_in": null,
+   "non_aggiunge_nucleo": "non aggiunge al nucleo dopo le tasse",
+   "ticker": "XLK+XLF+XLE+XLV+XLI+XLY+XLP+XLU+XLB",
+   "regola": "bassa_volatilita",
+   "esecuzione": "chiusura",
+   "giorni": 0,
+   "valore": 1000.0,
+   "rendimento": 0.0,
+   "rendimento_oggi": 0.0,
+   "max_drawdown": 0.0,
+   "sharpe": null,
+   "compra_e_tieni": 0.0,
+   "contro_compra_e_tieni": 0.0,
+   "curva": {},
+   "trade": 0,
+   "ultimo_prezzo_del": "2026-12-21",
+   "posizione_attuale": "lungo XLF 33%, lungo XLP 33%, lungo XLU 33%",
+   "prossima_seduta": "lungo XLF 33%, lungo XLP 33%, lungo XLU 33%",
    "cambia": false
   },
   {
@@ -418,7 +603,7 @@
    "contro_compra_e_tieni": 0.0,
    "curva": {},
    "trade": 0,
-   "ultimo_prezzo_del": "2026-12-22",
+   "ultimo_prezzo_del": "2026-12-21",
    "posizione_attuale": "lungo SPY 100%",
    "prossima_seduta": "lungo SPY 100%",
    "cambia": false
@@ -472,12 +657,12 @@
    "esecuzione": "chiusura",
    "giorni": 5,
    "valore": 998.27,
-   "rendimento": -0.0017326807113535736,
-   "rendimento_oggi": -4.004483514227872e-05,
-   "max_drawdown": -0.004668619936265328,
+   "rendimento": -0.0017326811914833984,
+   "rendimento_oggi": -4.0044975847194106e-05,
+   "max_drawdown": -0.004668619755064385,
    "sharpe": null,
    "compra_e_tieni": 0.0005489599371510945,
-   "contro_compra_e_tieni": -0.002281640648504663,
+   "contro_compra_e_tieni": -0.002281641128634419,
    "curva": {
     "2026-12-15": 998.1,
     "2026-12-16": 995.33,
@@ -493,95 +678,80 @@
    "chiusure_stimate": {
     "EXV1.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXV3.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXV4.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXV6.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXH1.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXH3.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXH4.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXH9.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXV2.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXV5.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXH5.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXH7.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
+    ],
+    "BTC-USD": [
+     "2026-12-22"
+    ],
+    "ETH-USD": [
+     "2026-12-22"
+    ],
+    "XRP-USD": [
+     "2026-12-22"
+    ],
+    "LTC-USD": [
+     "2026-12-22"
+    ],
+    "ADA-USD": [
+     "2026-12-22"
     ]
    }
-  },
-  {
-   "nome": "2026-12-13-regime-macro-azioni",
-   "lega": "promosse",
-   "file": "idee/strategie/2026-12-13-regime-macro-azioni.md",
-   "dal": "2026-12-13",
-   "parametri": {
-    "finestra": 252,
-    "media": 0,
-    "rifugio": "IEF",
-    "rischio": "SPY",
-    "soglia": 1.0
-   },
-   "stato": "attiva",
-   "sospesa_il": null,
-   "favorevole_solo_in": "rialzo",
-   "non_aggiunge_nucleo": "non aggiunge al nucleo dopo le tasse",
-   "ticker": "SPY+IEF+fred:NFCI+fred:STLFSI4",
-   "regola": "regime_macro",
-   "esecuzione": "chiusura",
-   "giorni": 7,
-   "valore": 992.46,
-   "rendimento": -0.0075382404884203336,
-   "rendimento_oggi": -0.00016533718525801877,
-   "max_drawdown": -0.012276009068305282,
-   "sharpe": null,
-   "compra_e_tieni": 0.013948899783012836,
-   "contro_compra_e_tieni": -0.02148714027143319,
-   "curva": {
-    "2026-12-14": 1003.27,
-    "2026-12-15": 1004.8,
-    "2026-12-16": 1000.65,
-    "2026-12-17": 993.9,
-    "2026-12-18": 995.14,
-    "2026-12-21": 992.63,
-    "2026-12-22": 992.46
-   },
-   "trade": 1,
-   "ultimo_prezzo_del": "2026-12-22",
-   "posizione_attuale": "lungo IEF 100%",
-   "prossima_seduta": "lungo IEF 100%",
-   "cambia": false
   },
   {
    "nome": "2026-12-13-rsi2-sp500-apertura",
@@ -639,67 +809,26 @@
    "ticker": "SVXY+^VIX+^GSPC",
    "regola": "premio_volatilita",
    "esecuzione": "chiusura",
-   "giorni": 7,
+   "giorni": 6,
    "valore": 1041.17,
    "rendimento": 0.04117008993276472,
    "rendimento_oggi": 0.0,
    "max_drawdown": -0.02423889872788687,
    "sharpe": null,
-   "compra_e_tieni": 0.07197986857676231,
-   "contro_compra_e_tieni": -0.03080977864399756,
+   "compra_e_tieni": 0.07853401708410379,
+   "contro_compra_e_tieni": -0.03736392715133911,
    "curva": {
     "2026-12-14": 987.59,
     "2026-12-15": 975.76,
     "2026-12-16": 994.57,
     "2026-12-17": 1041.69,
     "2026-12-18": 1041.17,
-    "2026-12-21": 1041.17,
-    "2026-12-22": 1041.17
+    "2026-12-21": 1041.17
    },
    "trade": 1,
-   "ultimo_prezzo_del": "2026-12-22",
+   "ultimo_prezzo_del": "2026-12-21",
    "posizione_attuale": "liquidità",
    "prossima_seduta": "liquidità",
-   "cambia": false
-  },
-  {
-   "nome": "2026-12-14-momento-azioni-eurozona",
-   "lega": "da_rivedere",
-   "file": "idee/strategie/2026-12-14-momento-azioni-eurozona.md",
-   "dal": "2026-12-14",
-   "parametri": {
-    "finestra": 252,
-    "primi": 5,
-    "ribilancio": 21,
-    "salto": 21
-   },
-   "stato": "attiva",
-   "sospesa_il": null,
-   "favorevole_solo_in": "neutro",
-   "non_aggiunge_nucleo": "non aggiunge al nucleo dopo le tasse",
-   "ticker": "ASML.AS+SAP.DE+MC.PA+SIE.DE+TTE.PA+ALV.DE+SAN.PA+OR.PA+AIR.PA+SU.PA+DTE.DE+IBE.MC+BNP.PA+ENEL.MI+ISP.MI+SAN.MC+BBVA.MC+AI.PA+CS.PA+MUV2.DE+ITX.MC+EL.PA+RMS.PA+DG.PA+SAF.PA+BAS.DE+BAYN.DE+BMW.DE+MBG.DE+VOW3.DE+ADS.DE+DB1.DE+IFX.DE+ENI.MI+UCG.MI+INGA.AS+AD.AS+KER.PA+RI.PA+BN.PA",
-   "regola": "momento_relativo",
-   "esecuzione": "chiusura",
-   "giorni": 6,
-   "valore": 1030.46,
-   "rendimento": 0.03045714663437371,
-   "rendimento_oggi": 0.007963430535838516,
-   "max_drawdown": -0.0142638698078833,
-   "sharpe": null,
-   "compra_e_tieni": 0.011084260740777951,
-   "contro_compra_e_tieni": 0.019372885893595707,
-   "curva": {
-    "2026-12-15": 988.19,
-    "2026-12-16": 985.74,
-    "2026-12-17": 1001.19,
-    "2026-12-18": 1016.79,
-    "2026-12-21": 1022.32,
-    "2026-12-22": 1030.46
-   },
-   "trade": 5,
-   "ultimo_prezzo_del": "2026-12-22",
-   "posizione_attuale": "lungo ASML.AS 20%, lungo TTE.PA 20%, lungo BAYN.DE 20%, lungo DB1.DE 20%, lungo ENI.MI 20%",
-   "prossima_seduta": "lungo ASML.AS 20%, lungo TTE.PA 20%, lungo BAYN.DE 20%, lungo DB1.DE 20%, lungo ENI.MI 20%",
    "cambia": false
   },
   {
@@ -721,27 +850,261 @@
    "ticker": "SPY+cboeidx:BXM+^VIX",
    "regola": "scambio_livello",
    "esecuzione": "chiusura",
-   "giorni": 7,
-   "valore": 1025.34,
-   "rendimento": 0.025340673980583484,
-   "rendimento_oggi": -0.005552354327665431,
+   "giorni": 6,
+   "valore": 1031.07,
+   "rendimento": 0.031065515055206827,
+   "rendimento_oggi": 0.004089290868853901,
    "max_drawdown": -0.01567684618741405,
    "sharpe": null,
-   "compra_e_tieni": 0.03345989550566286,
-   "contro_compra_e_tieni": -0.00811922152507941,
+   "compra_e_tieni": 0.03581759987238842,
+   "contro_compra_e_tieni": -0.004752084817181639,
    "curva": {
     "2026-12-14": 994.21,
     "2026-12-15": 984.32,
     "2026-12-16": 995.8,
     "2026-12-17": 1012.42,
     "2026-12-18": 1026.87,
-    "2026-12-21": 1031.07,
-    "2026-12-22": 1025.34
+    "2026-12-21": 1031.07
    },
-   "trade": 2,
-   "ultimo_prezzo_del": "2026-12-22",
-   "posizione_attuale": "lungo SPY 100%",
+   "trade": 1,
+   "ultimo_prezzo_del": "2026-12-21",
+   "posizione_attuale": "lungo cboeidx:BXM 100%",
    "prossima_seduta": "lungo SPY 100%",
+   "cambia": true
+  },
+  {
+   "nome": "2026-12-13-semestre-invernale",
+   "lega": "da_rivedere",
+   "file": "idee/strategie/2026-12-13-semestre-invernale.md",
+   "dal": "2026-12-13",
+   "parametri": {
+    "fine": "04-30",
+    "inizio": "11-01"
+   },
+   "stato": "attiva",
+   "sospesa_il": null,
+   "favorevole_solo_in": null,
+   "non_aggiunge_nucleo": "non aggiunge al nucleo dopo le tasse",
+   "ticker": "SPY+QQQ+DIA+IWM+EFA",
+   "regola": "calendario",
+   "esecuzione": "chiusura",
+   "giorni": 6,
+   "valore": 1029.21,
+   "rendimento": 0.029210193304646248,
+   "rendimento_oggi": 0.004892822194059937,
+   "max_drawdown": -0.022686608439106304,
+   "sharpe": null,
+   "compra_e_tieni": 0.029223586323920747,
+   "contro_compra_e_tieni": -1.3393019274417385e-05,
+   "curva": {
+    "2026-12-14": 989.41,
+    "2026-12-15": 977.31,
+    "2026-12-16": 985.3,
+    "2026-12-17": 1013.32,
+    "2026-12-18": 1024.2,
+    "2026-12-21": 1029.21
+   },
+   "trade": 5,
+   "ultimo_prezzo_del": "2026-12-21",
+   "posizione_attuale": "lungo SPY 20%, lungo QQQ 20%, lungo DIA 20%, lungo IWM 20%, lungo EFA 20%",
+   "prossima_seduta": "lungo SPY 20%, lungo QQQ 20%, lungo DIA 20%, lungo IWM 20%, lungo EFA 20%",
+   "cambia": false
+  },
+  {
+   "nome": "2026-12-14-momento-azioni-eurozona",
+   "lega": "da_rivedere",
+   "file": "idee/strategie/2026-12-14-momento-azioni-eurozona.md",
+   "dal": "2026-12-14",
+   "parametri": {
+    "finestra": 252,
+    "primi": 5,
+    "ribilancio": 21,
+    "salto": 21
+   },
+   "stato": "attiva",
+   "sospesa_il": null,
+   "favorevole_solo_in": "neutro",
+   "non_aggiunge_nucleo": "non aggiunge al nucleo dopo le tasse",
+   "ticker": "ASML.AS+SAP.DE+MC.PA+SIE.DE+TTE.PA+ALV.DE+SAN.PA+OR.PA+AIR.PA+SU.PA+DTE.DE+IBE.MC+BNP.PA+ENEL.MI+ISP.MI+SAN.MC+BBVA.MC+AI.PA+CS.PA+MUV2.DE+ITX.MC+EL.PA+RMS.PA+DG.PA+SAF.PA+BAS.DE+BAYN.DE+BMW.DE+MBG.DE+VOW3.DE+ADS.DE+DB1.DE+IFX.DE+ENI.MI+UCG.MI+INGA.AS+AD.AS+KER.PA+RI.PA+BN.PA",
+   "regola": "momento_relativo",
+   "esecuzione": "chiusura",
+   "giorni": 6,
+   "valore": 1027.1,
+   "rendimento": 0.027104793201059074,
+   "rendimento_oggi": 0.004684255193080393,
+   "max_drawdown": -0.0142638698078833,
+   "sharpe": null,
+   "compra_e_tieni": 0.009415392948399104,
+   "contro_compra_e_tieni": 0.01768940025265988,
+   "curva": {
+    "2026-12-15": 988.19,
+    "2026-12-16": 985.74,
+    "2026-12-17": 1001.19,
+    "2026-12-18": 1016.79,
+    "2026-12-21": 1022.32,
+    "2026-12-22": 1027.1
+   },
+   "trade": 5,
+   "ultimo_prezzo_del": "2026-12-22",
+   "posizione_attuale": "lungo ASML.AS 20%, lungo TTE.PA 20%, lungo BAYN.DE 20%, lungo DB1.DE 20%, lungo ENI.MI 20%",
+   "prossima_seduta": "lungo ASML.AS 20%, lungo TTE.PA 20%, lungo BAYN.DE 20%, lungo DB1.DE 20%, lungo ENI.MI 20%",
+   "cambia": false,
+   "chiusure_stimate": {
+    "ASML.AS": [
+     "2026-12-22"
+    ],
+    "SAP.DE": [
+     "2026-12-22"
+    ],
+    "MC.PA": [
+     "2026-12-22"
+    ],
+    "SIE.DE": [
+     "2026-12-22"
+    ],
+    "TTE.PA": [
+     "2026-12-22"
+    ],
+    "ALV.DE": [
+     "2026-12-22"
+    ],
+    "SAN.PA": [
+     "2026-12-22"
+    ],
+    "OR.PA": [
+     "2026-12-22"
+    ],
+    "AIR.PA": [
+     "2026-12-22"
+    ],
+    "SU.PA": [
+     "2026-12-22"
+    ],
+    "DTE.DE": [
+     "2026-12-22"
+    ],
+    "IBE.MC": [
+     "2026-12-22"
+    ],
+    "BNP.PA": [
+     "2026-12-22"
+    ],
+    "ENEL.MI": [
+     "2026-12-22"
+    ],
+    "ISP.MI": [
+     "2026-12-22"
+    ],
+    "BBVA.MC": [
+     "2026-12-22"
+    ],
+    "AI.PA": [
+     "2026-12-22"
+    ],
+    "CS.PA": [
+     "2026-12-22"
+    ],
+    "MUV2.DE": [
+     "2026-12-22"
+    ],
+    "ITX.MC": [
+     "2026-12-22"
+    ],
+    "EL.PA": [
+     "2026-12-22"
+    ],
+    "RMS.PA": [
+     "2026-12-22"
+    ],
+    "DG.PA": [
+     "2026-12-22"
+    ],
+    "SAF.PA": [
+     "2026-12-22"
+    ],
+    "BAS.DE": [
+     "2026-12-22"
+    ],
+    "BAYN.DE": [
+     "2026-12-22"
+    ],
+    "BMW.DE": [
+     "2026-12-22"
+    ],
+    "MBG.DE": [
+     "2026-12-22"
+    ],
+    "VOW3.DE": [
+     "2026-12-22"
+    ],
+    "ADS.DE": [
+     "2026-12-22"
+    ],
+    "DB1.DE": [
+     "2026-12-22"
+    ],
+    "IFX.DE": [
+     "2026-12-22"
+    ],
+    "ENI.MI": [
+     "2026-12-22"
+    ],
+    "UCG.MI": [
+     "2026-12-22"
+    ],
+    "INGA.AS": [
+     "2026-12-22"
+    ],
+    "AD.AS": [
+     "2026-12-22"
+    ],
+    "KER.PA": [
+     "2026-12-22"
+    ],
+    "RI.PA": [
+     "2026-12-22"
+    ],
+    "BN.PA": [
+     "2026-12-22"
+    ]
+   }
+  },
+  {
+   "nome": "2026-12-13-premio-volatilita-azioni",
+   "lega": "da_rivedere",
+   "file": "idee/strategie/2026-12-13-premio-volatilita-azioni.md",
+   "dal": "2026-12-13",
+   "parametri": {
+    "finestra": 10,
+    "soglia": 0.0
+   },
+   "stato": "attiva",
+   "sospesa_il": null,
+   "favorevole_solo_in": null,
+   "non_aggiunge_nucleo": "non aggiunge al nucleo dopo le tasse",
+   "ticker": "SPY+^VIX+^GSPC",
+   "regola": "premio_volatilita",
+   "esecuzione": "chiusura",
+   "giorni": 6,
+   "valore": 1019.13,
+   "rendimento": 0.0191275828124855,
+   "rendimento_oggi": 0.0,
+   "max_drawdown": -0.02370653934968625,
+   "sharpe": null,
+   "compra_e_tieni": 0.04051504442773046,
+   "contro_compra_e_tieni": -0.021387461615245115,
+   "curva": {
+    "2026-12-14": 988.86,
+    "2026-12-15": 976.29,
+    "2026-12-16": 987.04,
+    "2026-12-17": 1019.64,
+    "2026-12-18": 1019.13,
+    "2026-12-21": 1019.13
+   },
+   "trade": 1,
+   "ultimo_prezzo_del": "2026-12-21",
+   "posizione_attuale": "liquidità",
+   "prossima_seduta": "liquidità",
    "cambia": false
   },
   {
@@ -762,105 +1125,26 @@
    "ticker": "XLK+XLF+XLE+XLV+XLI+XLY+XLP+XLU+XLB",
    "regola": "momento_relativo",
    "esecuzione": "chiusura",
-   "giorni": 7,
-   "valore": 1024.76,
-   "rendimento": 0.024756643689768598,
-   "rendimento_oggi": 0.008634695219736192,
+   "giorni": 6,
+   "valore": 1015.98,
+   "rendimento": 0.015983932088039055,
+   "rendimento_oggi": 0.007932392778683984,
    "max_drawdown": -0.02640201600851033,
    "sharpe": null,
-   "compra_e_tieni": 0.02157800342649363,
-   "contro_compra_e_tieni": 0.0031786402632750423,
+   "compra_e_tieni": 0.020227341465558046,
+   "contro_compra_e_tieni": -0.004243409377519015,
    "curva": {
     "2026-12-14": 990.96,
     "2026-12-15": 973.6,
     "2026-12-16": 977.95,
     "2026-12-17": 995.82,
     "2026-12-18": 1007.99,
-    "2026-12-21": 1015.98,
-    "2026-12-22": 1024.76
+    "2026-12-21": 1015.98
    },
    "trade": 3,
-   "ultimo_prezzo_del": "2026-12-22",
+   "ultimo_prezzo_del": "2026-12-21",
    "posizione_attuale": "lungo XLF 33%, lungo XLE 33%, lungo XLV 33%",
-   "prossima_seduta": "lungo XLE 33%, lungo XLV 33%, lungo XLP 33%",
-   "cambia": true
-  },
-  {
-   "nome": "2026-12-13-semestre-invernale",
-   "lega": "da_rivedere",
-   "file": "idee/strategie/2026-12-13-semestre-invernale.md",
-   "dal": "2026-12-13",
-   "parametri": {
-    "fine": "04-30",
-    "inizio": "11-01"
-   },
-   "stato": "attiva",
-   "sospesa_il": null,
-   "favorevole_solo_in": null,
-   "non_aggiunge_nucleo": "non aggiunge al nucleo dopo le tasse",
-   "ticker": "SPY+QQQ+DIA+IWM+EFA",
-   "regola": "calendario",
-   "esecuzione": "chiusura",
-   "giorni": 7,
-   "valore": 1024.46,
-   "rendimento": 0.024455115672718852,
-   "rendimento_oggi": -0.004620122947538677,
-   "max_drawdown": -0.022686608439106304,
-   "sharpe": null,
-   "compra_e_tieni": 0.024469627754593493,
-   "contro_compra_e_tieni": -1.45120818747273e-05,
-   "curva": {
-    "2026-12-14": 989.41,
-    "2026-12-15": 977.31,
-    "2026-12-16": 985.3,
-    "2026-12-17": 1013.32,
-    "2026-12-18": 1024.2,
-    "2026-12-21": 1029.21,
-    "2026-12-22": 1024.46
-   },
-   "trade": 5,
-   "ultimo_prezzo_del": "2026-12-22",
-   "posizione_attuale": "lungo SPY 20%, lungo QQQ 20%, lungo DIA 20%, lungo IWM 20%, lungo EFA 20%",
-   "prossima_seduta": "lungo SPY 20%, lungo QQQ 20%, lungo DIA 20%, lungo IWM 20%, lungo EFA 20%",
-   "cambia": false
-  },
-  {
-   "nome": "2026-12-13-premio-volatilita-azioni",
-   "lega": "da_rivedere",
-   "file": "idee/strategie/2026-12-13-premio-volatilita-azioni.md",
-   "dal": "2026-12-13",
-   "parametri": {
-    "finestra": 10,
-    "soglia": 0.0
-   },
-   "stato": "attiva",
-   "sospesa_il": null,
-   "favorevole_solo_in": null,
-   "non_aggiunge_nucleo": "non aggiunge al nucleo dopo le tasse",
-   "ticker": "SPY+^VIX+^GSPC",
-   "regola": "premio_volatilita",
-   "esecuzione": "chiusura",
-   "giorni": 7,
-   "valore": 1019.13,
-   "rendimento": 0.0191275828124855,
-   "rendimento_oggi": 0.0,
-   "max_drawdown": -0.02370653934968625,
-   "sharpe": null,
-   "compra_e_tieni": 0.03523058288567582,
-   "contro_compra_e_tieni": -0.0161030000731904,
-   "curva": {
-    "2026-12-14": 988.86,
-    "2026-12-15": 976.29,
-    "2026-12-16": 987.04,
-    "2026-12-17": 1019.64,
-    "2026-12-18": 1019.13,
-    "2026-12-21": 1019.13,
-    "2026-12-22": 1019.13
-   },
-   "trade": 1,
-   "ultimo_prezzo_del": "2026-12-22",
-   "posizione_attuale": "liquidità",
-   "prossima_seduta": "liquidità",
+   "prossima_seduta": "lungo XLF 33%, lungo XLE 33%, lungo XLV 33%",
    "cambia": false
   },
   {
@@ -881,27 +1165,185 @@
    "ticker": "SPY+cboeidx:CLL",
    "regola": "regime_macro",
    "esecuzione": "chiusura",
-   "giorni": 7,
+   "giorni": 6,
    "valore": 1014.2,
    "rendimento": 0.01420080492550424,
-   "rendimento_oggi": 0.0,
+   "rendimento_oggi": 0.005034177469282586,
    "max_drawdown": -0.0026813081372104586,
    "sharpe": null,
-   "compra_e_tieni": 0.0251155701496506,
-   "contro_compra_e_tieni": -0.010914765224146436,
+   "compra_e_tieni": 0.02745423802312197,
+   "contro_compra_e_tieni": -0.013253433097617631,
    "curva": {
     "2026-12-14": 998.04,
     "2026-12-15": 997.32,
     "2026-12-16": 998.68,
     "2026-12-17": 998.52,
     "2026-12-18": 1009.12,
-    "2026-12-21": 1014.2,
-    "2026-12-22": 1014.2
+    "2026-12-21": 1014.2
+   },
+   "trade": 1,
+   "ultimo_prezzo_del": "2026-12-21",
+   "posizione_attuale": "lungo cboeidx:CLL 100%",
+   "prossima_seduta": "lungo cboeidx:CLL 100%",
+   "cambia": false
+  },
+  {
+   "nome": "2026-12-13-watchlist-momento",
+   "lega": "da_rivedere",
+   "file": "idee/strategie/2026-12-13-watchlist-momento.md",
+   "dal": "2026-12-13",
+   "parametri": {
+    "finestra": 126,
+    "primi": 5,
+    "ribilancio": 21,
+    "salto": 21
+   },
+   "stato": "attiva",
+   "sospesa_il": null,
+   "favorevole_solo_in": null,
+   "non_aggiunge_nucleo": "non aggiunge al nucleo dopo le tasse",
+   "ticker": "NVDA+AVGO+MSFT+AAOI+TER+SSYS+KTOS+ETN+BWXT+RIGL+TSM+MU+AMD+GOOGL+AMZN+META+ORCL+LLY+MARA+GILT",
+   "regola": "momento_relativo",
+   "esecuzione": "chiusura",
+   "giorni": 6,
+   "valore": 1007.71,
+   "rendimento": 0.007708525407214006,
+   "rendimento_oggi": 0.007295284354975038,
+   "max_drawdown": -0.04208756776405398,
+   "sharpe": null,
+   "compra_e_tieni": 0.06823730874229605,
+   "contro_compra_e_tieni": -0.06052878333508215,
+   "curva": {
+    "2026-12-14": 972.25,
+    "2026-12-15": 957.91,
+    "2026-12-16": 960.97,
+    "2026-12-17": 995.54,
+    "2026-12-18": 1000.41,
+    "2026-12-21": 1007.71
+   },
+   "trade": 5,
+   "ultimo_prezzo_del": "2026-12-21",
+   "posizione_attuale": "lungo MSFT 20%, lungo RIGL 20%, lungo AMZN 20%, lungo META 20%, lungo LLY 20%",
+   "prossima_seduta": "lungo MSFT 20%, lungo RIGL 20%, lungo AMZN 20%, lungo META 20%, lungo LLY 20%",
+   "cambia": false
+  },
+  {
+   "nome": "2026-12-13-momento-asset-class",
+   "lega": "da_rivedere",
+   "file": "idee/strategie/2026-12-13-momento-asset-class.md",
+   "dal": "2026-12-13",
+   "parametri": {
+    "finestra": 252,
+    "primi": 3,
+    "ribilancio": 21,
+    "salto": 21
+   },
+   "stato": "attiva",
+   "sospesa_il": null,
+   "favorevole_solo_in": null,
+   "non_aggiunge_nucleo": "non aggiunge al nucleo dopo le tasse",
+   "ticker": "SPY+EFA+EEM+IWM+TLT+IEF+GLD+DBC+VNQ",
+   "regola": "momento_relativo",
+   "esecuzione": "chiusura",
+   "giorni": 6,
+   "valore": 1007.22,
+   "rendimento": 0.007218755531781751,
+   "rendimento_oggi": -0.0042908118640192896,
+   "max_drawdown": -0.015506478216616548,
+   "sharpe": null,
+   "compra_e_tieni": 0.004466714354047552,
+   "contro_compra_e_tieni": 0.0027520411777342134,
+   "curva": {
+    "2026-12-14": 991.63,
+    "2026-12-15": 984.49,
+    "2026-12-16": 994.03,
+    "2026-12-17": 1014.44,
+    "2026-12-18": 1011.56,
+    "2026-12-21": 1007.22
+   },
+   "trade": 3,
+   "ultimo_prezzo_del": "2026-12-21",
+   "posizione_attuale": "lungo EEM 33%, lungo DBC 33%, lungo VNQ 33%",
+   "prossima_seduta": "lungo EEM 33%, lungo DBC 33%, lungo VNQ 33%",
+   "cambia": false
+  },
+  {
+   "nome": "2026-12-13-rotazione-paesi-europa",
+   "lega": "da_rivedere",
+   "file": "idee/strategie/2026-12-13-rotazione-paesi-europa.md",
+   "dal": "2026-12-13",
+   "parametri": {
+    "finestra": 252,
+    "primi": 3,
+    "ribilancio": 21,
+    "salto": 21
+   },
+   "stato": "attiva",
+   "sospesa_il": null,
+   "favorevole_solo_in": null,
+   "non_aggiunge_nucleo": "non aggiunge al nucleo dopo le tasse",
+   "ticker": "EWI+EWG+EWQ+EWP+EWU+EWN+EWL+EWD",
+   "regola": "momento_relativo",
+   "esecuzione": "chiusura",
+   "giorni": 6,
+   "valore": 1005.88,
+   "rendimento": 0.005883128010564009,
+   "rendimento_oggi": 0.008255161713173094,
+   "max_drawdown": -0.020491041985729264,
+   "sharpe": null,
+   "compra_e_tieni": 0.0064804720693874,
+   "contro_compra_e_tieni": -0.0005973440588232961,
+   "curva": {
+    "2026-12-14": 991.91,
+    "2026-12-15": 982.04,
+    "2026-12-16": 979.51,
+    "2026-12-17": 994.9,
+    "2026-12-18": 997.65,
+    "2026-12-21": 1005.88
+   },
+   "trade": 3,
+   "ultimo_prezzo_del": "2026-12-21",
+   "posizione_attuale": "lungo EWP 33%, lungo EWU 33%, lungo EWN 33%",
+   "prossima_seduta": "lungo EWP 33%, lungo EWN 33%, lungo EWL 33%",
+   "cambia": true
+  },
+  {
+   "nome": "2026-12-13-vendita-put-filtro-vix",
+   "lega": "da_rivedere",
+   "file": "idee/strategie/2026-12-13-vendita-put-filtro-vix.md",
+   "dal": "2026-12-13",
+   "parametri": {
+    "soglia": 0.95,
+    "uscita": 1.0
+   },
+   "stato": "attiva",
+   "sospesa_il": null,
+   "favorevole_solo_in": "rialzo",
+   "non_aggiunge_nucleo": "non aggiunge al nucleo dopo le tasse",
+   "ticker": "^PUT+^VIX+^VIX3M",
+   "regola": "struttura_vix",
+   "esecuzione": "chiusura",
+   "giorni": 7,
+   "valore": 1003.38,
+   "rendimento": 0.0033751554016681062,
+   "rendimento_oggi": -0.0010519228500271982,
+   "max_drawdown": -0.0010519228500270872,
+   "sharpe": null,
+   "compra_e_tieni": 0.017816109984011064,
+   "contro_compra_e_tieni": -0.014440954582343011,
+   "curva": {
+    "2026-12-14": 1000.0,
+    "2026-12-15": 1000.0,
+    "2026-12-16": 1000.0,
+    "2026-12-17": 1000.0,
+    "2026-12-18": 1001.29,
+    "2026-12-21": 1004.43,
+    "2026-12-22": 1003.38
    },
    "trade": 1,
    "ultimo_prezzo_del": "2026-12-22",
-   "posizione_attuale": "lungo cboeidx:CLL 100%",
-   "prossima_seduta": "lungo cboeidx:CLL 100%",
+   "posizione_attuale": "lungo ^PUT 100%",
+   "prossima_seduta": "lungo ^PUT 100%",
    "cambia": false
   },
   {
@@ -923,252 +1365,21 @@
    "ticker": "XLK+XLF+XLE+XLV+XLI+XLY+XLP+XLU+XLB+SHY",
    "regola": "momento_doppio",
    "esecuzione": "chiusura",
-   "giorni": 2,
-   "valore": 1012.68,
-   "rendimento": 0.012677856472232962,
-   "rendimento_oggi": 0.009996480692883763,
+   "giorni": 1,
+   "valore": 1002.65,
+   "rendimento": 0.0026548367549852347,
+   "rendimento_oggi": 0.0026548367549852525,
    "max_drawdown": 0.0,
    "sharpe": null,
-   "compra_e_tieni": 0.00499099333595554,
-   "contro_compra_e_tieni": 0.007686863136277452,
+   "compra_e_tieni": 0.003561318064881469,
+   "contro_compra_e_tieni": -0.0009064813098962077,
    "curva": {
-    "2026-12-21": 1002.65,
-    "2026-12-22": 1012.68
+    "2026-12-21": 1002.65
    },
    "trade": 3,
-   "ultimo_prezzo_del": "2026-12-22",
+   "ultimo_prezzo_del": "2026-12-21",
    "posizione_attuale": "lungo XLE 33%, lungo XLV 33%, lungo XLP 33%",
    "prossima_seduta": "lungo XLE 33%, lungo XLV 33%, lungo XLP 33%",
-   "cambia": false
-  },
-  {
-   "nome": "2026-12-13-watchlist-momento",
-   "lega": "da_rivedere",
-   "file": "idee/strategie/2026-12-13-watchlist-momento.md",
-   "dal": "2026-12-13",
-   "parametri": {
-    "finestra": 126,
-    "primi": 5,
-    "ribilancio": 21,
-    "salto": 21
-   },
-   "stato": "attiva",
-   "sospesa_il": null,
-   "favorevole_solo_in": null,
-   "non_aggiunge_nucleo": "non aggiunge al nucleo dopo le tasse",
-   "ticker": "NVDA+AVGO+MSFT+AAOI+TER+SSYS+KTOS+ETN+BWXT+RIGL+TSM+MU+AMD+GOOGL+AMZN+META+ORCL+LLY+MARA+GILT",
-   "regola": "momento_relativo",
-   "esecuzione": "chiusura",
-   "giorni": 7,
-   "valore": 1012.6,
-   "rendimento": 0.012597771024371651,
-   "rendimento_oggi": 0.004851845046345978,
-   "max_drawdown": -0.04208756776405398,
-   "sharpe": null,
-   "compra_e_tieni": 0.04185707907635017,
-   "contro_compra_e_tieni": -0.02925930805197845,
-   "curva": {
-    "2026-12-14": 972.25,
-    "2026-12-15": 957.91,
-    "2026-12-16": 960.97,
-    "2026-12-17": 995.54,
-    "2026-12-18": 1000.41,
-    "2026-12-21": 1007.71,
-    "2026-12-22": 1012.6
-   },
-   "trade": 5,
-   "ultimo_prezzo_del": "2026-12-22",
-   "posizione_attuale": "lungo MSFT 20%, lungo RIGL 20%, lungo AMZN 20%, lungo META 20%, lungo LLY 20%",
-   "prossima_seduta": "lungo MSFT 20%, lungo RIGL 20%, lungo AMZN 20%, lungo META 20%, lungo LLY 20%",
-   "cambia": false
-  },
-  {
-   "nome": "2026-12-13-rotazione-paesi-europa",
-   "lega": "da_rivedere",
-   "file": "idee/strategie/2026-12-13-rotazione-paesi-europa.md",
-   "dal": "2026-12-13",
-   "parametri": {
-    "finestra": 252,
-    "primi": 3,
-    "ribilancio": 21,
-    "salto": 21
-   },
-   "stato": "attiva",
-   "sospesa_il": null,
-   "favorevole_solo_in": null,
-   "non_aggiunge_nucleo": "non aggiunge al nucleo dopo le tasse",
-   "ticker": "EWI+EWG+EWQ+EWP+EWU+EWN+EWL+EWD",
-   "regola": "momento_relativo",
-   "esecuzione": "chiusura",
-   "giorni": 7,
-   "valore": 1008.34,
-   "rendimento": 0.008335340107308964,
-   "rendimento_oggi": 0.002437869796658108,
-   "max_drawdown": -0.020491041985729264,
-   "sharpe": null,
-   "compra_e_tieni": 0.011367158399889554,
-   "contro_compra_e_tieni": -0.003031818292580624,
-   "curva": {
-    "2026-12-14": 991.91,
-    "2026-12-15": 982.04,
-    "2026-12-16": 979.51,
-    "2026-12-17": 994.9,
-    "2026-12-18": 997.65,
-    "2026-12-21": 1005.88,
-    "2026-12-22": 1008.34
-   },
-   "trade": 4,
-   "ultimo_prezzo_del": "2026-12-22",
-   "posizione_attuale": "lungo EWP 33%, lungo EWN 33%, lungo EWL 33%",
-   "prossima_seduta": "lungo EWP 33%, lungo EWN 33%, lungo EWL 33%",
-   "cambia": false
-  },
-  {
-   "nome": "2026-12-20-paesi-bassa-volatilita",
-   "lega": "da_rivedere",
-   "file": "idee/strategie/2026-12-20-paesi-bassa-volatilita.md",
-   "dal": "2026-12-21",
-   "parametri": {
-    "finestra": 63,
-    "primi": 3,
-    "ribilancio": 21
-   },
-   "stato": "attiva",
-   "sospesa_il": null,
-   "favorevole_solo_in": null,
-   "non_aggiunge_nucleo": "non aggiunge al nucleo dopo le tasse",
-   "ticker": "EWG+EWU+EWQ+EWI+EWP+EWN+EWL+EWD+EWJ+EWA+EWC+EWH",
-   "regola": "bassa_volatilita",
-   "esecuzione": "chiusura",
-   "giorni": 1,
-   "valore": 1006.65,
-   "rendimento": 0.006648109105182876,
-   "rendimento_oggi": 0.00664810910518284,
-   "max_drawdown": 0.0,
-   "sharpe": null,
-   "compra_e_tieni": 0.005320404954255009,
-   "contro_compra_e_tieni": 0.001327704150927957,
-   "curva": {
-    "2026-12-22": 1006.65
-   },
-   "trade": 3,
-   "ultimo_prezzo_del": "2026-12-22",
-   "posizione_attuale": "lungo EWU 33%, lungo EWQ 33%, lungo EWL 33%",
-   "prossima_seduta": "lungo EWU 33%, lungo EWQ 33%, lungo EWL 33%",
-   "cambia": false
-  },
-  {
-   "nome": "2026-12-13-momento-asset-class",
-   "lega": "da_rivedere",
-   "file": "idee/strategie/2026-12-13-momento-asset-class.md",
-   "dal": "2026-12-13",
-   "parametri": {
-    "finestra": 252,
-    "primi": 3,
-    "ribilancio": 21,
-    "salto": 21
-   },
-   "stato": "attiva",
-   "sospesa_il": null,
-   "favorevole_solo_in": null,
-   "non_aggiunge_nucleo": "non aggiunge al nucleo dopo le tasse",
-   "ticker": "SPY+EFA+EEM+IWM+TLT+IEF+GLD+DBC+VNQ",
-   "regola": "momento_relativo",
-   "esecuzione": "chiusura",
-   "giorni": 7,
-   "valore": 1005.46,
-   "rendimento": 0.005459810662561404,
-   "rendimento_oggi": -0.0017463384786670648,
-   "max_drawdown": -0.015506478216616548,
-   "sharpe": null,
-   "compra_e_tieni": 0.0024845509206743444,
-   "contro_compra_e_tieni": 0.0029752597418870436,
-   "curva": {
-    "2026-12-14": 991.63,
-    "2026-12-15": 984.49,
-    "2026-12-16": 994.03,
-    "2026-12-17": 1014.44,
-    "2026-12-18": 1011.56,
-    "2026-12-21": 1007.22,
-    "2026-12-22": 1005.46
-   },
-   "trade": 3,
-   "ultimo_prezzo_del": "2026-12-22",
-   "posizione_attuale": "lungo EEM 33%, lungo DBC 33%, lungo VNQ 33%",
-   "prossima_seduta": "lungo EEM 33%, lungo DBC 33%, lungo VNQ 33%",
-   "cambia": false
-  },
-  {
-   "nome": "2026-12-20-settori-vicino-massimi",
-   "lega": "da_rivedere",
-   "file": "idee/strategie/2026-12-20-settori-vicino-massimi.md",
-   "dal": "2026-12-21",
-   "parametri": {
-    "finestra": 252,
-    "primi": 3,
-    "ribilancio": 21
-   },
-   "stato": "attiva",
-   "sospesa_il": null,
-   "favorevole_solo_in": "neutro",
-   "non_aggiunge_nucleo": "non aggiunge al nucleo dopo le tasse",
-   "ticker": "XLK+XLF+XLE+XLV+XLI+XLY+XLP+XLU+XLB",
-   "regola": "vicino_massimi",
-   "esecuzione": "chiusura",
-   "giorni": 1,
-   "valore": 1003.59,
-   "rendimento": 0.0035899397271743627,
-   "rendimento_oggi": 0.003589939727174362,
-   "max_drawdown": 0.0,
-   "sharpe": null,
-   "compra_e_tieni": 0.0015687780503965687,
-   "contro_compra_e_tieni": 0.002021161676777865,
-   "curva": {
-    "2026-12-22": 1003.59
-   },
-   "trade": 3,
-   "ultimo_prezzo_del": "2026-12-22",
-   "posizione_attuale": "lungo XLV 33%, lungo XLY 33%, lungo XLP 33%",
-   "prossima_seduta": "lungo XLV 33%, lungo XLY 33%, lungo XLP 33%",
-   "cambia": false
-  },
-  {
-   "nome": "2026-12-13-vendita-put-filtro-vix",
-   "lega": "da_rivedere",
-   "file": "idee/strategie/2026-12-13-vendita-put-filtro-vix.md",
-   "dal": "2026-12-13",
-   "parametri": {
-    "soglia": 0.95,
-    "uscita": 1.0
-   },
-   "stato": "attiva",
-   "sospesa_il": null,
-   "favorevole_solo_in": "rialzo",
-   "non_aggiunge_nucleo": "non aggiunge al nucleo dopo le tasse",
-   "ticker": "^PUT+^VIX+^VIX3M",
-   "regola": "struttura_vix",
-   "esecuzione": "chiusura",
-   "giorni": 7,
-   "valore": 1002.47,
-   "rendimento": 0.0024734761352400714,
-   "rendimento_oggi": -0.0019496237394254212,
-   "max_drawdown": -0.0019496237394254212,
-   "sharpe": null,
-   "compra_e_tieni": 0.016901453408683098,
-   "contro_compra_e_tieni": -0.014427977273443048,
-   "curva": {
-    "2026-12-14": 1000.0,
-    "2026-12-15": 1000.0,
-    "2026-12-16": 1000.0,
-    "2026-12-17": 1000.0,
-    "2026-12-18": 1001.29,
-    "2026-12-21": 1004.43,
-    "2026-12-22": 1002.47
-   },
-   "trade": 1,
-   "ultimo_prezzo_del": "2026-12-22",
-   "posizione_attuale": "lungo ^PUT 100%",
-   "prossima_seduta": "lungo ^PUT 100%",
    "cambia": false
   },
   {
@@ -1213,7 +1424,7 @@
    "giorni": 6,
    "valore": 1001.52,
    "rendimento": 0.00151792255427452,
-   "rendimento_oggi": 0.00110359214651506,
+   "rendimento_oggi": 0.001103592146515061,
    "max_drawdown": 0.0,
    "sharpe": null,
    "compra_e_tieni": 0.0011071762092993431,
@@ -1230,7 +1441,24 @@
    "ultimo_prezzo_del": "2026-12-21",
    "posizione_attuale": "filtro-200-giorni-nasdaq-leva 11%, rsi2-sp500 30%, tendenza-cripto-cinque 17%, vendita-put-filtro-vix 42%",
    "prossima_seduta": "filtro-200-giorni-nasdaq-leva 11%, rsi2-sp500 30%, tendenza-cripto-cinque 17%, vendita-put-filtro-vix 42%",
-   "cambia": false
+   "cambia": false,
+   "chiusure_stimate": {
+    "BTC-USD": [
+     "2026-12-22"
+    ],
+    "ETH-USD": [
+     "2026-12-22"
+    ],
+    "XRP-USD": [
+     "2026-12-22"
+    ],
+    "LTC-USD": [
+     "2026-12-22"
+    ],
+    "ADA-USD": [
+     "2026-12-22"
+    ]
+   }
   },
   {
    "nome": "2026-12-13-deriva-utili-medie-usa",
@@ -1249,25 +1477,24 @@
    "ticker": "WSM+RS+CSL+LII+TTC+SNA+MKSI+OC+DCI+GGG+NDSN+JKHY+MANH+POOL+WST+TXRH+DPZ+CHE+EXPO+ROL+FDS+MSA+AOS+ATR+BMI+CBSH+CW+EME+EXP+FIX+GATX+ITT+KNX+LECO+LSTR+MUSA+NEU+ORI+RLI+SCI+SEIC+THO+UFPI+WSO+WTS+WWD+sue:WSM+sue:RS+sue:CSL+sue:LII+sue:TTC+sue:SNA+sue:MKSI+sue:OC+sue:DCI+sue:GGG+sue:NDSN+sue:JKHY+sue:MANH+sue:POOL+sue:WST+sue:TXRH+sue:DPZ+sue:CHE+sue:EXPO+sue:ROL+sue:FDS+sue:MSA+sue:AOS+sue:ATR+sue:BMI+sue:CBSH+sue:CW+sue:EME+sue:EXP+sue:FIX+sue:GATX+sue:ITT+sue:KNX+sue:LECO+sue:LSTR+sue:MUSA+sue:NEU+sue:ORI+sue:RLI+sue:SCI+sue:SEIC+sue:THO+sue:UFPI+sue:WSO+sue:WTS+sue:WWD",
    "regola": "deriva_utili",
    "esecuzione": "chiusura",
-   "giorni": 7,
+   "giorni": 6,
    "valore": 1000.0,
    "rendimento": 0.0,
    "rendimento_oggi": 0.0,
    "max_drawdown": 0.0,
    "sharpe": null,
-   "compra_e_tieni": -0.013156918329230272,
-   "contro_compra_e_tieni": 0.01315691832923028,
+   "compra_e_tieni": -0.012297724603355653,
+   "contro_compra_e_tieni": 0.012297724603355618,
    "curva": {
     "2026-12-14": 1000.0,
     "2026-12-15": 1000.0,
     "2026-12-16": 1000.0,
     "2026-12-17": 1000.0,
     "2026-12-18": 1000.0,
-    "2026-12-21": 1000.0,
-    "2026-12-22": 1000.0
+    "2026-12-21": 1000.0
    },
    "trade": 0,
-   "ultimo_prezzo_del": "2026-12-22",
+   "ultimo_prezzo_del": "2026-12-21",
    "posizione_attuale": "liquidità",
    "prossima_seduta": "liquidità",
    "cambia": false
@@ -1290,25 +1517,24 @@
    "ticker": "SPY+QQQ+DIA+IWM+EFA",
    "regola": "paniere_rsi",
    "esecuzione": "chiusura",
-   "giorni": 7,
+   "giorni": 6,
    "valore": 1000.0,
    "rendimento": 0.0,
    "rendimento_oggi": 0.0,
    "max_drawdown": 0.0,
    "sharpe": null,
-   "compra_e_tieni": 0.024409628842797515,
-   "contro_compra_e_tieni": -0.024409628842797473,
+   "compra_e_tieni": 0.029223586323920747,
+   "contro_compra_e_tieni": -0.0292235863239207,
    "curva": {
     "2026-12-14": 1000.0,
     "2026-12-15": 1000.0,
     "2026-12-16": 1000.0,
     "2026-12-17": 1000.0,
     "2026-12-18": 1000.0,
-    "2026-12-21": 1000.0,
-    "2026-12-22": 1000.0
+    "2026-12-21": 1000.0
    },
    "trade": 0,
-   "ultimo_prezzo_del": "2026-12-22",
+   "ultimo_prezzo_del": "2026-12-21",
    "posizione_attuale": "liquidità",
    "prossima_seduta": "liquidità",
    "cambia": false
@@ -1329,25 +1555,24 @@
    "ticker": "SOXL",
    "regola": "sopra_media",
    "esecuzione": "chiusura",
-   "giorni": 7,
+   "giorni": 6,
    "valore": 1000.0,
    "rendimento": 0.0,
    "rendimento_oggi": -0.0,
    "max_drawdown": 0.0,
    "sharpe": null,
-   "compra_e_tieni": 0.10674773925746517,
-   "contro_compra_e_tieni": -0.10674773925746513,
+   "compra_e_tieni": 0.31159212211283793,
+   "contro_compra_e_tieni": -0.3115921221128378,
    "curva": {
     "2026-12-14": 1000.0,
     "2026-12-15": 1000.0,
     "2026-12-16": 1000.0,
     "2026-12-17": 1000.0,
     "2026-12-18": 1000.0,
-    "2026-12-21": 1000.0,
-    "2026-12-22": 1000.0
+    "2026-12-21": 1000.0
    },
    "trade": 0,
-   "ultimo_prezzo_del": "2026-12-22",
+   "ultimo_prezzo_del": "2026-12-21",
    "posizione_attuale": "liquidità",
    "prossima_seduta": "liquidità",
    "cambia": false
@@ -1367,24 +1592,23 @@
    "ticker": "SPY+QQQ+IWM",
    "regola": "prefestivi",
    "esecuzione": "chiusura",
-   "giorni": 6,
+   "giorni": 5,
    "valore": 1000.0,
    "rendimento": 0.0,
    "rendimento_oggi": 0.0,
    "max_drawdown": 0.0,
    "sharpe": null,
-   "compra_e_tieni": 0.04293871869295618,
-   "contro_compra_e_tieni": -0.04293871869295617,
+   "compra_e_tieni": 0.05221015096550263,
+   "contro_compra_e_tieni": -0.05221015096550263,
    "curva": {
     "2026-12-15": 1000.0,
     "2026-12-16": 1000.0,
     "2026-12-17": 1000.0,
     "2026-12-18": 1000.0,
-    "2026-12-21": 1000.0,
-    "2026-12-22": 1000.0
+    "2026-12-21": 1000.0
    },
    "trade": 0,
-   "ultimo_prezzo_del": "2026-12-22",
+   "ultimo_prezzo_del": "2026-12-21",
    "posizione_attuale": "liquidità",
    "prossima_seduta": "liquidità",
    "cambia": false
@@ -1413,8 +1637,8 @@
    "rendimento_oggi": 0.0,
    "max_drawdown": 0.0,
    "sharpe": null,
-   "compra_e_tieni": 0.011710896643287283,
-   "contro_compra_e_tieni": -0.011710896643287241,
+   "compra_e_tieni": 0.009678181665587982,
+   "contro_compra_e_tieni": -0.009678181665587999,
    "curva": {
     "2026-12-22": 1000.0
    },
@@ -1422,6 +1646,46 @@
    "ultimo_prezzo_del": "2026-12-22",
    "posizione_attuale": "liquidità",
    "prossima_seduta": "liquidità",
+   "cambia": false,
+   "chiusure_stimate": {
+    "BNP.PA": [
+     "2026-12-22"
+    ],
+    "GLE.PA": [
+     "2026-12-22"
+    ]
+   }
+  },
+  {
+   "nome": "2026-12-20-paesi-bassa-volatilita",
+   "lega": "da_rivedere",
+   "file": "idee/strategie/2026-12-20-paesi-bassa-volatilita.md",
+   "dal": "2026-12-21",
+   "parametri": {
+    "finestra": 63,
+    "primi": 3,
+    "ribilancio": 21
+   },
+   "stato": "attiva",
+   "sospesa_il": null,
+   "favorevole_solo_in": null,
+   "non_aggiunge_nucleo": "non aggiunge al nucleo dopo le tasse",
+   "ticker": "EWG+EWU+EWQ+EWI+EWP+EWN+EWL+EWD+EWJ+EWA+EWC+EWH",
+   "regola": "bassa_volatilita",
+   "esecuzione": "chiusura",
+   "giorni": 0,
+   "valore": 1000.0,
+   "rendimento": 0.0,
+   "rendimento_oggi": 0.0,
+   "max_drawdown": 0.0,
+   "sharpe": null,
+   "compra_e_tieni": 0.0,
+   "contro_compra_e_tieni": 0.0,
+   "curva": {},
+   "trade": 0,
+   "ultimo_prezzo_del": "2026-12-21",
+   "posizione_attuale": "lungo EWU 33%, lungo EWQ 33%, lungo EWL 33%",
+   "prossima_seduta": "lungo EWU 33%, lungo EWQ 33%, lungo EWL 33%",
    "cambia": false
   },
   {
@@ -1490,7 +1754,7 @@
    "compra_e_tieni": 0.0,
    "contro_compra_e_tieni": 0.0,
    "curva": {},
-   "trade": 10,
+   "trade": 6,
    "ultimo_prezzo_del": "2026-12-21",
    "posizione_attuale": "filtro-200-giorni-nasdaq-leva 4%, regime-macro-azioni 25%, rsi2-sp500 20%, settori-europa-momento 11%, tendenza-cripto-cinque 9%, settori-bassa-volatilita 16%, settori-europa-bassa-volatilita 15%",
    "prossima_seduta": "filtro-200-giorni-nasdaq-leva 4%, regime-macro-azioni 25%, rsi2-sp500 20%, settori-europa-momento 11%, tendenza-cripto-cinque 9%, settori-bassa-volatilita 16%, settori-europa-bassa-volatilita 15%",
@@ -1498,53 +1762,140 @@
    "chiusure_stimate": {
     "EXV1.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXV3.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXV4.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXV6.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXH1.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXH3.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXH4.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXH9.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXV2.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXV5.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXH5.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXH7.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
+    ],
+    "BTC-USD": [
+     "2026-12-22"
+    ],
+    "ETH-USD": [
+     "2026-12-22"
+    ],
+    "XRP-USD": [
+     "2026-12-22"
+    ],
+    "LTC-USD": [
+     "2026-12-22"
+    ],
+    "ADA-USD": [
+     "2026-12-22"
     ]
    }
+  },
+  {
+   "nome": "2026-12-20-settori-vicino-massimi",
+   "lega": "da_rivedere",
+   "file": "idee/strategie/2026-12-20-settori-vicino-massimi.md",
+   "dal": "2026-12-21",
+   "parametri": {
+    "finestra": 252,
+    "primi": 3,
+    "ribilancio": 21
+   },
+   "stato": "attiva",
+   "sospesa_il": null,
+   "favorevole_solo_in": "neutro",
+   "non_aggiunge_nucleo": "non aggiunge al nucleo dopo le tasse",
+   "ticker": "XLK+XLF+XLE+XLV+XLI+XLY+XLP+XLU+XLB",
+   "regola": "vicino_massimi",
+   "esecuzione": "chiusura",
+   "giorni": 0,
+   "valore": 1000.0,
+   "rendimento": 0.0,
+   "rendimento_oggi": 0.0,
+   "max_drawdown": 0.0,
+   "sharpe": null,
+   "compra_e_tieni": 0.0,
+   "contro_compra_e_tieni": 0.0,
+   "curva": {},
+   "trade": 0,
+   "ultimo_prezzo_del": "2026-12-21",
+   "posizione_attuale": "lungo XLF 33%, lungo XLY 33%, lungo XLP 33%",
+   "prossima_seduta": "lungo XLV 33%, lungo XLY 33%, lungo XLP 33%",
+   "cambia": true
+  },
+  {
+   "nome": "2026-12-20-spy-volatilita-gestita",
+   "lega": "da_rivedere",
+   "file": "idee/strategie/2026-12-20-spy-volatilita-gestita.md",
+   "dal": "2026-12-21",
+   "parametri": {},
+   "stato": "attiva",
+   "sospesa_il": null,
+   "favorevole_solo_in": null,
+   "non_aggiunge_nucleo": "non aggiunge al nucleo dopo le tasse",
+   "ticker": "SPY",
+   "regola": "pesi_uguali",
+   "esecuzione": "chiusura",
+   "giorni": 0,
+   "valore": 1000.0,
+   "rendimento": 0.0,
+   "rendimento_oggi": 0.0,
+   "max_drawdown": 0.0,
+   "sharpe": null,
+   "compra_e_tieni": 0.0,
+   "contro_compra_e_tieni": 0.0,
+   "curva": {},
+   "trade": 0,
+   "ultimo_prezzo_del": "2026-12-21",
+   "posizione_attuale": "lungo SPY 53%",
+   "prossima_seduta": "lungo SPY 100%",
+   "cambia": true
   },
   {
    "nome": "2026-12-21-paniere-rsi2-europa",
@@ -1564,19 +1915,17 @@
    "ticker": "EWG+EWQ+EWI+EWP+EWU+EWL+EWN",
    "regola": "paniere_rsi",
    "esecuzione": "chiusura",
-   "giorni": 1,
+   "giorni": 0,
    "valore": 1000.0,
    "rendimento": 0.0,
    "rendimento_oggi": 0.0,
    "max_drawdown": 0.0,
    "sharpe": null,
-   "compra_e_tieni": 0.005235850771153183,
-   "contro_compra_e_tieni": -0.005235850771153195,
-   "curva": {
-    "2026-12-22": 1000.0
-   },
+   "compra_e_tieni": 0.0,
+   "contro_compra_e_tieni": 0.0,
+   "curva": {},
    "trade": 0,
-   "ultimo_prezzo_del": "2026-12-22",
+   "ultimo_prezzo_del": "2026-12-21",
    "posizione_attuale": "liquidità",
    "prossima_seduta": "liquidità",
    "cambia": false
@@ -1633,12 +1982,12 @@
    "esecuzione": "chiusura",
    "giorni": 5,
    "valore": 999.02,
-   "rendimento": -0.0009752969578715742,
-   "rendimento_oggi": -2.2582885586241758e-05,
-   "max_drawdown": -0.0026341047671696316,
+   "rendimento": -0.0009752962006163157,
+   "rendimento_oggi": -2.258267133169265e-05,
+   "max_drawdown": -0.002634104969300055,
    "sharpe": null,
    "compra_e_tieni": 0.0004593348761190441,
-   "contro_compra_e_tieni": -0.001434631833990693,
+   "contro_compra_e_tieni": -0.0014346310767353997,
    "curva": {
     "2026-12-15": 998.93,
     "2026-12-16": 997.37,
@@ -1654,83 +2003,80 @@
    "chiusure_stimate": {
     "EXV1.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXV3.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXV4.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXV6.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXH1.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXH3.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXH4.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXH9.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXV2.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXV5.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXH5.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
     ],
     "EXH7.DE": [
      "2026-12-18",
-     "2026-12-21"
+     "2026-12-21",
+     "2026-12-22"
+    ],
+    "BTC-USD": [
+     "2026-12-22"
+    ],
+    "ETH-USD": [
+     "2026-12-22"
+    ],
+    "XRP-USD": [
+     "2026-12-22"
+    ],
+    "LTC-USD": [
+     "2026-12-22"
+    ],
+    "ADA-USD": [
+     "2026-12-22"
     ]
    }
-  },
-  {
-   "nome": "2026-12-20-spy-volatilita-gestita",
-   "lega": "da_rivedere",
-   "file": "idee/strategie/2026-12-20-spy-volatilita-gestita.md",
-   "dal": "2026-12-21",
-   "parametri": {},
-   "stato": "attiva",
-   "sospesa_il": null,
-   "favorevole_solo_in": null,
-   "non_aggiunge_nucleo": "non aggiunge al nucleo dopo le tasse",
-   "ticker": "SPY",
-   "regola": "pesi_uguali",
-   "esecuzione": "chiusura",
-   "giorni": 1,
-   "valore": 997.05,
-   "rendimento": -0.0029501814942695104,
-   "rendimento_oggi": -0.0029501814942695195,
-   "max_drawdown": -0.0029501814942695104,
-   "sharpe": null,
-   "compra_e_tieni": -0.005543545666393701,
-   "contro_compra_e_tieni": 0.002593364172124211,
-   "curva": {
-    "2026-12-22": 997.05
-   },
-   "trade": 1,
-   "ultimo_prezzo_del": "2026-12-22",
-   "posizione_attuale": "lungo SPY 53%",
-   "prossima_seduta": "lungo SPY 100%",
-   "cambia": true
   },
   {
    "nome": "2026-12-20-tlt-fine-mese",
@@ -1748,23 +2094,63 @@
    "ticker": "TLT",
    "regola": "svolta_mese",
    "esecuzione": "chiusura",
-   "giorni": 2,
-   "valore": 994.4,
-   "rendimento": -0.00560115719136467,
-   "rendimento_oggi": -0.0011253308765628578,
-   "max_drawdown": -0.00560115719136467,
+   "giorni": 1,
+   "valore": 995.52,
+   "rendimento": -0.004480868774787927,
+   "rendimento_oggi": -0.004480868774787927,
+   "max_drawdown": -0.004480868774787927,
    "sharpe": null,
-   "compra_e_tieni": -0.00560115719136467,
+   "compra_e_tieni": -0.004480868774787927,
    "contro_compra_e_tieni": 0.0,
    "curva": {
-    "2026-12-21": 995.52,
-    "2026-12-22": 994.4
+    "2026-12-21": 995.52
    },
    "trade": 1,
-   "ultimo_prezzo_del": "2026-12-22",
+   "ultimo_prezzo_del": "2026-12-21",
    "posizione_attuale": "lungo TLT 100%",
    "prossima_seduta": "liquidità",
    "cambia": true
+  },
+  {
+   "nome": "2026-12-13-regime-macro-azioni",
+   "lega": "da_rivedere",
+   "file": "idee/strategie/2026-12-13-regime-macro-azioni.md",
+   "dal": "2026-12-13",
+   "parametri": {
+    "finestra": 252,
+    "media": 0,
+    "rifugio": "IEF",
+    "rischio": "SPY",
+    "soglia": 1.0
+   },
+   "stato": "attiva",
+   "sospesa_il": null,
+   "favorevole_solo_in": null,
+   "non_aggiunge_nucleo": "non aggiunge al nucleo dopo le tasse",
+   "ticker": "SPY+IEF+fred:NFCI+fred:STLFSI4",
+   "regola": "regime_macro",
+   "esecuzione": "chiusura",
+   "giorni": 6,
+   "valore": 992.63,
+   "rendimento": -0.0073741225198235005,
+   "rendimento_oggi": -0.0025288151210158816,
+   "max_drawdown": -0.012112674558564684,
+   "sharpe": null,
+   "compra_e_tieni": 0.01659708835156981,
+   "contro_compra_e_tieni": -0.023971210871393284,
+   "curva": {
+    "2026-12-14": 1003.27,
+    "2026-12-15": 1004.8,
+    "2026-12-16": 1000.65,
+    "2026-12-17": 993.9,
+    "2026-12-18": 995.14,
+    "2026-12-21": 992.63
+   },
+   "trade": 1,
+   "ultimo_prezzo_del": "2026-12-21",
+   "posizione_attuale": "lungo IEF 100%",
+   "prossima_seduta": "lungo IEF 100%",
+   "cambia": false
   },
   {
    "nome": "2026-12-13-momento-doppio",
@@ -1785,25 +2171,24 @@
    "ticker": "SPY+EFA+SHY",
    "regola": "momento_doppio",
    "esecuzione": "chiusura",
-   "giorni": 7,
-   "valore": 974.08,
-   "rendimento": -0.025924020215832733,
-   "rendimento_oggi": 0.0003626903889211164,
+   "giorni": 6,
+   "valore": 973.72,
+   "rendimento": -0.026277180124074873,
+   "rendimento_oggi": -0.0007397060552616352,
    "max_drawdown": -0.026277180124074873,
    "sharpe": null,
-   "compra_e_tieni": 0.015115307203147355,
-   "contro_compra_e_tieni": -0.041039327418980066,
+   "compra_e_tieni": 0.015770355751223875,
+   "contro_compra_e_tieni": -0.04204753587529876,
    "curva": {
     "2026-12-14": 990.76,
     "2026-12-15": 979.42,
     "2026-12-16": 977.89,
     "2026-12-17": 974.25,
     "2026-12-18": 974.44,
-    "2026-12-21": 973.72,
-    "2026-12-22": 974.08
+    "2026-12-21": 973.72
    },
    "trade": 2,
-   "ultimo_prezzo_del": "2026-12-22",
+   "ultimo_prezzo_del": "2026-12-21",
    "posizione_attuale": "lungo SHY 100%",
    "prossima_seduta": "lungo SHY 100%",
    "cambia": false
@@ -1918,7 +2303,12 @@
    "ultimo_prezzo_del": "2026-12-21",
    "posizione_attuale": "liquidità",
    "prossima_seduta": "liquidità",
-   "cambia": false
+   "cambia": false,
+   "chiusure_stimate": {
+    "ETH-USD": [
+     "2026-12-22"
+    ]
+   }
   },
   {
    "nome": "2026-12-13-tendenza-cripto",
@@ -1957,7 +2347,15 @@
    "ultimo_prezzo_del": "2026-12-21",
    "posizione_attuale": "liquidità",
    "prossima_seduta": "liquidità",
-   "cambia": false
+   "cambia": false,
+   "chiusure_stimate": {
+    "BTC-USD": [
+     "2026-12-22"
+    ],
+    "ETH-USD": [
+     "2026-12-22"
+    ]
+   }
   },
   {
    "nome": "2026-12-14-deriva-sorpresa-prezzo-medie-usa",
@@ -2032,7 +2430,24 @@
    "ultimo_prezzo_del": "2026-12-21",
    "posizione_attuale": "lungo LTC-USD 50%, lungo SHY 50%",
    "prossima_seduta": "lungo LTC-USD 50%, lungo SHY 50%",
-   "cambia": false
+   "cambia": false,
+   "chiusure_stimate": {
+    "BTC-USD": [
+     "2026-12-22"
+    ],
+    "ETH-USD": [
+     "2026-12-22"
+    ],
+    "XRP-USD": [
+     "2026-12-22"
+    ],
+    "LTC-USD": [
+     "2026-12-22"
+    ],
+    "ADA-USD": [
+     "2026-12-22"
+    ]
+   }
   }
  ]
 }

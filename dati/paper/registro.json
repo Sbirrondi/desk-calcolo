@@ -148,9 +148,10 @@
   "stato": "attiva"
  },
  "2026-12-13-regime-macro-azioni": {
+  "cambio_lega": "2026-12-23",
   "dal": "2026-12-13",
   "file": "idee/strategie/2026-12-13-regime-macro-azioni.md",
-  "lega": "promosse",
+  "lega": "da_rivedere",
   "parametri": {
    "finestra": 252,
    "media": 0,
