@@ -763,9 +763,14 @@ def allinea(storici: dict[str, pd.Series], dal: date | None = None, barre: str =
     prezzi = [v.dropna() for k, v in storici.items() if ":" not in str(k)] or [v.dropna() for v in storici.values()]
     ultimo = min((v.index.max() for v in prezzi if len(v)), default=pd.NaT)
     c = c[(c.index.day_of_week < 5) & (c.index <= ultimo)]
+    # B-176: una data portata solo da un segnale (es. FINRA o FRED spostati su una festa) non è una seduta: il
+    # segnale passa alla seduta dopo col riempimento, ma la riga si toglie. Senza questo la festa prendeva il prezzo
+    # del giorno prima e il motore eseguiva alla chiusura dello stesso giorno del dato.
+    negoziabili = [k for k in c.columns if ":" not in str(k)]
+    seduta = c[negoziabili].notna().any(axis=1) if negoziabili else pd.Series(True, index=c.index)
     if barre == "giorno":
         c = c.ffill(limit=5)
-    c = c.dropna()
+    c = c[seduta].dropna()
     c.attrs["copertura"] = {k: [str(a.date()) if a is not None else None, str(b.date()) if b is not None else None]
                             for k, (a, b) in copertura.items()}
     if dal:

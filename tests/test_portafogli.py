@@ -256,3 +256,13 @@ def test_confronto_con_i_pesi_medi_fissi_della_strategia():
     assert abs(sum(abs(v) for v in pm["pesi"].values()) - pm["quota"]) < 1e-9
     assert "avviso_indice" in e
     assert "Pesi medi fissi della strategia" in bt.sezione(e, date(2026, 12, 22))
+
+
+def test_un_segnale_datato_in_un_giorno_di_borsa_chiusa_non_crea_una_seduta_finta():
+    """B-176: il dato FINRA del giorno prima di una festa, spostato di un giorno lavorativo, cadeva sulla festa; la
+    riga si riempiva col prezzo del giorno prima e il motore eseguiva alla chiusura del giorno stesso del dato."""
+    prezzi = pd.Series([100.0, 101.0, 102.0], index=pd.to_datetime(["2024-07-03", "2024-07-05", "2024-07-08"]))
+    segnale = pd.Series([0.5, 0.6], index=pd.to_datetime(["2024-07-04", "2024-07-05"]))  # 4/7 borsa chiusa
+    c = pf.allinea({"SPY": prezzi, "finra:SPY": segnale})
+    assert list(c.index.strftime("%m-%d")) == ["07-05", "07-08"]
+    assert c["finra:SPY"].tolist() == [0.6, 0.6]
