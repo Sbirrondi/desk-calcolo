@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-23 18:39 UTC",
+ "generato": "2026-12-23 19:19 UTC",
  "titoli_nell_elenco": 1133,
  "titoli_con_prezzo": 734,
  "titoli_con_date_dei_conti": 731,
@@ -89,14 +89,14 @@
    }
   },
   "prima_dei_conti": {
-   "eventi_trovati": 58020,
+   "eventi_trovati": 58035,
    "tutto": {
-    "eventi": 34801,
+    "eventi": 34802,
     "mesi": 305,
     "titoli": 614,
     "eccesso_medio": -0.00173,
     "eccesso_mediano": -0.00181,
-    "t_per_mese": -2.04,
+    "t_per_mese": -2.05,
     "quota_positivi": 0.471,
     "rendimento_medio_netto_costi": 0.00092,
     "dopo_tasse": 0.00068,
@@ -104,7 +104,7 @@
     "verdetto": "bocciata"
    },
    "2001_2009": {
-    "eventi": 7701,
+    "eventi": 7700,
     "mesi": 101,
     "titoli": 304,
     "eccesso_medio": -0.00039,
@@ -117,16 +117,100 @@
     "verdetto": "bocciata"
    },
    "dal_2010": {
-    "eventi": 27100,
+    "eventi": 27102,
     "mesi": 204,
     "titoli": 599,
     "eccesso_medio": -0.00211,
     "eccesso_mediano": -0.00211,
-    "t_per_mese": -4.21,
+    "t_per_mese": -4.22,
     "quota_positivi": 0.466,
     "rendimento_medio_netto_costi": 0.00098,
-    "dopo_tasse": 0.00073,
+    "dopo_tasse": 0.00072,
     "spy_medio": 0.00309,
+    "verdetto": "bocciata"
+   }
+  },
+  "caduta_senza_conti": {
+   "eventi_trovati": 6334,
+   "tutto": {
+    "eventi": 2302,
+    "mesi": 301,
+    "titoli": 491,
+    "eccesso_medio": 0.00648,
+    "eccesso_mediano": -0.00125,
+    "t_per_mese": 2.0,
+    "quota_positivi": 0.491,
+    "rendimento_medio_netto_costi": 0.00798,
+    "dopo_tasse": 0.00591,
+    "spy_medio": 0.00151,
+    "verdetto": "bocciata"
+   },
+   "2001_2009": {
+    "eventi": 1011,
+    "mesi": 108,
+    "titoli": 235,
+    "eccesso_medio": 0.00994,
+    "eccesso_mediano": 0.00178,
+    "t_per_mese": 1.76,
+    "quota_positivi": 0.51,
+    "rendimento_medio_netto_costi": 0.00954,
+    "dopo_tasse": 0.00706,
+    "spy_medio": -0.0004,
+    "verdetto": "bocciata"
+   },
+   "dal_2010": {
+    "eventi": 1291,
+    "mesi": 193,
+    "titoli": 410,
+    "eccesso_medio": 0.00377,
+    "eccesso_mediano": -0.00262,
+    "t_per_mese": 1.1,
+    "quota_positivi": 0.476,
+    "rendimento_medio_netto_costi": 0.00676,
+    "dopo_tasse": 0.00501,
+    "spy_medio": 0.003,
+    "verdetto": "bocciata"
+   }
+  },
+  "rottura_massimo_anno": {
+   "eventi_trovati": 9512,
+   "tutto": {
+    "eventi": 5895,
+    "mesi": 301,
+    "titoli": 565,
+    "eccesso_medio": -0.0025,
+    "eccesso_mediano": -0.00368,
+    "t_per_mese": -0.94,
+    "quota_positivi": 0.469,
+    "rendimento_medio_netto_costi": 0.00381,
+    "dopo_tasse": 0.00282,
+    "spy_medio": 0.00631,
+    "verdetto": "bocciata"
+   },
+   "2001_2009": {
+    "eventi": 1195,
+    "mesi": 98,
+    "titoli": 279,
+    "eccesso_medio": -0.00058,
+    "eccesso_mediano": -0.0014,
+    "t_per_mese": -0.11,
+    "quota_positivi": 0.492,
+    "rendimento_medio_netto_costi": 0.00269,
+    "dopo_tasse": 0.00199,
+    "spy_medio": 0.00327,
+    "verdetto": "bocciata"
+   },
+   "dal_2010": {
+    "eventi": 4700,
+    "mesi": 203,
+    "titoli": 549,
+    "eccesso_medio": -0.00299,
+    "eccesso_mediano": -0.00436,
+    "t_per_mese": -1.38,
+    "quota_positivi": 0.463,
+    "rendimento_medio_netto_costi": 0.00409,
+    "dopo_tasse": 0.00303,
+    "spy_medio": 0.00708,
     "verdetto": "bocciata"
    }
   }
