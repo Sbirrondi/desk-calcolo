@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: "ricalcolo, entrata, ucits, diagnosi, freschezza, nucleo, satellite, verifiche, azioni, leva, piccoli_lotti, uscite_sp500, spin_off, stop_obiettivi, crolli, lista_crisi, tre_eventi o tutti"
+        description: "ricalcolo, entrata, ucits, diagnosi, freschezza, nucleo, satellite, verifiche, azioni, leva, piccoli_lotti, uscite_sp500, spin_off, stop_obiettivi, crolli, lista_crisi, tre_eventi, costruzione o tutti"
         required: false
         default: "tutti"
       simboli:
@@ -174,6 +174,9 @@ jobs:
       - name: Crolli, tenere o passare all'S&P 500
         if: inputs.modo == 'crolli'
         run: python -m desk.crolli
+      - name: Regole di costruzione del portafoglio (a mano)
+        if: inputs.modo == 'costruzione'
+        run: python -m desk.costruzione
       - name: Lista da comprare nelle crisi
         if: inputs.modo == 'lista_crisi'
         run: python -m desk.lista_crisi
@@ -186,7 +189,7 @@ jobs:
         run: |
           git config user.name "ai-desk-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dati/backtest/controllo_indipendente.json dati/backtest/entrata_apertura.json dati/backtest/ucits.json dati/backtest/ucits_paper.json dati/backtest/ucits_diagnosi.json dati/backtest/nucleo_giornaliero.csv dati/backtest/satellite_giornaliero.csv dati/backtest/verifiche_backtest.json dati/backtest/azioni_momento.json dati/backtest/leva_put.json dati/backtest/piccoli_lotti.json dati/backtest/uscite_sp500.json dati/backtest/spin_off.json dati/backtest/stop_obiettivi.json dati/backtest/crolli.json dati/backtest/lista_crisi.json dati/backtest/tre_eventi.json 2>/dev/null || true
+          git add dati/backtest/controllo_indipendente.json dati/backtest/entrata_apertura.json dati/backtest/ucits.json dati/backtest/ucits_paper.json dati/backtest/ucits_diagnosi.json dati/backtest/nucleo_giornaliero.csv dati/backtest/satellite_giornaliero.csv dati/backtest/verifiche_backtest.json dati/backtest/azioni_momento.json dati/backtest/leva_put.json dati/backtest/piccoli_lotti.json dati/backtest/uscite_sp500.json dati/backtest/spin_off.json dati/backtest/stop_obiettivi.json dati/backtest/crolli.json dati/backtest/lista_crisi.json dati/backtest/tre_eventi.json dati/backtest/costruzione.json 2>/dev/null || true
           if git diff --cached --quiet; then echo "Niente da salvare."; exit 0; fi
           git commit -m "Controllo indipendente $(date -u +%Y-%m-%d)"
           ok=; for i in 1 2 3; do git pull --rebase -X theirs && git push && ok=1 && break; git rebase --abort || true; sleep 5; done; [ -n "$ok" ]  # corse incrociate: vince la più recente; senza push la corsa fallisce
