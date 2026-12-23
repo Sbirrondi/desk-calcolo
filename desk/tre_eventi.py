@@ -22,7 +22,10 @@ MIN_EVENTI = 50
 T_MIN = 3.0
 DAL = "2001-01-01"
 # (sedute dall'evento all'entrata, sedute dall'evento all'uscita)
-FINESTRE = {"ingresso_sp500": (0, 20), "prima_dello_stacco": (-10, -1), "prima_dei_conti": (-6, -1)}
+FINESTRE = {"ingresso_sp500": (0, 20), "prima_dello_stacco": (-10, -1), "prima_dei_conti": (-6, -1),
+            "caduta_senza_conti": (0, 5), "rottura_massimo_anno": (0, 20)}
+CADUTA, CADUTA_SPY, DISTANZA_CADUTE, MARGINE_CONTI = 0.08, 0.02, 20, 2
+BASE, DISTANZA_ROTTURE = 63, 63
 
 
 def appartenenza(iv: pd.DataFrame) -> dict[str, list[tuple]]:
@@ -44,6 +47,49 @@ def ingressi(iv: pd.DataFrame) -> list[tuple[str, pd.Timestamp]]:
         if ((altri["fine"] - r["inizio"]).abs() <= pd.Timedelta(days=5)).any():
             continue
         out.append((r["ticker"], r["inizio"]))
+    return out
+
+
+def _distanziati(giorni: np.ndarray, distanza: int) -> list[int]:
+    out, ultimo = [], -10 ** 9
+    for k in giorni:
+        if k - ultimo >= distanza:
+            out.append(int(k))
+            ultimo = k
+    return out
+
+
+def cadute(P: pd.DataFrame, conti: dict[str, list[pd.Timestamp]]) -> list[tuple[str, pd.Timestamp]]:
+    """H8: chiusura almeno 8% sotto la precedente, SPY sopra −2%, nessun conto tra −2 e +2 sedute (conti per simbolo
+    Yahoo; un titolo senza date dei conti resta fuori), un evento ogni 20 sedute."""
+    r = P.pct_change(fill_method=None)
+    date = P.index
+    rs = r["SPY"].values
+    out = []
+    for y in P.columns:
+        if y == "SPY" or y not in conti:
+            continue
+        pos_conti = np.array(sorted(set(int(date.searchsorted(g)) for g in conti[y])))
+        k = np.flatnonzero((r[y].values <= -CADUTA) & (rs > -CADUTA_SPY))
+        if pos_conti.size:
+            vicino = np.abs(k[:, None] - pos_conti[None, :]).min(axis=1) <= MARGINE_CONTI if k.size else k.astype(bool)
+            k = k[~vicino]
+        out += [(y, date[i]) for i in _distanziati(k, DISTANZA_CADUTE)]
+    return out
+
+
+def rotture(P: pd.DataFrame) -> list[tuple[str, pd.Timestamp]]:
+    """H9: chiusura sopra il massimo delle 252 sedute prima, massimo vecchio di almeno 63 sedute; uno ogni 63 sedute."""
+    date = P.index
+    out = []
+    for y in P.columns:
+        if y == "SPY":
+            continue
+        c = P[y]
+        mx = c.shift(1).rolling(252, min_periods=252).max()
+        recente = c.shift(1).rolling(BASE, min_periods=BASE).max()   # massimo vecchio = più alto del recente
+        k = np.flatnonzero(((c > mx) & (mx > recente)).values)
+        out += [(y, date[i]) for i in _distanziati(k, DISTANZA_ROTTURE)]
     return out
 
 
@@ -135,7 +181,7 @@ def main() -> None:  # pragma: no cover - rete, gira nelle Actions pubbliche
 
     ev_ingresso = ingressi(iv)
     ev_stacco = [(nomi.get(c, c), g) for c in D.columns for g in D.index[(D[c] > 0).values] if g >= pd.Timestamp(DAL)]
-    ev_conti, con_date = [], 0
+    ev_conti, con_date, conti_y = [], 0, {}
     for t in tick:
         y = simbolo_yahoo(t)
         if y not in P.columns:
@@ -146,15 +192,20 @@ def main() -> None:  # pragma: no cover - rete, gira nelle Actions pubbliche
             e = None
         if e is not None and len(e):
             con_date += 1
-            for g in pd.DatetimeIndex(e.index).tz_localize(None).normalize():
+            conti_y[y] = list(pd.DatetimeIndex(e.index).tz_localize(None).normalize())
+            for g in conti_y[y]:
                 if pd.Timestamp(DAL) <= g < P.index[-1]:
                     ev_conti.append((t, g))
         time.sleep(0.3)
     out = {"generato": pd.Timestamp.now("UTC").strftime("%Y-%m-%d %H:%M UTC"),
            "titoli_nell_elenco": len(tick), "titoli_con_prezzo": int(P.notna().any().sum()) - 1,
            "titoli_con_date_dei_conti": con_date, "ipotesi": {}}
+    PP = P[P.index >= pd.Timestamp("2000-01-01")]
+    ev_cadute = [(nomi.get(y, y), g) for y, g in cadute(PP, conti_y) if g >= pd.Timestamp(DAL)]
+    ev_rotture = [(nomi.get(y, y), g) for y, g in rotture(PP) if g >= pd.Timestamp(DAL)]
     for nome, ev, usa_app in (("ingresso_sp500", ev_ingresso, False), ("prima_dello_stacco", ev_stacco, True),
-                              ("prima_dei_conti", ev_conti, True)):
+                              ("prima_dei_conti", ev_conti, True), ("caduta_senza_conti", ev_cadute, True),
+                              ("rottura_massimo_anno", ev_rotture, True)):
         righe = operazioni(P, ev, FINESTRE[nome], app if usa_app else None)
         out["ipotesi"][nome] = {"eventi_trovati": len(ev), **per_periodo(righe)}
         if nome == "prima_dei_conti" and con_date < len(tick) / 2:

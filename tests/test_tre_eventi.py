@@ -33,3 +33,25 @@ def test_sintesi_verdetto_e_tasse():
     s = te.sintesi(righe)
     assert s["verdetto"] == "passa" and s["dopo_tasse"] == pytest.approx(s["rendimento_medio_netto_costi"] * 0.74)
     assert te.sintesi(righe[:10])["verdetto"] == "eventi insufficienti"
+
+
+def test_cadute_tolgono_i_conti_e_il_mercato():
+    date = pd.bdate_range("2010-01-04", periods=100)
+    a = np.full(100, 100.0)
+    a[10:] = 90.0            # −10% il giorno 10, senza conti
+    a[50:] = 80.0            # −11% il giorno 50, con conti il giorno 51
+    a[80:] = 70.0            # −12,5% il giorno 80, ma SPY −3%
+    spy = np.full(100, 100.0)
+    spy[80:] = 97.0
+    P = pd.DataFrame({"AAA": a, "SPY": spy}, index=date)
+    ev = te.cadute(P, {"AAA": [date[51]]})
+    assert ev == [("AAA", date[10])]
+    assert te.cadute(P, {}) == []
+
+
+def test_rotture_dopo_una_base():
+    date = pd.bdate_range("2010-01-04", periods=400)
+    a = np.r_[np.linspace(100, 120, 100), np.full(200, 110.0), np.linspace(110, 130, 100)]
+    P = pd.DataFrame({"AAA": a, "SPY": np.full(400, 100.0)}, index=date)
+    ev = te.rotture(P)
+    assert len(ev) >= 1 and ev[0][1] > date[300]
