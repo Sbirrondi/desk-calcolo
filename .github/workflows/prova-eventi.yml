@@ -1,7 +1,7 @@
 name: Prova delle fonti per le previsioni sugli eventi
 
-# Diagnostica a mano (sola lettura, niente commit): Polymarket (Fed, CPI, lavoro di gennaio), Eurostat e BCE per
-# l'area euro (ultima osservazione e data di aggiornamento), calendario Forex Factory della settimana prossima.
+# Diagnostica a mano (sola lettura, niente commit): Eurostat e BCE per l'area euro (quali serie HICP sono vive dopo il
+# cambio di classificazione, ultima osservazione e data di aggiornamento).
 on:
   workflow_dispatch:
 
@@ -21,37 +21,27 @@ jobs:
                   return r.status, dict(r.headers), r.read()
               except Exception as e:
                   return getattr(e, "code", type(e).__name__), {}, b""
-          G = "https://gamma-api.polymarket.com"
-          for q in ["fed decision january", "fed january", "cpi december", "inflation december", "jobs report", "unemployment"]:
-              c, h, b = get(f"{G}/public-search?q={urllib.parse.quote(q)}&limit_per_type=8&events_status=active")
-              print("== polymarket", q, c)
-              try:
-                  for ev in json.loads(b).get("events", [])[:8]:
-                      print("  ", ev.get("slug"), ev.get("endDate"), [((m.get("groupItemTitle") or m.get("question") or "")[:50], m.get("outcomePrices")) for m in ev.get("markets", [])[:6]])
-              except Exception as e:
-                  print("  ", type(e).__name__, b[:200])
+          import re
+          c, h, b = get("https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/dataflow/ESTAT/all/latest")
+          testo = b.decode(errors="ignore")
+          print("== eurostat dataflow", c, len(testo))
+          for m in re.finditer(r'id="(prc_hicp[^"]*|tei[^"]*cp[^"]*|ei_cphi[^"]*)"[^>]*>.*?<com:Name xml:lang="en">([^<]*)', testo, re.S):
+              print("   ", m.group(1), "|", m.group(2)[:90])
           ES = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/"
-          for ds, q in [("prc_hicp_manr", "geo=EA&coicop=CP00"), ("prc_hicp_manr", "geo=EA&coicop=TOT_X_NRG_FOOD"),
-                        ("prc_hicp_fl", "geo=EA"), ("prc_hicp_flsh", "geo=EA"), ("teicp000", "geo=EA"),
-                        ("une_rt_m", "geo=EA20&s_adj=SA&age=TOTAL&sex=T&unit=PC_ACT"), ("namq_10_gdp", "geo=EA20&na_item=B1GQ&unit=CLV_PCH_PRE&s_adj=SCA")]:
+          for ds, q in [("prc_hicp_minr", "geo=EA"), ("prc_hicp_manr", "geo=EA"), ("teicp000", "geo=EA"), ("teicp010", "geo=EA"), ("ei_cphi_m", "geo=EA&unit=RT12")]:
               c, h, b = get(f"{ES}{ds}?{q}&lastTimePeriod=3")
               try:
                   d = json.loads(b); t = d["dimension"]["time"]["category"]["index"]; v = d.get("value", {})
                   inv = {str(i): k for k, i in t.items()}
-                  print("== eurostat", ds, q[:40], c, "aggiornato", d.get("updated"), {inv.get(k): x for k, x in list(v.items())[-3:]})
+                  dims = {k: list(d["dimension"][k]["category"]["index"])[:12] for k in d.get("id", []) if k not in ("time", "geo", "freq")}
+                  print("== eurostat", ds, q, c, "aggiornato", d.get("updated"), dims, {inv.get(k, k): x for k, x in list(v.items())[-6:]})
               except Exception as e:
-                  print("== eurostat", ds, q[:40], c, type(e).__name__, b[:150])
+                  print("== eurostat", ds, q, c, type(e).__name__, b[:200])
           EC = "https://data-api.ecb.europa.eu/service/data/"
-          for k in ["ICP/M.U2.N.000000.4.ANR", "ICP/M.U2.Y.000000.3.ANR", "ICP/M.U2.N.XEF000.4.ANR", "FM/D.U2.EUR.4F.KR.DFR.LEV"]:
-              c, h, b = get(f"{EC}{k}?lastNObservations=3&format=csvdata")
-              righe = b.decode(errors="ignore").splitlines()
-              print("== bce", k, c, h.get("Last-Modified") or h.get("last-modified"))
-              if righe: print("   ", righe[0][:200]); [print("   ", r[:300]) for r in righe[1:]]
-          for u in ["https://nfs.faireconomy.media/ff_calendar_nextweek.json", "https://nfs.faireconomy.media/ff_calendar_thisweek.json"]:
-              c, h, b = get(u)
-              try:
-                  ev = json.loads(b)
-                  print("== ff", u[-25:], c, len(ev), [(e["date"][:10], e["country"], e["title"], e.get("forecast")) for e in ev if e.get("impact") == "High"][:20])
-              except Exception as e:
-                  print("== ff", u, c, type(e).__name__)
+          c, h, b = get(f"{EC}ICP/M.U2.N..4.ANR?lastNObservations=1&format=csvdata")
+          righe = b.decode(errors="ignore").splitlines()
+          print("== bce ICP M.U2.N..4.ANR", c, len(righe))
+          for r in righe[1:]:
+              x = r.split(",")
+              if len(x) > 8 and x[7] >= "2026-09": print("   ", x[0], x[7], x[8])
           PY
