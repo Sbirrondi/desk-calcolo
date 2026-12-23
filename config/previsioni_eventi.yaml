@@ -1,0 +1,117 @@
+# Previsioni a scadenza breve sugli eventi macro (desk/previsioni_eventi.py). Scritte PRIMA dell'evento, mai cambiate
+# dopo. Giudizio sulla prima uscita (ALFRED, il giorno dopo l'evento) dalle Actions del repo pubblico.
+# Stesso `evento` = un solo caso nella pagella delle letture macro. p_caso = frequenza della stessa condizione negli
+# ultimi 24 periodi (`python -m desk.previsioni_eventi base`); p_mercato solo da fonti gratuite, altrimenti null.
+# motivo: scostamento (motivo per allontanarsi dal mercato) | calibrazione (serve a misurare quanto è tarato il desk).
+previsioni:
+  - id: lavoro-dic-occupati
+    evento: lavoro USA di dicembre (8/1/2027)
+    data_evento: 2027-01-08
+    serie: PAYEMS
+    osservazione: 2026-12-01
+    precedente: 2026-11-01
+    misura: variazione
+    decimali: 0
+    confronto: ">="
+    soglia: 100
+    p_desk: 0.5
+    p_caso: null
+    p_mercato: null
+    motivo: calibrazione
+    scritta: 2026-12-23
+    perche: bozza
+  - id: lavoro-dic-disoccupazione
+    evento: lavoro USA di dicembre (8/1/2027)
+    data_evento: 2027-01-08
+    serie: UNRATE
+    osservazione: 2026-12-01
+    precedente: 2026-11-01
+    misura: variazione
+    decimali: 1
+    confronto: ">"
+    soglia: 0
+    p_desk: 0.5
+    p_caso: null
+    p_mercato: null
+    motivo: calibrazione
+    scritta: 2026-12-23
+    perche: bozza
+  - id: cpi-dic-core
+    evento: CPI USA di dicembre (13/1/2027)
+    data_evento: 2027-01-13
+    serie: CPILFESL
+    osservazione: 2026-12-01
+    precedente: 2026-11-01
+    misura: variazione_pct
+    decimali: 1
+    confronto: ">="
+    soglia: 0.3
+    p_desk: 0.5
+    p_caso: null
+    p_mercato: null
+    motivo: calibrazione
+    scritta: 2026-12-23
+    perche: bozza
+  - id: cpi-dic-totale
+    evento: CPI USA di dicembre (13/1/2027)
+    data_evento: 2027-01-13
+    serie: CPIAUCSL
+    osservazione: 2026-12-01
+    precedente: 2026-11-01
+    misura: variazione_pct
+    decimali: 1
+    confronto: ">="
+    soglia: 0.3
+    p_desk: 0.5
+    p_caso: null
+    p_mercato: null
+    motivo: calibrazione
+    scritta: 2026-12-23
+    perche: bozza
+  - id: fed-gen-rialzo
+    evento: Fed del 27/1/2027
+    data_evento: 2027-01-27
+    serie: DFEDTARU
+    osservazione: 2027-01-28
+    precedente: 2027-01-26
+    misura: variazione
+    decimali: 2
+    confronto: ">"
+    soglia: 0
+    p_desk: 0.5
+    p_caso: null
+    p_mercato: null
+    motivo: calibrazione
+    scritta: 2026-12-23
+    perche: bozza
+  - id: pce-dic-core
+    evento: PCE e PIL del 28/1/2027
+    data_evento: 2027-01-28
+    serie: PCEPILFE
+    osservazione: 2026-12-01
+    precedente: 2026-11-01
+    misura: variazione_pct
+    decimali: 1
+    confronto: ">="
+    soglia: 0.3
+    p_desk: 0.5
+    p_caso: null
+    p_mercato: null
+    motivo: calibrazione
+    scritta: 2026-12-23
+    perche: bozza
+  - id: pil-t4-anticipo
+    evento: PCE e PIL del 28/1/2027
+    data_evento: 2027-01-28
+    serie: A191RL1Q225SBEA
+    osservazione: 2026-10-01
+    misura: livello
+    decimali: 1
+    confronto: ">="
+    soglia: 2.0
+    p_desk: 0.5
+    p_caso: null
+    p_mercato: null
+    motivo: calibrazione
+    scritta: 2026-12-23
+    perche: bozza
