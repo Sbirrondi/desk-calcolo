@@ -1,0 +1,130 @@
+{
+ "calo": -5.0,
+ "dal": "1990-01-01",
+ "risultati": {
+  "CPIAUCSL": {
+   "soglia": 0.3,
+   "tutto_tutti": {
+    "n": 442,
+    "frequenza": 0.425,
+    "es": 0.024
+   },
+   "tutto_petrolio_giu": {
+    "n": 108,
+    "frequenza": 0.222,
+    "es": 0.04
+   },
+   "tutto_petrolio_giu_e_mese_prima_sotto": {
+    "n": 63,
+    "frequenza": 0.079
+   },
+   "dieci_anni_tutti": {
+    "n": 120,
+    "frequenza": 0.525,
+    "es": 0.046
+   },
+   "dieci_anni_petrolio_giu": {
+    "n": 31,
+    "frequenza": 0.226,
+    "es": 0.075
+   },
+   "dieci_anni_petrolio_giu_e_mese_prima_sotto": {
+    "n": 21,
+    "frequenza": 0.143
+   }
+  },
+  "PPIFIS": {
+   "soglia": 0.2,
+   "tutto_tutti": {
+    "n": 204,
+    "frequenza": 0.618,
+    "es": 0.034
+   },
+   "tutto_petrolio_giu": {
+    "n": 51,
+    "frequenza": 0.412,
+    "es": 0.069
+   },
+   "tutto_petrolio_giu_e_mese_prima_sotto": {
+    "n": 25,
+    "frequenza": 0.36
+   },
+   "dieci_anni_tutti": {
+    "n": 121,
+    "frequenza": 0.661,
+    "es": 0.043
+   },
+   "dieci_anni_petrolio_giu": {
+    "n": 31,
+    "frequenza": 0.387,
+    "es": 0.087
+   },
+   "dieci_anni_petrolio_giu_e_mese_prima_sotto": {
+    "n": 16,
+    "frequenza": 0.312
+   }
+  },
+  "RSAFS": {
+   "soglia": 0.4,
+   "tutto_tutti": {
+    "n": 418,
+    "frequenza": 0.522,
+    "es": 0.024
+   },
+   "tutto_petrolio_giu": {
+    "n": 100,
+    "frequenza": 0.37,
+    "es": 0.048
+   },
+   "tutto_petrolio_giu_e_mese_prima_sotto": {
+    "n": 51,
+    "frequenza": 0.412
+   },
+   "dieci_anni_tutti": {
+    "n": 121,
+    "frequenza": 0.496,
+    "es": 0.045
+   },
+   "dieci_anni_petrolio_giu": {
+    "n": 31,
+    "frequenza": 0.29,
+    "es": 0.082
+   },
+   "dieci_anni_petrolio_giu_e_mese_prima_sotto": {
+    "n": 17,
+    "frequenza": 0.294
+   }
+  },
+  "PCEPILFE": {
+   "soglia": 0.3,
+   "tutto_tutti": {
+    "n": 443,
+    "frequenza": 0.228,
+    "es": 0.02
+   },
+   "tutto_petrolio_giu": {
+    "n": 108,
+    "frequenza": 0.194,
+    "es": 0.038
+   },
+   "tutto_petrolio_giu_e_mese_prima_sotto": {
+    "n": 87,
+    "frequenza": 0.08
+   },
+   "dieci_anni_tutti": {
+    "n": 121,
+    "frequenza": 0.43,
+    "es": 0.045
+   },
+   "dieci_anni_petrolio_giu": {
+    "n": 31,
+    "frequenza": 0.355,
+    "es": 0.086
+   },
+   "dieci_anni_petrolio_giu_e_mese_prima_sotto": {
+    "n": 19,
+    "frequenza": 0.105
+   }
+  }
+ }
+}
