@@ -144,7 +144,7 @@ def _storia(t: str) -> pd.Series | None:  # pragma: no cover - rete
     import yfinance as yf
     try:
         tk = yf.Ticker(t)
-        h = tk.history(start="2023-12-01", auto_adjust=False, actions=True)
+        h = tk.history(start="2022-11-01", auto_adjust=False, actions=True)
     except Exception:
         return None
     if h.empty:
