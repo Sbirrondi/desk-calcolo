@@ -2,11 +2,13 @@
  "flusso": "backtest.yml",
  "nome": "Backtest delle strategie",
  "data": "2026-12-23",
- "quando_utc": "2026-12-23T02:42:12Z",
+ "quando_utc": "2026-12-23T07:33:27Z",
  "esito": "success",
  "file": [
-  "dati/backtest/2026-12-13-regime-macro-azioni.json",
-  "dati/backtest/2026-12-21-spy-volume-short-finra.json"
+  "dati/backtest/2026-12-23-regime-inflazione-materie.json",
+  "dati/backtest/2026-12-23-rotazione-fattori-usa.json",
+  "dati/backtest/2026-12-23-tendenza-azioni-fuori-usa.json",
+  "dati/backtest/registro_varianti.json"
  ],
  "ultimo_successo": "2026-12-23"
 }
