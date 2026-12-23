@@ -88,3 +88,16 @@ def test_consenso_e_p_mercato():
 def test_sigma_misurata_da_12_uscite():
     es = [{"serie": "S", "valore": 0.3, "consenso": 0.2}] * 12
     assert pe.sigma_misurata("S", es) == 0.1 and pe.sigma_misurata("S", es[:11]) is None
+
+
+def test_prova_petrolio_conta_i_mesi_giusti():
+    mesi = [f"20{10 + i // 12}-{i % 12 + 1:02d}-01" for i in range(40)]
+    wti = {m: (90 if i % 4 else 80) * 1.0 for i, m in enumerate(mesi)}  # ogni 4 mesi −11%, poi +12%
+    prezzi = {}
+    v = 100.0
+    for i, m in enumerate(mesi):
+        v *= 1.001 if i % 4 == 0 else 1.004
+        prezzi[m] = v
+    storie = {"MCOILWTICO": wti, "CPIAUCSL": prezzi, "PPIFIS": prezzi, "RSAFS": prezzi, "PCEPILFE": prezzi}
+    r = pe.prova_petrolio(storie, dal="2010-01-01", oggi="2013-04-01")["risultati"]["CPIAUCSL"]
+    assert r["tutto_petrolio_giu"]["frequenza"] == 0.0 and r["tutto_tutti"]["frequenza"] > 0.6
