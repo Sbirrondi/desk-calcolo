@@ -1,6 +1,6 @@
 """H1: offerte di riacquisto con priorità ai piccoli lotti (SEC SC TO-I), misurate per un conto da circa 1.000 €.
 
-Regole scritte prima in `analisi/claude/2026-12-23-piccoli-lotti-regole.md` (repo privato). Gli eventi vengono dai
+Regole scritte prima in `analisi/claude/2026-12-23-piccoli-lotti-regole.md` (repo privato). Gli eventi (2023-2026) vengono dai
 documenti finali delle offerte su EDGAR (risultati finali), letti a mano il 23/12/2026; i prezzi da Yahoo, riportati al
 valore nominale di quel giorno (si tolgono i frazionamenti successivi). Gira nelle Actions pubbliche (controllo.yml, modo
 `piccoli_lotti`); i test usano dati finti."""
@@ -32,6 +32,17 @@ class Evento:
 
 
 EVENTI = [
+    # 2023: aggiunti dopo la prima corsa (17 eventi fatti, sotto i 20 richiesti); InterDigital esclusa (risultati
+    # finali solo in un comunicato non depositato come testo), Imperial Oil esclusa (offerta canadese).
+    Evento("AVTA", "2023-02-24", 30.00, 0.939, fonte="0001839882-23-005458"),
+    Evento("CORT", "2023-03-31", 22.00, None, fonte="0001193125-23-092208"),
+    Evento("VVV", "2023-06-08", 38.00, None, fonte="0001193125-23-165709"),
+    Evento("PMCB", "2023-06-09", 3.25, 0.83, fonte="0001683168-23-004178"),  # quota stimata dai numeri del documento
+    Evento("OPY", "2023-06-28", 40.00, None, fonte="0001104659-23-078797"),
+    Evento("DBI", "2023-07-07", 10.00, None, fonte="0001193125-23-185694"),
+    Evento("JNJ", "2023-08-18", 8.0324, 0.2323, nuovo="KVUE", fonte="0001628280-23-030300"),
+    Evento("TNET", "2023-08-28", 107.00, 0.52, fonte="0001104659-23-097082"),  # quota stimata dai numeri del documento
+    Evento("OSPN", "2023-12-11", 10.50, 0.74, fonte="0001999371-23-000996"),
     Evento("CNNE", "2024-04-01", 22.95, None, fonte="0001193125-24-087503"),
     Evento("GPRK", "2024-04-17", 10.00, None, fonte="0000950103-24-005538"),
     Evento("MNST", "2024-06-05", 53.00, 0.4718, fonte="0001104659-24-069878"),
