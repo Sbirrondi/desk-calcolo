@@ -24,7 +24,7 @@ SITO = "https://www.stocktitan.net/"
 GIORNI = 14
 PAUSA = 11.0  # secondi tra due feed: sotto le 30 richieste ogni 5 minuti
 ATTESA = 300  # dopo un 429, la finestra intera, una volta sola
-PICCOLE = ("AAOI", "APP", "BWXT", "CIFR", "CLSK", "COIN", "CREX", "CRNC", "CYPH", "DFLI", "DYN", "EXEL", "GILT", "HHS", "IMXI",
+PICCOLE = ("AAOI", "APP", "BWXT", "CIFR", "CLSK", "COIN", "CREX", "CRNC", "CYPH", "DFLI", "DXC", "DYN", "EXEL", "GILT", "HHS", "IMXI",
            "IONQ", "KTOS", "LAES", "LION", "MARA", "MDA", "PERI", "PRAX", "QBTS", "RGTI", "RIGL", "SAIQ", "SMR", "SOUN",
            "SSYS", "WQEY", "WULF")
 FORME = re.compile(r"(424B\d|FWP|[SF]-[134](ASR)?|PRER? ?14A|DEF ?14A|8-K|6-K|10-K|10-Q|20-F)(/A)?")
