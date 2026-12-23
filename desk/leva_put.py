@@ -220,16 +220,16 @@ def main() -> None:  # pragma: no cover - rete, gira nelle Actions pubbliche
             out["leva"].append(confronta(nome, e, r, tasso, fx))
         e = tenuto(r2.loc[idx])
         out["leva"].append(confronta("2x_sempre", e, r, tasso, fx))
-    rp = put.pct_change().dropna()
-    rp = rp[rp.index.isin(r.index)]
+    # prezzi sul calendario di SPY prima del rendimento (mai filtrare i rendimenti: si perdono sedute)
+    rp = put.reindex(put.index.union(r.index)).ffill().reindex(r.index).pct_change().dropna()
     for dal in ["2000-01-01", "2010-01-01"]:
         out["put"].append(confronta("P", simula_put(rp.loc[dal:]), r, tasso, fx))
     try:  # ETF vero dal 2010, in dollari
         dbpg = _yahoo("DBPG.DE")
         f = fx.reindex(dbpg.index).ffill()
         usd = (dbpg * f).dropna()
-        rv = usd.pct_change().dropna()
-        rv = rv[rv.index.isin(r.index)]
+        # prezzi portati sul calendario USA prima del rendimento: così non si perdono le sedute solo di Xetra
+        rv = usd.reindex(usd.index.union(r.index)).ffill().reindex(r.index).loc[usd.index[0]:].pct_change().dropna()
         comune = rv.index[rv.index >= rv.index[0] + pd.Timedelta(days=30)]
         mod = (1 + r2.loc[comune]).prod() ** (252 / len(comune)) - 1
         vero = (1 + rv.loc[comune]).prod() ** (252 / len(comune)) - 1

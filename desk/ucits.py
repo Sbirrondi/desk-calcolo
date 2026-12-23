@@ -126,7 +126,9 @@ def tenuti_in_europa(decisi_usa: pd.DataFrame, giorni_eu: pd.DatetimeIndex) -> p
 
 def rendimenti(tenuti: pd.DataFrame, prezzi: pd.DataFrame, costo: float) -> pd.Series:
     w = tenuti.dropna(how="all").fillna(0.0)
-    ret = prezzi.pct_change(fill_method=None).reindex(w.index)[w.columns].fillna(0.0)
+    # 23/12: con più borse un titolo è vuoto nei giorni di festa della sua borsa; senza riempimento il rendimento della
+    # seduta dopo diventava NaN → 0 e si perdeva (es. le quotazioni di Londra dopo i bank holiday).
+    ret = prezzi.ffill(limit=5).pct_change(fill_method=None).reindex(w.index)[w.columns].fillna(0.0)
     giro = w.diff().abs().sum(axis=1)
     giro.iloc[0] = w.iloc[0].abs().sum()
     return (w * ret).sum(axis=1) - giro * costo / 10_000
@@ -401,7 +403,8 @@ def esegui_diagnosi() -> dict:  # pragma: no cover - rete
     if lqq is not None and qqq is not None:
         q_eur = qqq / fx.reindex(fx.index.union(qqq.index)).ffill().reindex(qqq.index)
         rl = lqq.pct_change(fill_method=None)
-        rq = q_eur.pct_change(fill_method=None).reindex(rl.index)
+        # prezzi sul calendario di Parigi prima del rendimento: niente rendimenti USA persi nelle feste francesi
+        rq = q_eur.reindex(q_eur.index.union(rl.index)).ffill().reindex(rl.index).pct_change(fill_method=None)
         c = pd.concat([rl, 2 * rq], axis=1).dropna()
         dev = (c.iloc[:, 0] - c.iloc[:, 1]).abs()
         lev = {"dal": str(lqq.index[0].date()), "sedute": len(c), "salti_oltre_30": [str(d.date()) for d in rl.index[rl.abs() > 0.30]][:20],
