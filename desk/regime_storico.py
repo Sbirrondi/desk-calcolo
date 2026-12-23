@@ -162,6 +162,16 @@ def _mappa(righe: list[dict]) -> dict[str, float]:
     return {r["mese"]: r["valore"] for r in righe}
 
 
+def _v(d: dict[str, float], m: str) -> float:
+    """Valore del mese o, se manca (es. ottobre 2025, dati non raccolti per lo stop del governo USA), quello del
+    mese prima più vicino entro 3 mesi."""
+    for i in range(4):
+        k = _sposta(m, -i)
+        if k in d:
+            return d[k]
+    raise KeyError(m)
+
+
 def pilastri(serie: dict, mese_t: str) -> dict | None:
     """Stato dei quattro pilastri a fine `mese_t` (True = allarme), o None se manca un dato."""
     ip = noto_a(serie["INDPRO_prima"], serie["INDPRO"], mese_t)
@@ -170,19 +180,19 @@ def pilastri(serie: dict, mese_t: str) -> dict | None:
     baa, g10, tb, ff = (_mappa(serie[k]) for k in ("BAA", "GS10", "TB3MS", "FEDFUNDS"))
     try:
         u_ip = max(ip)
-        ip_aa = ip[u_ip] / ip[_sposta(u_ip, -12)] - 1
+        ip_aa = ip[u_ip] / _v(ip, _sposta(u_ip, -12)) - 1
         u_un = max(un)
-        media3 = st.mean(un[_sposta(u_un, -i)] for i in range(3))
-        minimo12 = min(un[_sposta(u_un, -i)] for i in range(3, 15))
+        media3 = st.mean(_v(un, _sposta(u_un, -i)) for i in range(3))
+        minimo12 = min(_v(un, _sposta(u_un, -i)) for i in range(3, 15))
         crescita = ip_aa < 0 or media3 - minimo12 >= 0.5
         u_c = max(cpi)
-        aa = lambda m: cpi[m] / cpi[_sposta(m, -12)] - 1  # noqa: E731
+        aa = lambda m: _v(cpi, m) / _v(cpi, _sposta(m, -12)) - 1  # noqa: E731
         cpi_aa = aa(u_c)
         inflazione = cpi_aa > 0.04 and cpi_aa > aa(_sposta(u_c, -6))
-        spr = lambda m: baa[m] - g10[m]  # noqa: E731
+        spr = lambda m: _v(baa, m) - _v(g10, m)  # noqa: E731
         storia = [spr(_sposta(mese_t, -i)) for i in range(1, 61)]
         credito = spr(mese_t) > st.median(storia) and spr(mese_t) - spr(_sposta(mese_t, -6)) > 0.5
-        liquidita = g10[mese_t] - tb[mese_t] < 0 or ff[mese_t] - cpi_aa * 100 > 3
+        liquidita = _v(g10, mese_t) - _v(tb, mese_t) < 0 or _v(ff, mese_t) - cpi_aa * 100 > 3
     except (KeyError, ValueError, ZeroDivisionError):
         return None
     return {"crescita": crescita, "inflazione": inflazione, "credito": credito, "liquidita": liquidita,
