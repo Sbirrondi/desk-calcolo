@@ -8,7 +8,8 @@ campione non è grande.
 
 from statistics import mean
 
-METODI = {"analista": "probabilita", "codice": "probabilita_codice", "gjr": "probabilita_gjr"}
+METODI = {"analista": "probabilita", "codice": "probabilita_codice", "gjr": "probabilita_gjr",
+          "caso": "probabilita_caso"}  # caso: passeggiata casuale senza deriva, il confronto «resta tutto com'è»
 FASCE = (0.0, 0.2, 0.4, 0.6, 0.8, 1.0)
 MINIMO = 20
 

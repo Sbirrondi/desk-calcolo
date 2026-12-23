@@ -175,6 +175,35 @@ def _cmd_sconto_holding(args, config) -> int:
     return 0
 
 
+def _cmd_condizioni(args, config) -> int:
+    """Registro unico delle condizioni di ritorno (config/condizioni.yaml): controllo sulle chiusure pubbliche."""
+    from . import condizioni as cz
+
+    elenco = cz.carica(config.radice / "config" / "condizioni.yaml")
+    if args.valida:
+        print(f"Registro valido: {len(elenco)} condizioni.")
+        return 0
+    from .mercato_pubblico import FontePubblica
+
+    tickers = [p["ticker"] for c in elenco for p in c["prove"]]
+    storici = cz.storici_pubblici(FontePubblica().dati, tickers)
+    oggi = date.fromisoformat(args.oggi) if args.oggi else date.today()
+    esito = cz.esegui(config.radice, storici, oggi)
+    righe = cz.righe_brief(esito)
+    print("\n".join(righe) if righe else f"Nessuna condizione scattata o vicina ({esito['conteggi']}).")
+    return 0
+
+
+def _cmd_pagella_letture(args, config) -> int:
+    """Pagella delle letture macro e cambi: giudicate contro «resta tutto com'è», le altre in attesa."""
+    from . import pagella_letture
+    from .tesi import Registro
+
+    d = pagella_letture.esegui(config.radice, Registro(config.radice / "tesi").tutte(), date.today())
+    print(pagella_letture.in_markdown(d))
+    return 0
+
+
 def _cmd_tesorerie(args, config) -> int:
     from datetime import date
 
@@ -1510,6 +1539,12 @@ def costruisci_parser() -> argparse.ArgumentParser:
     mpub.set_defaults(func=_cmd_mattino_pubblico)
     sho = sub.add_parser("sconto-holding", help="sconto delle società di partecipazioni contro la loro fascia solita (B-212)")
     sho.set_defaults(func=_cmd_sconto_holding)
+    pl_ = sub.add_parser("pagella-letture", help="pagella delle letture macro e cambi contro «resta tutto com'è»")
+    pl_.set_defaults(func=_cmd_pagella_letture)
+    cz_ = sub.add_parser("condizioni", help="registro unico delle condizioni di ritorno delle squadre: scattate e vicine")
+    cz_.add_argument("--valida", action="store_true", help="controlla solo config/condizioni.yaml, senza rete")
+    cz_.add_argument("--oggi", help="data del controllo (AAAA-MM-GG), per prove")
+    cz_.set_defaults(func=_cmd_condizioni)
     ts = sub.add_parser("tesorerie", help="valore per azione, warrant compresi, delle società con cripto in cassa (B-253)")
     ts.add_argument("ticker", nargs="?", help="con --moneta e --prezzo: prova a mano, non scrive file")
     ts.add_argument("--moneta", type=float, help="prezzo della moneta in dollari")
