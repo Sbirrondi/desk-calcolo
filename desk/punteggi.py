@@ -528,7 +528,7 @@ def aggiorna(config: Config, oggi: date | None = None) -> Path:
                 p_giudicata = t.probabilita_iniziale if t.probabilita_iniziale is not None else t.probabilita
                 esiti[t.id] = {
                     "id_tesi": t.id, "ticker": t.ticker, "autore": (t.autore or "").strip() or t.fonte,
-                    "asset_class": (t.asset_class or "").strip() or "n.d.",
+                    "asset_class": (t.asset_class or "").strip() or "n.d.", "fonte": t.fonte,
                     "regime": regimi.get(t.aperta_il, "n.d."),
                     "aperta_il": t.aperta_il.isoformat(), "data_verifica": t.data_verifica.isoformat(),
                     "condizione_successo": t.condizione_successo, "probabilita": p_giudicata,
@@ -545,7 +545,7 @@ def aggiorna(config: Config, oggi: date | None = None) -> Path:
                 if t.obiettivo_consenso and obiettivo_desk:  # controllo del bias del 20/12
                     esiti[t.id] |= {"obiettivo_desk": obiettivo_desk, "obiettivo_consenso": t.obiettivo_consenso,
                                     "prezzo_riferimento": t.prezzo_riferimento}
-                for campo in ("probabilita_codice", "probabilita_gjr"):  # B-081: calibrazione per metodo
+                for campo in ("probabilita_codice", "probabilita_gjr", "probabilita_caso"):  # B-081; caso = «resta com'è»
                     if getattr(t, campo) is not None:
                         esiti[t.id][campo] = getattr(t, campo)
                 if stop_toccato(t, serie, seduta) == seduta and esito == 0:
