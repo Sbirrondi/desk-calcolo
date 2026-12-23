@@ -284,7 +284,7 @@ previsioni:
   confronto: <
   soglia: 0
   p_desk: 0.2
-  p_caso: null
+  p_caso: 0.33
   p_mercato: null
   motivo: calibrazione
   scritta: 2026-12-23
@@ -302,7 +302,7 @@ previsioni:
   confronto: <=
   soglia: 0.1
   p_desk: 0.2
-  p_caso: null
+  p_caso: 0.12
   p_mercato: null
   motivo: calibrazione
   scritta: 2026-12-23
