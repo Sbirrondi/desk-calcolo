@@ -2,7 +2,24 @@
 # dopo. Giudizio sulla prima uscita (ALFRED, il giorno dopo l'evento) dalle Actions del repo pubblico.
 # Stesso `evento` = un solo caso nella pagella delle letture macro. p_caso = frequenza della stessa condizione negli
 # ultimi 24 periodi (`python -m desk.previsioni_eventi base`); p_mercato solo da fonti gratuite, altrimenti null.
+# gruppo: previsioni legate dallo stesso motivo (in eventi diversi) = un caso solo: si scrive prima dell'esito.
 # motivo: scostamento (motivo per allontanarsi dal mercato) | calibrazione (serve a misurare quanto è tarato il desk).
+# p_mercato: se resta vuota la calcola il giudice dal consenso del calendario Forex Factory (letto dal mattino
+# pubblico prima delle 8:30 di New York, mai dopo il giorno dell'evento): dato ~ Normale(consenso, sigma), sigma =
+# scarto tipico dato − consenso. Le sigma qui sotto sono una STIMA INIZIALE del desk (ordine di grandezza delle
+# sorprese recenti di questi dati); da 12 uscite registrate in su il codice usa lo scarto misurato.
+sorpresa_tipica:
+  PAYEMS: {sigma: 75, unita: migliaia}
+  UNRATE: {sigma: 0.1, unita: punti}
+  CPILFESL: {sigma: 0.08, unita: punti % m/m}
+  CPIAUCSL: {sigma: 0.1, unita: punti % m/m}
+  PPIFIS: {sigma: 0.25, unita: punti % m/m}
+  RSAFS: {sigma: 0.5, unita: punti % m/m}
+  INDPRO: {sigma: 0.3, unita: punti % m/m}
+  ICSA: {sigma: 12000, unita: persone}
+  PCEPILFE: {sigma: 0.05, unita: punti % m/m (dopo CPI e PPI il consenso è quasi esatto)}
+  A191RL1Q225SBEA: {sigma: 0.7, unita: punti % annualizzati}
+  DFEDTARU: {sigma: 0.05, unita: punti}
 previsioni:
 - id: lavoro-dic-occupati
   evento: lavoro USA di dicembre (8/1/2027)
@@ -19,6 +36,7 @@ previsioni:
   p_mercato: null
   motivo: calibrazione
   scritta: &id001 2026-12-23
+  ff_titolo: Non-Farm Employment Change
   perche: 'Ultimi tre mesi +3, +144, −6 mila (media ~47 mila): 100 mila è sopra la tendenza; consenso non ancora uscito.'
 - id: lavoro-dic-disoccupazione
   evento: lavoro USA di dicembre (8/1/2027)
@@ -35,6 +53,8 @@ previsioni:
   p_mercato: null
   motivo: calibrazione
   scritta: *id001
+  ff_titolo: Unemployment Rate
+  ff_livello: true
   perche: 'A novembre è scesa da 4,1 a 4,0: dopo un calo di un decimo la risalita è un po'' più probabile del solito (rumore
     del campione delle famiglie).'
 - id: cpi-dic-core
@@ -52,8 +72,10 @@ previsioni:
   p_mercato: null
   motivo: calibrazione
   scritta: *id001
+  ff_titolo: Core CPI m/m
   perche: 'Core di novembre +0,24% e PCE core +0,2%: tendenza sotto 0,3, ma 0,3 è uscito spesso nei 24 mesi.'
 - id: cpi-dic-totale
+  gruppo: petrolio-dicembre
   evento: CPI USA di dicembre (13/1/2027)
   data_evento: 2027-01-13
   serie: CPIAUCSL
@@ -68,6 +90,7 @@ previsioni:
   p_mercato: null
   motivo: scostamento
   scritta: *id001
+  ff_titolo: CPI m/m
   perche: 'Il petrolio WTI a dicembre fa in media 81,7 $ contro 86,6 di novembre (−5,7%, chiusure del desk): l''energia tira
     giù il totale sotto il core. Il caso dice 0,62 perché negli ultimi 24 mesi il totale è stato spesso alto.'
 - id: fed-gen-rialzo
@@ -85,9 +108,12 @@ previsioni:
   p_mercato: null
   motivo: calibrazione
   scritta: *id001
+  ff_titolo: Federal Funds Rate
+  ff_livello: true
   perche: Tasso fermo a 4,25 (limite alto); lo scenario «Fed stringe» del trimestre (35%) parla di tassi lunghi e toni, non
     di un rialzo a gennaio. Futures e Polymarket non raggiungibili.
 - id: pce-dic-core
+  gruppo: petrolio-dicembre
   evento: PCE e PIL del 28/1/2027
   data_evento: 2027-01-28
   serie: PCEPILFE
@@ -102,6 +128,7 @@ previsioni:
   p_mercato: null
   motivo: scostamento
   scritta: *id001
+  ff_titolo: Core PCE Price Index m/m
   perche: 'PCE core di novembre +0,25% (0,2 pubblicato) e core CPI in calo: il desk sta sotto il caso (0,54 per i 24 mesi
     caldi). Il CPI del 13/1 dirà molto, ma la previsione resta questa.'
 - id: pil-t4-anticipo
@@ -118,8 +145,10 @@ previsioni:
   p_mercato: null
   motivo: calibrazione
   scritta: *id001
+  ff_titolo: Advance GDP q/q
   perche: Dopo il 4,3% del terzo trimestre di solito c'è un rientro; nessun nowcast gratuito raggiungibile (GDPNow bloccato).
 - id: sussidi-2-gen
+  gruppo: sussidi-gennaio
   evento: sussidi USA del 7/1/2027
   data_evento: 2027-01-07
   serie: ICSA
@@ -133,8 +162,11 @@ previsioni:
   p_mercato: null
   motivo: calibrazione
   scritta: *id001
+  ff_titolo: Unemployment Claims
+  ff_scala: 1000
   perche: Dicembre fra 181 e 195 mila; la prima settimana dell'anno ha correzioni stagionali grosse e spesso salta in su.
 - id: sussidi-9-gen
+  gruppo: sussidi-gennaio
   evento: sussidi USA del 14/1/2027
   data_evento: 2027-01-14
   serie: ICSA
@@ -148,8 +180,11 @@ previsioni:
   p_mercato: null
   motivo: calibrazione
   scritta: *id001
+  ff_titolo: Unemployment Claims
+  ff_scala: 1000
   perche: 'Come la settimana prima: soglia sopra i valori di dicembre, rumore stagionale di inizio anno.'
 - id: sussidi-16-gen
+  gruppo: sussidi-gennaio
   evento: sussidi USA del 21/1/2027
   data_evento: 2027-01-21
   serie: ICSA
@@ -163,8 +198,11 @@ previsioni:
   p_mercato: null
   motivo: calibrazione
   scritta: *id001
+  ff_titolo: Unemployment Claims
+  ff_scala: 1000
   perche: 'A metà gennaio il rumore stagionale cala: più vicino ai valori di dicembre.'
 - id: sussidi-23-gen
+  gruppo: sussidi-gennaio
   evento: sussidi USA del 28/1/2027
   data_evento: 2027-01-28
   serie: ICSA
@@ -178,8 +216,11 @@ previsioni:
   p_mercato: null
   motivo: calibrazione
   scritta: *id001
+  ff_titolo: Unemployment Claims
+  ff_scala: 1000
   perche: Come la settimana prima.
 - id: vendite-dic
+  gruppo: petrolio-dicembre
   evento: vendite al dettaglio USA di dicembre
   data_evento: 2027-01-15
   serie: RSAFS
@@ -194,9 +235,11 @@ previsioni:
   p_mercato: null
   motivo: scostamento
   scritta: *id001
+  ff_titolo: Retail Sales m/m
   perche: 'Ottobre +0,3%, novembre 0,0%; a dicembre la benzina costa meno e le vendite sono in dollari correnti: il desk sta
     sotto il caso (0,46).'
 - id: ppi-dic
+  gruppo: petrolio-dicembre
   evento: prezzi alla produzione USA di dicembre
   data_evento: 2027-01-14
   serie: PPIFIS
@@ -211,6 +254,7 @@ previsioni:
   p_mercato: null
   motivo: scostamento
   scritta: *id001
+  ff_titolo: PPI m/m
   perche: 'Novembre −0,1% e petrolio ancora in calo a dicembre: il desk sta sotto il caso (0,71 nei 24 mesi).'
 - id: produzione-dic
   evento: produzione industriale USA di dicembre
@@ -227,4 +271,5 @@ previsioni:
   p_mercato: null
   motivo: calibrazione
   scritta: *id001
+  ff_titolo: Industrial Production m/m
   perche: Due cali di fila (ottobre e novembre); nessun motivo forte per scostarsi dal caso.
