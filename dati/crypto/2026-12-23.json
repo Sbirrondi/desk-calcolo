@@ -1,0 +1,42 @@
+{
+ "data": "2026-12-23",
+ "creato": "2026-12-23T04:27Z",
+ "derivati": {
+  "BTC": {
+   "fonte": "OKX",
+   "funding_8h_pct": 0.01,
+   "funding_annuo_pct": 10.9,
+   "oi_usd": 1487561931
+  },
+  "ETH": {
+   "fonte": "OKX",
+   "funding_8h_pct": 0.0096,
+   "funding_annuo_pct": 10.5,
+   "oi_usd": 1003009708
+  }
+ },
+ "miner": {
+  "prezzo_btc": 46978.0,
+  "hashrate_ehs": 868.0,
+  "hashprice_usd_ph_giorno": 24.51,
+  "commissioni_quota_pct": 0.7,
+  "prossimo_aggiustamento_pct": -4.41,
+  "blocchi_all_aggiustamento": 519,
+  "hashprice_20g": 25.26,
+  "var_hashprice_20g_pct": -3.0
+ },
+ "fear_greed": {
+  "oggi": 10,
+  "7g_fa": 6,
+  "30g_fa": 11,
+  "etichetta": "Extreme Fear"
+ },
+ "semaforo": {
+  "stato": "neutro",
+  "motivi": [
+   "Fear & Greed 10 (Extreme Fear)"
+  ]
+ },
+ "segnali": [],
+ "errori": {}
+}

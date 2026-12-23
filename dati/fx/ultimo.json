@@ -1,6 +1,6 @@
 {
- "data": "2026-12-22",
- "creato": "2026-12-22T19:11Z",
+ "data": "2026-12-23",
+ "creato": "2026-12-23T04:27Z",
  "coppie": {
   "USD": {
    "coppia": "EURUSD",
@@ -6559,7 +6559,7 @@
    "vol_pct": 2.81,
    "sedute": 41,
    "carry_idea_pp": 1.56,
-   "id": "2026-12-22-fx-eurgbp-short",
+   "id": "2026-12-23-fx-eurgbp-short",
    "coppia": "EURGBP",
    "ticker": "EURGBP=X",
    "tipo": "tendenza con carry",
@@ -6571,7 +6571,7 @@
    "stop_pct": 1.22,
    "obiettivo": 0.8157,
    "obiettivo_pct": 2.44,
-   "scadenza": "2027-02-20",
+   "scadenza": "2027-02-21",
    "nozionale_eur": null,
    "motivi": [
     "euro/sterlina -2,5% in 60 sedute",
@@ -6611,7 +6611,7 @@
    "giorno": "2027-02-04",
    "valuta": "EUR",
    "prezzato": "tassi fermi",
-   "prob_prezzato": 0.95,
+   "prob_prezzato": 0.92,
    "sorpresa": null
   }
  ],

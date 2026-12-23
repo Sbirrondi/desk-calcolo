@@ -1,4 +1,4 @@
-# Cambi, carry e scenari del 2026-12-22
+# Cambi, carry e scenari del 2026-12-23
 
 Numeri dal codice (`desk fx`): cambi di riferimento BCE, tassi €STR (BCE), SOFR (FRED o Fed di New York), tassi ufficiali (BRI), posizionamento CFTC (Traders in Financial Futures), quote Polymarket, book dal pacchetto. Le idee sono regole fisse da vagliare: le probabilità le mette l'analista FX.
 
@@ -33,11 +33,11 @@ Fonte dei cambi: BCE.
 
 ## Idee di scenario (regole del codice, da vagliare)
 
-- **EURGBP short** (tendenza con carry): ingresso 0,8361 (2026-12-22), stop 0,8463 (−1,22%), obiettivo 0,8157 (+2,44%), entro il 2027-02-20; perdita allo stop 1,22% del nozionale. Obiettivo toccato entro la scadenza per caso: 3%; chiusa in guadagno 48%. Perché: euro/sterlina -2,5% in 60 sedute; carry -1,56 pp annui a favore (carry/vol -0,56); fondi a leva corto sterlina al 7° percentile su 156 settimane (dall'altra parte). Invalidazione: chiusura sopra 0,8463 o scadenza senza obiettivo. Prova del caso: chiusa in guadagno 48% per caso, 56% con i costi (commissioni 0,01%, carry +1,56 pp annui); storia della regola: 0 idee chiuse su 20 necessarie, nessun punto; vantaggio +0,07: passa.
+- **EURGBP short** (tendenza con carry): ingresso 0,8361 (2026-12-22), stop 0,8463 (−1,22%), obiettivo 0,8157 (+2,44%), entro il 2027-02-21; perdita allo stop 1,22% del nozionale. Obiettivo toccato entro la scadenza per caso: 3%; chiusa in guadagno 48%. Perché: euro/sterlina -2,5% in 60 sedute; carry -1,56 pp annui a favore (carry/vol -0,56); fondi a leva corto sterlina al 7° percentile su 156 settimane (dall'altra parte). Invalidazione: chiusura sopra 0,8463 o scadenza senza obiettivo. Prova del caso: chiusa in guadagno 48% per caso, 56% con i costi (commissioni 0,01%, carry +1,56 pp annui); storia della regola: 0 idee chiuse su 20 necessarie, nessun punto; vantaggio +0,07: passa.
 
 ## Scenari delle banche centrali
 
-- **BCE** 2027-02-04: prezzato tassi fermi al 95%; nessuna alternativa prezzata sopra la soglia.
+- **BCE** 2027-02-04: prezzato tassi fermi al 92%; nessuna alternativa prezzata sopra la soglia.
 
 ## Il cambio sul book
 

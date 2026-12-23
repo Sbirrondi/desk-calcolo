@@ -1,26 +1,23 @@
-# Sensori crypto del 2026-12-22
+# Sensori crypto del 2026-12-23
 
 Fonti gratuite: OKX o Deribit (perpetui), mempool.space (miner), alternative.me (Fear & Greed). I flussi degli ETF spot li aggiunge il brief con la skill cryptoetf.
 
 **Semaforo: neutro**
-- Fear & Greed 12 (Extreme Fear)
+- Fear & Greed 10 (Extreme Fear)
 
 ## Segnali
-- CLSK: prossimo aggiustamento di difficoltà stimato -5.0% tra 581 blocchi
-- CIFR: prossimo aggiustamento di difficoltà stimato -5.0% tra 581 blocchi
-- MARA: prossimo aggiustamento di difficoltà stimato -5.0% tra 581 blocchi
-- WULF: prossimo aggiustamento di difficoltà stimato -5.0% tra 581 blocchi
+- Nessun segnale oltre le soglie.
 
 ## Perpetui
 
 | Moneta | Fonte | Funding 8h | Annuo | Open interest |
 |---|---|---:|---:|---:|
-| BTC | OKX | 0.0061% | 6.7% | 1.42 mld $ |
-| ETH | OKX | 0.0026% | 2.9% | 1.01 mld $ |
+| BTC | OKX | 0.0100% | 10.9% | 1.49 mld $ |
+| ETH | OKX | 0.0096% | 10.5% | 1.00 mld $ |
 
 ## Miner (CLSK, CIFR, MARA, WULF)
-- Hashprice 23.65 $/PH/giorno (-11.5% in 20 giorni); BTC 45,143 $
-- Hashrate 866.0 EH/s; commissioni 0.8% del premio
-- Prossimo aggiustamento di difficoltà -5.00% tra 581 blocchi
+- Hashprice 24.51 $/PH/giorno (-3.0% in 20 giorni); BTC 46,978 $
+- Hashrate 868.0 EH/s; commissioni 0.7% del premio
+- Prossimo aggiustamento di difficoltà -4.41% tra 519 blocchi
 
-## Fear & Greed crypto: 12 (Extreme Fear); 7 giorni fa 5, 30 giorni fa 11
+## Fear & Greed crypto: 10 (Extreme Fear); 7 giorni fa 6, 30 giorni fa 11

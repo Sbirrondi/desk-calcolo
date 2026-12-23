@@ -1,5 +1,5 @@
 {
- "data": "2026-12-22",
+ "data": "2026-12-23",
  "fonte": "State Street, file navhist",
  "nota": "Quote create o rimborsate, fonte State Street. Le settimane di scadenza trimestrale e di fine anno gonfiano i flussi di SPY per ragioni tecniche.",
  "fondi": {
@@ -166,15 +166,15 @@
   },
   "GLD": {
    "mercato": "oro",
-   "data": "2026-12-21",
-   "flusso_1g_pct": -0.14,
+   "data": "2026-12-22",
+   "flusso_1g_pct": 0.0,
    "flusso_5g_pct": 0.92,
    "flusso_5g_mld": 1.1,
    "z": 1.13,
    "giudizio": "normale",
-   "patrimonio_mld": 120.7,
+   "patrimonio_mld": 120.3,
    "indietro": false,
-   "sedute": 5597,
+   "sedute": 5598,
    "dopo_estremi": {
     "media_sempre": 0.85,
     "entrate": {
@@ -258,7 +258,7 @@
   }
  },
  "per_il_brief": [
-  "ETF azioni USA (SPY): entrate forti in 5 sedute, +3.5% delle quote (+26.6 mld $, z +3.2, dati al 21/12). In passato, dopo 58 casi simili: +0.8% in 20 sedute contro +0.8% di media."
+  "ETF azioni USA (SPY): entrate forti in 5 sedute, +3,5% delle quote (+26,6 mld $, z +3,2, dati al 21/12). In passato, dopo 58 casi simili: +0,8% in 20 sedute contro +0,8% di media."
  ],
  "errori": {}
 }

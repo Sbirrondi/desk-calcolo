@@ -1,4 +1,4 @@
-# Calendario della settimana (dal 2026-12-22)
+# Calendario della settimana (dal 2026-12-23)
 
 ## Trimestrali (book, tesi, watchlist)
 - 2027-01-12: DAL, EPS atteso 1.393
@@ -20,7 +20,6 @@
 - 2027-02-02: BNP.PA, EPS atteso 2.53962
 - 2027-02-02: CB, EPS atteso 7.29238
 - 2027-02-02: ETN, EPS atteso 4.14426
-- 2027-02-02: ISP.MI, EPS atteso 0.12581
 - 2027-02-03: CRNC, EPS atteso 0.0575
 - 2027-02-03: GOOGL, EPS atteso 3.24875
 - 2027-02-03: LLY, EPS atteso 11.26167
@@ -30,6 +29,7 @@
 - 2027-02-04: AMZN, EPS atteso 2.49111
 - 2027-02-04: CLSK, EPS atteso -0.43
 - 2027-02-04: LION, EPS atteso 0.19784
+- 2027-02-08: ISP.MI, EPS atteso 0.12581
 - 2027-02-09: AZN
 - 2027-02-09: BMPS.MI
 - 2027-02-09: GILD, EPS atteso 1.0884
@@ -88,7 +88,6 @@
 - 2027-03-22: LAES
 
 ## Dati macro (USD ed EUR, impatto alto e medio; ora di New York)
-- 2026-12-22 10:00 USD CB Consumer Confidence (medio; previsto 101.6, precedente 103.3)
 - 2026-12-23 08:30 USD Core PCE Price Index m/m (alto; previsto 0.2%, precedente 0.3%)
 - 2026-12-23 08:30 USD Final GDP q/q (alto; previsto 4.3%, precedente 4.3%)
 - 2026-12-23 08:30 USD Final GDP Price Index q/q (medio; previsto 1.9%, precedente 1.9%)
