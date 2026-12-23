@@ -94,3 +94,9 @@ def test_elenco_vero_in_ordine():
             assert not r["data_termini"] or r["data_termini"] <= g, r["nome"]
             assert not r["data_intenzione"] or r["data_intenzione"] <= g, r["nome"]
             assert not r["fine_sottoscrizione"] or r["fine_sottoscrizione"] >= g, r["nome"]
+
+
+def test_diagnosi_attorno_allo_stacco():
+    d = ac.diagnosi([_caso()], {"X": _serie()}, INDICE)[0]
+    assert d["variazioni"] == [0, 0, 0, pytest.approx(0.2), 0, 0]
+    assert d["sottoscrizione"] == pytest.approx(0.2) and d["sottoscrizione_dal_giorno_dopo"] == 0

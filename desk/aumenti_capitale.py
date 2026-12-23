@@ -113,6 +113,28 @@ def analizza(dat: list[dict], P: dict[str, pd.Series], b: pd.Series, costo: floa
     return out
 
 
+def diagnosi(dat: list[dict], P: dict[str, pd.Series], b: pd.Series) -> list[dict]:
+    """Controllo dei dati, non una variante: variazioni giornaliere da −2 a +3 sedute dallo stacco, per vedere se la
+    rettifica dei diritti cade nel giorno sbagliato, e rendimento contro l'indice tra lo stacco e la fine della
+    sottoscrizione (dalla chiusura del giorno dello stacco e da quella del giorno dopo)."""
+    out = []
+    for r in dat:
+        s = P.get(r["simbolo_yahoo"]) if r["simbolo_yahoo"] else None
+        k = _prima_seduta(s, r["primo_giorno_senza_diritti"]) if s is not None and len(s) else None
+        if k is None or k < 3 or k + 3 >= len(s):
+            continue
+        var = s.pct_change()
+        riga = {"nome": r["nome"], "giorno": str(s.index[k].date()),
+                "variazioni": [round(float(var.iloc[k + j]), 3) for j in range(-2, 4)]}
+        f = _prima_seduta(s, r["fine_sottoscrizione"], dopo=True) if r["fine_sottoscrizione"] else None
+        if f is not None and f > k + 1:
+            for nome, da in (("sottoscrizione", k), ("sottoscrizione_dal_giorno_dopo", k + 1)):
+                rb = _indice(b, s.index[da], s.index[f])
+                riga[nome] = None if rb is None else round(float(s.iloc[f] / s.iloc[da] - 1) - rb, 4)
+        out.append(riga)
+    return out
+
+
 def sintesi(righe: list[dict]) -> dict:
     if len(righe) < 3:
         return {"casi": len(righe)}
@@ -212,10 +234,11 @@ def main() -> None:  # pragma: no cover - rete, gira nelle Actions pubbliche
             P[r["simbolo_yahoo"]] = s / fx.reindex(s.index, method="ffill")
     out = {"generato": pd.Timestamp.now("UTC").strftime("%Y-%m-%d %H:%M UTC"),
            "indice_dal": str(b.index[0].date()), "indice_salto_massimo": round(float(b.pct_change().abs().max()), 3),
-           "serie_dal": {t: str(s.index[0].date()) if len(s) else None for t, s in P.items()}, **risultato(elenco, P, b)}
+           "serie_dal": {t: str(s.index[0].date()) if len(s) else None for t, s in P.items()}, **risultato(elenco, P, b),
+           "diagnosi": diagnosi(casi(elenco)[0], P, b)}
     FILE.parent.mkdir(parents=True, exist_ok=True)
     FILE.write_text(json.dumps(out, indent=1, ensure_ascii=False))
-    print(json.dumps({k: v for k, v in out.items() if k not in ("operazioni_A_252", "serie_dal")}, indent=1, ensure_ascii=False))
+    print(json.dumps({k: v for k, v in out.items() if k not in ("operazioni_A_252", "serie_dal", "diagnosi")}, indent=1, ensure_ascii=False))
 
 
 if __name__ == "__main__":  # pragma: no cover
