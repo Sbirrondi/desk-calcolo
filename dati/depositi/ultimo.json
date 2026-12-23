@@ -1,0 +1,265 @@
+{
+ "data": "2026-12-23",
+ "fonte": "feed RSS dei depositi di StockTitan",
+ "giorni": 14,
+ "letti": [
+  "AAOI",
+  "APP",
+  "BWXT",
+  "CIFR",
+  "CLSK",
+  "COIN",
+  "CREX",
+  "CRNC",
+  "CYPH",
+  "DFLI",
+  "DYN",
+  "EXEL",
+  "GILT",
+  "HHS",
+  "IONQ",
+  "KTOS",
+  "LAES",
+  "LION",
+  "MARA",
+  "MDA",
+  "PERI",
+  "PRAX",
+  "QBTS",
+  "RGTI",
+  "RIGL",
+  "SAIQ",
+  "SMR",
+  "SOUN",
+  "SSYS",
+  "WQEY",
+  "WULF"
+ ],
+ "errori": {},
+ "depositi": [
+  {
+   "ticker": "CRNC",
+   "forma": "8-K",
+   "titolo": "Cerence Inc. Reports Material Event",
+   "depositato_utc": "2026-12-22T21:32:38+00:00",
+   "url": "https://www.stocktitan.net/sec-filings/CRNC/8-k-cerence-inc-reports-material-event-d6a87ccbce86.html"
+  },
+  {
+   "ticker": "KTOS",
+   "forma": "8-K",
+   "titolo": "Kratos Defense & Security Solutions, Inc. Reports Material Event",
+   "depositato_utc": "2026-12-22T21:15:48+00:00",
+   "url": "https://www.stocktitan.net/sec-filings/KTOS/8-k-kratos-defense-security-solutions-inc-reports-material-event-b32ecdf6e84d.html"
+  },
+  {
+   "ticker": "KTOS",
+   "forma": "424B3",
+   "titolo": "Kratos Defense & Security Solutions, Inc. Prospectus Filed Pursuant to Rule 424(b)(3)",
+   "depositato_utc": "2026-12-22T21:15:16+00:00",
+   "url": "https://www.stocktitan.net/sec-filings/KTOS/424b3-kratos-defense-security-solutions-inc-prospectus-filed-pursuant-d5f735bcb506.html"
+  },
+  {
+   "ticker": "BWXT",
+   "forma": "8-K",
+   "titolo": "BWX Technologies, Inc. Reports Material Event",
+   "depositato_utc": "2026-12-22T21:10:36+00:00",
+   "url": "https://www.stocktitan.net/sec-filings/BWXT/8-k-bwx-technologies-inc-reports-material-event-0c412e4c5aef.html"
+  },
+  {
+   "ticker": "IONQ",
+   "forma": "424B7",
+   "titolo": "IonQ, Inc. Prospectus Filed Pursuant to Rule 424(b)(7)",
+   "depositato_utc": "2026-12-22T11:03:40+00:00",
+   "url": "https://www.stocktitan.net/sec-filings/IONQ/424b7-ion-q-inc-prospectus-filed-pursuant-to-rule-424-b-7-8be5173058ff.html"
+  },
+  {
+   "ticker": "IONQ",
+   "forma": "8-K",
+   "titolo": "IonQ, Inc. Reports Material Event",
+   "depositato_utc": "2026-12-22T11:02:15+00:00",
+   "url": "https://www.stocktitan.net/sec-filings/IONQ/8-k-ion-q-inc-reports-material-event-00443a2562a3.html"
+  },
+  {
+   "ticker": "AAOI",
+   "forma": "DEF 14A",
+   "titolo": "Applied Optoelectronics, Inc. Definitive Proxy Statement",
+   "depositato_utc": "2026-12-21T21:05:14+00:00",
+   "url": "https://www.stocktitan.net/sec-filings/AAOI/def-14a-applied-optoelectronics-inc-definitive-proxy-statement-78c92c5133f5.html"
+  },
+  {
+   "ticker": "PRAX",
+   "forma": "8-K",
+   "titolo": "Praxis Precision Medicines, Inc. Reports Material Event",
+   "depositato_utc": "2026-12-21T13:25:23+00:00",
+   "url": "https://www.stocktitan.net/sec-filings/PRAX/8-k-praxis-precision-medicines-inc-reports-material-event-707245e5fe79.html"
+  },
+  {
+   "ticker": "CRNC",
+   "forma": "8-K",
+   "titolo": "Cerence Inc. Reports Material Event",
+   "depositato_utc": "2026-12-21T13:03:55+00:00",
+   "url": "https://www.stocktitan.net/sec-filings/CRNC/8-k-cerence-inc-reports-material-event-aefaeec9af4e.html"
+  },
+  {
+   "ticker": "PERI",
+   "forma": "6-K",
+   "titolo": "Perion Network Ltd. Current Report (Foreign Issuer)",
+   "depositato_utc": "2026-12-21T11:01:53+00:00",
+   "url": "https://www.stocktitan.net/sec-filings/PERI/6-k-perion-network-ltd-current-report-foreign-issuer-bc7dd8035875.html"
+  },
+  {
+   "ticker": "APP",
+   "forma": "8-K",
+   "titolo": "AppLovin Corp Reports Material Event",
+   "depositato_utc": "2026-12-18T21:06:37+00:00",
+   "url": "https://www.stocktitan.net/sec-filings/APP/8-k-app-lovin-corp-reports-material-event-2f9b8c30b196.html"
+  },
+  {
+   "ticker": "LAES",
+   "forma": "6-K",
+   "titolo": "SEALSQ Corp Current Report (Foreign Issuer)",
+   "depositato_utc": "2026-12-18T17:23:44+00:00",
+   "url": "https://www.stocktitan.net/sec-filings/LAES/6-k-sealsq-corp-current-report-foreign-issuer-18d5b85e6aed.html"
+  },
+  {
+   "ticker": "WQEY",
+   "forma": "6-K",
+   "titolo": "WISeQey Corp. Current Report (Foreign Issuer)",
+   "depositato_utc": "2026-12-18T15:04:05+00:00",
+   "url": "https://www.stocktitan.net/sec-filings/WQEY/6-k-wi-se-qey-corp-current-report-foreign-issuer-eb85ef6cc81c.html"
+  },
+  {
+   "ticker": "LAES",
+   "forma": "424B5",
+   "titolo": "SEALSQ Corp Prospectus Supplement",
+   "depositato_utc": "2026-12-17T15:01:14+00:00",
+   "url": "https://www.stocktitan.net/sec-filings/LAES/424b5-sealsq-corp-prospectus-supplement-debt-securities-64d719fb0094.html"
+  },
+  {
+   "ticker": "LAES",
+   "forma": "6-K",
+   "titolo": "SEALSQ Corp Current Report (Foreign Issuer)",
+   "depositato_utc": "2026-12-17T14:43:09+00:00",
+   "url": "https://www.stocktitan.net/sec-filings/LAES/6-k-sealsq-corp-current-report-foreign-issuer-b8852f0a70fc.html"
+  },
+  {
+   "ticker": "WULF",
+   "forma": "8-K",
+   "titolo": "TeraWulf Inc. Reports Material Event",
+   "depositato_utc": "2026-12-16T22:06:54+00:00",
+   "url": "https://www.stocktitan.net/sec-filings/WULF/8-k-terawulf-inc-reports-material-event-a86127487758.html"
+  },
+  {
+   "ticker": "PRAX",
+   "forma": "8-K",
+   "titolo": "Praxis Precision Medicines, Inc. Reports Material Event",
+   "depositato_utc": "2026-12-16T21:01:29+00:00",
+   "url": "https://www.stocktitan.net/sec-filings/PRAX/8-k-praxis-precision-medicines-inc-reports-material-event-e75a4730a89a.html"
+  },
+  {
+   "ticker": "APP",
+   "forma": "8-K",
+   "titolo": "AppLovin Corp Reports Material Event",
+   "depositato_utc": "2026-12-16T13:16:38+00:00",
+   "url": "https://www.stocktitan.net/sec-filings/APP/8-k-app-lovin-corp-reports-material-event-5b33a845c8e2.html"
+  },
+  {
+   "ticker": "QBTS",
+   "forma": "8-K",
+   "titolo": "D-Wave Quantum Inc. Reports Material Event",
+   "depositato_utc": "2026-12-16T12:01:34+00:00",
+   "url": "https://www.stocktitan.net/sec-filings/QBTS/8-k-d-wave-quantum-inc-reports-material-event-af9b98733453.html"
+  },
+  {
+   "ticker": "RIGL",
+   "forma": "8-K",
+   "titolo": "Rigel Pharmaceuticals Inc Reports Material Event",
+   "depositato_utc": "2026-12-14T21:14:50+00:00",
+   "url": "https://www.stocktitan.net/sec-filings/RIGL/8-k-rigel-pharmaceuticals-inc-reports-material-event-ae149789a8ba.html"
+  },
+  {
+   "ticker": "WULF",
+   "forma": "8-K",
+   "titolo": "TeraWulf Inc. Reports Material Event",
+   "depositato_utc": "2026-12-14T12:25:05+00:00",
+   "url": "https://www.stocktitan.net/sec-filings/WULF/8-k-terawulf-inc-reports-material-event-ded78b7444eb.html"
+  },
+  {
+   "ticker": "GILT",
+   "forma": "6-K",
+   "titolo": "Gilat Satellite Networks Ltd Current Report (Foreign Issuer)",
+   "depositato_utc": "2026-12-14T12:00:35+00:00",
+   "url": "https://www.stocktitan.net/sec-filings/GILT/6-k-gilat-satellite-networks-ltd-current-report-foreign-issuer-0a93f31e4e3e.html"
+  },
+  {
+   "ticker": "PERI",
+   "forma": "6-K",
+   "titolo": "Perion Network Ltd. Current Report (Foreign Issuer)",
+   "depositato_utc": "2026-12-14T11:00:53+00:00",
+   "url": "https://www.stocktitan.net/sec-filings/PERI/6-k-perion-network-ltd-current-report-foreign-issuer-1aba72a39de1.html"
+  },
+  {
+   "ticker": "WQEY",
+   "forma": "6-K",
+   "titolo": "WISeQey Corp. Current Report (Foreign Issuer)",
+   "depositato_utc": "2026-12-11T21:39:28+00:00",
+   "url": "https://www.stocktitan.net/sec-filings/WQEY/6-k-wi-se-qey-corp-current-report-foreign-issuer-f8af238ff9c5.html"
+  },
+  {
+   "ticker": "LAES",
+   "forma": "6-K",
+   "titolo": "SEALSQ Corp Current Report (Foreign Issuer)",
+   "depositato_utc": "2026-12-11T21:37:32+00:00",
+   "url": "https://www.stocktitan.net/sec-filings/LAES/6-k-sealsq-corp-current-report-foreign-issuer-7dbd801c9927.html"
+  },
+  {
+   "ticker": "AAOI",
+   "forma": "PRE 14A",
+   "titolo": "Applied Optoelectronics, Inc. Preliminary Proxy Statement",
+   "depositato_utc": "2026-12-11T21:06:16+00:00",
+   "url": "https://www.stocktitan.net/sec-filings/AAOI/pre-14a-applied-optoelectronics-inc-preliminary-proxy-statement-e018c05f8b9b.html"
+  },
+  {
+   "ticker": "SAIQ",
+   "forma": "6-K",
+   "titolo": "WISeSat.Space Holdings Corp. Current Report (Foreign Issuer)",
+   "depositato_utc": "2026-12-11T21:05:27+00:00",
+   "url": "https://www.stocktitan.net/sec-filings/SAIQ/6-k-wi-se-sat-space-holdings-corp-current-report-foreign-issuer-ea423b5f555f.html"
+  },
+  {
+   "ticker": "LAES",
+   "forma": "6-K",
+   "titolo": "SEALSQ Corp Current Report (Foreign Issuer)",
+   "depositato_utc": "2026-12-11T15:33:13+00:00",
+   "url": "https://www.stocktitan.net/sec-filings/LAES/6-k-sealsq-corp-current-report-foreign-issuer-c03226d5fbd1.html"
+  },
+  {
+   "ticker": "BWXT",
+   "forma": "8-K",
+   "titolo": "BWX Technologies, Inc. Reports Material Event",
+   "depositato_utc": "2026-12-10T13:00:39+00:00",
+   "url": "https://www.stocktitan.net/sec-filings/BWXT/8-k-bwx-technologies-inc-reports-material-event-85df3df8853a.html"
+  },
+  {
+   "ticker": "WQEY",
+   "forma": "6-K",
+   "titolo": "WISeQey Corp. Current Report (Foreign Issuer)",
+   "depositato_utc": "2026-12-09T21:54:37+00:00",
+   "url": "https://www.stocktitan.net/sec-filings/WQEY/6-k-wi-se-qey-corp-current-report-foreign-issuer-afde3db3a34d.html"
+  },
+  {
+   "ticker": "LAES",
+   "forma": "6-K",
+   "titolo": "SEALSQ Corp Current Report (Foreign Issuer)",
+   "depositato_utc": "2026-12-09T21:52:19+00:00",
+   "url": "https://www.stocktitan.net/sec-filings/LAES/6-k-sealsq-corp-current-report-foreign-issuer-2d4c16738cce.html"
+  },
+  {
+   "ticker": "CYPH",
+   "forma": "8-K",
+   "titolo": "Cypherpunk Technologies Inc. Reports Material Event",
+   "depositato_utc": "2026-12-09T12:05:35+00:00",
+   "url": "https://www.stocktitan.net/sec-filings/CYPH/8-k-cypherpunk-technologies-inc-reports-material-event-0da53e57ef3e.html"
+  }
+ ]
+}

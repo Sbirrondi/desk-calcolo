@@ -13,6 +13,6 @@ S&P 500 (503 titoli, prezzi Yahoo). **Semaforo: neutra**
 - Treasury lunghi: -0.31
 - oro: +0.49
 - dollaro: -0.06
-- bitcoin: -0.15
+- bitcoin: -0.11
 - high yield: +0.64
 - Correlazione media tra gli 11 settori: 0.43

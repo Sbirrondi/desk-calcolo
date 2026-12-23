@@ -1,6 +1,6 @@
 {
  "data": "2026-12-23",
- "creato": "2026-12-23T04:27Z",
+ "creato": "2026-12-23T10:01Z",
  "coppie": {
   "USD": {
    "coppia": "EURUSD",
@@ -221,8 +221,8 @@
     ]
    ],
    "tasso_eur": {
-    "data": "2026-12-21",
-    "valore": 2.445,
+    "data": "2026-12-22",
+    "valore": 2.446,
     "vecchio": false,
     "fonte": "BCE"
    },
@@ -232,7 +232,7 @@
     "vecchio": false,
     "fonte": "FRED"
    },
-   "carry_pp": -1.73,
+   "carry_pp": -1.72,
    "carry_su_vol": -0.33,
    "posizionamento": {
     "giorno": "2026-12-16",
@@ -884,19 +884,14 @@
     ]
    ],
    "tasso_eur": {
-    "data": "2026-12-21",
-    "valore": 2.445,
+    "data": "2026-12-22",
+    "valore": 2.446,
     "vecchio": false,
     "fonte": "BCE"
    },
-   "tasso_valuta": {
-    "data": "2026-12-15",
-    "valore": 1.25,
-    "vecchio": false,
-    "fonte": "BRI"
-   },
-   "carry_pp": 1.19,
-   "carry_su_vol": 0.2,
+   "tasso_valuta": null,
+   "carry_pp": null,
+   "carry_su_vol": null,
    "posizionamento": {
     "giorno": "2026-12-16",
     "leva_pct_oi": -7.4,
@@ -1547,19 +1542,14 @@
     ]
    ],
    "tasso_eur": {
-    "data": "2026-12-21",
-    "valore": 2.445,
+    "data": "2026-12-22",
+    "valore": 2.446,
     "vecchio": false,
     "fonte": "BCE"
    },
-   "tasso_valuta": {
-    "data": "2026-12-14",
-    "valore": 4.0,
-    "vecchio": false,
-    "fonte": "BRI"
-   },
-   "carry_pp": -1.56,
-   "carry_su_vol": -0.56,
+   "tasso_valuta": null,
+   "carry_pp": null,
+   "carry_su_vol": null,
    "posizionamento": {
     "giorno": "2026-12-16",
     "leva_pct_oi": 2.1,
@@ -2210,19 +2200,14 @@
     ]
    ],
    "tasso_eur": {
-    "data": "2026-12-21",
-    "valore": 2.445,
+    "data": "2026-12-22",
+    "valore": 2.446,
     "vecchio": false,
     "fonte": "BCE"
    },
-   "tasso_valuta": {
-    "data": "2026-12-15",
-    "valore": 0.0,
-    "vecchio": false,
-    "fonte": "BRI"
-   },
-   "carry_pp": 2.44,
-   "carry_su_vol": 0.41,
+   "tasso_valuta": null,
+   "carry_pp": null,
+   "carry_su_vol": null,
    "posizionamento": {
     "giorno": "2026-12-16",
     "leva_pct_oi": -12.9,
@@ -2873,19 +2858,14 @@
     ]
    ],
    "tasso_eur": {
-    "data": "2026-12-21",
-    "valore": 2.445,
+    "data": "2026-12-22",
+    "valore": 2.446,
     "vecchio": false,
     "fonte": "BCE"
    },
-   "tasso_valuta": {
-    "data": "2026-12-10",
-    "valore": 4.85,
-    "vecchio": false,
-    "fonte": "BRI"
-   },
-   "carry_pp": -2.4,
-   "carry_su_vol": -0.35,
+   "tasso_valuta": null,
+   "carry_pp": null,
+   "carry_su_vol": null,
    "posizionamento": {
     "giorno": "2026-12-16",
     "leva_pct_oi": 7.0,
@@ -3536,19 +3516,14 @@
     ]
    ],
    "tasso_eur": {
-    "data": "2026-12-21",
-    "valore": 2.445,
+    "data": "2026-12-22",
+    "valore": 2.446,
     "vecchio": false,
     "fonte": "BCE"
    },
-   "tasso_valuta": {
-    "data": "2026-12-11",
-    "valore": 2.75,
-    "vecchio": false,
-    "fonte": "BRI"
-   },
-   "carry_pp": -0.31,
-   "carry_su_vol": -0.06,
+   "tasso_valuta": null,
+   "carry_pp": null,
+   "carry_su_vol": null,
    "posizionamento": {
     "giorno": "2026-12-16",
     "leva_pct_oi": -19.1,
@@ -6552,58 +6527,7 @@
    "affollato": null
   }
  },
- "idee": [
-  {
-   "p_obiettivo": 0.029,
-   "p_successo": 0.484,
-   "vol_pct": 2.81,
-   "sedute": 41,
-   "carry_idea_pp": 1.56,
-   "id": "2026-12-23-fx-eurgbp-short",
-   "coppia": "EURGBP",
-   "ticker": "EURGBP=X",
-   "tipo": "tendenza con carry",
-   "lato": "short",
-   "verso": "euro giù contro sterlina",
-   "ingresso": 0.8361,
-   "data_prezzo": "2026-12-22",
-   "stop": 0.8463,
-   "stop_pct": 1.22,
-   "obiettivo": 0.8157,
-   "obiettivo_pct": 2.44,
-   "scadenza": "2027-02-21",
-   "nozionale_eur": null,
-   "motivi": [
-    "euro/sterlina -2,5% in 60 sedute",
-    "carry -1,56 pp annui a favore (carry/vol -0,56)",
-    "fondi a leva corto sterlina al 7° percentile su 156 settimane (dall'altra parte)"
-   ],
-   "invalidazione": "chiusura sopra 0,8463 o scadenza senza obiettivo",
-   "controllo_carry": {
-    "effetto_spot": -0.03,
-    "effetto_future": 0.073,
-    "carry_broker_pp": -0.44,
-    "carry_benchmark_pp": 1.56,
-    "persa_spot": true,
-    "persa_future": false,
-    "future": "M6E + M6B"
-   },
-   "prova_caso": {
-    "p_caso": 0.484,
-    "p_netta": 0.558,
-    "punti": 0,
-    "punti_perche": "storia della regola: 0 idee chiuse su 20 necessarie, nessun punto",
-    "p_nostra": 0.558,
-    "vantaggio": 0.074,
-    "costo_pct": -0.244,
-    "commissioni_pct": 0.01,
-    "carry_pp": 1.56,
-    "strumento": "spot",
-    "passa": true
-   },
-   "stato": "proposta"
-  }
- ],
+ "idee": [],
  "scenari": [
   {
    "banca": "bce",
@@ -6611,8 +6535,17 @@
    "giorno": "2027-02-04",
    "valuta": "EUR",
    "prezzato": "tassi fermi",
-   "prob_prezzato": 0.92,
-   "sorpresa": null
+   "prob_prezzato": 0.925,
+   "sorpresa": {
+    "esito": "rialzo 25 pb",
+    "prob": 0.052,
+    "tono": "falco",
+    "effetto": "euro su contro tutte",
+    "mossa_tipica": {
+     "pct": 0.31,
+     "fonte": "mediana EURUSD nei giorni BCE dal 2022"
+    }
+   }
   }
  ],
  "book": null,
@@ -6622,14 +6555,14 @@
    "coppia": "EURUSD",
    "verso": 1,
    "lato": "euro lungo",
-   "carry_benchmark_pp": -1.73,
-   "carry_broker_pp": -3.73,
+   "carry_benchmark_pp": -1.72,
+   "carry_broker_pp": -3.72,
    "future": "M6E",
    "orizzonti": [
     {
      "sedute": 21,
-     "costo_spot_pct": 0.331,
-     "costo_future_pct": 0.15,
+     "costo_spot_pct": 0.33,
+     "costo_future_pct": 0.149,
      "effetto_spot": -0.086,
      "effetto_future": -0.039,
      "persa_spot": true,
@@ -6638,9 +6571,9 @@
     },
     {
      "sedute": 63,
-     "costo_spot_pct": 0.953,
-     "costo_future_pct": 0.445,
-     "effetto_spot": -0.118,
+     "costo_spot_pct": 0.95,
+     "costo_future_pct": 0.442,
+     "effetto_spot": -0.117,
      "effetto_future": -0.054,
      "persa_spot": true,
      "persa_future": true,
@@ -6648,10 +6581,10 @@
     },
     {
      "sedute": 126,
-     "costo_spot_pct": 1.885,
-     "costo_future_pct": 0.883,
+     "costo_spot_pct": 1.88,
+     "costo_future_pct": 0.878,
      "effetto_spot": -0.107,
-     "effetto_future": -0.05,
+     "effetto_future": -0.049,
      "persa_spot": true,
      "persa_future": true,
      "future_conviene": true
@@ -6663,14 +6596,14 @@
    "coppia": "EURUSD",
    "verso": -1,
    "lato": "euro corto",
-   "carry_benchmark_pp": 1.73,
-   "carry_broker_pp": -0.27,
+   "carry_benchmark_pp": 1.72,
+   "carry_broker_pp": -0.28,
    "future": "M6E",
    "orizzonti": [
     {
      "sedute": 21,
-     "costo_spot_pct": 0.042,
-     "costo_future_pct": -0.138,
+     "costo_spot_pct": 0.043,
+     "costo_future_pct": -0.137,
      "effetto_spot": -0.011,
      "effetto_future": 0.036,
      "persa_spot": false,
@@ -6679,9 +6612,9 @@
     },
     {
      "sedute": 63,
-     "costo_spot_pct": 0.088,
-     "costo_future_pct": -0.42,
-     "effetto_spot": -0.01,
+     "costo_spot_pct": 0.09,
+     "costo_future_pct": -0.418,
+     "effetto_spot": -0.011,
      "effetto_future": 0.046,
      "persa_spot": false,
      "persa_future": false,
@@ -6689,421 +6622,11 @@
     },
     {
      "sedute": 126,
-     "costo_spot_pct": 0.155,
-     "costo_future_pct": -0.847,
+     "costo_spot_pct": 0.16,
+     "costo_future_pct": -0.842,
      "effetto_spot": -0.008,
      "effetto_future": 0.038,
      "persa_spot": false,
-     "persa_future": false,
-     "future_conviene": true
-    }
-   ]
-  },
-  {
-   "valuta": "JPY",
-   "coppia": "EURJPY",
-   "verso": 1,
-   "lato": "euro lungo",
-   "carry_benchmark_pp": 1.19,
-   "carry_broker_pp": -0.81,
-   "future": "M6E + MJY",
-   "orizzonti": [
-    {
-     "sedute": 21,
-     "costo_spot_pct": 0.088,
-     "costo_future_pct": -0.087,
-     "effetto_spot": -0.02,
-     "effetto_future": 0.019,
-     "persa_spot": false,
-     "persa_future": false,
-     "future_conviene": true
-    },
-    {
-     "sedute": 63,
-     "costo_spot_pct": 0.223,
-     "costo_future_pct": -0.273,
-     "effetto_spot": -0.024,
-     "effetto_future": 0.027,
-     "persa_spot": false,
-     "persa_future": false,
-     "future_conviene": true
-    },
-    {
-     "sedute": 126,
-     "costo_spot_pct": 0.425,
-     "costo_future_pct": -0.559,
-     "effetto_spot": -0.02,
-     "effetto_future": 0.024,
-     "persa_spot": false,
-     "persa_future": false,
-     "future_conviene": true
-    }
-   ]
-  },
-  {
-   "valuta": "JPY",
-   "coppia": "EURJPY",
-   "verso": -1,
-   "lato": "euro corto",
-   "carry_benchmark_pp": -1.19,
-   "carry_broker_pp": -3.19,
-   "future": "M6E + MJY",
-   "orizzonti": [
-    {
-     "sedute": 21,
-     "costo_spot_pct": 0.286,
-     "costo_future_pct": 0.111,
-     "effetto_spot": -0.064,
-     "effetto_future": -0.025,
-     "persa_spot": true,
-     "persa_future": false,
-     "future_conviene": true
-    },
-    {
-     "sedute": 63,
-     "costo_spot_pct": 0.818,
-     "costo_future_pct": 0.322,
-     "effetto_spot": -0.087,
-     "effetto_future": -0.034,
-     "persa_spot": true,
-     "persa_future": true,
-     "future_conviene": true
-    },
-    {
-     "sedute": 126,
-     "costo_spot_pct": 1.615,
-     "costo_future_pct": 0.631,
-     "effetto_spot": -0.08,
-     "effetto_future": -0.03,
-     "persa_spot": true,
-     "persa_future": true,
-     "future_conviene": true
-    }
-   ]
-  },
-  {
-   "valuta": "GBP",
-   "coppia": "EURGBP",
-   "verso": 1,
-   "lato": "euro lungo",
-   "carry_benchmark_pp": -1.56,
-   "carry_broker_pp": -3.56,
-   "future": "M6E + M6B",
-   "orizzonti": [
-    {
-     "sedute": 21,
-     "costo_spot_pct": 0.317,
-     "costo_future_pct": 0.142,
-     "effetto_spot": -0.151,
-     "effetto_future": -0.069,
-     "persa_spot": true,
-     "persa_future": true,
-     "future_conviene": true
-    },
-    {
-     "sedute": 63,
-     "costo_spot_pct": 0.91,
-     "costo_future_pct": 0.414,
-     "effetto_spot": -0.207,
-     "effetto_future": -0.096,
-     "persa_spot": true,
-     "persa_future": true,
-     "future_conviene": true
-    },
-    {
-     "sedute": 126,
-     "costo_spot_pct": 1.8,
-     "costo_future_pct": 0.816,
-     "effetto_spot": -0.171,
-     "effetto_future": -0.087,
-     "persa_spot": true,
-     "persa_future": true,
-     "future_conviene": true
-    }
-   ]
-  },
-  {
-   "valuta": "GBP",
-   "coppia": "EURGBP",
-   "verso": -1,
-   "lato": "euro corto",
-   "carry_benchmark_pp": 1.56,
-   "carry_broker_pp": -0.44,
-   "future": "M6E + M6B",
-   "orizzonti": [
-    {
-     "sedute": 21,
-     "costo_spot_pct": 0.057,
-     "costo_future_pct": -0.118,
-     "effetto_spot": -0.028,
-     "effetto_future": 0.057,
-     "persa_spot": false,
-     "persa_future": false,
-     "future_conviene": true
-    },
-    {
-     "sedute": 63,
-     "costo_spot_pct": 0.13,
-     "costo_future_pct": -0.366,
-     "effetto_spot": -0.029,
-     "effetto_future": 0.073,
-     "persa_spot": false,
-     "persa_future": false,
-     "future_conviene": true
-    },
-    {
-     "sedute": 126,
-     "costo_spot_pct": 0.24,
-     "costo_future_pct": -0.744,
-     "effetto_spot": -0.024,
-     "effetto_future": 0.054,
-     "persa_spot": false,
-     "persa_future": false,
-     "future_conviene": true
-    }
-   ]
-  },
-  {
-   "valuta": "CHF",
-   "coppia": "EURCHF",
-   "verso": 1,
-   "lato": "euro lungo",
-   "carry_benchmark_pp": 2.44,
-   "carry_broker_pp": 0.44,
-   "future": "M6E + MSF",
-   "orizzonti": [
-    {
-     "sedute": 21,
-     "costo_spot_pct": -0.017,
-     "costo_future_pct": -0.191,
-     "effetto_spot": 0.004,
-     "effetto_future": 0.043,
-     "persa_spot": false,
-     "persa_future": false,
-     "future_conviene": true
-    },
-    {
-     "sedute": 63,
-     "costo_spot_pct": -0.09,
-     "costo_future_pct": -0.586,
-     "effetto_spot": 0.009,
-     "effetto_future": 0.057,
-     "persa_spot": false,
-     "persa_future": false,
-     "future_conviene": true
-    },
-    {
-     "sedute": 126,
-     "costo_spot_pct": -0.2,
-     "costo_future_pct": -1.184,
-     "effetto_spot": 0.009,
-     "effetto_future": 0.045,
-     "persa_spot": false,
-     "persa_future": false,
-     "future_conviene": true
-    }
-   ]
-  },
-  {
-   "valuta": "CHF",
-   "coppia": "EURCHF",
-   "verso": -1,
-   "lato": "euro corto",
-   "carry_benchmark_pp": -2.44,
-   "carry_broker_pp": -3.94,
-   "future": "M6E + MSF",
-   "orizzonti": [
-    {
-     "sedute": 21,
-     "costo_spot_pct": 0.348,
-     "costo_future_pct": 0.215,
-     "effetto_spot": -0.078,
-     "effetto_future": -0.048,
-     "persa_spot": true,
-     "persa_future": true,
-     "future_conviene": true
-    },
-    {
-     "sedute": 63,
-     "costo_spot_pct": 1.005,
-     "costo_future_pct": 0.634,
-     "effetto_spot": -0.108,
-     "effetto_future": -0.068,
-     "persa_spot": true,
-     "persa_future": true,
-     "future_conviene": true
-    },
-    {
-     "sedute": 126,
-     "costo_spot_pct": 1.99,
-     "costo_future_pct": 1.256,
-     "effetto_spot": -0.1,
-     "effetto_future": -0.063,
-     "persa_spot": true,
-     "persa_future": true,
-     "future_conviene": true
-    }
-   ]
-  },
-  {
-   "valuta": "AUD",
-   "coppia": "EURAUD",
-   "verso": 1,
-   "lato": "euro lungo",
-   "carry_benchmark_pp": -2.4,
-   "carry_broker_pp": -4.4,
-   "future": "M6E + M6A",
-   "orizzonti": [
-    {
-     "sedute": 21,
-     "costo_spot_pct": 0.387,
-     "costo_future_pct": 0.212,
-     "effetto_spot": -0.077,
-     "effetto_future": -0.042,
-     "persa_spot": true,
-     "persa_future": true,
-     "future_conviene": true
-    },
-    {
-     "sedute": 63,
-     "costo_spot_pct": 1.12,
-     "costo_future_pct": 0.624,
-     "effetto_spot": -0.106,
-     "effetto_future": -0.059,
-     "persa_spot": true,
-     "persa_future": true,
-     "future_conviene": true
-    },
-    {
-     "sedute": 126,
-     "costo_spot_pct": 2.22,
-     "costo_future_pct": 1.236,
-     "effetto_spot": -0.096,
-     "effetto_future": -0.053,
-     "persa_spot": true,
-     "persa_future": true,
-     "future_conviene": true
-    }
-   ]
-  },
-  {
-   "valuta": "AUD",
-   "coppia": "EURAUD",
-   "verso": -1,
-   "lato": "euro corto",
-   "carry_benchmark_pp": 2.4,
-   "carry_broker_pp": 0.4,
-   "future": "M6E + M6A",
-   "orizzonti": [
-    {
-     "sedute": 21,
-     "costo_spot_pct": -0.013,
-     "costo_future_pct": -0.188,
-     "effetto_spot": 0.003,
-     "effetto_future": 0.038,
-     "persa_spot": false,
-     "persa_future": false,
-     "future_conviene": true
-    },
-    {
-     "sedute": 63,
-     "costo_spot_pct": -0.08,
-     "costo_future_pct": -0.576,
-     "effetto_spot": 0.007,
-     "effetto_future": 0.049,
-     "persa_spot": false,
-     "persa_future": false,
-     "future_conviene": true
-    },
-    {
-     "sedute": 126,
-     "costo_spot_pct": -0.18,
-     "costo_future_pct": -1.164,
-     "effetto_spot": 0.007,
-     "effetto_future": 0.039,
-     "persa_spot": false,
-     "persa_future": false,
-     "future_conviene": true
-    }
-   ]
-  },
-  {
-   "valuta": "CAD",
-   "coppia": "EURCAD",
-   "verso": 1,
-   "lato": "euro lungo",
-   "carry_benchmark_pp": -0.31,
-   "carry_broker_pp": -2.31,
-   "future": "M6E + MCD",
-   "orizzonti": [
-    {
-     "sedute": 21,
-     "costo_spot_pct": 0.212,
-     "costo_future_pct": 0.038,
-     "effetto_spot": -0.061,
-     "effetto_future": -0.011,
-     "persa_spot": true,
-     "persa_future": false,
-     "future_conviene": true
-    },
-    {
-     "sedute": 63,
-     "costo_spot_pct": 0.598,
-     "costo_future_pct": 0.102,
-     "effetto_spot": -0.08,
-     "effetto_future": -0.013,
-     "persa_spot": true,
-     "persa_future": false,
-     "future_conviene": true
-    },
-    {
-     "sedute": 126,
-     "costo_spot_pct": 1.175,
-     "costo_future_pct": 0.191,
-     "effetto_spot": -0.073,
-     "effetto_future": -0.011,
-     "persa_spot": true,
-     "persa_future": false,
-     "future_conviene": true
-    }
-   ]
-  },
-  {
-   "valuta": "CAD",
-   "coppia": "EURCAD",
-   "verso": -1,
-   "lato": "euro corto",
-   "carry_benchmark_pp": 0.31,
-   "carry_broker_pp": -1.69,
-   "future": "M6E + MCD",
-   "orizzonti": [
-    {
-     "sedute": 21,
-     "costo_spot_pct": 0.161,
-     "costo_future_pct": -0.014,
-     "effetto_spot": -0.046,
-     "effetto_future": 0.003,
-     "persa_spot": true,
-     "persa_future": false,
-     "future_conviene": true
-    },
-    {
-     "sedute": 63,
-     "costo_spot_pct": 0.443,
-     "costo_future_pct": -0.053,
-     "effetto_spot": -0.059,
-     "effetto_future": 0.007,
-     "persa_spot": true,
-     "persa_future": false,
-     "future_conviene": true
-    },
-    {
-     "sedute": 126,
-     "costo_spot_pct": 0.865,
-     "costo_future_pct": -0.119,
-     "effetto_spot": -0.053,
-     "effetto_future": 0.007,
-     "persa_spot": true,
      "persa_future": false,
      "future_conviene": true
     }
@@ -7214,8 +6737,16 @@
   "percentile_affollato": 90
  },
  "errori": {
+  "BRI (tassi ufficiali)": "HTTPError: HTTP Error 503: Service Unavailable",
+  "CBPOL_GB": "assente nella risposta BRI",
+  "CBPOL_JP": "assente nella risposta BRI",
+  "CBPOL_CH": "assente nella risposta BRI",
+  "CBPOL_AU": "assente nella risposta BRI",
+  "CBPOL_CA": "assente nella risposta BRI",
   "tassi BCE": "TimeoutError: The read operation timed out"
  },
  "fonte_cambi": "BCE",
- "avvisi_cambi": []
+ "avvisi_cambi": [
+  "BCE riuscito al tentativo 2"
+ ]
 }

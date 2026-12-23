@@ -30,7 +30,10 @@
   "dati/crypto/2026-12-23.json",
   "dati/flussi_etf/ultimo.json",
   "dati/flussi_etf/ultimo.md",
-  "dati/flussi_etf/2026-12-23.json"
+  "dati/flussi_etf/2026-12-23.json",
+  "dati/geopolitica/ultimo.json",
+  "dati/geopolitica/ultimo.md",
+  "dati/depositi/ultimo.json"
  ],
  "errori": {}
 }
