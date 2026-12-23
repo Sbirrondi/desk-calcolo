@@ -1,0 +1,979 @@
+{
+ "generato": "2026-12-23 09:57 UTC",
+ "titoli_con_prezzo": 756,
+ "eventi": 5308,
+ "sintesi": {
+  "crollo_50_anni_1_tutti": {
+   "eventi": 1103,
+   "titoli": 393,
+   "quota_recupero": 0.287,
+   "A": {
+    "tenere_media": 0.8303,
+    "spostare_media": 0.7109,
+    "tenere_mediana": 0.7948,
+    "spostare_mediana": 0.7067,
+    "differenza_media": 0.1194,
+    "t": 3.41,
+    "quota_tenere_vince": 0.668,
+    "fallimenti_che_ribaltano": 0.209,
+    "giudizio": "tenere"
+   },
+   "B": {
+    "tenere_media": 0.7507,
+    "spostare_media": 0.5727,
+    "tenere_mediana": 0.7232,
+    "spostare_mediana": 0.5728,
+    "differenza_media": 0.1779,
+    "t": 4.2,
+    "quota_tenere_vince": 0.712,
+    "fallimenti_che_ribaltano": 0.237,
+    "giudizio": "tenere"
+   }
+  },
+  "crollo_50_anni_1_tranquilli": {
+   "eventi": 292,
+   "titoli": 210,
+   "quota_recupero": 0.336,
+   "A": {
+    "tenere_media": 0.8607,
+    "spostare_media": 0.7559,
+    "tenere_mediana": 0.8463,
+    "spostare_mediana": 0.7591,
+    "differenza_media": 0.1048,
+    "t": 1.08,
+    "quota_tenere_vince": 0.723,
+    "fallimenti_che_ribaltano": 0.174,
+    "giudizio": "indifferente"
+   },
+   "B": {
+    "tenere_media": 0.7962,
+    "spostare_media": 0.6182,
+    "tenere_mediana": 0.7929,
+    "spostare_mediana": 0.6241,
+    "differenza_media": 0.178,
+    "t": 1.9,
+    "quota_tenere_vince": 0.798,
+    "fallimenti_che_ribaltano": 0.224,
+    "giudizio": "indifferente"
+   }
+  },
+  "crollo_50_anni_1_medi": {
+   "eventi": 523,
+   "titoli": 263,
+   "quota_recupero": 0.241,
+   "A": {
+    "tenere_media": 0.807,
+    "spostare_media": 0.7055,
+    "tenere_mediana": 0.7827,
+    "spostare_mediana": 0.703,
+    "differenza_media": 0.1015,
+    "t": 3.56,
+    "quota_tenere_vince": 0.663,
+    "fallimenti_che_ribaltano": 0.186,
+    "giudizio": "tenere"
+   },
+   "B": {
+    "tenere_media": 0.7257,
+    "spostare_media": 0.5682,
+    "tenere_mediana": 0.7069,
+    "spostare_mediana": 0.569,
+    "differenza_media": 0.1575,
+    "t": 4.61,
+    "quota_tenere_vince": 0.696,
+    "fallimenti_che_ribaltano": 0.217,
+    "giudizio": "tenere"
+   }
+  },
+  "crollo_50_anni_1_volatili": {
+   "eventi": 288,
+   "titoli": 153,
+   "quota_recupero": 0.323,
+   "A": {
+    "tenere_media": 0.8419,
+    "spostare_media": 0.6752,
+    "tenere_mediana": 0.735,
+    "spostare_mediana": 0.6896,
+    "differenza_media": 0.1667,
+    "t": 2.27,
+    "quota_tenere_vince": 0.622,
+    "fallimenti_che_ribaltano": 0.286,
+    "giudizio": "tenere"
+   },
+   "B": {
+    "tenere_media": 0.7499,
+    "spostare_media": 0.5349,
+    "tenere_mediana": 0.6424,
+    "spostare_mediana": 0.557,
+    "differenza_media": 0.215,
+    "t": 2.58,
+    "quota_tenere_vince": 0.653,
+    "fallimenti_che_ribaltano": 0.287,
+    "giudizio": "tenere"
+   }
+  },
+  "crollo_50_anni_2_tutti": {
+   "eventi": 1021,
+   "titoli": 384,
+   "quota_recupero": 0.503,
+   "A": {
+    "tenere_media": 0.9374,
+    "spostare_media": 0.7837,
+    "tenere_mediana": 0.8741,
+    "spostare_mediana": 0.7909,
+    "differenza_media": 0.1538,
+    "t": 3.39,
+    "quota_tenere_vince": 0.64,
+    "fallimenti_che_ribaltano": 0.227,
+    "giudizio": "tenere"
+   },
+   "B": {
+    "tenere_media": 0.8717,
+    "spostare_media": 0.6465,
+    "tenere_mediana": 0.8303,
+    "spostare_mediana": 0.6569,
+    "differenza_media": 0.2252,
+    "t": 4.41,
+    "quota_tenere_vince": 0.696,
+    "fallimenti_che_ribaltano": 0.258,
+    "giudizio": "tenere"
+   }
+  },
+  "crollo_50_anni_2_tranquilli": {
+   "eventi": 284,
+   "titoli": 206,
+   "quota_recupero": 0.535,
+   "A": {
+    "tenere_media": 0.9494,
+    "spostare_media": 0.837,
+    "tenere_mediana": 0.937,
+    "spostare_mediana": 0.8482,
+    "differenza_media": 0.1124,
+    "t": -0.54,
+    "quota_tenere_vince": 0.665,
+    "fallimenti_che_ribaltano": 0.163,
+    "giudizio": "indifferente"
+   },
+   "B": {
+    "tenere_media": 0.8985,
+    "spostare_media": 0.7011,
+    "tenere_mediana": 0.9153,
+    "spostare_mediana": 0.7153,
+    "differenza_media": 0.1973,
+    "t": 0.58,
+    "quota_tenere_vince": 0.732,
+    "fallimenti_che_ribaltano": 0.22,
+    "giudizio": "indifferente"
+   }
+  },
+  "crollo_50_anni_2_medi": {
+   "eventi": 471,
+   "titoli": 251,
+   "quota_recupero": 0.48,
+   "A": {
+    "tenere_media": 0.9165,
+    "spostare_media": 0.7762,
+    "tenere_mediana": 0.8609,
+    "spostare_mediana": 0.7827,
+    "differenza_media": 0.1403,
+    "t": 4.58,
+    "quota_tenere_vince": 0.637,
+    "fallimenti_che_ribaltano": 0.214,
+    "giudizio": "tenere"
+   },
+   "B": {
+    "tenere_media": 0.8496,
+    "spostare_media": 0.64,
+    "tenere_mediana": 0.8125,
+    "spostare_mediana": 0.649,
+    "differenza_media": 0.2097,
+    "t": 5.92,
+    "quota_tenere_vince": 0.694,
+    "fallimenti_che_ribaltano": 0.247,
+    "giudizio": "tenere"
+   }
+  },
+  "crollo_50_anni_2_volatili": {
+   "eventi": 266,
+   "titoli": 146,
+   "quota_recupero": 0.511,
+   "A": {
+    "tenere_media": 0.9615,
+    "spostare_media": 0.7399,
+    "tenere_mediana": 0.8175,
+    "spostare_mediana": 0.7694,
+    "differenza_media": 0.2216,
+    "t": 2.81,
+    "quota_tenere_vince": 0.617,
+    "fallimenti_che_ribaltano": 0.316,
+    "giudizio": "tenere"
+   },
+   "B": {
+    "tenere_media": 0.8822,
+    "spostare_media": 0.5998,
+    "tenere_mediana": 0.7538,
+    "spostare_mediana": 0.6343,
+    "differenza_media": 0.2823,
+    "t": 3.19,
+    "quota_tenere_vince": 0.662,
+    "fallimenti_che_ribaltano": 0.32,
+    "giudizio": "tenere"
+   }
+  },
+  "crollo_50_anni_3_tutti": {
+   "eventi": 982,
+   "titoli": 378,
+   "quota_recupero": 0.606,
+   "A": {
+    "tenere_media": 0.9862,
+    "spostare_media": 0.8184,
+    "tenere_mediana": 0.89,
+    "spostare_mediana": 0.8289,
+    "differenza_media": 0.1679,
+    "t": 3.43,
+    "quota_tenere_vince": 0.58,
+    "fallimenti_che_ribaltano": 0.231,
+    "giudizio": "tenere"
+   },
+   "B": {
+    "tenere_media": 0.9209,
+    "spostare_media": 0.6823,
+    "tenere_mediana": 0.8519,
+    "spostare_mediana": 0.6941,
+    "differenza_media": 0.2386,
+    "t": 4.35,
+    "quota_tenere_vince": 0.656,
+    "fallimenti_che_ribaltano": 0.259,
+    "giudizio": "tenere"
+   }
+  },
+  "crollo_50_anni_3_tranquilli": {
+   "eventi": 279,
+   "titoli": 202,
+   "quota_recupero": 0.631,
+   "A": {
+    "tenere_media": 0.9439,
+    "spostare_media": 0.8498,
+    "tenere_mediana": 0.9411,
+    "spostare_mediana": 0.8603,
+    "differenza_media": 0.0941,
+    "t": -1.45,
+    "quota_tenere_vince": 0.591,
+    "fallimenti_che_ribaltano": 0.138,
+    "giudizio": "indifferente"
+   },
+   "B": {
+    "tenere_media": 0.889,
+    "spostare_media": 0.7149,
+    "tenere_mediana": 0.9209,
+    "spostare_mediana": 0.7238,
+    "differenza_media": 0.1741,
+    "t": -0.05,
+    "quota_tenere_vince": 0.667,
+    "fallimenti_che_ribaltano": 0.196,
+    "giudizio": "indifferente"
+   }
+  },
+  "crollo_50_anni_3_medi": {
+   "eventi": 446,
+   "titoli": 244,
+   "quota_recupero": 0.596,
+   "A": {
+    "tenere_media": 0.9737,
+    "spostare_media": 0.8131,
+    "tenere_mediana": 0.865,
+    "spostare_mediana": 0.8215,
+    "differenza_media": 0.1606,
+    "t": 3.41,
+    "quota_tenere_vince": 0.581,
+    "fallimenti_che_ribaltano": 0.225,
+    "giudizio": "tenere"
+   },
+   "B": {
+    "tenere_media": 0.9089,
+    "spostare_media": 0.6776,
+    "tenere_mediana": 0.8181,
+    "spostare_mediana": 0.6874,
+    "differenza_media": 0.2312,
+    "t": 4.5,
+    "quota_tenere_vince": 0.661,
+    "fallimenti_che_ribaltano": 0.254,
+    "giudizio": "tenere"
+   }
+  },
+  "crollo_50_anni_3_volatili": {
+   "eventi": 257,
+   "titoli": 144,
+   "quota_recupero": 0.595,
+   "A": {
+    "tenere_media": 1.054,
+    "spostare_media": 0.7935,
+    "tenere_mediana": 0.8305,
+    "spostare_mediana": 0.8168,
+    "differenza_media": 0.2605,
+    "t": 2.48,
+    "quota_tenere_vince": 0.568,
+    "fallimenti_che_ribaltano": 0.328,
+    "giudizio": "tenere"
+   },
+   "B": {
+    "tenere_media": 0.9765,
+    "spostare_media": 0.6551,
+    "tenere_mediana": 0.7715,
+    "spostare_mediana": 0.6821,
+    "differenza_media": 0.3214,
+    "t": 2.81,
+    "quota_tenere_vince": 0.634,
+    "fallimenti_che_ribaltano": 0.329,
+    "giudizio": "tenere"
+   }
+  },
+  "crollo_65_anni_1_tutti": {
+   "eventi": 548,
+   "titoli": 253,
+   "quota_recupero": 0.153,
+   "A": {
+    "tenere_media": 0.6984,
+    "spostare_media": 0.5678,
+    "tenere_mediana": 0.66,
+    "spostare_mediana": 0.5667,
+    "differenza_media": 0.1307,
+    "t": 4.47,
+    "quota_tenere_vince": 0.684,
+    "fallimenti_che_ribaltano": 0.298,
+    "giudizio": "tenere"
+   },
+   "B": {
+    "tenere_media": 0.5829,
+    "spostare_media": 0.3919,
+    "tenere_mediana": 0.5411,
+    "spostare_mediana": 0.395,
+    "differenza_media": 0.191,
+    "t": 5.07,
+    "quota_tenere_vince": 0.706,
+    "fallimenti_che_ribaltano": 0.328,
+    "giudizio": "tenere"
+   }
+  },
+  "crollo_65_anni_1_tranquilli": {
+   "eventi": 120,
+   "titoli": 103,
+   "quota_recupero": 0.142,
+   "A": {
+    "tenere_media": 0.7395,
+    "spostare_media": 0.5896,
+    "tenere_mediana": 0.7478,
+    "spostare_mediana": 0.5894,
+    "differenza_media": 0.1498,
+    "t": 3.32,
+    "quota_tenere_vince": 0.825,
+    "fallimenti_che_ribaltano": 0.312,
+    "giudizio": "tenere"
+   },
+   "B": {
+    "tenere_media": 0.6442,
+    "spostare_media": 0.4135,
+    "tenere_mediana": 0.6598,
+    "spostare_mediana": 0.4158,
+    "differenza_media": 0.2307,
+    "t": 3.57,
+    "quota_tenere_vince": 0.833,
+    "fallimenti_che_ribaltano": 0.358,
+    "giudizio": "tenere"
+   }
+  },
+  "crollo_65_anni_1_medi": {
+   "eventi": 248,
+   "titoli": 149,
+   "quota_recupero": 0.113,
+   "A": {
+    "tenere_media": 0.6948,
+    "spostare_media": 0.5745,
+    "tenere_mediana": 0.6784,
+    "spostare_mediana": 0.5728,
+    "differenza_media": 0.1202,
+    "t": 4.09,
+    "quota_tenere_vince": 0.706,
+    "fallimenti_che_ribaltano": 0.277,
+    "giudizio": "tenere"
+   },
+   "B": {
+    "tenere_media": 0.5828,
+    "spostare_media": 0.3998,
+    "tenere_mediana": 0.566,
+    "spostare_mediana": 0.4005,
+    "differenza_media": 0.183,
+    "t": 4.8,
+    "quota_tenere_vince": 0.726,
+    "fallimenti_che_ribaltano": 0.314,
+    "giudizio": "tenere"
+   }
+  },
+  "crollo_65_anni_1_volatili": {
+   "eventi": 180,
+   "titoli": 92,
+   "quota_recupero": 0.217,
+   "A": {
+    "tenere_media": 0.6762,
+    "spostare_media": 0.5439,
+    "tenere_mediana": 0.5715,
+    "spostare_mediana": 0.5557,
+    "differenza_media": 0.1323,
+    "t": 2.98,
+    "quota_tenere_vince": 0.561,
+    "fallimenti_che_ribaltano": 0.318,
+    "giudizio": "tenere"
+   },
+   "B": {
+    "tenere_media": 0.5423,
+    "spostare_media": 0.3667,
+    "tenere_mediana": 0.4214,
+    "spostare_mediana": 0.3842,
+    "differenza_media": 0.1755,
+    "t": 3.32,
+    "quota_tenere_vince": 0.594,
+    "fallimenti_che_ribaltano": 0.324,
+    "giudizio": "tenere"
+   }
+  },
+  "crollo_65_anni_2_tutti": {
+   "eventi": 516,
+   "titoli": 245,
+   "quota_recupero": 0.335,
+   "A": {
+    "tenere_media": 0.7931,
+    "spostare_media": 0.6158,
+    "tenere_mediana": 0.7117,
+    "spostare_mediana": 0.6229,
+    "differenza_media": 0.1773,
+    "t": 4.31,
+    "quota_tenere_vince": 0.686,
+    "fallimenti_che_ribaltano": 0.333,
+    "giudizio": "tenere"
+   },
+   "B": {
+    "tenere_media": 0.6964,
+    "spostare_media": 0.4408,
+    "tenere_mediana": 0.611,
+    "spostare_mediana": 0.4496,
+    "differenza_media": 0.2556,
+    "t": 5.15,
+    "quota_tenere_vince": 0.721,
+    "fallimenti_che_ribaltano": 0.367,
+    "giudizio": "tenere"
+   }
+  },
+  "crollo_65_anni_2_tranquilli": {
+   "eventi": 119,
+   "titoli": 102,
+   "quota_recupero": 0.387,
+   "A": {
+    "tenere_media": 0.8221,
+    "spostare_media": 0.6394,
+    "tenere_mediana": 0.8184,
+    "spostare_mediana": 0.6313,
+    "differenza_media": 0.1827,
+    "t": 3.05,
+    "quota_tenere_vince": 0.807,
+    "fallimenti_che_ribaltano": 0.325,
+    "giudizio": "tenere"
+   },
+   "B": {
+    "tenere_media": 0.7457,
+    "spostare_media": 0.4646,
+    "tenere_mediana": 0.7551,
+    "spostare_mediana": 0.4596,
+    "differenza_media": 0.2811,
+    "t": 3.45,
+    "quota_tenere_vince": 0.832,
+    "fallimenti_che_ribaltano": 0.377,
+    "giudizio": "tenere"
+   }
+  },
+  "crollo_65_anni_2_medi": {
+   "eventi": 230,
+   "titoli": 142,
+   "quota_recupero": 0.317,
+   "A": {
+    "tenere_media": 0.7949,
+    "spostare_media": 0.6236,
+    "tenere_mediana": 0.7081,
+    "spostare_mediana": 0.6282,
+    "differenza_media": 0.1712,
+    "t": 3.86,
+    "quota_tenere_vince": 0.678,
+    "fallimenti_che_ribaltano": 0.32,
+    "giudizio": "tenere"
+   },
+   "B": {
+    "tenere_media": 0.702,
+    "spostare_media": 0.4494,
+    "tenere_mediana": 0.606,
+    "spostare_mediana": 0.4559,
+    "differenza_media": 0.2526,
+    "t": 4.75,
+    "quota_tenere_vince": 0.73,
+    "fallimenti_che_ribaltano": 0.36,
+    "giudizio": "tenere"
+   }
+  },
+  "crollo_65_anni_2_volatili": {
+   "eventi": 167,
+   "titoli": 89,
+   "quota_recupero": 0.323,
+   "A": {
+    "tenere_media": 0.77,
+    "spostare_media": 0.5881,
+    "tenere_mediana": 0.6319,
+    "spostare_mediana": 0.5936,
+    "differenza_media": 0.1818,
+    "t": 2.84,
+    "quota_tenere_vince": 0.611,
+    "fallimenti_che_ribaltano": 0.357,
+    "giudizio": "tenere"
+   },
+   "B": {
+    "tenere_media": 0.6535,
+    "spostare_media": 0.4121,
+    "tenere_mediana": 0.5031,
+    "spostare_mediana": 0.4236,
+    "differenza_media": 0.2415,
+    "t": 3.28,
+    "quota_tenere_vince": 0.629,
+    "fallimenti_che_ribaltano": 0.37,
+    "giudizio": "tenere"
+   }
+  },
+  "crollo_65_anni_3_tutti": {
+   "eventi": 494,
+   "titoli": 239,
+   "quota_recupero": 0.431,
+   "A": {
+    "tenere_media": 0.8314,
+    "spostare_media": 0.6392,
+    "tenere_mediana": 0.7244,
+    "spostare_mediana": 0.643,
+    "differenza_media": 0.1922,
+    "t": 3.94,
+    "quota_tenere_vince": 0.644,
+    "fallimenti_che_ribaltano": 0.336,
+    "giudizio": "tenere"
+   },
+   "B": {
+    "tenere_media": 0.7357,
+    "spostare_media": 0.465,
+    "tenere_mediana": 0.6281,
+    "spostare_mediana": 0.4693,
+    "differenza_media": 0.2706,
+    "t": 4.66,
+    "quota_tenere_vince": 0.698,
+    "fallimenti_che_ribaltano": 0.368,
+    "giudizio": "tenere"
+   }
+  },
+  "crollo_65_anni_3_tranquilli": {
+   "eventi": 117,
+   "titoli": 100,
+   "quota_recupero": 0.453,
+   "A": {
+    "tenere_media": 0.8289,
+    "spostare_media": 0.6531,
+    "tenere_mediana": 0.7981,
+    "spostare_mediana": 0.6455,
+    "differenza_media": 0.1758,
+    "t": 2.25,
+    "quota_tenere_vince": 0.726,
+    "fallimenti_che_ribaltano": 0.309,
+    "giudizio": "tenere"
+   },
+   "B": {
+    "tenere_media": 0.7481,
+    "spostare_media": 0.479,
+    "tenere_mediana": 0.7277,
+    "spostare_mediana": 0.476,
+    "differenza_media": 0.2691,
+    "t": 2.78,
+    "quota_tenere_vince": 0.769,
+    "fallimenti_che_ribaltano": 0.36,
+    "giudizio": "tenere"
+   }
+  },
+  "crollo_65_anni_3_medi": {
+   "eventi": 221,
+   "titoli": 138,
+   "quota_recupero": 0.443,
+   "A": {
+    "tenere_media": 0.845,
+    "spostare_media": 0.6442,
+    "tenere_mediana": 0.7425,
+    "spostare_mediana": 0.6458,
+    "differenza_media": 0.2009,
+    "t": 2.86,
+    "quota_tenere_vince": 0.638,
+    "fallimenti_che_ribaltano": 0.343,
+    "giudizio": "tenere"
+   },
+   "B": {
+    "tenere_media": 0.7552,
+    "spostare_media": 0.4706,
+    "tenere_mediana": 0.6526,
+    "spostare_mediana": 0.4748,
+    "differenza_media": 0.2846,
+    "t": 3.53,
+    "quota_tenere_vince": 0.706,
+    "fallimenti_che_ribaltano": 0.377,
+    "giudizio": "tenere"
+   }
+  },
+  "crollo_65_anni_3_volatili": {
+   "eventi": 156,
+   "titoli": 87,
+   "quota_recupero": 0.397,
+   "A": {
+    "tenere_media": 0.814,
+    "spostare_media": 0.6217,
+    "tenere_mediana": 0.6231,
+    "spostare_mediana": 0.625,
+    "differenza_media": 0.1923,
+    "t": 2.6,
+    "quota_tenere_vince": 0.59,
+    "fallimenti_che_ribaltano": 0.347,
+    "giudizio": "tenere"
+   },
+   "B": {
+    "tenere_media": 0.6986,
+    "spostare_media": 0.4467,
+    "tenere_mediana": 0.4912,
+    "spostare_mediana": 0.4531,
+    "differenza_media": 0.252,
+    "t": 3.03,
+    "quota_tenere_vince": 0.635,
+    "fallimenti_che_ribaltano": 0.361,
+    "giudizio": "tenere"
+   }
+  },
+  "crollo_80_anni_1_tutti": {
+   "eventi": 226,
+   "titoli": 138,
+   "quota_recupero": 0.066,
+   "A": {
+    "tenere_media": 0.5836,
+    "spostare_media": 0.4371,
+    "tenere_mediana": 0.554,
+    "spostare_mediana": 0.4395,
+    "differenza_media": 0.1466,
+    "t": 3.96,
+    "quota_tenere_vince": 0.77,
+    "fallimenti_che_ribaltano": 0.453,
+    "giudizio": "tenere"
+   },
+   "B": {
+    "tenere_media": 0.4339,
+    "spostare_media": 0.2246,
+    "tenere_mediana": 0.3979,
+    "spostare_mediana": 0.2298,
+    "differenza_media": 0.2093,
+    "t": 4.27,
+    "quota_tenere_vince": 0.788,
+    "fallimenti_che_ribaltano": 0.482,
+    "giudizio": "tenere"
+   }
+  },
+  "crollo_80_anni_1_tranquilli": {
+   "eventi": 52,
+   "titoli": 49,
+   "quota_recupero": 0.019,
+   "A": {
+    "tenere_media": 0.6142,
+    "spostare_media": 0.4553,
+    "tenere_mediana": 0.6287,
+    "spostare_mediana": 0.4659,
+    "differenza_media": 0.1589,
+    "t": 3.04,
+    "quota_tenere_vince": 0.846,
+    "fallimenti_che_ribaltano": 0.449,
+    "giudizio": "tenere"
+   },
+   "B": {
+    "tenere_media": 0.4792,
+    "spostare_media": 0.2431,
+    "tenere_mediana": 0.4987,
+    "spostare_mediana": 0.2552,
+    "differenza_media": 0.2361,
+    "t": 3.23,
+    "quota_tenere_vince": 0.865,
+    "fallimenti_che_ribaltano": 0.493,
+    "giudizio": "tenere"
+   }
+  },
+  "crollo_80_anni_1_medi": {
+   "eventi": 93,
+   "titoli": 70,
+   "quota_recupero": 0.075,
+   "A": {
+    "tenere_media": 0.611,
+    "spostare_media": 0.4378,
+    "tenere_mediana": 0.6121,
+    "spostare_mediana": 0.4404,
+    "differenza_media": 0.1733,
+    "t": 4.95,
+    "quota_tenere_vince": 0.849,
+    "fallimenti_che_ribaltano": 0.494,
+    "giudizio": "tenere"
+   },
+   "B": {
+    "tenere_media": 0.4725,
+    "spostare_media": 0.2253,
+    "tenere_mediana": 0.4764,
+    "spostare_mediana": 0.2305,
+    "differenza_media": 0.2472,
+    "t": 5.19,
+    "quota_tenere_vince": 0.871,
+    "fallimenti_che_ribaltano": 0.523,
+    "giudizio": "tenere"
+   }
+  },
+  "crollo_80_anni_1_volatili": {
+   "eventi": 81,
+   "titoli": 47,
+   "quota_recupero": 0.086,
+   "A": {
+    "tenere_media": 0.5326,
+    "spostare_media": 0.4246,
+    "tenere_mediana": 0.489,
+    "spostare_mediana": 0.4284,
+    "differenza_media": 0.108,
+    "t": 2.15,
+    "quota_tenere_vince": 0.63,
+    "fallimenti_che_ribaltano": 0.396,
+    "giudizio": "tenere"
+   },
+   "B": {
+    "tenere_media": 0.3605,
+    "spostare_media": 0.2119,
+    "tenere_mediana": 0.31,
+    "spostare_mediana": 0.2185,
+    "differenza_media": 0.1486,
+    "t": 2.4,
+    "quota_tenere_vince": 0.642,
+    "fallimenti_che_ribaltano": 0.412,
+    "giudizio": "tenere"
+   }
+  },
+  "crollo_80_anni_2_tutti": {
+   "eventi": 215,
+   "titoli": 135,
+   "quota_recupero": 0.186,
+   "A": {
+    "tenere_media": 0.6739,
+    "spostare_media": 0.4634,
+    "tenere_mediana": 0.5976,
+    "spostare_mediana": 0.4675,
+    "differenza_media": 0.2104,
+    "t": 5.11,
+    "quota_tenere_vince": 0.795,
+    "fallimenti_che_ribaltano": 0.508,
+    "giudizio": "tenere"
+   },
+   "B": {
+    "tenere_media": 0.5479,
+    "spostare_media": 0.2514,
+    "tenere_mediana": 0.4568,
+    "spostare_mediana": 0.2574,
+    "differenza_media": 0.2966,
+    "t": 5.57,
+    "quota_tenere_vince": 0.823,
+    "fallimenti_che_ribaltano": 0.541,
+    "giudizio": "tenere"
+   }
+  },
+  "crollo_80_anni_2_tranquilli": {
+   "eventi": 52,
+   "titoli": 49,
+   "quota_recupero": 0.173,
+   "A": {
+    "tenere_media": 0.6955,
+    "spostare_media": 0.4891,
+    "tenere_mediana": 0.7063,
+    "spostare_mediana": 0.4977,
+    "differenza_media": 0.2064,
+    "t": 2.69,
+    "quota_tenere_vince": 0.846,
+    "fallimenti_che_ribaltano": 0.474,
+    "giudizio": "tenere"
+   },
+   "B": {
+    "tenere_media": 0.5875,
+    "spostare_media": 0.2776,
+    "tenere_mediana": 0.6036,
+    "spostare_mediana": 0.2853,
+    "differenza_media": 0.3099,
+    "t": 2.94,
+    "quota_tenere_vince": 0.904,
+    "fallimenti_che_ribaltano": 0.528,
+    "giudizio": "tenere"
+   }
+  },
+  "crollo_80_anni_2_medi": {
+   "eventi": 89,
+   "titoli": 69,
+   "quota_recupero": 0.213,
+   "A": {
+    "tenere_media": 0.7415,
+    "spostare_media": 0.4603,
+    "tenere_mediana": 0.6519,
+    "spostare_mediana": 0.4609,
+    "differenza_media": 0.2812,
+    "t": 5.37,
+    "quota_tenere_vince": 0.854,
+    "fallimenti_che_ribaltano": 0.584,
+    "giudizio": "tenere"
+   },
+   "B": {
+    "tenere_media": 0.6294,
+    "spostare_media": 0.2482,
+    "tenere_mediana": 0.5301,
+    "spostare_mediana": 0.2508,
+    "differenza_media": 0.3812,
+    "t": 5.81,
+    "quota_tenere_vince": 0.876,
+    "fallimenti_che_ribaltano": 0.606,
+    "giudizio": "tenere"
+   }
+  },
+  "crollo_80_anni_2_volatili": {
+   "eventi": 74,
+   "titoli": 45,
+   "quota_recupero": 0.162,
+   "A": {
+    "tenere_media": 0.5774,
+    "spostare_media": 0.4492,
+    "tenere_mediana": 0.4927,
+    "spostare_mediana": 0.4558,
+    "differenza_media": 0.1282,
+    "t": 3.16,
+    "quota_tenere_vince": 0.689,
+    "fallimenti_che_ribaltano": 0.404,
+    "giudizio": "tenere"
+   },
+   "B": {
+    "tenere_media": 0.4221,
+    "spostare_media": 0.2367,
+    "tenere_mediana": 0.315,
+    "spostare_mediana": 0.2472,
+    "differenza_media": 0.1854,
+    "t": 3.55,
+    "quota_tenere_vince": 0.703,
+    "fallimenti_che_ribaltano": 0.439,
+    "giudizio": "tenere"
+   }
+  },
+  "crollo_80_anni_3_tutti": {
+   "eventi": 203,
+   "titoli": 130,
+   "quota_recupero": 0.266,
+   "A": {
+    "tenere_media": 0.7034,
+    "spostare_media": 0.474,
+    "tenere_mediana": 0.6276,
+    "spostare_mediana": 0.4769,
+    "differenza_media": 0.2293,
+    "t": 4.68,
+    "quota_tenere_vince": 0.744,
+    "fallimenti_che_ribaltano": 0.517,
+    "giudizio": "tenere"
+   },
+   "B": {
+    "tenere_media": 0.58,
+    "spostare_media": 0.2623,
+    "tenere_mediana": 0.4973,
+    "spostare_mediana": 0.2664,
+    "differenza_media": 0.3177,
+    "t": 5.32,
+    "quota_tenere_vince": 0.793,
+    "fallimenti_che_ribaltano": 0.548,
+    "giudizio": "tenere"
+   }
+  },
+  "crollo_80_anni_3_tranquilli": {
+   "eventi": 51,
+   "titoli": 48,
+   "quota_recupero": 0.216,
+   "A": {
+    "tenere_media": 0.688,
+    "spostare_media": 0.4957,
+    "tenere_mediana": 0.6615,
+    "spostare_mediana": 0.5008,
+    "differenza_media": 0.1924,
+    "t": 3.01,
+    "quota_tenere_vince": 0.765,
+    "fallimenti_che_ribaltano": 0.449,
+    "giudizio": "tenere"
+   },
+   "B": {
+    "tenere_media": 0.5721,
+    "spostare_media": 0.2844,
+    "tenere_mediana": 0.5431,
+    "spostare_mediana": 0.2901,
+    "differenza_media": 0.2877,
+    "t": 3.3,
+    "quota_tenere_vince": 0.824,
+    "fallimenti_che_ribaltano": 0.503,
+    "giudizio": "tenere"
+   }
+  },
+  "crollo_80_anni_3_medi": {
+   "eventi": 86,
+   "titoli": 66,
+   "quota_recupero": 0.314,
+   "A": {
+    "tenere_media": 0.7635,
+    "spostare_media": 0.4682,
+    "tenere_mediana": 0.6677,
+    "spostare_mediana": 0.4705,
+    "differenza_media": 0.2953,
+    "t": 4.47,
+    "quota_tenere_vince": 0.779,
+    "fallimenti_che_ribaltano": 0.586,
+    "giudizio": "tenere"
+   },
+   "B": {
+    "tenere_media": 0.6534,
+    "spostare_media": 0.2566,
+    "tenere_mediana": 0.5515,
+    "spostare_mediana": 0.2612,
+    "differenza_media": 0.3968,
+    "t": 5.03,
+    "quota_tenere_vince": 0.837,
+    "fallimenti_che_ribaltano": 0.607,
+    "giudizio": "tenere"
+   }
+  },
+  "crollo_80_anni_3_volatili": {
+   "eventi": 66,
+   "titoli": 42,
+   "quota_recupero": 0.242,
+   "A": {
+    "tenere_media": 0.6368,
+    "spostare_media": 0.4649,
+    "tenere_mediana": 0.5544,
+    "spostare_mediana": 0.4712,
+    "differenza_media": 0.1719,
+    "t": 3.32,
+    "quota_tenere_vince": 0.682,
+    "fallimenti_che_ribaltano": 0.456,
+    "giudizio": "tenere"
+   },
+   "B": {
+    "tenere_media": 0.4903,
+    "spostare_media": 0.2525,
+    "tenere_mediana": 0.3984,
+    "spostare_mediana": 0.2604,
+    "differenza_media": 0.2378,
+    "t": 3.86,
+    "quota_tenere_vince": 0.712,
+    "fallimenti_che_ribaltano": 0.485,
+    "giudizio": "tenere"
+   }
+  }
+ }
+}
