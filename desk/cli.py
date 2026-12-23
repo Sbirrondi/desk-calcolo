@@ -7,7 +7,9 @@ L'analisi la scrive l'analista dentro Claude, seguendo le procedure in agenti/.
 from __future__ import annotations
 
 import argparse
+import json
 import logging
+import os
 import sys
 
 import yaml
@@ -108,7 +110,7 @@ def _cmd_importi_bloccati(args, config) -> int:
     if not trovati:
         print("✓ nessun testo del desk coincide con un importo del book: le pagine dell'hub si aprono")
         return 0
-    print(f"✗ {len(trovati)} testi fermati dal filtro degli importi (le pagine che li contengono non si aprono):")
+    print(f"✗ {len(trovati)} testi toccati dal filtro degli importi (nell'Hub il numero esce coperto, «•••», o la pagina non si apre):")
     for n, b in trovati:
         print(f"  - {n} {b['percorso']}: «{b['testo']}»")
     print("Un numero in questi testi coincide (all'euro o al centesimo) con un importo del book di oggi. Se è un prezzo,"
@@ -173,6 +175,30 @@ def _cmd_sconto_holding(args, config) -> int:
     return 0
 
 
+def _cmd_tesorerie(args, config) -> int:
+    from datetime import date
+
+    from . import tesorerie as te
+
+    try:
+        if args.moneta is not None:
+            if not args.ticker or args.prezzo is None:
+                raise ValueError("con --moneta servono il titolo e --prezzo")
+            v = next((x for x in te.leggi(config.radice) if x["ticker"] == args.ticker.upper()), None)
+            if not v:
+                raise ValueError(f"{args.ticker} non è in {te.FILE.as_posix()}")
+            d = {"data": date.today().isoformat(), "tesorerie": [te.valuta(v, args.prezzo, args.moneta, date.today())]}
+        else:
+            d = te.raccogli(config)
+    except (OSError, ValueError) as e:
+        print(f"Tesorerie in cripto non calcolate: {e}", file=sys.stderr)
+        return 1
+    testo = te.riga(d) if args.riga else te.in_markdown(d).rstrip()
+    if testo:
+        print(testo)
+    return 0
+
+
 def _cmd_rimborsi(args, config) -> int:
     from . import rimborsi
 
@@ -192,6 +218,26 @@ def _cmd_ingressi(args, config) -> int:
     except OSError as e:
         print(f"Lista d'attesa non controllata, chiusure pubbliche non raggiungibili: {e}", file=sys.stderr)
         return 1
+    return 0
+
+
+def _cmd_date_fda(args, config) -> int:
+    from . import date_fda
+
+    r = date_fda.aggiorna(config, date.today())
+    print(date_fda.testo(r), end="")
+    return 1 if r["senza_esito"] else 0
+
+
+def _cmd_decisioni_strategie(args, config) -> int:
+    from . import storico_decisioni as sd
+
+    adesso, oggi = sd.correnti(config), date.today()
+    nuovi = [x for x in sd.cambi(config.radice, adesso, oggi) if x["giorno"] == oggi.isoformat()]
+    f = sd.salva(config.radice, adesso, oggi)
+    print(f"Decisioni salvate in {f.relative_to(config.radice)}" if f else "Nessuna decisione cambiata dall'ultima foto.")
+    for x in nuovi:
+        print(f"- {x['nome']}: {x['testo']}" + (f" ({x['motivo']})" if x["motivo"] else ""))
     return 0
 
 
@@ -232,9 +278,20 @@ def _cmd_quota_actions(args, config) -> int:
 
 
 def _cmd_mattino_importa(args, config) -> int:
+    from datetime import date
+
+    from . import catalizzatori
     from .mattino_pubblico import importa
 
     esito = importa(config)
+    if esito["scritti"]:
+        try:
+            catalizzatori.esegui(config, date.today())
+        except Exception as e:  # noqa: BLE001 - i file del mattino sono già scritti, il brief va avanti
+            print(f"Catalizzatori non aggiornati: {type(e).__name__}")
+    from .hub_portafogli import aggiorna as portafogli_hub
+
+    print(portafogli_hub(config))
     print(f"Mattino del {esito['data']} dal repo pubblico: {len(esito['scritti'])} file; "
           f"rifiniti: {', '.join(esito['rifiniti']) or 'niente'}")
     for k, v in esito["errori"].items():
@@ -445,6 +502,13 @@ def _cmd_volume_short(args, config) -> int:
     return 0
 
 
+def _cmd_depositi(args, config) -> int:
+    from .avvisi_depositi import esegui, in_markdown
+
+    print(in_markdown(esegui(config)), end="")
+    return 0
+
+
 def _cmd_sveglia_sec(args, config) -> int:
     from .sveglia_sec import dal_pubblico, in_markdown, sveglia
 
@@ -570,6 +634,20 @@ def _cmd_calendario(args, config) -> int:
     from .sentiment import calendario, calendario_md
 
     print(calendario_md(calendario(config, scrivi=not args.prova)))
+    return 0
+
+
+def _cmd_conti_date(args, config) -> int:
+    import json
+    from datetime import date
+
+    from .calendario_conti import date_da_confermare, date_md, impostazioni, piani
+
+    file = sorted((config.radice / "dati" / "calendario").glob("????-??-??.json"))
+    cal = json.loads(file[-1].read_text(encoding="utf-8")) if file else {}
+    p = impostazioni(config)
+    righe = date_da_confermare(piani(config.radice), cal, date.today(), p.get("alias"), int(p["piano_giorni"]))
+    print(date_md(righe, file[-1].stem if file else "(manca)"))
     return 0
 
 
@@ -725,9 +803,14 @@ def _cmd_lente_semis(args, config) -> int:
 
 
 def _cmd_lente_salute(args, config) -> int:
-    from .lente_salute import esegui
+    from .lente_salute import SIMBOLI, esegui
 
-    print(esegui(config, scrivi=not args.prova), end="")
+    # Solo nel privato. La lente gira anche in desk-calcolo senza il modulo Hub.
+    prezzi = None
+    if (config.cartella_dati / "hub/storia").is_dir():
+        from .hub_storia import prezzi as chiusure
+        prezzi = chiusure(config, [*SIMBOLI, "ROP.SW"], date.today(), 450)
+    print(esegui(config, prezzi=prezzi, scrivi=not args.prova), end="")
     return 0
 
 
@@ -956,6 +1039,28 @@ def _cmd_copertura(args, config) -> int:
     return 0
 
 
+def _cmd_regole_hub(args, config) -> int:
+    """B-062: verdetti del banco di prova sulle regole tecniche di Hub (dati/banco/regole_hub.json)."""
+    from hub.backend.esplora_misurata import universo
+
+    from . import mercato_pubblico as mp
+    from . import regole_hub as rh
+
+    e = (config.dati.get("hub", {}) or {}).get("esplora", {}) or {}
+    dati = mp.FontePubblica().dati
+    simboli = [t for t, _ in universo(config.radice)]
+    esito = rh.esegui(dati.get("simboli") and {k: v.get("chiusure") or {} for k, v in dati["simboli"].items()} or {},
+                      simboli, e.get("banco"), fonte=f"chiusure del repo pubblico del {str(dati.get('generato'))[:10]}")
+    print(f"Universo {esito['universo']} titoli, {esito['dal']} – {esito['al']}")
+    for k, r in esito["regole"].items():
+        print(f"- {k}: {r['verdetto']} — {r['motivo']}")
+    if args.scrivi:
+        rel = e.get("regole") or "dati/banco/regole_hub.json"
+        f = rh.scrivi(esito, config.radice / rel, rel)
+        print(f"Scritto {f}")
+    return 0
+
+
 def _cmd_chiusure_csv(args, config) -> int:
     from . import mercato_pubblico as mp
 
@@ -996,16 +1101,51 @@ def _cmd_guida_ricavi(args, config) -> int:
 def _cmd_simulati(args, config) -> int:
     from . import simulati
 
-    if args.valida:
-        for f, g in simulati.tutti(config):
-            print(f"{f.name}: ok ({len(g['operazioni'])} operazioni)")
+    if args.vaglio:
+        from . import simulati_vaglio
+
+        print(simulati_vaglio.testo(simulati_vaglio.aggiorna(config)))
         return 0
+    if args.valida:
+        from . import simulati_lezioni
+
+        file, registro = simulati.tutti(config), simulati_lezioni.carica(config)
+        for f, g in file:
+            print(f"{f.name}: ok ({len(g['operazioni'])} operazioni)")
+        prezzi, _ = simulati.archivio(config.cartella_dati, date.today())
+        barre = simulati.carica_barre(config)
+        fermate = [v for v in simulati_lezioni.blocca([g for _, g in file], registro, barre, config) if not v["deroga"]]
+        for v in fermate:
+            print(f"Fermata da {v['lezione']}: {v['ticker']} in {v['portafoglio']}, {v['motivo']}", file=sys.stderr)
+        ultimo = config.cartella_dati / "portafogli_simulati" / "ultimo.json"
+        portafogli = json.loads(ultimo.read_text(encoding="utf-8"))["portafogli"] if ultimo.is_file() else []
+        s = simulati_lezioni.scheda(portafogli, registro, simulati.con_chiusure_vere(prezzi, barre), barre, date.today())
+        from . import previsioni
+
+        elenco = previsioni.carica(config)
+        fp = config.cartella_dati / "portafogli_simulati" / "previsioni.json"
+        misure = json.loads(fp.read_text(encoding="utf-8")) if fp.is_file() else {}
+        rp = previsioni.riepilogo(elenco, misure, date.today())
+        print(f"_previsioni.yaml: ok ({len(elenco)} previsioni)")
+        for k in rp["da_spiegare"]:
+            print(f"Previsione da spiegare{' (in ritardo)' if k in rp['in_ritardo'] else ''}: {k}", file=sys.stderr)
+        for k in s["da_scrivere"]:
+            print(f"Revisione da scrivere{' (in ritardo)' if k in s['in_ritardo'] else ''}: {k}", file=sys.stderr)
+        return 1 if fermate or s["in_ritardo"] or rp["in_ritardo"] else 0
+    if args.pubblica or os.environ.get("DESK_FONTE") == "pubblica":
+        try:
+            print(f"Chiusure e barre pubbliche del {simulati.aggiorna_barre_pubbliche(config)}", file=sys.stderr)
+        except (OSError, ValueError, KeyError) as exc:
+            print(f"Barre pubbliche non lette ({exc}): uso quelle salvate", file=sys.stderr)
     if args.scarica:  # solo in Actions: barre del giorno per stop e gap
         titoli = [t for t in simulati.simboli(config) if not t.endswith("=X")]
         for errore in simulati.aggiorna_barre(config, titoli, simulati.barre_yahoo):
             print(f"Barre non disponibili: {errore}", file=sys.stderr)
     esito = simulati.esegui(config, date.fromisoformat(args.oggi) if args.oggi else None)
     print(simulati.testo(esito))
+    from .hub_portafogli import aggiorna as portafogli_hub
+
+    print(portafogli_hub(config), file=sys.stderr)
     return 0
 
 
@@ -1241,10 +1381,14 @@ def _cmd_tesi(args, config) -> int:
     elif args.azione == "vantaggi":  # 22/12: due vantaggi e valore atteso in euro per le tesi long del desk
         from .analisi import carica_storici, esente_dalla_regola_del_caso
         from .contro_consenso import volatilita_storica
-        from .valore_tesi import costi_eur, in_markdown, misura
+        from .valore_tesi import beta_corretto, beta_settimanale, costi_eur, in_markdown, misura
 
         storici = carica_storici(config.cartella_dati)
         capitale = float((config.dati.get("ombra") or {}).get("taglia_eur", 1000))
+        vn_cfg = config.dati.get("valore_netto") or {}
+        r_sr = vn_cfg.get("tasso_senza_rischio")
+        r_mkt = float((vn_cfg.get("confronto") or {}).get("rendimento_azioni", 0.08))
+        mercato = storici.get("SPY") or {}
         righe = []
         for t in reg.tutte():
             if not t.aperta or esente_dalla_regola_del_caso(t) or t.direzione != Direzione.long:
@@ -1253,7 +1397,9 @@ def _cmd_tesi(args, config) -> int:
             if not serie:
                 continue
             m = misura(t, serie[max(serie)], volatilita_storica(serie), date.today(), capitale,
-                       costi_eur(t.ticker, capitale, config.dati), args.percorsi)
+                       costi_eur(t.ticker, capitale, config.dati), args.percorsi,
+                       beta=beta_corretto(beta_settimanale(serie, mercato)) if mercato else None,
+                       tasso_senza_rischio=r_sr, rendimento_mercato=r_mkt)
             if not m:
                 continue
             righe.append((t.id, m))
@@ -1298,14 +1444,21 @@ def _cmd_tesi(args, config) -> int:
             if args.scrivi:
                 t.netto = m
                 reg.salva(t)
-        righe.sort(key=lambda r: -((r[1]["va_eur"] or -1e9) - r[1]["va_nucleo_eur"]))
-        n_sup = sum(1 for _, m in righe if m["supera_nucleo"])
-        testo = (f"# Tesi dopo tasse, costi e cambio contro il solo nucleo ({date.today():%d/%m/%Y})\n\n"
+        righe.sort(key=lambda r: -(r[1].get("scarto_anno_tenuto_eur") if r[1].get("scarto_anno_tenuto_eur") is not None
+                                    else -1e9))
+        n_sup = sum(1 for _, m in righe if m["supera_confronto"])
+        nome = par["confronto"].get("nome", "S&P 500")
+        dopo = ("torna nel confronto fino alla verifica (colonna «Poi nel confronto»); il «Valore atteso» è "
+                "l'ordine da solo, con i soldi fermi come nel Conto piccolo" if par.get("reinveste_dopo_uscita", True)
+                else "resta in liquidità fino alla verifica, come nel Conto piccolo")
+        testo = (f"# Tesi dopo tasse, costi e cambio contro l'{nome} tenuto ({date.today():%d/%m/%Y})\n\n"
                  f"Taglia {capitale:.0f} €, verifica alla data della tesi (`desk/valore_netto.py`, parametri in "
-                 f"`config/desk.yaml` → `valore_netto`). Superano il nucleo **{n_sup} su {len(righe)}**. "
+                 f"`config/desk.yaml` → `valore_netto`). Superano l'{nome} **{n_sup} su {len(righe)}**. "
                  "La «p che servirebbe» è la probabilità della condizione, a pari volatilità e stop, con cui il valore "
-                 "atteso dopo le tasse eguaglia il nucleo («nessuna» = nessuna deriva tra −200% e +200% basta). "
-                 "Dopo un'uscita anticipata il capitale rende come il nucleo fino alla verifica.\n\n"
+                 f"atteso dopo le tasse eguaglia l'{nome} («nessuna» = nessuna deriva tra −200% e +200% basta). "
+                 f"Dopo un'uscita anticipata il capitale {dopo}. Ordine per «Scarto per anno tenuto» (B-247): lo "
+                 "scarto contro il confronto diviso per gli anni in cui il titolo si tiene davvero. Il nucleo resta "
+                 "come metro storico.\n\n"
                  + netto_md(righe)
                  + (f"\nSenza prezzi in `dati/rischio/storici.json`: {', '.join(senza)}.\n" if senza else ""))
         cartella = config.cartella_dati / "tesi_netto"
@@ -1350,8 +1503,16 @@ def costruisci_parser() -> argparse.ArgumentParser:
     mpub.set_defaults(func=_cmd_mattino_pubblico)
     sho = sub.add_parser("sconto-holding", help="sconto delle società di partecipazioni contro la loro fascia solita (B-212)")
     sho.set_defaults(func=_cmd_sconto_holding)
+    ts = sub.add_parser("tesorerie", help="valore per azione, warrant compresi, delle società con cripto in cassa (B-253)")
+    ts.add_argument("ticker", nargs="?", help="con --moneta e --prezzo: prova a mano, non scrive file")
+    ts.add_argument("--moneta", type=float, help="prezzo della moneta in dollari")
+    ts.add_argument("--prezzo", type=float, help="prezzo dell'azione in dollari")
+    ts.add_argument("--riga", action="store_true", help="solo la riga per il brief, vuota senza segnali")
+    ts.set_defaults(func=_cmd_tesorerie)
     igr = sub.add_parser("ingressi", help="livelli d'ingresso delle liste d'attesa sulle chiusure pubbliche (B-196)")
     igr.set_defaults(func=_cmd_ingressi)
+    dfd = sub.add_parser("date-fda", help="le nostre probabilità sulle decisioni FDA contro la frequenza storica")
+    dfd.set_defaults(func=_cmd_date_fda)
     rmb = sub.add_parser("rimborsi", help="quando i creditori delle convertibili possono chiedere i soldi, contro cassa e bitcoin (B-220)")
     rmb.set_defaults(func=_cmd_rimborsi)
     mimp = sub.add_parser("mattino-importa", help="riporta dal repo pubblico i dati macro, FX, materie e calendario")
@@ -1378,6 +1539,8 @@ def costruisci_parser() -> argparse.ArgumentParser:
     ppp.add_argument("--oggi", help="AAAA-MM-GG")
     ppp.add_argument("--json", action="store_true")
     ppp.set_defaults(func=_cmd_piano_paper)
+    dst = sub.add_parser("decisioni-strategie", help="salva le decisioni sulle strategie quando cambiano (B-235)")
+    dst.set_defaults(func=_cmd_decisioni_strategie)
     ibl = sub.add_parser("importi-bloccati", help="quali testi del desk il filtro degli importi ferma oggi (dati veri)")
     ibl.set_defaults(func=_cmd_importi_bloccati)
 
@@ -1420,6 +1583,8 @@ def costruisci_parser() -> argparse.ArgumentParser:
     vg.add_argument("--momento", default="manuale", choices=["apertura", "sera", "manuale"])
     vg.add_argument("--soglie", action="store_true", help="stampa la soglia per titolo (B-020) senza controllare")
     vg.set_defaults(func=_cmd_veglia)
+    dep = sub.add_parser("depositi", help="depositi SEC nuovi dei titoli sorvegliati, per il brief (B-248)")
+    dep.set_defaults(func=_cmd_depositi)
     ss = sub.add_parser("sveglia-sec", help="8-K (1.01, 2.02, 5.02, 8.01) e 6-K nuovi di book e tesi (B-076)")
     ss.add_argument("--dal-pubblico", action="store_true",
                     help="legge i depositi raccolti dal repo pubblico desk-calcolo invece di chiedere alla SEC (B-101)")
@@ -1568,6 +1733,8 @@ def costruisci_parser() -> argparse.ArgumentParser:
     ca = sub.add_parser("calendario", help="trimestrali di book, tesi e watchlist e dati macro della settimana")
     ca.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/")
     ca.set_defaults(func=_cmd_calendario)
+    cd = sub.add_parser("conti-date", help="date dei conti non confermate nei piani, contro il calendario automatico (B-246)")
+    cd.set_defaults(func=_cmd_conti_date)
     vo = sub.add_parser("voci", help="voci del web: registro delle chiamate di autori esterni e loro pagella (B-036)")
     vo.add_argument("--solo", help="elenco separato da virgole: stocktwits,seekingalpha,broker,manuali")
     vo.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/")
@@ -1646,6 +1813,9 @@ def costruisci_parser() -> argparse.ArgumentParser:
     cop.add_argument("--solo-stampa", action="store_true", help="non scrive in dati/rischio/copertura/")
     cop.set_defaults(func=_cmd_copertura)
 
+    rh = sub.add_parser("regole-hub", help="banco di prova delle regole tecniche di Hub (B-062)")
+    rh.add_argument("--scrivi", action="store_true", help="scrive dati/banco/regole_hub.json")
+    rh.set_defaults(func=_cmd_regole_hub)
     cc = sub.add_parser("chiusure-csv", help="chiusure del repo pubblico come <simbolo>.csv per desk paper --csv (B-124)")
     cc.add_argument("cartella")
     cc.set_defaults(func=_cmd_chiusure_csv)
@@ -1660,8 +1830,12 @@ def costruisci_parser() -> argparse.ArgumentParser:
     gr.add_argument("--sec", action="store_true", help="legge le guide dagli 8-K (rete SEC, solo Actions private)")
     gr.set_defaults(func=_cmd_guida_ricavi)
 
-    sm = sub.add_parser("simulati", help="portafogli simulati da 100k gestiti dal desk (dati/portafogli_simulati/)")
-    sm.add_argument("--valida", action="store_true", help="controlla solo i file di portafogli_simulati/")
+    sm = sub.add_parser("simulati", help="portafogli simulati gestiti dal desk (dati/portafogli_simulati/)")
+    sm.add_argument("--valida", action="store_true", help="controlla i file, le aperture contro le lezioni e le revisioni mancanti")
+    sm.add_argument("--pubblica", action="store_true",
+                    help="prima aggiorna chiusure, massimi e minimi dal repo pubblico (sempre con DESK_FONTE=pubblica)")
+    sm.add_argument("--vaglio", action="store_true",
+                    help="quali tesi long coprono costi e tasse e battono l'S&P 500, coi prezzi del repo pubblico")
     sm.add_argument("--oggi", help="data AAAA-MM-GG (prove)")
     sm.add_argument("--scarica", action="store_true", help="scarica le barre del giorno (apertura, massimo, minimo)")
     sm.set_defaults(func=_cmd_simulati)

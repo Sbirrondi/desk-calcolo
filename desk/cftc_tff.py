@@ -1,11 +1,21 @@
-"""Funzioni pure sul rapporto CFTC Traders in Financial Futures, condivise da `desk fx` e `desk cftc-mercati`.
+"""Funzioni sul rapporto CFTC Traders in Financial Futures, condivise da `desk fx` e `desk cftc-mercati`.
 
 Nessuna dipendenza dal resto del desk: il modulo va anche nel repo pubblico `desk-calcolo` (lista bianca).
 """
 
 from __future__ import annotations
 
+import json
 from datetime import date
+
+
+def leggi_raccolta(config, oggi: date) -> dict:
+    """Nel giro pubblico la raccolta privata non esiste. FX resta autonomo."""
+    try:
+        dati = json.loads((config.cartella_dati / "cftc/raccolta.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return dati if isinstance(dati, dict) and dati.get("data") == oggi.isoformat() else {}
 
 
 def leggi_cftc(righe: list[dict]) -> list[dict]:

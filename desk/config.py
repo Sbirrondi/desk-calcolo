@@ -11,6 +11,12 @@ import yaml
 from dotenv import load_dotenv
 
 RADICE = Path(__file__).resolve().parent.parent
+_YAML = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+
+
+def leggi_yaml(testo: str) -> Any:
+    """Come `yaml.safe_load`, con il lettore in C quando c'è (B-252): circa dieci volte più svelto sul registro."""
+    return yaml.load(testo, Loader=_YAML)
 
 
 @dataclass
@@ -31,7 +37,7 @@ class Config:
         """Watchlist da config/watchlist.yaml (o, in mancanza, dalla chiave in desk.yaml)."""
         file = self.radice / "config" / "watchlist.yaml"
         if file.exists():
-            dati = yaml.safe_load(file.read_text(encoding="utf-8")) or {}
+            dati = leggi_yaml(file.read_text(encoding="utf-8")) or {}
             elenco = dati.get("watchlist", []) or []
         else:
             elenco = self.dati.get("watchlist", []) or []
@@ -71,7 +77,7 @@ def carica_config(radice: Path | None = None) -> Config:
     radice = Path(radice or os.environ.get("DESK_RADICE") or RADICE)
     load_dotenv(radice / ".env")
     percorso = radice / "config" / "desk.yaml"
-    dati = yaml.safe_load(percorso.read_text(encoding="utf-8")) if percorso.exists() else {}
+    dati = leggi_yaml(percorso.read_text(encoding="utf-8")) if percorso.exists() else {}
     return Config(radice=radice, dati=dati or {})
 
 

@@ -74,3 +74,11 @@ Universo ^PUT, ^VIX, ^VIX3M (i simboli con ^ sono solo segnali); storia comune d
 **Sharpe favorevole solo in rialzo.**
 
 Storico settimanale ricostruito al 2026-12-18, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.
+
+## Ripasso del 23/12/2026 (filtro aggiuntivo e correzione per il caso)
+
+**NON DISTINGUIBILE DAL CASO.** L'esito sopra resta valido com'era: questo ripasso si aggiunge, non lo sostituisce.
+- **Dopo tasse e costi, con 1.000 €:** 2,1% l'anno dal 2010-12-31, con circa 9,0 ordini l'anno a 2,19 €. SPY tenuto fa 13,2%, SPY a pari rischio 7,6%. Filtro aggiuntivo: non passato.
+- **Contro il caso:** il rapporto d'informazione contro SPY a pari rischio è -0,4. Per distinguerlo dal caso su circa 300 varianti servirebbe almeno 0,72.
+- Calcolo: `calcoli/2026-12-23-ripasso-promosse/`, nota `analisi/claude/2026-12-23-ripasso-promosse.md`.
+

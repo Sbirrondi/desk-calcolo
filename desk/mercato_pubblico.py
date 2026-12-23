@@ -34,7 +34,7 @@ _ISIN = re.compile(r"[A-Z]{2}[A-Z0-9]{9}\d")
 
 def simboli(config) -> list[str]:
     """Gli stessi simboli che chiede `desk dati`, in ordine alfabetico (non si capisce cosa è nel book)."""
-    from . import ingressi, portafoglio, sconto_holding, simulati
+    from . import ingressi, portafoglio, sconto_holding, simulati, tesorerie
     from .tesi import Registro
 
     tutti = [m["ticker"] for m in config.mercato] + [w["ticker"] for w in config.watchlist]
@@ -42,6 +42,7 @@ def simboli(config) -> list[str]:
     tutti += [t.ticker for t in Registro(config.cartella_tesi).aperte()]
     tutti += [v["ticker"] for v in ingressi.leggi(config.radice)[0]]  # liste d'attesa (B-196)
     tutti += sconto_holding.simboli_da_scaricare(config.radice)  # holding e loro quote (B-212)
+    tutti += tesorerie.simboli_da_scaricare(config.radice)  # società con cripto in cassa e la moneta (B-253)
     for nomi in ((config.dati.get("tecnica") or {}).get("adr") or {}).values():  # stime dall'ADR della scheda tecnica
         tutti += [nomi.get("adr") or "", nomi.get("cambio") or ""]
     try:

@@ -607,5 +607,17 @@
   },
   "ripartita": true,
   "stato": "attiva"
+ },
+ "2026-12-22-titoli-stato-euro-scadenza-momento": {
+  "dal": "2026-12-23",
+  "file": "idee/strategie/2026-12-22-titoli-stato-euro-scadenza-momento.md",
+  "lega": "da_rivedere",
+  "parametri": {
+   "finestra": 252,
+   "primi": 1,
+   "ribilancio": 21,
+   "salto": 21
+  },
+  "stato": "attiva"
  }
 }

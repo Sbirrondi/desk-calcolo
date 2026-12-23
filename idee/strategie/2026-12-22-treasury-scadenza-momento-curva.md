@@ -1,5 +1,5 @@
 # Treasury per scadenza: momento con il filtro della curva
-Famiglia: strategia · 22/12/2026 · Claude (cantiere giorno, B-175) · Stato: in esame
+Famiglia: strategia · 22/12/2026 · Claude (cantiere giorno, B-175) · Stato: scartata (BOCCIATA: Sharpe 0,25 contro 0,34 dei pesi uguali, drawdown −33% contro −24%); la scelta della scadenza sui Treasury è chiusa, seconda prova negativa
 
 ## In una riga
 Tra quattro scadenze di Treasury (SHY, IEI, IEF, TLT) si tiene quella col momento migliore a 12 mesi, ma solo se il

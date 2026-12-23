@@ -1,5 +1,5 @@
 # Tendenza sulle azioni fuori dagli USA: Europa, Giappone, Pacifico ed emergenti solo quando salgono
-Famiglia: strategia · 23/12/2026 · Claude (team quant) · Stato: in prova
+Famiglia: strategia · 23/12/2026 · Claude (team quant) · Stato: BOCCIATA (23/12: fuori campione dal 7/2009 Sharpe 0,22 contro 0,46 dei quattro mercati a pesi uguali, 2,0% l'anno contro 14,5% di SPY tenuto, drawdown −37% contro −34%. Famiglia chiusa)
 
 ## In una riga
 Il nucleo ha solo azioni USA. Questa gamba tiene le azioni di Europa, Giappone, Pacifico ed emergenti solo quando il loro
