@@ -78,6 +78,16 @@ def leggi(config: Config) -> dict:
     return esito if isinstance(esito, dict) and isinstance(esito.get("schede"), dict) else {}
 
 
+_SOTTOUNITA = {"GBp": "GBP", "GBX": "GBP", "ILA": "ILS", "ZAc": "ZAR"}  # come in hub/backend/prezzi.py
+
+
+def cambi(config: Config) -> list[str]:
+    """I cambi contro euro delle valute di prezzo e di bilancio dei titoli raccolti: li usano DCF e multipli dell'Hub."""
+    valute = {_SOTTOUNITA.get(v, v) for s in (leggi(config).get("schede") or {}).values()
+              for v in (s.get("valuta"), s.get("valuta_bilancio")) if v}
+    return sorted(f"EUR{v}=X" for v in valute - {"EUR"})
+
+
 def raccogli(config: Config, oggi: date | None = None, simboli: list[str] | None = None,
              scarica: Callable[[str], dict] = _info_yahoo) -> dict:
     from .mercato_pubblico import FILE_SIMBOLI, leggi_simboli
