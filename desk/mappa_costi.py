@@ -160,6 +160,8 @@ def strumento_di(simbolo: str) -> str:
         return "azioni_francia"
     if "." in s and s.split(".")[0][:2] in ("EX", "IB", "SX", "CS"):     # ETF UCITS iShares su Xetra e Amsterdam
         return "etf_ucits_settore"
+    if s.endswith(".L"):
+        return "etf_ucits_settore"                                      # ETF ed ETN a Londra: niente tassa di bollo
     if s.endswith((".DE", ".AS")):
         return "azioni_xetra_amsterdam"
     if "." in s:

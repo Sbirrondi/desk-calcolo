@@ -25,3 +25,9 @@ def test_fisco_e_soglia_del_caso():
     assert 0.3 < m.freno_fiscale() < 1.0
     assert m.soglia_caso(300, 1) == pytest.approx(2.91, abs=0.03)
     assert m.zona(0.4) == "viva" and m.zona(1.0) == "stretta" and m.zona(3) == "morta"
+
+
+def test_strumento_di_londra_e_non_comprabili():
+    from desk import mappa_costi as m
+    assert m.strumento_di("QQQ3.L") == "etf_ucits_settore"
+    assert m.non_comprabili_ue(["QQQ3.L", "TQQQ", "^PUT", "cboeidx:BXM"]) == ["TQQQ", "^PUT", "cboeidx:BXM"]
