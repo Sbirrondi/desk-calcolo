@@ -95,6 +95,22 @@ def leggi_trade(testo: str) -> dict:
     return d
 
 
+def simboli_trade(radice: Path) -> dict[str, list[str]]:
+    """{simbolo: idee in idee/trade/ ancora vive che lo usano}, con le due gambe delle coppie. Un blocco non valido si
+    salta: lo segnala già il campionato."""
+    out: dict[str, list[str]] = {}
+    for lega, f in candidate(radice).values():
+        if lega != "trade":
+            continue
+        try:
+            t = leggi_trade(f.read_text(encoding="utf-8"))
+        except (ValueError, yaml.YAMLError):
+            continue
+        for s in filter(None, (t["ticker"], t.get("coppia"))):
+            out.setdefault(str(s), []).append(str(f.relative_to(radice)))
+    return out
+
+
 def serie_coppia(a: pd.Series, b: pd.Series, beta: float, dal) -> pd.Series:
     """B-084. Indice dello spread A meno beta·B a lordo 1, uguale a 100 alla chiusura di `dal`: stop e obiettivo
     di una coppia si scrivono su questo indice, così il trade si simula come un titolo solo."""

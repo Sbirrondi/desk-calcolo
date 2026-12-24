@@ -21,6 +21,7 @@ CARTELLA = Path("dati/indice-hub")
 INDICE = Path("dati/indice-hub.json")
 ESITI = ("success", "failure", "cancelled")
 FLUSSI = {
+    "catene-opzioni.yml": "Catene di opzioni a mercato aperto",
     "backtest.yml": "Backtest delle strategie", "banco.yml": "Banco di prova", "cftc.yml": "Posizionamento CFTC",
     "chiusure.yml": "Chiusure del mattino", "finra.yml": "Short interest FINRA", "mattino.yml": "Dati macro del mattino",
     "paper.yml": "Campionato di paper trading", "robustezza.yml": "Robustezza delle promosse",
