@@ -24,7 +24,8 @@ FLUSSI = {
     "backtest.yml": "Backtest delle strategie", "banco.yml": "Banco di prova", "cftc.yml": "Posizionamento CFTC",
     "chiusure.yml": "Chiusure del mattino", "finra.yml": "Short interest FINRA", "mattino.yml": "Dati macro del mattino",
     "paper.yml": "Campionato di paper trading", "robustezza.yml": "Robustezza delle promosse",
-    "sec-correnti.yml": "Depositi SEC correnti", "volume-short.yml": "Volume short FINRA",
+    "sec-correnti.yml": "Depositi SEC correnti", "sensori.yml": "Opzioni, Polymarket e settori",
+    "volume-short.yml": "Volume short FINRA",
 }
 _NOME = re.compile(r"^[a-z0-9][a-z0-9-]*\.yml$")
 

@@ -1,0 +1,223 @@
+# Settori e componenti degli indici (copiato dal repo privato, chiave `settori`)
+riferimenti:
+  usa: SPY
+  europa: ^STOXX
+cambio_usd: EURUSD=X
+finestre:
+- 20
+- 60
+- 120
+rrg:
+  media: 50
+  momento: 10
+  passo: 5
+  punti: 8
+elenco:
+- nome: Tecnologia
+  usa: XLK
+  europa: EXV3.DE
+  membri:
+  - AAPL
+  - MSFT
+  - ORCL
+  - CRM
+  - ADBE
+  - ACN
+  - CSCO
+  - IBM
+  - INTU
+  - NOW
+  - PLTR
+  - SAP.DE
+  - ADYEN.AS
+  - WKL.AS
+  - NOKIA.HE
+- nome: Semiconduttori
+  usa: SMH
+  europa: null
+  membri:
+  - NVDA
+  - AMD
+  - AVGO
+  - INTC
+  - QCOM
+  - TXN
+  - ASML.AS
+  - IFX.DE
+- nome: Comunicazioni
+  usa: XLC
+  europa: EXV2.DE
+  membri:
+  - GOOGL
+  - META
+  - NFLX
+  - DIS
+  - CMCSA
+  - CHTR
+  - T
+  - VZ
+  - TMUS
+  - DTE.DE
+  - PRX.AS
+- nome: Consumi discrezionali
+  usa: XLY
+  europa: EXV5.DE
+  membri:
+  - AMZN
+  - TSLA
+  - HD
+  - LOW
+  - MCD
+  - NKE
+  - SBUX
+  - BKNG
+  - GM
+  - F
+  - TGT
+  - UBER
+  - MC.PA
+  - RMS.PA
+  - EL.PA
+  - ITX.MC
+  - ADS.DE
+  - BMW.DE
+  - MBG.DE
+  - RACE.MI
+- nome: Consumi di base
+  usa: XLP
+  europa: EXH3.DE
+  membri:
+  - PG
+  - KO
+  - PEP
+  - WMT
+  - COST
+  - MDLZ
+  - MO
+  - PM
+  - CL
+  - AD.AS
+  - ABI.BR
+  - BN.PA
+  - OR.PA
+  - RI.PA
+- nome: Salute
+  usa: XLV
+  europa: EXV4.DE
+  membri:
+  - LLY
+  - JNJ
+  - UNH
+  - ABBV
+  - MRK
+  - PFE
+  - ABT
+  - TMO
+  - DHR
+  - MDT
+  - ISRG
+  - BMY
+  - CVS
+  - SAN.PA
+  - BAYN.DE
+- nome: Biotecnologie
+  usa: XBI
+  europa: null
+  membri:
+  - AMGN
+  - GILD
+  - ARGX.BR
+- nome: Banche e finanza
+  usa: XLF
+  europa: EXV1.DE
+  membri:
+  - JPM
+  - BAC
+  - WFC
+  - C
+  - GS
+  - MS
+  - SCHW
+  - BK
+  - USB
+  - COF
+  - AXP
+  - V
+  - MA
+  - PYPL
+  - BLK
+  - BBVA.MC
+  - SAN.MC
+  - BNP.PA
+  - DBK.DE
+  - INGA.AS
+  - ISP.MI
+  - UCG.MI
+  - NDA-FI.HE
+  - DB1.DE
+- nome: Assicurazioni
+  usa: KIE
+  europa: EXH5.DE
+  membri:
+  - AIG
+  - MET
+  - BRK-B
+  - ALV.DE
+  - MUV2.DE
+  - CS.PA
+- nome: Energia
+  usa: XLE
+  europa: EXH1.DE
+  membri:
+  - XOM
+  - CVX
+  - COP
+  - TTE.PA
+  - ENI.MI
+- nome: Industria e difesa
+  usa: XLI
+  europa: EXH4.DE
+  membri:
+  - GE
+  - CAT
+  - DE
+  - HON
+  - RTX
+  - LMT
+  - GD
+  - BA
+  - UNP
+  - UPS
+  - FDX
+  - MMM
+  - EMR
+  - AIR.PA
+  - SAF.PA
+  - SIE.DE
+  - SU.PA
+  - RHM.DE
+  - DHL.DE
+  - DG.PA
+- nome: Materiali e miniere
+  usa: XLB
+  europa: EXV6.DE
+  membri:
+  - LIN
+  - AI.PA
+  - BAS.DE
+- nome: Utility
+  usa: XLU
+  europa: EXH9.DE
+  membri:
+  - NEE
+  - DUK
+  - SO
+  - ENEL.MI
+  - IBE.MC
+  - ENR.DE
+- nome: Immobiliare
+  usa: XLRE
+  europa: EXI5.DE
+  membri:
+  - AMT
+  - SPG

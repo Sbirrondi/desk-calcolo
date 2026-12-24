@@ -314,6 +314,17 @@ def _cmd_quota_actions(args, config) -> int:
     return 0
 
 
+def _cmd_sensori_pubblici(args, config) -> int:
+    from .sensori_pubblici import raccogli
+
+    e = raccogli(config)
+    print(f"Sensori del {e['data']}: {len(e['opzioni'])} catene di opzioni ({e['senza_catena']} titoli senza), "
+          f"{len(e['polymarket'])} mercati Polymarket")
+    for k, v in e["errori"].items():
+        print(f"  errore, {k}: {v}")
+    return 0 if e["opzioni"] or e["polymarket"] else 1
+
+
 def _cmd_mattino_importa(args, config) -> int:
     from datetime import date
 
@@ -1139,10 +1150,12 @@ def _cmd_simulati(args, config) -> int:
     from . import simulati
 
     if args.tutte:
-        from . import mercato_pubblico, simulati_doppi, simulati_ritardo, simulati_tutte
+        from . import mercato_pubblico, simulati_doppi, simulati_ritardo, simulati_settori, simulati_tutte
 
         pubblico = mercato_pubblico._leggi_url(os.environ.get("DESK_URL_CHIUSURE") or mercato_pubblico.URL_PREDEFINITO)
-        print(simulati_tutte.testo(simulati_tutte.esegui(config, pubblico)))
+        tutte = simulati_tutte.esegui(config, pubblico)
+        print(simulati_tutte.testo(tutte))
+        print(simulati_settori.testo(simulati_settori.esegui(config, pubblico, tutte)))
         print(simulati_doppi.testo(simulati_doppi.esegui(config, pubblico)))
         print(simulati_ritardo.testo(simulati_ritardo.esegui(config, pubblico)))
         return 0
@@ -1154,7 +1167,7 @@ def _cmd_simulati(args, config) -> int:
     if args.valida:
         from . import simulati_lezioni
 
-        file, registro = simulati.tutti(config), simulati_lezioni.carica(config)
+        file, registro = simulati.tutti(config, gemelli=False), simulati_lezioni.carica(config)
         for f, g in file:
             print(f"{f.name}: ok ({len(g['operazioni'])} operazioni)")
         prezzi, _ = simulati.archivio(config.cartella_dati, date.today())
@@ -1164,6 +1177,7 @@ def _cmd_simulati(args, config) -> int:
             print(f"Fermata da {v['lezione']}: {v['ticker']} in {v['portafoglio']}, {v['motivo']}", file=sys.stderr)
         ultimo = config.cartella_dati / "portafogli_simulati" / "ultimo.json"
         portafogli = json.loads(ultimo.read_text(encoding="utf-8"))["portafogli"] if ultimo.is_file() else []
+        portafogli = [p for p in portafogli if not p.get("gemello_di")]
         s = simulati_lezioni.scheda(portafogli, registro, simulati.con_chiusure_vere(prezzi, barre), barre, date.today())
         from . import previsioni
 
@@ -1351,17 +1365,17 @@ def _cmd_tesi(args, config) -> int:
         except ValueError:
             storici = {}
         from .controllo_dossier import controlla_file
-        errori = [a for a in controlla_file(Path(args.file)) if a.grave]
+        errori = [a for a in controlla_file(Path(args.file), ticker=args.ticker) if a.grave]
         for a in errori:
             print(a)
         if errori and args.rigida:
             raise SystemExit(1)
-        avviso = guardia_probabilita(tesi_da_nota(Path(args.file), fonte=args.fonte), storici)
+        avviso = guardia_probabilita(tesi_da_nota(Path(args.file), fonte=args.fonte, ticker=args.ticker), storici)
         if avviso:
             print(avviso)
             if args.rigida:
                 raise SystemExit(1)
-        t, percorso = importa(Path(args.file), reg, fonte=args.fonte, storico=storico)
+        t, percorso = importa(Path(args.file), reg, fonte=args.fonte, storico=storico, ticker=args.ticker)
         print(f"Tesi in bozza {t.id} salvata in {percorso}")
         from .analisi import SOGLIA_VANTAGGIO_CASO, avviso_caso, esente_dalla_regola_del_caso, vantaggio_sul_caso
 
@@ -1504,6 +1518,13 @@ def _cmd_tesi(args, config) -> int:
                  f"Dopo un'uscita anticipata il capitale {dopo}. Ordine per «Scarto per anno tenuto» (B-247): lo "
                  "scarto contro il confronto diviso per gli anni in cui il titolo si tiene davvero. Il nucleo resta "
                  "come metro storico.\n\n"
+                 f"**Difetto del metodo v1 (24/12, docs/metodo-desk.md):** "
+                 f"{sum(1 for _, m in righe if m.get('dividendo_contato_due_volte'))} tesi con `dividendo_nella_p: false` "
+                 "possono contare il dividendo due volte (certo solo per "
+                 f"{sum(1 for _, m in righe if m.get('correzione_certa'))}, le p che partono dalla long cieca; per le p "
+                 "scritte a mano è il caso peggiore, segnato con *). L'ultima colonna dà lo scarto con il dividendo contato una volta: "
+                 f"con quello superano l'{nome} **{sum(1 for _, m in righe if m.get('supera_confronto_dividendo_una_volta'))} "
+                 f"su {len(righe)}**. Dove è certo, è il numero da usare fino alla versione 2.\n\n"
                  + netto_md(righe)
                  + (f"\nSenza prezzi in `dati/rischio/storici.json`: {', '.join(senza)}.\n" if senza else ""))
         cartella = config.cartella_dati / "tesi_netto"
@@ -1546,6 +1567,8 @@ def costruisci_parser() -> argparse.ArgumentParser:
 
     mpub = sub.add_parser("mattino-pubblico", help="repo pubblico: macro, banche centrali, FX, materie, calendario conti")
     mpub.set_defaults(func=_cmd_mattino_pubblico)
+    spub = sub.add_parser("sensori-pubblici", help="repo pubblico: opzioni, Polymarket e settori (B-270)")
+    spub.set_defaults(func=_cmd_sensori_pubblici)
     sho = sub.add_parser("sconto-holding", help="sconto delle società di partecipazioni contro la loro fascia solita (B-212)")
     sho.set_defaults(func=_cmd_sconto_holding)
     pl_ = sub.add_parser("pagella-letture", help="pagella delle letture macro e cambi contro «resta tutto com'è»")
@@ -1934,6 +1957,7 @@ def costruisci_parser() -> argparse.ArgumentParser:
     tn.add_argument("--direzione", default="long", choices=[d.value for d in Direzione])
     tf = ts.add_parser("da-nota", help="crea una tesi in bozza dal blocco proposta_tesi di una nota")
     tf.add_argument("file")
+    tf.add_argument("--ticker", help="il titolo da importare, se la nota ha più proposte (B-242)")
     tf.add_argument("--fonte", default="analista_azionario", help="es. scout per le idee dello scout fuori dall'AI")
     tf.add_argument("--csv", help="chiusure da CSV per la probabilità dei livelli (B-041b), invece di Yahoo")
     tf.add_argument("--senza-livelli", action="store_true", help="non calcolare la probabilità dei livelli")

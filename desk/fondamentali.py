@@ -14,7 +14,7 @@ from typing import Callable
 
 from .config import Config
 
-# campo di Yahoo -> nome nel desk. Solo dati della società, nessun dato del book di Biro.
+# campo di Yahoo -> nome nel desk. Solo dati della società, nessun dato del book del PM.
 CAMPI = {
     "shortName": "nome", "longName": "nome_lungo", "sector": "settore", "industry": "industria",
     "country": "paese", "currency": "valuta", "quoteType": "tipo",

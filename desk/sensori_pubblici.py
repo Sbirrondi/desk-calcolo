@@ -1,0 +1,158 @@
+"""Opzioni, Polymarket e settori letti nel repo pubblico e riportati nel desk privato (B-270).
+
+Giravano solo nelle Actions private, ferme dal 20/12. Sono dati di mercato pubblici, quindi:
+
+- `raccogli(config)` (repo pubblico, `desk sensori-pubblici`): catene di opzioni di tutti i simboli USA di
+  `config/simboli_mercato.txt`, in ordine alfabetico e senza dire quali interessano al desk; quote Polymarket sugli
+  eventi macro; forza relativa e rotazione dei settori. Scrive `dati/alternativi/ultimo.json` e `dati/settori/ultimo.json`.
+- `importa(config, base, http)` (repo privato, dentro `desk mattino-importa`): tiene solo i titoli seguiti, rimette le
+  etichette, ricalcola i segnali e scrive i file che il desk legge da sempre.
+
+Gli acquisti e le vendite degli insider no: la SEC rifiuta le Actions pubbliche. Resta l'ultima lettura privata, con la
+sua data in `insider_del`, finché le operazioni stanno nella finestra dei segnali.
+"""
+from __future__ import annotations
+
+import json
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+from typing import Any, Callable
+
+from . import alternativi as alt
+from . import settori as st
+from .config import Config
+
+ORIGINE = "repo pubblico"
+GIORNI_SETTORI = 500
+IN_PARALLELO = 4
+
+
+def _errore(e: Exception) -> str:
+    return f"{type(e).__name__}: {e}"[:300]
+
+
+def _scrivi(f: Path, d: dict) -> None:
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+# ---------------------------------------------------------------- repo pubblico
+
+def _opzioni_yahoo(simboli: list[str], p: dict) -> list[dict]:  # pragma: no cover - rete
+    with ThreadPoolExecutor(max_workers=IN_PARALLELO) as pool:
+        return [r for gruppo in pool.map(lambda t: alt.scarica_opzioni([t], p), simboli) for r in gruppo]
+
+
+def _prezzi_yahoo(simboli: list[str], dal: date) -> dict:  # pragma: no cover - rete
+    from .pagella_sensori import prezzi_yahoo
+    return prezzi_yahoo(simboli, dal)
+
+
+def raccogli(config: Config, oggi: date | None = None, simboli: list[str] | None = None,
+             opzioni: Callable[[list[str]], list[dict]] | None = None, polymarket: Callable[[], list[dict]] | None = None,
+             prezzi: Callable[[list[str], date], dict] | None = None) -> dict[str, Any]:
+    from .mercato_pubblico import FILE_SIMBOLI, leggi_simboli
+
+    oggi = oggi or date.today()
+    p = alt.parametri(config)
+    elenco = simboli if simboli is not None else leggi_simboli(config.radice / FILE_SIMBOLI)
+    usa = sorted(t for t in dict.fromkeys(elenco) if alt.usa(t))
+    esito: dict[str, Any] = {"data": oggi.isoformat(), "creato": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
+                             "opzioni": [], "senza_catena": 0, "polymarket": [], "errori": {}}
+    try:
+        lette = (opzioni or (lambda s: _opzioni_yahoo(s, p)))(usa)
+        esito["opzioni"] = [r for r in lette if "errore" not in r and r.get("scadenze")]
+        esito["senza_catena"] = len(usa) - len(esito["opzioni"])
+        if usa and not esito["opzioni"]:
+            esito["errori"]["opzioni"] = "nessuna catena letta: " + str(next((r["errore"] for r in lette if "errore" in r), "vuote"))
+    except Exception as e:  # noqa: BLE001 - una fonte che cade non ferma le altre
+        esito["errori"]["opzioni"] = _errore(e)
+    try:
+        esito["polymarket"] = (polymarket or (lambda: alt.scarica_polymarket(p)))()
+    except Exception as e:  # noqa: BLE001
+        esito["errori"]["polymarket"] = _errore(e)
+    _scrivi(config.cartella_dati / "alternativi" / "ultimo.json", esito)
+    errori = dict(esito["errori"])
+    try:
+        imp = st.impostazioni(config)
+        if not imp["elenco"]:
+            raise ValueError("manca l'elenco dei settori")
+        chiusure = (prezzi or _prezzi_yahoo)(st.simboli(imp), oggi - timedelta(days=GIORNI_SETTORI))
+        # la barra di oggi, se c'è, è di una seduta non finita
+        chiusure = {t: {g: v for g, v in s.items() if g < oggi} for t, s in chiusure.items()}
+        misura = st._json(st.misura(chiusure, imp, oggi))
+        misura["coperti"], misura["simboli"] = sum(1 for s in chiusure.values() if s), len(st.simboli(imp))
+        _scrivi(config.cartella_dati / "settori" / "ultimo.json", misura)
+    except Exception as e:  # noqa: BLE001
+        errori["settori"] = _errore(e)
+    return {**esito, "errori": errori}
+
+
+# ---------------------------------------------------------------- ritorno nel privato
+
+def _ultimi_insider(cartella: Path) -> tuple[list[dict], str | None]:
+    """Operazioni degli insider dell'ultimo file che le ha, e il giorno in cui erano state lette davvero."""
+    for f in sorted(cartella.glob("????-??-??.json"), reverse=True):
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if d.get("insider"):
+            return d["insider"], d.get("insider_del") or d.get("data") or f.stem
+    return [], None
+
+
+def _alternativi(config: Config, d: dict) -> str | None:
+    """Scrive il file del giorno; None se il privato ha già letto da sé o ha un giorno più recente."""
+    cartella = config.cartella_dati / "alternativi"
+    if not d.get("opzioni") and not d.get("polymarket"):
+        raise ValueError("; ".join(f"{k}: {v}" for k, v in (d.get("errori") or {}).items()) or "file pubblico vuoto")
+    giorno = date.fromisoformat(d["data"])
+    fatti = sorted(f.stem for f in cartella.glob("????-??-??.json"))
+    if fatti and fatti[-1] > d["data"]:
+        return None
+    oggi_file = cartella / f"{d['data']}.json"
+    if oggi_file.is_file() and json.loads(oggi_file.read_text(encoding="utf-8")).get("origine") != ORIGINE:
+        return None
+    p, u = alt.parametri(config), alt.universo(config)
+    seguiti = {t: i for i, t in enumerate(u["usa"])}  # book, poi tesi, poi watchlist, come la lettura privata
+    opzioni = sorted((o for o in d.get("opzioni") or [] if o.get("ticker") in seguiti), key=lambda o: seguiti[o["ticker"]])
+    insider, letti = _ultimi_insider(cartella)
+    dal = (giorno - timedelta(days=p["giorni_insider"])).isoformat()
+    insider = [x for x in insider if str(x.get("data") or "") >= dal]
+    errori = dict(d.get("errori") or {})
+    errori["insider"] = ("la SEC non risponde dalle Actions pubbliche; ultima lettura "
+                         + (f"{date.fromisoformat(letti):%d/%m/%Y}" if letti else "mai fatta"))
+    esito = {"data": d["data"], "creato": d.get("creato"), "origine": ORIGINE, "universo_usa": u["usa"], "book": u["book"],
+             "tesi": u["tesi"], "insider": insider, "insider_del": letti, "opzioni": opzioni,
+             "polymarket": d.get("polymarket") or [], "errori": errori,
+             "segnali": alt.segnali_insider(insider, giorno, p) + alt.segnali_opzioni(opzioni, p, giorno)
+             + alt.segnali_polymarket(d.get("polymarket") or [], alt._precedenti_polymarket(cartella, giorno), p)}
+    alt.salva(alt.etichetta(esito, u), cartella)
+    n = len(opzioni)
+    return f"sensori di opzioni e Polymarket ({n} caten{'a' if n == 1 else 'e'})"
+
+
+def importa(config: Config, base: str, http: Callable[[str], bytes]) -> tuple[list[str], dict[str, str]]:
+    """Restituisce (fonti riportate, errori). Un file che manca o è vuoto lascia quello di prima, con la sua data."""
+    fatte, errori = [], {}
+    nome = "sensori di opzioni e Polymarket"
+    try:
+        d = json.loads(http(base + "dati/alternativi/ultimo.json").decode("utf-8"))
+        if riga := _alternativi(config, d):
+            fatte.append(riga)
+            from . import sensore_opzioni  # variazioni dall'ultima raccolta: serve il file appena scritto
+            sensore_opzioni.raccogli(config, date.fromisoformat(d["data"]))
+    except Exception as e:  # noqa: BLE001 - il mattino va avanti
+        errori[nome] = _errore(e)
+    try:
+        d = json.loads(http(base + "dati/settori/ultimo.json").decode("utf-8"))
+        f = config.cartella_dati / "settori" / "ultimo.json"
+        prima = json.loads(f.read_text(encoding="utf-8")).get("al") if f.is_file() else None
+        if d.get("settori") and (not prima or str(d["al"]) >= prima):
+            _scrivi(f, d)
+            fatte.append("settori")
+    except Exception as e:  # noqa: BLE001
+        errori["settori"] = _errore(e)
+    return fatte, errori
