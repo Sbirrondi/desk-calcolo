@@ -1,0 +1,5846 @@
+{
+ "generato": "2026-12-24 18:10 UTC",
+ "candidati": 655,
+ "motivi": {
+  "fatto": 472,
+  "nessun prezzo": 125,
+  "primo prezzo lontano dall'IPO": 46,
+  "prezzo sotto 3 $": 12
+ },
+ "sintesi": {
+  "casi": 472,
+  "mesi": 107,
+  "netto_medio": -0.01015,
+  "netto_mediano": -0.00559,
+  "t_per_mese": -0.22,
+  "quota_positivi": 0.481,
+  "media_2015_2019": -0.00071,
+  "casi_2015_2019": 178,
+  "media_2020_2025": -0.01587,
+  "casi_2020_2025": 294,
+  "contro_spy_medio": -0.00827,
+  "t_contro_spy": 0.06,
+  "media_senza_5pc_migliori": -0.02664,
+  "verdetto": "scartata"
+ },
+ "eventi": [
+  {
+   "ticker": "ADVM",
+   "ipo": "2015-01-09",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "SLRX",
+   "ipo": "2015-01-29",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "AVGR",
+   "ipo": "2015-01-30",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "TCON",
+   "ipo": "2015-02-02",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "DEA",
+   "ipo": "2015-02-09",
+   "fatto": true,
+   "giorno0": "2015-08-10",
+   "ingresso": "2015-08-03",
+   "uscita": "2015-08-11",
+   "netto": -0.00873,
+   "contro_spy": -0.01407
+  },
+  {
+   "ticker": "BLPH",
+   "ipo": "2015-02-13",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "KPRX",
+   "ipo": "2015-02-13",
+   "fatto": true,
+   "giorno0": "2015-08-12",
+   "ingresso": "2015-08-05",
+   "uscita": "2015-08-13",
+   "netto": 0.27319,
+   "contro_spy": 0.26647
+  },
+  {
+   "ticker": "AJX",
+   "ipo": "2015-02-17",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "RCKT",
+   "ipo": "2015-02-19",
+   "fatto": true,
+   "giorno0": "2015-08-18",
+   "ingresso": "2015-08-11",
+   "uscita": "2015-08-19",
+   "netto": -0.233,
+   "contro_spy": -0.23468
+  },
+  {
+   "ticker": "SEDG",
+   "ipo": "2015-03-26",
+   "fatto": true,
+   "giorno0": "2015-09-22",
+   "ingresso": "2015-09-15",
+   "uscita": "2015-09-23",
+   "netto": 0.13497,
+   "contro_spy": 0.11555
+  },
+  {
+   "ticker": "KALV",
+   "ipo": "2015-04-09",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "CDTX",
+   "ipo": "2015-04-15",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "XBIT",
+   "ipo": "2015-04-16",
+   "fatto": true,
+   "giorno0": "2015-10-13",
+   "ingresso": "2015-10-06",
+   "uscita": "2015-10-14",
+   "netto": 0.08411,
+   "contro_spy": 0.09169
+  },
+  {
+   "ticker": "ZVRA",
+   "ipo": "2015-04-16",
+   "fatto": true,
+   "giorno0": "2015-10-13",
+   "ingresso": "2015-10-06",
+   "uscita": "2015-10-14",
+   "netto": 0.12375,
+   "contro_spy": 0.13133
+  },
+  {
+   "ticker": "VKTX",
+   "ipo": "2015-04-29",
+   "fatto": true,
+   "giorno0": "2015-10-26",
+   "ingresso": "2015-10-19",
+   "uscita": "2015-10-27",
+   "netto": -0.02932,
+   "contro_spy": -0.01344
+  },
+  {
+   "ticker": "BPMC",
+   "ipo": "2015-04-30",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "OPGN",
+   "ipo": "2015-05-05",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "HTGMQ",
+   "ipo": "2015-05-06",
+   "fatto": true,
+   "giorno0": "2015-11-02",
+   "ingresso": "2015-10-26",
+   "uscita": "2015-11-03",
+   "netto": -0.12194,
+   "contro_spy": -0.10262
+  },
+  {
+   "ticker": "ATYR",
+   "ipo": "2015-05-07",
+   "fatto": true,
+   "giorno0": "2015-11-03",
+   "ingresso": "2015-10-27",
+   "uscita": "2015-11-04",
+   "netto": -0.06836,
+   "contro_spy": -0.05016
+  },
+  {
+   "ticker": "COLL",
+   "ipo": "2015-05-07",
+   "fatto": true,
+   "giorno0": "2015-11-03",
+   "ingresso": "2015-10-27",
+   "uscita": "2015-11-04",
+   "netto": -0.39688,
+   "contro_spy": -0.37868
+  },
+  {
+   "ticker": "JAGX",
+   "ipo": "2015-05-14",
+   "fatto": true,
+   "giorno0": "2015-11-10",
+   "ingresso": "2015-11-03",
+   "uscita": "2015-11-11",
+   "netto": 0.24364,
+   "contro_spy": 0.22819
+  },
+  {
+   "ticker": "RKDA",
+   "ipo": "2015-05-15",
+   "fatto": true,
+   "giorno0": "2015-11-11",
+   "ingresso": "2015-11-04",
+   "uscita": "2015-11-12",
+   "netto": 0.01759,
+   "contro_spy": -0.00865
+  },
+  {
+   "ticker": "CHCT",
+   "ipo": "2015-05-26",
+   "fatto": true,
+   "giorno0": "2015-11-23",
+   "ingresso": "2015-11-16",
+   "uscita": "2015-11-24",
+   "netto": -0.02495,
+   "contro_spy": -0.00681
+  },
+  {
+   "ticker": "WING",
+   "ipo": "2015-06-12",
+   "fatto": true,
+   "giorno0": "2015-12-09",
+   "ingresso": "2015-12-02",
+   "uscita": "2015-12-10",
+   "netto": -0.07073,
+   "contro_spy": -0.08349
+  },
+  {
+   "ticker": "ATXS",
+   "ipo": "2015-06-25",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "GKOS",
+   "ipo": "2015-06-25",
+   "fatto": true,
+   "giorno0": "2015-12-22",
+   "ingresso": "2015-12-15",
+   "uscita": "2015-12-23",
+   "netto": -0.12922,
+   "contro_spy": -0.11841
+  },
+  {
+   "ticker": "TRU",
+   "ipo": "2015-06-25",
+   "fatto": true,
+   "giorno0": "2015-12-22",
+   "ingresso": "2015-12-15",
+   "uscita": "2015-12-23",
+   "netto": -0.06878,
+   "contro_spy": -0.05797
+  },
+  {
+   "ticker": "ALRM",
+   "ipo": "2015-06-26",
+   "fatto": true,
+   "giorno0": "2015-12-23",
+   "ingresso": "2015-12-16",
+   "uscita": "2015-12-24",
+   "netto": -0.04388,
+   "contro_spy": -0.04929
+  },
+  {
+   "ticker": "MCRB",
+   "ipo": "2015-06-26",
+   "fatto": true,
+   "giorno0": "2015-12-23",
+   "ingresso": "2015-12-16",
+   "uscita": "2015-12-24",
+   "netto": 0.18247,
+   "contro_spy": 0.17706
+  },
+  {
+   "ticker": "QLGN",
+   "ipo": "2015-06-26",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "NTRA",
+   "ipo": "2015-07-02",
+   "fatto": true,
+   "giorno0": "2015-12-29",
+   "ingresso": "2015-12-21",
+   "uscita": "2015-12-30",
+   "netto": 0.03062,
+   "contro_spy": 0.05175
+  },
+  {
+   "ticker": "MCFT",
+   "ipo": "2015-07-17",
+   "fatto": true,
+   "giorno0": "2016-01-13",
+   "ingresso": "2016-01-06",
+   "uscita": "2016-01-14",
+   "netto": 0.02598,
+   "contro_spy": -0.00867
+  },
+  {
+   "ticker": "OLLI",
+   "ipo": "2015-07-17",
+   "fatto": true,
+   "giorno0": "2016-01-13",
+   "ingresso": "2016-01-06",
+   "uscita": "2016-01-14",
+   "netto": 0.03677,
+   "contro_spy": 0.00212
+  },
+  {
+   "ticker": "OOMA",
+   "ipo": "2015-07-17",
+   "fatto": true,
+   "giorno0": "2016-01-13",
+   "ingresso": "2016-01-06",
+   "uscita": "2016-01-14",
+   "netto": -0.0997,
+   "contro_spy": -0.13436
+  },
+  {
+   "ticker": "RPD",
+   "ipo": "2015-07-17",
+   "fatto": true,
+   "giorno0": "2016-01-13",
+   "ingresso": "2016-01-06",
+   "uscita": "2016-01-14",
+   "netto": -0.06083,
+   "contro_spy": -0.09548
+  },
+  {
+   "ticker": "IBRX",
+   "ipo": "2015-07-29",
+   "fatto": true,
+   "giorno0": "2016-01-25",
+   "ingresso": "2016-01-15",
+   "uscita": "2016-01-26",
+   "netto": 0.02695,
+   "contro_spy": 0.03967
+  },
+  {
+   "ticker": "RUN",
+   "ipo": "2015-08-05",
+   "fatto": true,
+   "giorno0": "2016-02-01",
+   "ingresso": "2016-01-25",
+   "uscita": "2016-02-02",
+   "netto": -0.00168,
+   "contro_spy": 0.01175
+  },
+  {
+   "ticker": "CNFR",
+   "ipo": "2015-08-13",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "PEN",
+   "ipo": "2015-09-18",
+   "fatto": true,
+   "giorno0": "2016-03-16",
+   "ingresso": "2016-03-09",
+   "uscita": "2016-03-17",
+   "netto": -0.05311,
+   "contro_spy": -0.02677
+  },
+  {
+   "ticker": "SYBX",
+   "ipo": "2015-10-01",
+   "fatto": true,
+   "giorno0": "2016-03-29",
+   "ingresso": "2016-03-21",
+   "uscita": "2016-03-30",
+   "netto": 0.05334,
+   "contro_spy": 0.05994
+  },
+  {
+   "ticker": "PDSB",
+   "ipo": "2015-10-02",
+   "fatto": true,
+   "giorno0": "2016-03-30",
+   "ingresso": "2016-03-22",
+   "uscita": "2016-03-31",
+   "netto": -0.23163,
+   "contro_spy": -0.22694
+  },
+  {
+   "ticker": "PFGC",
+   "ipo": "2015-10-02",
+   "fatto": true,
+   "giorno0": "2016-03-30",
+   "ingresso": "2016-03-22",
+   "uscita": "2016-03-31",
+   "netto": -0.0217,
+   "contro_spy": -0.01701
+  },
+  {
+   "ticker": "SGRY",
+   "ipo": "2015-10-02",
+   "fatto": true,
+   "giorno0": "2016-03-30",
+   "ingresso": "2016-03-22",
+   "uscita": "2016-03-31",
+   "netto": 0.08116,
+   "contro_spy": 0.08585
+  },
+  {
+   "ticker": "ACRS",
+   "ipo": "2015-10-08",
+   "fatto": true,
+   "giorno0": "2016-04-05",
+   "ingresso": "2016-03-29",
+   "uscita": "2016-04-06",
+   "netto": -0.35538,
+   "contro_spy": -0.34905
+  },
+  {
+   "ticker": "PMTS",
+   "ipo": "2015-10-09",
+   "fatto": true,
+   "giorno0": "2016-04-06",
+   "ingresso": "2016-03-30",
+   "uscita": "2016-04-07",
+   "netto": -0.06611,
+   "contro_spy": -0.07616
+  },
+  {
+   "ticker": "EQBK",
+   "ipo": "2015-11-12",
+   "fatto": true,
+   "giorno0": "2016-05-10",
+   "ingresso": "2016-05-03",
+   "uscita": "2016-05-11",
+   "netto": -0.01856,
+   "contro_spy": -0.01691
+  },
+  {
+   "ticker": "VYGR",
+   "ipo": "2015-11-12",
+   "fatto": true,
+   "giorno0": "2016-05-10",
+   "ingresso": "2016-05-03",
+   "uscita": "2016-05-11",
+   "netto": -0.06054,
+   "contro_spy": -0.05889
+  },
+  {
+   "ticker": "AXSM",
+   "ipo": "2015-11-19",
+   "fatto": true,
+   "giorno0": "2016-05-17",
+   "ingresso": "2016-05-10",
+   "uscita": "2016-05-18",
+   "netto": 0.0937,
+   "contro_spy": 0.07671
+  },
+  {
+   "ticker": "SQ",
+   "ipo": "2015-11-19",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "PAVM",
+   "ipo": "2016-01-29",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "KA",
+   "ipo": "2016-02-12",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "SNDX",
+   "ipo": "2016-03-03",
+   "fatto": true,
+   "giorno0": "2016-08-30",
+   "ingresso": "2016-08-23",
+   "uscita": "2016-08-31",
+   "netto": 0.16221,
+   "contro_spy": 0.15495
+  },
+  {
+   "ticker": "CRVS",
+   "ipo": "2016-03-24",
+   "fatto": true,
+   "giorno0": "2016-09-20",
+   "ingresso": "2016-09-13",
+   "uscita": "2016-09-21",
+   "netto": 0.06072,
+   "contro_spy": 0.07798
+  },
+  {
+   "ticker": "SYRE",
+   "ipo": "2016-04-07",
+   "fatto": true,
+   "giorno0": "2016-10-04",
+   "ingresso": "2016-09-27",
+   "uscita": "2016-10-05",
+   "netto": -0.00563,
+   "contro_spy": -0.00535
+  },
+  {
+   "ticker": "GWRS",
+   "ipo": "2016-04-28",
+   "fatto": true,
+   "giorno0": "2016-10-25",
+   "ingresso": "2016-10-18",
+   "uscita": "2016-10-26",
+   "netto": -0.00358,
+   "contro_spy": -0.00344
+  },
+  {
+   "ticker": "MBRX",
+   "ipo": "2016-05-03",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "NTLA",
+   "ipo": "2016-05-06",
+   "fatto": true,
+   "giorno0": "2016-11-02",
+   "ingresso": "2016-10-26",
+   "uscita": "2016-11-03",
+   "netto": 0.06904,
+   "contro_spy": 0.04583
+  },
+  {
+   "ticker": "SITE",
+   "ipo": "2016-05-12",
+   "fatto": true,
+   "giorno0": "2016-11-08",
+   "ingresso": "2016-11-01",
+   "uscita": "2016-11-09",
+   "netto": -0.069,
+   "contro_spy": -0.04355
+  },
+  {
+   "ticker": "TPB",
+   "ipo": "2016-05-12",
+   "fatto": true,
+   "giorno0": "2016-11-08",
+   "ingresso": "2016-11-01",
+   "uscita": "2016-11-09",
+   "netto": -0.18378,
+   "contro_spy": -0.15833
+  },
+  {
+   "ticker": "MSBI",
+   "ipo": "2016-05-24",
+   "fatto": true,
+   "giorno0": "2016-11-21",
+   "ingresso": "2016-11-14",
+   "uscita": "2016-11-22",
+   "netto": -0.12141,
+   "contro_spy": -0.10299
+  },
+  {
+   "ticker": "GMS",
+   "ipo": "2016-05-27",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "USFD",
+   "ipo": "2016-05-27",
+   "fatto": true,
+   "giorno0": "2016-11-23",
+   "ingresso": "2016-11-16",
+   "uscita": "2016-11-25",
+   "netto": 0.00042,
+   "contro_spy": 0.01717
+  },
+  {
+   "ticker": "CLSD",
+   "ipo": "2016-06-02",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "NHIQ",
+   "ipo": "2016-06-03",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "SRTS",
+   "ipo": "2016-06-03",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "ATKR",
+   "ipo": "2016-06-10",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "RNAC",
+   "ipo": "2016-06-23",
+   "fatto": true,
+   "giorno0": "2016-12-20",
+   "ingresso": "2016-12-13",
+   "uscita": "2016-12-21",
+   "netto": 0.17795,
+   "contro_spy": 0.17505
+  },
+  {
+   "ticker": "SYRS",
+   "ipo": "2016-06-30",
+   "fatto": true,
+   "giorno0": "2016-12-27",
+   "ingresso": "2016-12-19",
+   "uscita": "2016-12-28",
+   "netto": 0.18276,
+   "contro_spy": 0.17775
+  },
+  {
+   "ticker": "NMTRQ",
+   "ipo": "2016-07-11",
+   "fatto": true,
+   "giorno0": "2017-01-09",
+   "ingresso": "2016-12-30",
+   "uscita": "2017-01-10",
+   "netto": 0.19571,
+   "contro_spy": 0.20882
+  },
+  {
+   "ticker": "PI",
+   "ipo": "2016-07-21",
+   "fatto": true,
+   "giorno0": "2017-01-17",
+   "ingresso": "2017-01-09",
+   "uscita": "2017-01-18",
+   "netto": 0.03992,
+   "contro_spy": 0.0412
+  },
+  {
+   "ticker": "TPIC",
+   "ipo": "2016-07-22",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "TCMD",
+   "ipo": "2016-07-28",
+   "fatto": true,
+   "giorno0": "2017-01-24",
+   "ingresso": "2017-01-17",
+   "uscita": "2017-01-25",
+   "netto": -0.05746,
+   "contro_spy": -0.04279
+  },
+  {
+   "ticker": "KNSL",
+   "ipo": "2016-07-29",
+   "fatto": true,
+   "giorno0": "2017-01-25",
+   "ingresso": "2017-01-18",
+   "uscita": "2017-01-26",
+   "netto": 0.01672,
+   "contro_spy": 0.0281
+  },
+  {
+   "ticker": "FHB",
+   "ipo": "2016-08-05",
+   "fatto": true,
+   "giorno0": "2017-02-01",
+   "ingresso": "2017-01-25",
+   "uscita": "2017-02-02",
+   "netto": 0.06291,
+   "contro_spy": 0.05507
+  },
+  {
+   "ticker": "NRBO",
+   "ipo": "2016-08-08",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "AIRG",
+   "ipo": "2016-08-12",
+   "fatto": true,
+   "giorno0": "2017-02-08",
+   "ingresso": "2017-02-01",
+   "uscita": "2017-02-09",
+   "netto": 0.02226,
+   "contro_spy": 0.03535
+  },
+  {
+   "ticker": "PTGX",
+   "ipo": "2016-08-12",
+   "fatto": true,
+   "giorno0": "2017-02-08",
+   "ingresso": "2017-02-01",
+   "uscita": "2017-02-09",
+   "netto": 0.1174,
+   "contro_spy": 0.13049
+  },
+  {
+   "ticker": "FBK",
+   "ipo": "2016-09-19",
+   "fatto": true,
+   "giorno0": "2017-03-20",
+   "ingresso": "2017-03-13",
+   "uscita": "2017-03-21",
+   "netto": 0.00818,
+   "contro_spy": -0.00471
+  },
+  {
+   "ticker": "ELF",
+   "ipo": "2016-09-22",
+   "fatto": true,
+   "giorno0": "2017-03-21",
+   "ingresso": "2017-03-14",
+   "uscita": "2017-03-22",
+   "netto": -0.00538,
+   "contro_spy": -0.01214
+  },
+  {
+   "ticker": "VVV",
+   "ipo": "2016-09-26",
+   "fatto": true,
+   "giorno0": "2017-03-27",
+   "ingresso": "2017-03-20",
+   "uscita": "2017-03-28",
+   "netto": -0.0235,
+   "contro_spy": -0.02963
+  },
+  {
+   "ticker": "FLGT",
+   "ipo": "2016-09-29",
+   "fatto": true,
+   "giorno0": "2017-03-28",
+   "ingresso": "2017-03-21",
+   "uscita": "2017-03-29",
+   "netto": 0.02454,
+   "contro_spy": 0.03229
+  },
+  {
+   "ticker": "RSLS",
+   "ipo": "2016-10-06",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "MRAM",
+   "ipo": "2016-10-07",
+   "fatto": true,
+   "giorno0": "2017-04-05",
+   "ingresso": "2017-03-29",
+   "uscita": "2017-04-06",
+   "netto": -0.14683,
+   "contro_spy": -0.14725
+  },
+  {
+   "ticker": "ENTO",
+   "ipo": "2016-10-13",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "TUSK",
+   "ipo": "2016-10-17",
+   "fatto": true,
+   "giorno0": "2017-04-17",
+   "ingresso": "2017-04-07",
+   "uscita": "2017-04-18",
+   "netto": 0.11164,
+   "contro_spy": 0.10599
+  },
+  {
+   "ticker": "IRTC",
+   "ipo": "2016-10-20",
+   "fatto": true,
+   "giorno0": "2017-04-18",
+   "ingresso": "2017-04-10",
+   "uscita": "2017-04-19",
+   "netto": 0.09304,
+   "contro_spy": 0.08497
+  },
+  {
+   "ticker": "BL",
+   "ipo": "2016-10-28",
+   "fatto": true,
+   "giorno0": "2017-04-26",
+   "ingresso": "2017-04-19",
+   "uscita": "2017-04-27",
+   "netto": -0.02726,
+   "contro_spy": -0.00516
+  },
+  {
+   "ticker": "GOLF",
+   "ipo": "2016-10-31",
+   "fatto": true,
+   "giorno0": "2017-05-01",
+   "ingresso": "2017-04-24",
+   "uscita": "2017-05-02",
+   "netto": -0.0111,
+   "contro_spy": -0.00436
+  },
+  {
+   "ticker": "SND",
+   "ipo": "2016-11-07",
+   "fatto": true,
+   "giorno0": "2017-05-08",
+   "ingresso": "2017-05-01",
+   "uscita": "2017-05-09",
+   "netto": 0.04372,
+   "contro_spy": 0.0469
+  },
+  {
+   "ticker": "POLA",
+   "ipo": "2016-12-07",
+   "fatto": true,
+   "giorno0": "2017-06-05",
+   "ingresso": "2017-05-26",
+   "uscita": "2017-06-06",
+   "netto": 0.00901,
+   "contro_spy": 0.01522
+  },
+  {
+   "ticker": "SNES",
+   "ipo": "2016-12-08",
+   "fatto": true,
+   "giorno0": "2017-06-06",
+   "ingresso": "2017-05-30",
+   "uscita": "2017-06-07",
+   "netto": 0.07638,
+   "contro_spy": 0.08532
+  },
+  {
+   "ticker": "BY",
+   "ipo": "2017-07-03",
+   "fatto": true,
+   "giorno0": "2018-01-02",
+   "ingresso": "2017-12-22",
+   "uscita": "2018-01-03",
+   "netto": -0.04568,
+   "contro_spy": -0.03462
+  },
+  {
+   "ticker": "CODX",
+   "ipo": "2017-07-13",
+   "fatto": true,
+   "giorno0": "2018-01-09",
+   "ingresso": "2018-01-02",
+   "uscita": "2018-01-10",
+   "netto": -0.12594,
+   "contro_spy": -0.10604
+  },
+  {
+   "ticker": "KALA",
+   "ipo": "2017-07-20",
+   "fatto": true,
+   "giorno0": "2018-01-16",
+   "ingresso": "2018-01-08",
+   "uscita": "2018-01-17",
+   "netto": -0.14887,
+   "contro_spy": -0.1281
+  },
+  {
+   "ticker": "CBUS",
+   "ipo": "2017-07-21",
+   "fatto": true,
+   "giorno0": "2018-01-17",
+   "ingresso": "2018-01-09",
+   "uscita": "2018-01-18",
+   "netto": 0.00583,
+   "contro_spy": 0.02259
+  },
+  {
+   "ticker": "TRTX",
+   "ipo": "2017-07-21",
+   "fatto": true,
+   "giorno0": "2018-01-17",
+   "ingresso": "2018-01-09",
+   "uscita": "2018-01-18",
+   "netto": 2e-05,
+   "contro_spy": 0.01678
+  },
+  {
+   "ticker": "RBB",
+   "ipo": "2017-07-26",
+   "fatto": true,
+   "giorno0": "2018-01-22",
+   "ingresso": "2018-01-12",
+   "uscita": "2018-01-23",
+   "netto": -0.02935,
+   "contro_spy": -0.01002
+  },
+  {
+   "ticker": "RDFN",
+   "ipo": "2017-07-28",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "CELC",
+   "ipo": "2017-09-20",
+   "fatto": true,
+   "giorno0": "2018-03-19",
+   "ingresso": "2018-03-12",
+   "uscita": "2018-03-20",
+   "netto": 0.13673,
+   "contro_spy": 0.11344
+  },
+  {
+   "ticker": "KRYS",
+   "ipo": "2017-09-20",
+   "fatto": true,
+   "giorno0": "2018-03-19",
+   "ingresso": "2018-03-12",
+   "uscita": "2018-03-20",
+   "netto": -0.11714,
+   "contro_spy": -0.14043
+  },
+  {
+   "ticker": "ECVT",
+   "ipo": "2017-10-02",
+   "fatto": true,
+   "giorno0": "2018-04-02",
+   "ingresso": "2018-03-23",
+   "uscita": "2018-04-03",
+   "netto": -0.0415,
+   "contro_spy": -0.03096
+  },
+  {
+   "ticker": "RYTM",
+   "ipo": "2017-10-05",
+   "fatto": true,
+   "giorno0": "2018-04-03",
+   "ingresso": "2018-03-26",
+   "uscita": "2018-04-04",
+   "netto": 0.05117,
+   "contro_spy": 0.04532
+  },
+  {
+   "ticker": "KIDS",
+   "ipo": "2017-10-12",
+   "fatto": true,
+   "giorno0": "2018-04-10",
+   "ingresso": "2018-04-03",
+   "uscita": "2018-04-11",
+   "netto": -0.2703,
+   "contro_spy": -0.25884
+  },
+  {
+   "ticker": "GNPX",
+   "ipo": "2017-10-13",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "OPTN",
+   "ipo": "2017-10-13",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "VERO",
+   "ipo": "2017-10-13",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "MDB",
+   "ipo": "2017-10-19",
+   "fatto": true,
+   "giorno0": "2018-04-17",
+   "ingresso": "2018-04-10",
+   "uscita": "2018-04-18",
+   "netto": 0.04176,
+   "contro_spy": 0.06152
+  },
+  {
+   "ticker": "EYE",
+   "ipo": "2017-10-26",
+   "fatto": true,
+   "giorno0": "2018-04-24",
+   "ingresso": "2018-04-17",
+   "uscita": "2018-04-25",
+   "netto": 0.00419,
+   "contro_spy": -0.02009
+  },
+  {
+   "ticker": "MBIN",
+   "ipo": "2017-10-30",
+   "fatto": true,
+   "giorno0": "2018-04-30",
+   "ingresso": "2018-04-23",
+   "uscita": "2018-05-01",
+   "netto": -0.0751,
+   "contro_spy": -0.08107
+  },
+  {
+   "ticker": "ALTR",
+   "ipo": "2017-11-01",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "SPRO",
+   "ipo": "2017-11-02",
+   "fatto": true,
+   "giorno0": "2018-05-01",
+   "ingresso": "2018-04-24",
+   "uscita": "2018-05-02",
+   "netto": 0.01071,
+   "contro_spy": 0.01154
+  },
+  {
+   "ticker": "MCB",
+   "ipo": "2017-11-08",
+   "fatto": true,
+   "giorno0": "2018-05-07",
+   "ingresso": "2018-04-30",
+   "uscita": "2018-05-08",
+   "netto": -0.03641,
+   "contro_spy": -0.0273
+  },
+  {
+   "ticker": "STEL",
+   "ipo": "2017-11-08",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "APLS",
+   "ipo": "2017-11-09",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "SBT",
+   "ipo": "2017-11-17",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "QTRX",
+   "ipo": "2017-12-07",
+   "fatto": true,
+   "giorno0": "2018-06-05",
+   "ingresso": "2018-05-29",
+   "uscita": "2018-06-06",
+   "netto": 0.06564,
+   "contro_spy": 0.09679
+  },
+  {
+   "ticker": "DNLI",
+   "ipo": "2017-12-08",
+   "fatto": true,
+   "giorno0": "2018-06-06",
+   "ingresso": "2018-05-30",
+   "uscita": "2018-06-07",
+   "netto": 0.11397,
+   "contro_spy": 0.13144
+  },
+  {
+   "ticker": "ADT",
+   "ipo": "2018-01-22",
+   "fatto": true,
+   "giorno0": "2018-07-23",
+   "ingresso": "2018-07-16",
+   "uscita": "2018-07-24",
+   "netto": -0.01763,
+   "contro_spy": -0.0095
+  },
+  {
+   "ticker": "NINE",
+   "ipo": "2018-01-22",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "EYEN",
+   "ipo": "2018-01-25",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "VYNE",
+   "ipo": "2018-01-26",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "ACET",
+   "ipo": "2018-01-29",
+   "fatto": true,
+   "giorno0": "2018-07-30",
+   "ingresso": "2018-07-23",
+   "uscita": "2018-07-31",
+   "netto": -0.7181,
+   "contro_spy": -0.71407
+  },
+  {
+   "ticker": "AGS",
+   "ipo": "2018-01-29",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "SLDB",
+   "ipo": "2018-01-29",
+   "fatto": true,
+   "giorno0": "2018-07-30",
+   "ingresso": "2018-07-23",
+   "uscita": "2018-07-31",
+   "netto": -0.01075,
+   "contro_spy": -0.00671
+  },
+  {
+   "ticker": "OSS",
+   "ipo": "2018-02-01",
+   "fatto": true,
+   "giorno0": "2018-07-31",
+   "ingresso": "2018-07-24",
+   "uscita": "2018-08-01",
+   "netto": 0.02279,
+   "contro_spy": 0.02012
+  },
+  {
+   "ticker": "CDLX",
+   "ipo": "2018-02-09",
+   "fatto": true,
+   "giorno0": "2018-08-08",
+   "ingresso": "2018-08-01",
+   "uscita": "2018-08-09",
+   "netto": -0.058,
+   "contro_spy": -0.04301
+  },
+  {
+   "ticker": "EOLS",
+   "ipo": "2018-02-09",
+   "fatto": true,
+   "giorno0": "2018-08-08",
+   "ingresso": "2018-08-01",
+   "uscita": "2018-08-09",
+   "netto": -0.07372,
+   "contro_spy": -0.05873
+  },
+  {
+   "ticker": "VCTR",
+   "ipo": "2018-02-09",
+   "fatto": true,
+   "giorno0": "2018-08-08",
+   "ingresso": "2018-08-01",
+   "uscita": "2018-08-09",
+   "netto": -0.00697,
+   "contro_spy": 0.00802
+  },
+  {
+   "ticker": "MOTS",
+   "ipo": "2018-02-15",
+   "fatto": true,
+   "giorno0": "2018-08-14",
+   "ingresso": "2018-08-07",
+   "uscita": "2018-08-15",
+   "netto": -0.02847,
+   "contro_spy": -0.04178
+  },
+  {
+   "ticker": "BTAI",
+   "ipo": "2018-03-09",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "BWB",
+   "ipo": "2018-03-14",
+   "fatto": true,
+   "giorno0": "2018-09-10",
+   "ingresso": "2018-08-31",
+   "uscita": "2018-09-11",
+   "netto": -0.01544,
+   "contro_spy": -0.01978
+  },
+  {
+   "ticker": "RCUS",
+   "ipo": "2018-03-16",
+   "fatto": true,
+   "giorno0": "2018-09-12",
+   "ingresso": "2018-09-05",
+   "uscita": "2018-09-13",
+   "netto": -0.09403,
+   "contro_spy": -0.08781
+  },
+  {
+   "ticker": "ZS",
+   "ipo": "2018-03-16",
+   "fatto": true,
+   "giorno0": "2018-09-12",
+   "ingresso": "2018-09-05",
+   "uscita": "2018-09-13",
+   "netto": 0.02699,
+   "contro_spy": 0.03321
+  },
+  {
+   "ticker": "COGT",
+   "ipo": "2018-03-29",
+   "fatto": true,
+   "giorno0": "2018-09-25",
+   "ingresso": "2018-09-18",
+   "uscita": "2018-09-26",
+   "netto": 0.05404,
+   "contro_spy": 0.055
+  },
+  {
+   "ticker": "QTTB",
+   "ipo": "2018-03-29",
+   "fatto": true,
+   "giorno0": "2018-09-25",
+   "ingresso": "2018-09-18",
+   "uscita": "2018-09-26",
+   "netto": -0.10104,
+   "contro_spy": -0.10007
+  },
+  {
+   "ticker": "EAF",
+   "ipo": "2018-04-19",
+   "fatto": true,
+   "giorno0": "2018-10-16",
+   "ingresso": "2018-10-09",
+   "uscita": "2018-10-17",
+   "netto": -0.01171,
+   "contro_spy": -0.0359
+  },
+  {
+   "ticker": "DAY",
+   "ipo": "2018-04-26",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "LASR",
+   "ipo": "2018-04-26",
+   "fatto": true,
+   "giorno0": "2018-10-23",
+   "ingresso": "2018-10-16",
+   "uscita": "2018-10-24",
+   "netto": 0.13114,
+   "contro_spy": 0.07736
+  },
+  {
+   "ticker": "DOCU",
+   "ipo": "2018-04-27",
+   "fatto": true,
+   "giorno0": "2018-10-24",
+   "ingresso": "2018-10-17",
+   "uscita": "2018-10-25",
+   "netto": 0.14152,
+   "contro_spy": 0.10454
+  },
+  {
+   "ticker": "INSP",
+   "ipo": "2018-05-04",
+   "fatto": true,
+   "giorno0": "2018-10-31",
+   "ingresso": "2018-10-24",
+   "uscita": "2018-11-01",
+   "netto": -0.17764,
+   "contro_spy": -0.14677
+  },
+  {
+   "ticker": "EVLO",
+   "ipo": "2018-05-09",
+   "fatto": true,
+   "giorno0": "2018-11-05",
+   "ingresso": "2018-10-29",
+   "uscita": "2018-11-06",
+   "netto": -0.10465,
+   "contro_spy": -0.06198
+  },
+  {
+   "ticker": "EQH",
+   "ipo": "2018-05-11",
+   "fatto": true,
+   "giorno0": "2018-11-07",
+   "ingresso": "2018-10-31",
+   "uscita": "2018-11-08",
+   "netto": -0.07949,
+   "contro_spy": -0.04302
+  },
+  {
+   "ticker": "VRCA",
+   "ipo": "2018-06-15",
+   "fatto": true,
+   "giorno0": "2018-12-12",
+   "ingresso": "2018-12-04",
+   "uscita": "2018-12-13",
+   "netto": 0.04893,
+   "contro_spy": 0.03087
+  },
+  {
+   "ticker": "DNTH",
+   "ipo": "2018-06-21",
+   "fatto": true,
+   "giorno0": "2018-12-18",
+   "ingresso": "2018-12-11",
+   "uscita": "2018-12-19",
+   "netto": 0.26818,
+   "contro_spy": 0.21945
+  },
+  {
+   "ticker": "KZR",
+   "ipo": "2018-06-21",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "TECX",
+   "ipo": "2018-06-21",
+   "fatto": true,
+   "giorno0": "2018-12-18",
+   "ingresso": "2018-12-11",
+   "uscita": "2018-12-19",
+   "netto": 0.19057,
+   "contro_spy": 0.14184
+  },
+  {
+   "ticker": "EPRT",
+   "ipo": "2018-06-22",
+   "fatto": true,
+   "giorno0": "2018-12-19",
+   "ingresso": "2018-12-12",
+   "uscita": "2018-12-20",
+   "netto": 0.04556,
+   "contro_spy": -0.02334
+  },
+  {
+   "ticker": "ECOR",
+   "ipo": "2018-06-25",
+   "fatto": true,
+   "giorno0": "2018-12-24",
+   "ingresso": "2018-12-17",
+   "uscita": "2018-12-26",
+   "netto": -0.16323,
+   "contro_spy": -0.19355
+  },
+  {
+   "ticker": "BJ",
+   "ipo": "2018-06-28",
+   "fatto": true,
+   "giorno0": "2018-12-26",
+   "ingresso": "2018-12-18",
+   "uscita": "2018-12-27",
+   "netto": 0.04643,
+   "contro_spy": 0.02463
+  },
+  {
+   "ticker": "EVER",
+   "ipo": "2018-06-28",
+   "fatto": true,
+   "giorno0": "2018-12-26",
+   "ingresso": "2018-12-18",
+   "uscita": "2018-12-27",
+   "netto": 0.11656,
+   "contro_spy": 0.09475
+  },
+  {
+   "ticker": "LOVE",
+   "ipo": "2018-06-28",
+   "fatto": true,
+   "giorno0": "2018-12-26",
+   "ingresso": "2018-12-18",
+   "uscita": "2018-12-27",
+   "netto": -0.00118,
+   "contro_spy": -0.02298
+  },
+  {
+   "ticker": "BV",
+   "ipo": "2018-06-29",
+   "fatto": true,
+   "giorno0": "2018-12-26",
+   "ingresso": "2018-12-18",
+   "uscita": "2018-12-27",
+   "netto": 0.01539,
+   "contro_spy": -0.00641
+  },
+  {
+   "ticker": "DOMO",
+   "ipo": "2018-06-29",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "STIM",
+   "ipo": "2018-06-29",
+   "fatto": true,
+   "giorno0": "2018-12-26",
+   "ingresso": "2018-12-18",
+   "uscita": "2018-12-27",
+   "netto": 0.02813,
+   "contro_spy": 0.00633
+  },
+  {
+   "ticker": "CCB",
+   "ipo": "2018-07-18",
+   "fatto": true,
+   "giorno0": "2019-01-14",
+   "ingresso": "2019-01-07",
+   "uscita": "2019-01-15",
+   "netto": 0.00743,
+   "contro_spy": 0.0309
+  },
+  {
+   "ticker": "CRNX",
+   "ipo": "2018-07-18",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "ALLK",
+   "ipo": "2018-07-19",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "MYFW",
+   "ipo": "2018-07-19",
+   "fatto": true,
+   "giorno0": "2019-01-15",
+   "ingresso": "2019-01-08",
+   "uscita": "2019-01-16",
+   "netto": -0.1678,
+   "contro_spy": -0.15141
+  },
+  {
+   "ticker": "REPL",
+   "ipo": "2018-07-23",
+   "fatto": true,
+   "giorno0": "2019-01-22",
+   "ingresso": "2019-01-14",
+   "uscita": "2019-01-23",
+   "netto": -0.06695,
+   "contro_spy": -0.0436
+  },
+  {
+   "ticker": "AQST",
+   "ipo": "2018-07-26",
+   "fatto": true,
+   "giorno0": "2019-01-22",
+   "ingresso": "2019-01-14",
+   "uscita": "2019-01-23",
+   "netto": -0.03811,
+   "contro_spy": -0.01476
+  },
+  {
+   "ticker": "TENB",
+   "ipo": "2018-07-26",
+   "fatto": true,
+   "giorno0": "2019-01-22",
+   "ingresso": "2019-01-14",
+   "uscita": "2019-01-23",
+   "netto": -0.11186,
+   "contro_spy": -0.08851
+  },
+  {
+   "ticker": "BRY",
+   "ipo": "2018-07-27",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "ADIL",
+   "ipo": "2018-07-30",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "SONO",
+   "ipo": "2018-08-02",
+   "fatto": true,
+   "giorno0": "2019-01-29",
+   "ingresso": "2019-01-22",
+   "uscita": "2019-01-30",
+   "netto": -0.04953,
+   "contro_spy": -0.03158
+  },
+  {
+   "ticker": "ARLO",
+   "ipo": "2018-08-06",
+   "fatto": true,
+   "giorno0": "2019-02-04",
+   "ingresso": "2019-01-28",
+   "uscita": "2019-02-05",
+   "netto": -0.11029,
+   "contro_spy": -0.07488
+  },
+  {
+   "ticker": "MESA",
+   "ipo": "2018-08-10",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "PCB",
+   "ipo": "2018-08-10",
+   "fatto": true,
+   "giorno0": "2019-02-06",
+   "ingresso": "2019-01-30",
+   "uscita": "2019-02-07",
+   "netto": -0.06293,
+   "contro_spy": -0.05336
+  },
+  {
+   "ticker": "ARDS",
+   "ipo": "2018-08-15",
+   "fatto": true,
+   "giorno0": "2019-02-11",
+   "ingresso": "2019-02-04",
+   "uscita": "2019-02-12",
+   "netto": -0.08978,
+   "contro_spy": -0.08191
+  },
+  {
+   "ticker": "BSVN",
+   "ipo": "2018-09-20",
+   "fatto": true,
+   "giorno0": "2019-03-19",
+   "ingresso": "2019-03-12",
+   "uscita": "2019-03-20",
+   "netto": 0.01643,
+   "contro_spy": 0.02824
+  },
+  {
+   "ticker": "EB",
+   "ipo": "2018-09-20",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "ELAN",
+   "ipo": "2018-09-21",
+   "fatto": true,
+   "giorno0": "2019-03-20",
+   "ingresso": "2019-03-13",
+   "uscita": "2019-03-21",
+   "netto": -0.0385,
+   "contro_spy": -0.02199
+  },
+  {
+   "ticker": "YMAB",
+   "ipo": "2018-09-24",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "ARVN",
+   "ipo": "2018-09-27",
+   "fatto": true,
+   "giorno0": "2019-03-26",
+   "ingresso": "2019-03-19",
+   "uscita": "2019-03-27",
+   "netto": 0.08853,
+   "contro_spy": 0.0788
+  },
+  {
+   "ticker": "STRO",
+   "ipo": "2018-09-27",
+   "fatto": true,
+   "giorno0": "2019-03-26",
+   "ingresso": "2019-03-19",
+   "uscita": "2019-03-27",
+   "netto": 0.06111,
+   "contro_spy": 0.05138
+  },
+  {
+   "ticker": "VTAK",
+   "ipo": "2018-09-27",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "GRTS",
+   "ipo": "2018-10-01",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "UPWK",
+   "ipo": "2018-10-03",
+   "fatto": true,
+   "giorno0": "2019-04-01",
+   "ingresso": "2019-03-25",
+   "uscita": "2019-04-02",
+   "netto": 0.02726,
+   "contro_spy": 0.0521
+  },
+  {
+   "ticker": "GH",
+   "ipo": "2018-10-05",
+   "fatto": true,
+   "giorno0": "2019-04-03",
+   "ingresso": "2019-03-27",
+   "uscita": "2019-04-04",
+   "netto": 0.02774,
+   "contro_spy": 0.05467
+  },
+  {
+   "ticker": "KOD",
+   "ipo": "2018-10-05",
+   "fatto": true,
+   "giorno0": "2019-04-03",
+   "ingresso": "2019-03-27",
+   "uscita": "2019-04-04",
+   "netto": -0.03699,
+   "contro_spy": -0.01006
+  },
+  {
+   "ticker": "ALLO",
+   "ipo": "2018-10-11",
+   "fatto": true,
+   "giorno0": "2019-04-09",
+   "ingresso": "2019-04-02",
+   "uscita": "2019-04-10",
+   "netto": 0.02983,
+   "contro_spy": 0.03794
+  },
+  {
+   "ticker": "EQ",
+   "ipo": "2018-10-12",
+   "fatto": true,
+   "giorno0": "2019-04-10",
+   "ingresso": "2019-04-03",
+   "uscita": "2019-04-11",
+   "netto": 0.06382,
+   "contro_spy": 0.07007
+  },
+  {
+   "ticker": "SIBN",
+   "ipo": "2018-10-18",
+   "fatto": true,
+   "giorno0": "2019-04-16",
+   "ingresso": "2019-04-09",
+   "uscita": "2019-04-17",
+   "netto": 0.08602,
+   "contro_spy": 0.09347
+  },
+  {
+   "ticker": "PHASQ",
+   "ipo": "2018-10-19",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "SWI",
+   "ipo": "2018-10-22",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "YETI",
+   "ipo": "2018-10-25",
+   "fatto": true,
+   "giorno0": "2019-04-23",
+   "ingresso": "2019-04-15",
+   "uscita": "2019-04-24",
+   "netto": -0.04059,
+   "contro_spy": -0.03279
+  },
+  {
+   "ticker": "AXNX",
+   "ipo": "2018-11-01",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "TWST",
+   "ipo": "2018-11-01",
+   "fatto": true,
+   "giorno0": "2019-04-30",
+   "ingresso": "2019-04-23",
+   "uscita": "2019-05-01",
+   "netto": 0.2292,
+   "contro_spy": 0.22554
+  },
+  {
+   "ticker": "ETON",
+   "ipo": "2018-11-13",
+   "fatto": true,
+   "giorno0": "2019-05-13",
+   "ingresso": "2019-05-06",
+   "uscita": "2019-05-14",
+   "netto": -0.07892,
+   "contro_spy": -0.11109
+  },
+  {
+   "ticker": "VAPO",
+   "ipo": "2018-11-15",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "MDRR",
+   "ipo": "2018-11-28",
+   "fatto": true,
+   "giorno0": "2019-05-28",
+   "ingresso": "2019-05-20",
+   "uscita": "2019-05-29",
+   "netto": 0.15616,
+   "contro_spy": 0.13616
+  },
+  {
+   "ticker": "MRNA",
+   "ipo": "2018-12-07",
+   "fatto": true,
+   "giorno0": "2019-06-05",
+   "ingresso": "2019-05-29",
+   "uscita": "2019-06-06",
+   "netto": 0.16327,
+   "contro_spy": 0.18674
+  },
+  {
+   "ticker": "ALEC",
+   "ipo": "2019-02-07",
+   "fatto": true,
+   "giorno0": "2019-08-06",
+   "ingresso": "2019-07-30",
+   "uscita": "2019-08-07",
+   "netto": 0.1394,
+   "contro_spy": 0.097
+  },
+  {
+   "ticker": "GOSS",
+   "ipo": "2019-02-08",
+   "fatto": true,
+   "giorno0": "2019-08-07",
+   "ingresso": "2019-07-31",
+   "uscita": "2019-08-08",
+   "netto": 0.00713,
+   "contro_spy": -0.00568
+  },
+  {
+   "ticker": "HOTH",
+   "ipo": "2019-02-15",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "KLDO",
+   "ipo": "2019-03-01",
+   "fatto": true,
+   "giorno0": "2019-08-28",
+   "ingresso": "2019-08-21",
+   "uscita": "2019-08-29",
+   "netto": -0.04825,
+   "contro_spy": -0.04781
+  },
+  {
+   "ticker": "DTIL",
+   "ipo": "2019-03-28",
+   "fatto": true,
+   "giorno0": "2019-09-24",
+   "ingresso": "2019-09-17",
+   "uscita": "2019-09-25",
+   "netto": 0.04343,
+   "contro_spy": 0.03703
+  },
+  {
+   "ticker": "SILK",
+   "ipo": "2019-04-04",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "GHSI",
+   "ipo": "2019-04-08",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "PD",
+   "ipo": "2019-04-11",
+   "fatto": true,
+   "giorno0": "2019-10-08",
+   "ingresso": "2019-10-01",
+   "uscita": "2019-10-09",
+   "netto": 0.05088,
+   "contro_spy": 0.04417
+  },
+  {
+   "ticker": "PLMR",
+   "ipo": "2019-04-17",
+   "fatto": true,
+   "giorno0": "2019-10-14",
+   "ingresso": "2019-10-07",
+   "uscita": "2019-10-15",
+   "netto": -0.05283,
+   "contro_spy": -0.03304
+  },
+  {
+   "ticker": "HOOK",
+   "ipo": "2019-04-19",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "TMDX",
+   "ipo": "2019-05-02",
+   "fatto": true,
+   "giorno0": "2019-10-29",
+   "ingresso": "2019-10-22",
+   "uscita": "2019-10-30",
+   "netto": -0.00944,
+   "contro_spy": 0.00772
+  },
+  {
+   "ticker": "BYND",
+   "ipo": "2019-05-03",
+   "fatto": true,
+   "giorno0": "2019-10-30",
+   "ingresso": "2019-10-23",
+   "uscita": "2019-10-31",
+   "netto": 0.12739,
+   "contro_spy": 0.13889
+  },
+  {
+   "ticker": "TRVI",
+   "ipo": "2019-05-08",
+   "fatto": true,
+   "giorno0": "2019-11-04",
+   "ingresso": "2019-10-28",
+   "uscita": "2019-11-05",
+   "netto": 0.1068,
+   "contro_spy": 0.1191
+  },
+  {
+   "ticker": "NXTC",
+   "ipo": "2019-05-09",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "QNCX",
+   "ipo": "2019-05-09",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "SPFI",
+   "ipo": "2019-05-09",
+   "fatto": true,
+   "giorno0": "2019-11-05",
+   "ingresso": "2019-10-29",
+   "uscita": "2019-11-06",
+   "netto": -0.02287,
+   "contro_spy": -0.01004
+  },
+  {
+   "ticker": "MEC",
+   "ipo": "2019-05-10",
+   "fatto": true,
+   "giorno0": "2019-11-06",
+   "ingresso": "2019-10-30",
+   "uscita": "2019-11-07",
+   "netto": -0.2654,
+   "contro_spy": -0.25212
+  },
+  {
+   "ticker": "UBER",
+   "ipo": "2019-05-13",
+   "fatto": true,
+   "giorno0": "2019-11-11",
+   "ingresso": "2019-11-04",
+   "uscita": "2019-11-12",
+   "netto": 0.13093,
+   "contro_spy": 0.13623
+  },
+  {
+   "ticker": "APLT",
+   "ipo": "2019-05-14",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "AVTR",
+   "ipo": "2019-05-20",
+   "fatto": true,
+   "giorno0": "2019-11-18",
+   "ingresso": "2019-11-11",
+   "uscita": "2019-11-19",
+   "netto": -0.11278,
+   "contro_spy": -0.10117
+  },
+  {
+   "ticker": "IDYA",
+   "ipo": "2019-05-24",
+   "fatto": true,
+   "giorno0": "2019-11-20",
+   "ingresso": "2019-11-13",
+   "uscita": "2019-11-21",
+   "netto": 0.18412,
+   "contro_spy": 0.1879
+  },
+  {
+   "ticker": "ATER",
+   "ipo": "2019-06-13",
+   "fatto": true,
+   "giorno0": "2019-12-10",
+   "ingresso": "2019-12-03",
+   "uscita": "2019-12-11",
+   "netto": 0.16147,
+   "contro_spy": 0.17721
+  },
+  {
+   "ticker": "STOK",
+   "ipo": "2019-06-19",
+   "fatto": true,
+   "giorno0": "2019-12-16",
+   "ingresso": "2019-12-09",
+   "uscita": "2019-12-17",
+   "netto": 0.00254,
+   "contro_spy": 0.02067
+  },
+  {
+   "ticker": "AKRO",
+   "ipo": "2019-06-20",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "GO",
+   "ipo": "2019-06-20",
+   "fatto": true,
+   "giorno0": "2019-12-17",
+   "ingresso": "2019-12-10",
+   "uscita": "2019-12-18",
+   "netto": 0.0029,
+   "contro_spy": 0.02223
+  },
+  {
+   "ticker": "PSNL",
+   "ipo": "2019-06-20",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "ADPT",
+   "ipo": "2019-06-27",
+   "fatto": true,
+   "giorno0": "2019-12-24",
+   "ingresso": "2019-12-17",
+   "uscita": "2019-12-26",
+   "netto": -0.0192,
+   "contro_spy": -0.00369
+  },
+  {
+   "ticker": "BBIO",
+   "ipo": "2019-06-28",
+   "fatto": true,
+   "giorno0": "2019-12-26",
+   "ingresso": "2019-12-18",
+   "uscita": "2019-12-27",
+   "netto": 0.03212,
+   "contro_spy": 0.04732
+  },
+  {
+   "ticker": "REAL",
+   "ipo": "2019-06-28",
+   "fatto": true,
+   "giorno0": "2019-12-26",
+   "ingresso": "2019-12-18",
+   "uscita": "2019-12-27",
+   "netto": -0.04503,
+   "contro_spy": -0.02983
+  },
+  {
+   "ticker": "FULC",
+   "ipo": "2019-07-18",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "MIRM",
+   "ipo": "2019-07-18",
+   "fatto": true,
+   "giorno0": "2020-01-14",
+   "ingresso": "2020-01-07",
+   "uscita": "2020-01-15",
+   "netto": 0.16263,
+   "contro_spy": 0.17955
+  },
+  {
+   "ticker": "PHR",
+   "ipo": "2019-07-19",
+   "fatto": true,
+   "giorno0": "2020-01-15",
+   "ingresso": "2020-01-08",
+   "uscita": "2020-01-16",
+   "netto": -0.02771,
+   "contro_spy": -0.00776
+  },
+  {
+   "ticker": "HCAT",
+   "ipo": "2019-07-25",
+   "fatto": true,
+   "giorno0": "2020-01-21",
+   "ingresso": "2020-01-13",
+   "uscita": "2020-01-22",
+   "netto": 0.0259,
+   "contro_spy": 0.03624
+  },
+  {
+   "ticker": "CSTL",
+   "ipo": "2019-07-26",
+   "fatto": true,
+   "giorno0": "2020-01-22",
+   "ingresso": "2020-01-14",
+   "uscita": "2020-01-23",
+   "netto": -0.01717,
+   "contro_spy": -0.00413
+  },
+  {
+   "ticker": "NOVA",
+   "ipo": "2019-07-26",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "CFB",
+   "ipo": "2019-08-15",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "TXG",
+   "ipo": "2019-09-12",
+   "fatto": true,
+   "giorno0": "2020-03-10",
+   "ingresso": "2020-03-03",
+   "uscita": "2020-03-11",
+   "netto": 0.2004,
+   "contro_spy": 0.1142
+  },
+  {
+   "ticker": "IGMS",
+   "ipo": "2019-09-18",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "NVST",
+   "ipo": "2019-09-19",
+   "fatto": true,
+   "giorno0": "2020-03-17",
+   "ingresso": "2020-03-10",
+   "uscita": "2020-03-18",
+   "netto": 0.41559,
+   "contro_spy": 0.24771
+  },
+  {
+   "ticker": "XGN",
+   "ipo": "2019-09-20",
+   "fatto": true,
+   "giorno0": "2020-03-18",
+   "ingresso": "2020-03-11",
+   "uscita": "2020-03-19",
+   "netto": 0.20677,
+   "contro_spy": 0.08339
+  },
+  {
+   "ticker": "OPRT",
+   "ipo": "2019-09-27",
+   "fatto": true,
+   "giorno0": "2020-03-25",
+   "ingresso": "2020-03-18",
+   "uscita": "2020-03-26",
+   "netto": 0.0732,
+   "contro_spy": 0.16794
+  },
+  {
+   "ticker": "APRE",
+   "ipo": "2019-10-04",
+   "fatto": true,
+   "giorno0": "2020-04-01",
+   "ingresso": "2020-03-25",
+   "uscita": "2020-04-02",
+   "netto": 0.08722,
+   "contro_spy": 0.10764
+  },
+  {
+   "ticker": "KRRO",
+   "ipo": "2019-10-04",
+   "fatto": true,
+   "giorno0": "2020-04-01",
+   "ingresso": "2020-03-25",
+   "uscita": "2020-04-02",
+   "netto": 0.20837,
+   "contro_spy": 0.22879
+  },
+  {
+   "ticker": "HBT",
+   "ipo": "2019-10-11",
+   "fatto": true,
+   "giorno0": "2020-04-08",
+   "ingresso": "2020-04-01",
+   "uscita": "2020-04-09",
+   "netto": -0.37126,
+   "contro_spy": -0.24105
+  },
+  {
+   "ticker": "VIR",
+   "ipo": "2019-10-11",
+   "fatto": true,
+   "giorno0": "2020-04-08",
+   "ingresso": "2020-04-01",
+   "uscita": "2020-04-09",
+   "netto": -0.00093,
+   "contro_spy": 0.12927
+  },
+  {
+   "ticker": "CABA",
+   "ipo": "2019-10-25",
+   "fatto": true,
+   "giorno0": "2020-04-22",
+   "ingresso": "2020-04-15",
+   "uscita": "2020-04-23",
+   "netto": 0.06061,
+   "contro_spy": 0.06536
+  },
+  {
+   "ticker": "PGNY",
+   "ipo": "2019-10-25",
+   "fatto": true,
+   "giorno0": "2020-04-22",
+   "ingresso": "2020-04-15",
+   "uscita": "2020-04-23",
+   "netto": -0.06196,
+   "contro_spy": -0.05721
+  },
+  {
+   "ticker": "TFFP",
+   "ipo": "2019-10-25",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "PHAT",
+   "ipo": "2019-10-28",
+   "fatto": true,
+   "giorno0": "2020-04-27",
+   "ingresso": "2020-04-20",
+   "uscita": "2020-04-28",
+   "netto": -0.29655,
+   "contro_spy": -0.28184
+  },
+  {
+   "ticker": "RAPT",
+   "ipo": "2019-11-01",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "CNSP",
+   "ipo": "2019-11-08",
+   "fatto": true,
+   "giorno0": "2020-05-06",
+   "ingresso": "2020-04-29",
+   "uscita": "2020-05-07",
+   "netto": 0.04155,
+   "contro_spy": 0.02269
+  },
+  {
+   "ticker": "GRTX",
+   "ipo": "2019-11-08",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "SICP",
+   "ipo": "2019-11-08",
+   "fatto": true,
+   "giorno0": "2020-05-06",
+   "ingresso": "2020-04-29",
+   "uscita": "2020-05-07",
+   "netto": 0.14102,
+   "contro_spy": 0.12216
+  },
+  {
+   "ticker": "TELA",
+   "ipo": "2019-11-08",
+   "fatto": true,
+   "giorno0": "2020-05-06",
+   "ingresso": "2020-04-29",
+   "uscita": "2020-05-07",
+   "netto": -0.17264,
+   "contro_spy": -0.1915
+  },
+  {
+   "ticker": "ETNB",
+   "ipo": "2019-11-12",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "YAYO",
+   "ipo": "2019-11-14",
+   "fatto": false,
+   "motivo": "prezzo sotto 3 $"
+  },
+  {
+   "ticker": "SITM",
+   "ipo": "2019-11-21",
+   "fatto": true,
+   "giorno0": "2020-05-19",
+   "ingresso": "2020-05-12",
+   "uscita": "2020-05-20",
+   "netto": -0.2888,
+   "contro_spy": -0.25301
+  },
+  {
+   "ticker": "PINE",
+   "ipo": "2019-11-25",
+   "fatto": true,
+   "giorno0": "2020-05-26",
+   "ingresso": "2020-05-18",
+   "uscita": "2020-05-27",
+   "netto": -0.01424,
+   "contro_spy": 0.01467
+  },
+  {
+   "ticker": "BILL",
+   "ipo": "2019-12-12",
+   "fatto": true,
+   "giorno0": "2020-06-09",
+   "ingresso": "2020-06-02",
+   "uscita": "2020-06-10",
+   "netto": -0.07443,
+   "contro_spy": -0.03899
+  },
+  {
+   "ticker": "MNPR",
+   "ipo": "2019-12-19",
+   "fatto": true,
+   "giorno0": "2020-06-16",
+   "ingresso": "2020-06-09",
+   "uscita": "2020-06-17",
+   "netto": 0.022,
+   "contro_spy": -0.00646
+  },
+  {
+   "ticker": "VEL",
+   "ipo": "2020-01-17",
+   "fatto": true,
+   "giorno0": "2020-07-15",
+   "ingresso": "2020-07-08",
+   "uscita": "2020-07-16",
+   "netto": -0.05558,
+   "contro_spy": -0.041
+  },
+  {
+   "ticker": "BDTX",
+   "ipo": "2020-01-30",
+   "fatto": true,
+   "giorno0": "2020-07-28",
+   "ingresso": "2020-07-21",
+   "uscita": "2020-07-29",
+   "netto": 0.01134,
+   "contro_spy": 0.01167
+  },
+  {
+   "ticker": "SDGR",
+   "ipo": "2020-02-06",
+   "fatto": true,
+   "giorno0": "2020-08-04",
+   "ingresso": "2020-07-28",
+   "uscita": "2020-08-05",
+   "netto": -0.03578,
+   "contro_spy": -0.00172
+  },
+  {
+   "ticker": "BEAM",
+   "ipo": "2020-02-07",
+   "fatto": true,
+   "giorno0": "2020-08-05",
+   "ingresso": "2020-07-29",
+   "uscita": "2020-08-06",
+   "netto": -0.20261,
+   "contro_spy": -0.17428
+  },
+  {
+   "ticker": "RVMD",
+   "ipo": "2020-02-13",
+   "fatto": true,
+   "giorno0": "2020-08-11",
+   "ingresso": "2020-08-04",
+   "uscita": "2020-08-12",
+   "netto": -0.12012,
+   "contro_spy": -0.09776
+  },
+  {
+   "ticker": "SDOT",
+   "ipo": "2020-02-14",
+   "fatto": true,
+   "giorno0": "2020-08-12",
+   "ingresso": "2020-08-05",
+   "uscita": "2020-08-13",
+   "netto": -0.18674,
+   "contro_spy": -0.17253
+  },
+  {
+   "ticker": "PASG",
+   "ipo": "2020-02-28",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "ELVN",
+   "ipo": "2020-03-12",
+   "fatto": true,
+   "giorno0": "2020-09-08",
+   "ingresso": "2020-08-31",
+   "uscita": "2020-09-09",
+   "netto": 0.00721,
+   "contro_spy": -0.02004
+  },
+  {
+   "ticker": "ZNTL",
+   "ipo": "2020-04-06",
+   "fatto": true,
+   "giorno0": "2020-10-05",
+   "ingresso": "2020-09-28",
+   "uscita": "2020-10-06",
+   "netto": -0.18423,
+   "contro_spy": -0.18201
+  },
+  {
+   "ticker": "ORIC",
+   "ipo": "2020-04-24",
+   "fatto": true,
+   "giorno0": "2020-10-21",
+   "ingresso": "2020-10-14",
+   "uscita": "2020-10-22",
+   "netto": 0.05575,
+   "contro_spy": 0.04621
+  },
+  {
+   "ticker": "LYRA",
+   "ipo": "2020-05-01",
+   "fatto": true,
+   "giorno0": "2020-10-28",
+   "ingresso": "2020-10-21",
+   "uscita": "2020-10-29",
+   "netto": 0.08241,
+   "contro_spy": 0.04521
+  },
+  {
+   "ticker": "SLQT",
+   "ipo": "2020-05-22",
+   "fatto": true,
+   "giorno0": "2020-11-18",
+   "ingresso": "2020-11-11",
+   "uscita": "2020-11-19",
+   "netto": -0.02646,
+   "contro_spy": -0.02334
+  },
+  {
+   "ticker": "NARI",
+   "ipo": "2020-05-26",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "PLRX",
+   "ipo": "2020-06-03",
+   "fatto": true,
+   "giorno0": "2020-11-30",
+   "ingresso": "2020-11-20",
+   "uscita": "2020-12-01",
+   "netto": -0.05822,
+   "contro_spy": -0.02813
+  },
+  {
+   "ticker": "GBIO",
+   "ipo": "2020-06-12",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "LTRN",
+   "ipo": "2020-06-12",
+   "fatto": true,
+   "giorno0": "2020-12-09",
+   "ingresso": "2020-12-02",
+   "uscita": "2020-12-10",
+   "netto": -0.1733,
+   "contro_spy": -0.17346
+  },
+  {
+   "ticker": "RNA",
+   "ipo": "2020-06-12",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "PCVX",
+   "ipo": "2020-06-15",
+   "fatto": true,
+   "giorno0": "2020-12-14",
+   "ingresso": "2020-12-07",
+   "uscita": "2020-12-15",
+   "netto": -0.02596,
+   "contro_spy": -0.0246
+  },
+  {
+   "ticker": "ADTX",
+   "ipo": "2020-07-01",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "ACCD",
+   "ipo": "2020-07-02",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "DNB",
+   "ipo": "2020-07-02",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "LMND",
+   "ipo": "2020-07-02",
+   "fatto": true,
+   "giorno0": "2020-12-29",
+   "ingresso": "2020-12-21",
+   "uscita": "2020-12-30",
+   "netto": -0.20089,
+   "contro_spy": -0.18966
+  },
+  {
+   "ticker": "PSTX",
+   "ipo": "2020-07-10",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "RLAY",
+   "ipo": "2020-07-16",
+   "fatto": true,
+   "giorno0": "2021-01-12",
+   "ingresso": "2021-01-05",
+   "uscita": "2021-01-13",
+   "netto": -0.11643,
+   "contro_spy": -0.09364
+  },
+  {
+   "ticker": "MEG",
+   "ipo": "2020-07-23",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "ANNX",
+   "ipo": "2020-07-24",
+   "fatto": true,
+   "giorno0": "2021-01-20",
+   "ingresso": "2021-01-12",
+   "uscita": "2021-01-21",
+   "netto": -0.13735,
+   "contro_spy": -0.1229
+  },
+  {
+   "ticker": "INZY",
+   "ipo": "2020-07-24",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "NRIX",
+   "ipo": "2020-07-24",
+   "fatto": true,
+   "giorno0": "2021-01-20",
+   "ingresso": "2021-01-12",
+   "uscita": "2021-01-21",
+   "netto": -0.08291,
+   "contro_spy": -0.06847
+  },
+  {
+   "ticker": "ITOS",
+   "ipo": "2020-07-27",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "ALVR",
+   "ipo": "2020-07-30",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "FTHM",
+   "ipo": "2020-07-31",
+   "fatto": true,
+   "giorno0": "2021-01-27",
+   "ingresso": "2021-01-20",
+   "uscita": "2021-01-28",
+   "netto": -0.04813,
+   "contro_spy": -0.06443
+  },
+  {
+   "ticker": "POLCQ",
+   "ipo": "2020-08-03",
+   "fatto": true,
+   "giorno0": "2021-02-01",
+   "ingresso": "2021-01-25",
+   "uscita": "2021-02-02",
+   "netto": 0.0715,
+   "contro_spy": 0.06412
+  },
+  {
+   "ticker": "RXT",
+   "ipo": "2020-08-05",
+   "fatto": true,
+   "giorno0": "2021-02-01",
+   "ingresso": "2021-01-25",
+   "uscita": "2021-02-02",
+   "netto": -0.05719,
+   "contro_spy": -0.06458
+  },
+  {
+   "ticker": "AFIB",
+   "ipo": "2020-08-07",
+   "fatto": true,
+   "giorno0": "2021-02-03",
+   "ingresso": "2021-01-27",
+   "uscita": "2021-02-04",
+   "netto": 0.14195,
+   "contro_spy": 0.17341
+  },
+  {
+   "ticker": "NTST",
+   "ipo": "2020-08-14",
+   "fatto": true,
+   "giorno0": "2021-02-10",
+   "ingresso": "2021-02-03",
+   "uscita": "2021-02-11",
+   "netto": -0.01227,
+   "contro_spy": 0.01094
+  },
+  {
+   "ticker": "HRMY",
+   "ipo": "2020-08-20",
+   "fatto": true,
+   "giorno0": "2021-02-16",
+   "ingresso": "2021-02-08",
+   "uscita": "2021-02-17",
+   "netto": 0.09206,
+   "contro_spy": 0.09687
+  },
+  {
+   "ticker": "OM",
+   "ipo": "2020-09-16",
+   "fatto": true,
+   "giorno0": "2021-03-15",
+   "ingresso": "2021-03-08",
+   "uscita": "2021-03-16",
+   "netto": -0.06795,
+   "contro_spy": -0.03077
+  },
+  {
+   "ticker": "BNL",
+   "ipo": "2020-09-17",
+   "fatto": true,
+   "giorno0": "2021-03-16",
+   "ingresso": "2021-03-09",
+   "uscita": "2021-03-17",
+   "netto": -0.03974,
+   "contro_spy": -0.01368
+  },
+  {
+   "ticker": "DYN",
+   "ipo": "2020-09-17",
+   "fatto": true,
+   "giorno0": "2021-03-16",
+   "ingresso": "2021-03-09",
+   "uscita": "2021-03-17",
+   "netto": -0.06946,
+   "contro_spy": -0.0434
+  },
+  {
+   "ticker": "ATHA",
+   "ipo": "2020-09-18",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "PTVE",
+   "ipo": "2020-09-18",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "U",
+   "ipo": "2020-09-18",
+   "fatto": true,
+   "giorno0": "2021-03-17",
+   "ingresso": "2021-03-10",
+   "uscita": "2021-03-18",
+   "netto": -0.02782,
+   "contro_spy": -0.02294
+  },
+  {
+   "ticker": "LSF",
+   "ipo": "2020-09-23",
+   "fatto": true,
+   "giorno0": "2021-03-22",
+   "ingresso": "2021-03-15",
+   "uscita": "2021-03-23",
+   "netto": -0.02312,
+   "contro_spy": -0.03733
+  },
+  {
+   "ticker": "CALC",
+   "ipo": "2020-09-25",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "PMVP",
+   "ipo": "2020-09-25",
+   "fatto": true,
+   "giorno0": "2021-03-24",
+   "ingresso": "2021-03-17",
+   "uscita": "2021-03-25",
+   "netto": 0.16222,
+   "contro_spy": 0.1464
+  },
+  {
+   "ticker": "PRLD",
+   "ipo": "2020-09-25",
+   "fatto": true,
+   "giorno0": "2021-03-24",
+   "ingresso": "2021-03-17",
+   "uscita": "2021-03-25",
+   "netto": 0.17359,
+   "contro_spy": 0.15778
+  },
+  {
+   "ticker": "TSHA",
+   "ipo": "2020-09-25",
+   "fatto": true,
+   "giorno0": "2021-03-24",
+   "ingresso": "2021-03-17",
+   "uscita": "2021-03-25",
+   "netto": 0.1039,
+   "contro_spy": 0.08809
+  },
+  {
+   "ticker": "AMST",
+   "ipo": "2020-09-28",
+   "fatto": true,
+   "giorno0": "2021-03-29",
+   "ingresso": "2021-03-22",
+   "uscita": "2021-03-30",
+   "netto": 0.1232,
+   "contro_spy": 0.12865
+  },
+  {
+   "ticker": "GLSI",
+   "ipo": "2020-09-28",
+   "fatto": true,
+   "giorno0": "2021-03-29",
+   "ingresso": "2021-03-22",
+   "uscita": "2021-03-30",
+   "netto": -0.08027,
+   "contro_spy": -0.07482
+  },
+  {
+   "ticker": "LUNG",
+   "ipo": "2020-10-01",
+   "fatto": true,
+   "giorno0": "2021-03-30",
+   "ingresso": "2021-03-23",
+   "uscita": "2021-03-31",
+   "netto": 0.1171,
+   "contro_spy": 0.13463
+  },
+  {
+   "ticker": "THRY",
+   "ipo": "2020-10-01",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "ASO",
+   "ipo": "2020-10-02",
+   "fatto": true,
+   "giorno0": "2021-03-31",
+   "ingresso": "2021-03-24",
+   "uscita": "2021-04-01",
+   "netto": -0.24103,
+   "contro_spy": -0.20725
+  },
+  {
+   "ticker": "AVO",
+   "ipo": "2020-10-02",
+   "fatto": true,
+   "giorno0": "2021-03-31",
+   "ingresso": "2021-03-24",
+   "uscita": "2021-04-01",
+   "netto": 0.02281,
+   "contro_spy": 0.05659
+  },
+  {
+   "ticker": "CCCC",
+   "ipo": "2020-10-02",
+   "fatto": true,
+   "giorno0": "2021-03-31",
+   "ingresso": "2021-03-24",
+   "uscita": "2021-04-01",
+   "netto": -0.03034,
+   "contro_spy": 0.00344
+  },
+  {
+   "ticker": "IMNM",
+   "ipo": "2020-10-05",
+   "fatto": true,
+   "giorno0": "2021-04-05",
+   "ingresso": "2021-03-26",
+   "uscita": "2021-04-06",
+   "netto": 0.01415,
+   "contro_spy": 0.03976
+  },
+  {
+   "ticker": "ELUT",
+   "ipo": "2020-10-08",
+   "fatto": true,
+   "giorno0": "2021-04-06",
+   "ingresso": "2021-03-29",
+   "uscita": "2021-04-07",
+   "netto": 0.02043,
+   "contro_spy": 0.04774
+  },
+  {
+   "ticker": "KRON",
+   "ipo": "2020-10-09",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "SPRB",
+   "ipo": "2020-10-09",
+   "fatto": true,
+   "giorno0": "2021-04-07",
+   "ingresso": "2021-03-30",
+   "uscita": "2021-04-08",
+   "netto": -0.06851,
+   "contro_spy": -0.03358
+  },
+  {
+   "ticker": "STTK",
+   "ipo": "2020-10-13",
+   "fatto": true,
+   "giorno0": "2021-04-12",
+   "ingresso": "2021-04-05",
+   "uscita": "2021-04-13",
+   "netto": -0.09847,
+   "contro_spy": -0.08248
+  },
+  {
+   "ticker": "ARRY",
+   "ipo": "2020-10-16",
+   "fatto": true,
+   "giorno0": "2021-04-14",
+   "ingresso": "2021-04-07",
+   "uscita": "2021-04-15",
+   "netto": 0.08658,
+   "contro_spy": 0.1094
+  },
+  {
+   "ticker": "TARS",
+   "ipo": "2020-10-16",
+   "fatto": true,
+   "giorno0": "2021-04-14",
+   "ingresso": "2021-04-07",
+   "uscita": "2021-04-15",
+   "netto": -0.10943,
+   "contro_spy": -0.0866
+  },
+  {
+   "ticker": "ALGS",
+   "ipo": "2020-10-19",
+   "fatto": true,
+   "giorno0": "2021-04-19",
+   "ingresso": "2021-04-12",
+   "uscita": "2021-04-20",
+   "netto": -0.09857,
+   "contro_spy": -0.09728
+  },
+  {
+   "ticker": "BDSX",
+   "ipo": "2020-10-29",
+   "fatto": true,
+   "giorno0": "2021-04-27",
+   "ingresso": "2021-04-20",
+   "uscita": "2021-04-28",
+   "netto": 0.05469,
+   "contro_spy": 0.06738
+  },
+  {
+   "ticker": "ALGM",
+   "ipo": "2020-10-30",
+   "fatto": true,
+   "giorno0": "2021-04-28",
+   "ingresso": "2021-04-21",
+   "uscita": "2021-04-29",
+   "netto": 0.01913,
+   "contro_spy": 0.02872
+  },
+  {
+   "ticker": "AVIR",
+   "ipo": "2020-10-30",
+   "fatto": true,
+   "giorno0": "2021-04-28",
+   "ingresso": "2021-04-21",
+   "uscita": "2021-04-29",
+   "netto": 0.342,
+   "contro_spy": 0.35159
+  },
+  {
+   "ticker": "GLTO",
+   "ipo": "2020-10-30",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "LESL",
+   "ipo": "2020-10-30",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "OLMA",
+   "ipo": "2020-11-19",
+   "fatto": true,
+   "giorno0": "2021-05-18",
+   "ingresso": "2021-05-11",
+   "uscita": "2021-05-19",
+   "netto": -0.13183,
+   "contro_spy": -0.13992
+  },
+  {
+   "ticker": "TLS",
+   "ipo": "2020-11-20",
+   "fatto": true,
+   "giorno0": "2021-05-19",
+   "ingresso": "2021-05-12",
+   "uscita": "2021-05-20",
+   "netto": -0.02193,
+   "contro_spy": 0.00242
+  },
+  {
+   "ticker": "SHC",
+   "ipo": "2020-11-23",
+   "fatto": true,
+   "giorno0": "2021-05-24",
+   "ingresso": "2021-05-17",
+   "uscita": "2021-05-25",
+   "netto": -0.10091,
+   "contro_spy": -0.09436
+  },
+  {
+   "ticker": "SPRY",
+   "ipo": "2020-12-04",
+   "fatto": true,
+   "giorno0": "2021-06-02",
+   "ingresso": "2021-05-25",
+   "uscita": "2021-06-03",
+   "netto": -0.17042,
+   "contro_spy": -0.16915
+  },
+  {
+   "ticker": "HYFM",
+   "ipo": "2020-12-11",
+   "fatto": true,
+   "giorno0": "2021-06-09",
+   "ingresso": "2021-06-02",
+   "uscita": "2021-06-10",
+   "netto": 0.10532,
+   "contro_spy": 0.11312
+  },
+  {
+   "ticker": "FDMT",
+   "ipo": "2020-12-14",
+   "fatto": true,
+   "giorno0": "2021-06-14",
+   "ingresso": "2021-06-07",
+   "uscita": "2021-06-15",
+   "netto": -0.02379,
+   "contro_spy": -0.01837
+  },
+  {
+   "ticker": "VVOS",
+   "ipo": "2020-12-14",
+   "fatto": true,
+   "giorno0": "2021-06-14",
+   "ingresso": "2021-06-07",
+   "uscita": "2021-06-15",
+   "netto": -0.15145,
+   "contro_spy": -0.14603
+  },
+  {
+   "ticker": "UPST",
+   "ipo": "2020-12-16",
+   "fatto": true,
+   "giorno0": "2021-06-14",
+   "ingresso": "2021-06-07",
+   "uscita": "2021-06-15",
+   "netto": 0.26629,
+   "contro_spy": 0.27172
+  },
+  {
+   "ticker": "BCAB",
+   "ipo": "2020-12-17",
+   "fatto": true,
+   "giorno0": "2021-06-15",
+   "ingresso": "2021-06-08",
+   "uscita": "2021-06-16",
+   "netto": 0.1088,
+   "contro_spy": 0.1084
+  },
+  {
+   "ticker": "MASS",
+   "ipo": "2020-12-18",
+   "fatto": true,
+   "giorno0": "2021-06-16",
+   "ingresso": "2021-06-09",
+   "uscita": "2021-06-17",
+   "netto": 0.0079,
+   "contro_spy": 0.00866
+  },
+  {
+   "ticker": "IKT",
+   "ipo": "2020-12-28",
+   "fatto": true,
+   "giorno0": "2021-06-28",
+   "ingresso": "2021-06-21",
+   "uscita": "2021-06-29",
+   "netto": 0.01069,
+   "contro_spy": 0.02694
+  },
+  {
+   "ticker": "INBS",
+   "ipo": "2020-12-28",
+   "fatto": true,
+   "giorno0": "2021-06-28",
+   "ingresso": "2021-06-21",
+   "uscita": "2021-06-29",
+   "netto": -0.04733,
+   "contro_spy": -0.03108
+  },
+  {
+   "ticker": "CGEM",
+   "ipo": "2021-01-11",
+   "fatto": true,
+   "giorno0": "2021-07-12",
+   "ingresso": "2021-07-02",
+   "uscita": "2021-07-13",
+   "netto": -0.157,
+   "contro_spy": -0.15269
+  },
+  {
+   "ticker": "PLTK",
+   "ipo": "2021-01-15",
+   "fatto": true,
+   "giorno0": "2021-07-14",
+   "ingresso": "2021-07-07",
+   "uscita": "2021-07-15",
+   "netto": -0.01753,
+   "contro_spy": -0.01686
+  },
+  {
+   "ticker": "DRVN",
+   "ipo": "2021-01-19",
+   "fatto": true,
+   "giorno0": "2021-07-19",
+   "ingresso": "2021-07-12",
+   "uscita": "2021-07-20",
+   "netto": -0.00427,
+   "contro_spy": -0.01805
+  },
+  {
+   "ticker": "MNTK",
+   "ipo": "2021-01-25",
+   "fatto": true,
+   "giorno0": "2021-07-26",
+   "ingresso": "2021-07-19",
+   "uscita": "2021-07-27",
+   "netto": -0.01454,
+   "contro_spy": 0.0185
+  },
+  {
+   "ticker": "ONTF",
+   "ipo": "2021-02-04",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "SNSE",
+   "ipo": "2021-02-04",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "BOLT",
+   "ipo": "2021-02-05",
+   "fatto": true,
+   "giorno0": "2021-08-04",
+   "ingresso": "2021-07-28",
+   "uscita": "2021-08-05",
+   "netto": -0.1413,
+   "contro_spy": -0.13462
+  },
+  {
+   "ticker": "ELTX",
+   "ipo": "2021-02-05",
+   "fatto": true,
+   "giorno0": "2021-08-04",
+   "ingresso": "2021-07-28",
+   "uscita": "2021-08-05",
+   "netto": -0.04413,
+   "contro_spy": -0.03746
+  },
+  {
+   "ticker": "SANA",
+   "ipo": "2021-02-05",
+   "fatto": true,
+   "giorno0": "2021-08-04",
+   "ingresso": "2021-07-28",
+   "uscita": "2021-08-05",
+   "netto": -0.15725,
+   "contro_spy": -0.15057
+  },
+  {
+   "ticker": "TERN",
+   "ipo": "2021-02-08",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "VOR",
+   "ipo": "2021-02-08",
+   "fatto": true,
+   "giorno0": "2021-08-09",
+   "ingresso": "2021-08-02",
+   "uscita": "2021-08-10",
+   "netto": -0.05016,
+   "contro_spy": -0.03853
+  },
+  {
+   "ticker": "GRI",
+   "ipo": "2021-02-11",
+   "fatto": true,
+   "giorno0": "2021-08-10",
+   "ingresso": "2021-08-03",
+   "uscita": "2021-08-11",
+   "netto": -0.00556,
+   "contro_spy": 0.00041
+  },
+  {
+   "ticker": "TLIS",
+   "ipo": "2021-02-12",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "NEXI",
+   "ipo": "2021-02-16",
+   "fatto": true,
+   "giorno0": "2021-08-16",
+   "ingresso": "2021-08-09",
+   "uscita": "2021-08-17",
+   "netto": -0.16735,
+   "contro_spy": -0.16303
+  },
+  {
+   "ticker": "VRPX",
+   "ipo": "2021-02-18",
+   "fatto": true,
+   "giorno0": "2021-08-17",
+   "ingresso": "2021-08-10",
+   "uscita": "2021-08-18",
+   "netto": -3.7414,
+   "contro_spy": -3.74931
+  },
+  {
+   "ticker": "AUUD",
+   "ipo": "2021-02-19",
+   "fatto": true,
+   "giorno0": "2021-08-18",
+   "ingresso": "2021-08-11",
+   "uscita": "2021-08-19",
+   "netto": 0.00434,
+   "contro_spy": -0.0045
+  },
+  {
+   "ticker": "INNV",
+   "ipo": "2021-03-05",
+   "fatto": true,
+   "giorno0": "2021-09-01",
+   "ingresso": "2021-08-25",
+   "uscita": "2021-09-02",
+   "netto": -0.0074,
+   "contro_spy": 0.00213
+  },
+  {
+   "ticker": "LBPH",
+   "ipo": "2021-03-12",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "HAYW",
+   "ipo": "2021-03-15",
+   "fatto": true,
+   "giorno0": "2021-09-13",
+   "ingresso": "2021-09-03",
+   "uscita": "2021-09-14",
+   "netto": 0.07449,
+   "contro_spy": 0.05483
+  },
+  {
+   "ticker": "SNCY",
+   "ipo": "2021-03-18",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "AFCG",
+   "ipo": "2021-03-19",
+   "fatto": true,
+   "giorno0": "2021-09-15",
+   "ingresso": "2021-09-08",
+   "uscita": "2021-09-16",
+   "netto": -0.08347,
+   "contro_spy": -0.09177
+  },
+  {
+   "ticker": "NAPA",
+   "ipo": "2021-03-19",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "FNCH",
+   "ipo": "2021-03-22",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "GANX",
+   "ipo": "2021-03-22",
+   "fatto": true,
+   "giorno0": "2021-09-20",
+   "ingresso": "2021-09-13",
+   "uscita": "2021-09-21",
+   "netto": 0.11146,
+   "contro_spy": 0.08557
+  },
+  {
+   "ticker": "TIL",
+   "ipo": "2021-03-22",
+   "fatto": true,
+   "giorno0": "2021-09-20",
+   "ingresso": "2021-09-13",
+   "uscita": "2021-09-21",
+   "netto": -0.17233,
+   "contro_spy": -0.19821
+  },
+  {
+   "ticker": "DOCN",
+   "ipo": "2021-03-24",
+   "fatto": true,
+   "giorno0": "2021-09-20",
+   "ingresso": "2021-09-13",
+   "uscita": "2021-09-21",
+   "netto": -0.05836,
+   "contro_spy": -0.08424
+  },
+  {
+   "ticker": "SEMR",
+   "ipo": "2021-03-25",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "DSGN",
+   "ipo": "2021-03-26",
+   "fatto": true,
+   "giorno0": "2021-09-22",
+   "ingresso": "2021-09-15",
+   "uscita": "2021-09-23",
+   "netto": 0.01749,
+   "contro_spy": 0.01017
+  },
+  {
+   "ticker": "EWTX",
+   "ipo": "2021-03-26",
+   "fatto": true,
+   "giorno0": "2021-09-22",
+   "ingresso": "2021-09-15",
+   "uscita": "2021-09-23",
+   "netto": -0.17887,
+   "contro_spy": -0.1862
+  },
+  {
+   "ticker": "IKNA",
+   "ipo": "2021-03-26",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "TDUP",
+   "ipo": "2021-03-26",
+   "fatto": true,
+   "giorno0": "2021-09-22",
+   "ingresso": "2021-09-15",
+   "uscita": "2021-09-23",
+   "netto": -0.14664,
+   "contro_spy": -0.15396
+  },
+  {
+   "ticker": "ALHC",
+   "ipo": "2021-03-29",
+   "fatto": true,
+   "giorno0": "2021-09-27",
+   "ingresso": "2021-09-20",
+   "uscita": "2021-09-28",
+   "netto": 0.06641,
+   "contro_spy": 0.06567
+  },
+  {
+   "ticker": "COUR",
+   "ipo": "2021-03-31",
+   "fatto": true,
+   "giorno0": "2021-09-27",
+   "ingresso": "2021-09-20",
+   "uscita": "2021-09-28",
+   "netto": 0.14468,
+   "contro_spy": 0.14394
+  },
+  {
+   "ticker": "ULCC",
+   "ipo": "2021-04-02",
+   "fatto": true,
+   "giorno0": "2021-09-29",
+   "ingresso": "2021-09-22",
+   "uscita": "2021-09-30",
+   "netto": -0.08855,
+   "contro_spy": -0.10847
+  },
+  {
+   "ticker": "RPHM",
+   "ipo": "2021-04-09",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "ALKT",
+   "ipo": "2021-04-15",
+   "fatto": true,
+   "giorno0": "2021-10-12",
+   "ingresso": "2021-10-05",
+   "uscita": "2021-10-13",
+   "netto": -0.04116,
+   "contro_spy": -0.03636
+  },
+  {
+   "ticker": "AGL",
+   "ipo": "2021-04-16",
+   "fatto": true,
+   "giorno0": "2021-10-13",
+   "ingresso": "2021-10-06",
+   "uscita": "2021-10-14",
+   "netto": 0.09957,
+   "contro_spy": 0.11704
+  },
+  {
+   "ticker": "EBET",
+   "ipo": "2021-04-16",
+   "fatto": true,
+   "giorno0": "2021-10-13",
+   "ingresso": "2021-10-06",
+   "uscita": "2021-10-14",
+   "netto": -0.13454,
+   "contro_spy": -0.11707
+  },
+  {
+   "ticker": "KRT",
+   "ipo": "2021-04-16",
+   "fatto": true,
+   "giorno0": "2021-10-13",
+   "ingresso": "2021-10-06",
+   "uscita": "2021-10-14",
+   "netto": -0.1834,
+   "contro_spy": -0.16593
+  },
+  {
+   "ticker": "RXRX",
+   "ipo": "2021-04-16",
+   "fatto": true,
+   "giorno0": "2021-10-13",
+   "ingresso": "2021-10-06",
+   "uscita": "2021-10-14",
+   "netto": -0.08626,
+   "contro_spy": -0.06878
+  },
+  {
+   "ticker": "AKYA",
+   "ipo": "2021-04-19",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "BMEA",
+   "ipo": "2021-04-19",
+   "fatto": true,
+   "giorno0": "2021-10-18",
+   "ingresso": "2021-10-11",
+   "uscita": "2021-10-19",
+   "netto": 0.01815,
+   "contro_spy": 0.05484
+  },
+  {
+   "ticker": "DV",
+   "ipo": "2021-04-22",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "SKYT",
+   "ipo": "2021-04-22",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "NPCE",
+   "ipo": "2021-04-23",
+   "fatto": true,
+   "giorno0": "2021-10-20",
+   "ingresso": "2021-10-13",
+   "uscita": "2021-10-21",
+   "netto": 0.03345,
+   "contro_spy": 0.07576
+  },
+  {
+   "ticker": "SWIM",
+   "ipo": "2021-04-26",
+   "fatto": true,
+   "giorno0": "2021-10-25",
+   "ingresso": "2021-10-18",
+   "uscita": "2021-10-26",
+   "netto": -0.17216,
+   "contro_spy": -0.15255
+  },
+  {
+   "ticker": "TMCI",
+   "ipo": "2021-04-26",
+   "fatto": true,
+   "giorno0": "2021-10-25",
+   "ingresso": "2021-10-18",
+   "uscita": "2021-10-26",
+   "netto": 0.04732,
+   "contro_spy": 0.06693
+  },
+  {
+   "ticker": "FTCI",
+   "ipo": "2021-04-29",
+   "fatto": true,
+   "giorno0": "2021-10-26",
+   "ingresso": "2021-10-19",
+   "uscita": "2021-10-27",
+   "netto": -0.26148,
+   "contro_spy": -0.25416
+  },
+  {
+   "ticker": "AVAH",
+   "ipo": "2021-04-30",
+   "fatto": true,
+   "giorno0": "2021-10-27",
+   "ingresso": "2021-10-20",
+   "uscita": "2021-10-28",
+   "netto": -0.08595,
+   "contro_spy": -0.07289
+  },
+  {
+   "ticker": "HOWL",
+   "ipo": "2021-04-30",
+   "fatto": true,
+   "giorno0": "2021-10-27",
+   "ingresso": "2021-10-20",
+   "uscita": "2021-10-28",
+   "netto": 0.00723,
+   "contro_spy": 0.02029
+  },
+  {
+   "ticker": "ALFIQ",
+   "ipo": "2021-05-05",
+   "fatto": true,
+   "giorno0": "2021-11-01",
+   "ingresso": "2021-10-25",
+   "uscita": "2021-11-02",
+   "netto": 0.16368,
+   "contro_spy": 0.17762
+  },
+  {
+   "ticker": "FSBC",
+   "ipo": "2021-05-06",
+   "fatto": true,
+   "giorno0": "2021-11-02",
+   "ingresso": "2021-10-26",
+   "uscita": "2021-11-03",
+   "netto": -0.09912,
+   "contro_spy": -0.07991
+  },
+  {
+   "ticker": "HNST",
+   "ipo": "2021-05-06",
+   "fatto": true,
+   "giorno0": "2021-11-02",
+   "ingresso": "2021-10-26",
+   "uscita": "2021-11-03",
+   "netto": -0.07547,
+   "contro_spy": -0.05626
+  },
+  {
+   "ticker": "ANEB",
+   "ipo": "2021-05-10",
+   "fatto": true,
+   "giorno0": "2021-11-08",
+   "ingresso": "2021-11-01",
+   "uscita": "2021-11-09",
+   "netto": 0.02975,
+   "contro_spy": 0.0457
+  },
+  {
+   "ticker": "BWMN",
+   "ipo": "2021-05-10",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "TRML",
+   "ipo": "2021-05-10",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "IPW",
+   "ipo": "2021-05-13",
+   "fatto": true,
+   "giorno0": "2021-11-09",
+   "ingresso": "2021-11-02",
+   "uscita": "2021-11-10",
+   "netto": 0.02,
+   "contro_spy": 0.02372
+  },
+  {
+   "ticker": "DBGI",
+   "ipo": "2021-05-17",
+   "fatto": true,
+   "giorno0": "2021-11-15",
+   "ingresso": "2021-11-08",
+   "uscita": "2021-11-16",
+   "netto": 0.06584,
+   "contro_spy": 0.06659
+  },
+  {
+   "ticker": "PCOR",
+   "ipo": "2021-05-21",
+   "fatto": true,
+   "giorno0": "2021-11-17",
+   "ingresso": "2021-11-10",
+   "uscita": "2021-11-18",
+   "netto": 0.05183,
+   "contro_spy": 0.06501
+  },
+  {
+   "ticker": "FLYW",
+   "ipo": "2021-05-26",
+   "fatto": true,
+   "giorno0": "2021-11-22",
+   "ingresso": "2021-11-15",
+   "uscita": "2021-11-23",
+   "netto": 0.13075,
+   "contro_spy": 0.13238
+  },
+  {
+   "ticker": "DAWN",
+   "ipo": "2021-05-27",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "OMIC",
+   "ipo": "2021-05-28",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "DIBS",
+   "ipo": "2021-06-10",
+   "fatto": true,
+   "giorno0": "2021-12-07",
+   "ingresso": "2021-11-30",
+   "uscita": "2021-12-08",
+   "netto": -0.03017,
+   "contro_spy": 0.00047
+  },
+  {
+   "ticker": "MQ",
+   "ipo": "2021-06-10",
+   "fatto": true,
+   "giorno0": "2021-12-07",
+   "ingresso": "2021-11-30",
+   "uscita": "2021-12-08",
+   "netto": 0.01798,
+   "contro_spy": 0.04862
+  },
+  {
+   "ticker": "JANX",
+   "ipo": "2021-06-11",
+   "fatto": true,
+   "giorno0": "2021-12-08",
+   "ingresso": "2021-12-01",
+   "uscita": "2021-12-09",
+   "netto": -0.20624,
+   "contro_spy": -0.17106
+  },
+  {
+   "ticker": "LFST",
+   "ipo": "2021-06-11",
+   "fatto": true,
+   "giorno0": "2021-12-08",
+   "ingresso": "2021-12-01",
+   "uscita": "2021-12-09",
+   "netto": -0.17835,
+   "contro_spy": -0.14317
+  },
+  {
+   "ticker": "ALZN",
+   "ipo": "2021-06-15",
+   "fatto": true,
+   "giorno0": "2021-12-13",
+   "ingresso": "2021-12-06",
+   "uscita": "2021-12-14",
+   "netto": -0.56556,
+   "contro_spy": -0.55559
+  },
+  {
+   "ticker": "VERV",
+   "ipo": "2021-06-17",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "AOMN",
+   "ipo": "2021-06-21",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "ATAI",
+   "ipo": "2021-06-21",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "FEMY",
+   "ipo": "2021-06-21",
+   "fatto": true,
+   "giorno0": "2021-12-20",
+   "ingresso": "2021-12-13",
+   "uscita": "2021-12-21",
+   "netto": 0.02963,
+   "contro_spy": 0.02559
+  },
+  {
+   "ticker": "IPSC",
+   "ipo": "2021-06-21",
+   "fatto": true,
+   "giorno0": "2021-12-20",
+   "ingresso": "2021-12-13",
+   "uscita": "2021-12-21",
+   "netto": -0.17383,
+   "contro_spy": -0.17787
+  },
+  {
+   "ticker": "ISPC",
+   "ipo": "2021-06-21",
+   "fatto": true,
+   "giorno0": "2021-12-20",
+   "ingresso": "2021-12-13",
+   "uscita": "2021-12-21",
+   "netto": -0.09669,
+   "contro_spy": -0.10073
+  },
+  {
+   "ticker": "LYEL",
+   "ipo": "2021-06-21",
+   "fatto": true,
+   "giorno0": "2021-12-20",
+   "ingresso": "2021-12-13",
+   "uscita": "2021-12-21",
+   "netto": 0.25074,
+   "contro_spy": 0.2467
+  },
+  {
+   "ticker": "TBIO",
+   "ipo": "2021-06-21",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "FA",
+   "ipo": "2021-06-24",
+   "fatto": true,
+   "giorno0": "2021-12-21",
+   "ingresso": "2021-12-14",
+   "uscita": "2021-12-22",
+   "netto": -0.07619,
+   "contro_spy": -0.06329
+  },
+  {
+   "ticker": "DOCS",
+   "ipo": "2021-06-25",
+   "fatto": true,
+   "giorno0": "2021-12-22",
+   "ingresso": "2021-12-15",
+   "uscita": "2021-12-23",
+   "netto": 0.06485,
+   "contro_spy": 0.06837
+  },
+  {
+   "ticker": "GLUE",
+   "ipo": "2021-06-25",
+   "fatto": true,
+   "giorno0": "2021-12-22",
+   "ingresso": "2021-12-15",
+   "uscita": "2021-12-23",
+   "netto": -0.14128,
+   "contro_spy": -0.13777
+  },
+  {
+   "ticker": "NEUE",
+   "ipo": "2021-06-25",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "TKNO",
+   "ipo": "2021-06-25",
+   "fatto": true,
+   "giorno0": "2021-12-22",
+   "ingresso": "2021-12-15",
+   "uscita": "2021-12-23",
+   "netto": -0.08782,
+   "contro_spy": -0.08431
+  },
+  {
+   "ticker": "ACXP",
+   "ipo": "2021-06-28",
+   "fatto": true,
+   "giorno0": "2021-12-27",
+   "ingresso": "2021-12-17",
+   "uscita": "2021-12-28",
+   "netto": -0.07998,
+   "contro_spy": -0.04301
+  },
+  {
+   "ticker": "LENZ",
+   "ipo": "2021-06-28",
+   "fatto": true,
+   "giorno0": "2021-12-27",
+   "ingresso": "2021-12-17",
+   "uscita": "2021-12-28",
+   "netto": -0.02373,
+   "contro_spy": 0.01323
+  },
+  {
+   "ticker": "MCW",
+   "ipo": "2021-06-28",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "AVTE",
+   "ipo": "2021-06-30",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "LZ",
+   "ipo": "2021-06-30",
+   "fatto": true,
+   "giorno0": "2021-12-27",
+   "ingresso": "2021-12-17",
+   "uscita": "2021-12-28",
+   "netto": -0.03192,
+   "contro_spy": 0.00504
+  },
+  {
+   "ticker": "CVRX",
+   "ipo": "2021-07-01",
+   "fatto": true,
+   "giorno0": "2021-12-28",
+   "ingresso": "2021-12-20",
+   "uscita": "2021-12-29",
+   "netto": -0.06796,
+   "contro_spy": -0.0185
+  },
+  {
+   "ticker": "IAS",
+   "ipo": "2021-07-01",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "INTA",
+   "ipo": "2021-07-01",
+   "fatto": true,
+   "giorno0": "2021-12-28",
+   "ingresso": "2021-12-20",
+   "uscita": "2021-12-29",
+   "netto": -0.0687,
+   "contro_spy": -0.01925
+  },
+  {
+   "ticker": "XMTR",
+   "ipo": "2021-07-01",
+   "fatto": true,
+   "giorno0": "2021-12-28",
+   "ingresso": "2021-12-20",
+   "uscita": "2021-12-29",
+   "netto": -0.12873,
+   "contro_spy": -0.07928
+  },
+  {
+   "ticker": "ABOS",
+   "ipo": "2021-07-02",
+   "fatto": true,
+   "giorno0": "2021-12-29",
+   "ingresso": "2021-12-21",
+   "uscita": "2021-12-30",
+   "netto": 0.01405,
+   "contro_spy": 0.04234
+  },
+  {
+   "ticker": "CURV",
+   "ipo": "2021-07-02",
+   "fatto": true,
+   "giorno0": "2021-12-29",
+   "ingresso": "2021-12-21",
+   "uscita": "2021-12-30",
+   "netto": 0.0127,
+   "contro_spy": 0.04099
+  },
+  {
+   "ticker": "DNUT",
+   "ipo": "2021-07-02",
+   "fatto": true,
+   "giorno0": "2021-12-29",
+   "ingresso": "2021-12-21",
+   "uscita": "2021-12-30",
+   "netto": -0.1753,
+   "contro_spy": -0.14701
+  },
+  {
+   "ticker": "VRAR",
+   "ipo": "2021-07-02",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "EVCM",
+   "ipo": "2021-07-06",
+   "fatto": true,
+   "giorno0": "2022-01-03",
+   "ingresso": "2021-12-27",
+   "uscita": "2022-01-04",
+   "netto": 0.1124,
+   "contro_spy": 0.11301
+  },
+  {
+   "ticker": "MITQ",
+   "ipo": "2021-07-08",
+   "fatto": false,
+   "motivo": "prezzo sotto 3 $"
+  },
+  {
+   "ticker": "RNAZ",
+   "ipo": "2021-07-09",
+   "fatto": true,
+   "giorno0": "2022-01-05",
+   "ingresso": "2021-12-29",
+   "uscita": "2022-01-06",
+   "netto": -0.06372,
+   "contro_spy": -0.0837
+  },
+  {
+   "ticker": "UNCY",
+   "ipo": "2021-07-14",
+   "fatto": true,
+   "giorno0": "2022-01-10",
+   "ingresso": "2022-01-03",
+   "uscita": "2022-01-11",
+   "netto": 0.1764,
+   "contro_spy": 0.15974
+  },
+  {
+   "ticker": "SGHT",
+   "ipo": "2021-07-15",
+   "fatto": true,
+   "giorno0": "2022-01-11",
+   "ingresso": "2022-01-04",
+   "uscita": "2022-01-12",
+   "netto": -0.02175,
+   "contro_spy": -0.03542
+  },
+  {
+   "ticker": "ERAS",
+   "ipo": "2021-07-16",
+   "fatto": true,
+   "giorno0": "2022-01-12",
+   "ingresso": "2022-01-05",
+   "uscita": "2022-01-13",
+   "netto": -0.0176,
+   "contro_spy": -0.02582
+  },
+  {
+   "ticker": "RPID",
+   "ipo": "2021-07-16",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "TCRX",
+   "ipo": "2021-07-19",
+   "fatto": true,
+   "giorno0": "2022-01-18",
+   "ingresso": "2022-01-10",
+   "uscita": "2022-01-19",
+   "netto": -0.16,
+   "contro_spy": -0.18956
+  },
+  {
+   "ticker": "HCWB",
+   "ipo": "2021-07-21",
+   "fatto": true,
+   "giorno0": "2022-01-18",
+   "ingresso": "2022-01-10",
+   "uscita": "2022-01-19",
+   "netto": 0.07407,
+   "contro_spy": 0.04451
+  },
+  {
+   "ticker": "BASE",
+   "ipo": "2021-07-22",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "KLTR",
+   "ipo": "2021-07-22",
+   "fatto": true,
+   "giorno0": "2022-01-18",
+   "ingresso": "2022-01-10",
+   "uscita": "2022-01-19",
+   "netto": -0.06047,
+   "contro_spy": -0.09003
+  },
+  {
+   "ticker": "LAW",
+   "ipo": "2021-07-22",
+   "fatto": true,
+   "giorno0": "2022-01-18",
+   "ingresso": "2022-01-10",
+   "uscita": "2022-01-19",
+   "netto": 0.07166,
+   "contro_spy": 0.0421
+  },
+  {
+   "ticker": "PYCR",
+   "ipo": "2021-07-22",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "VEEE",
+   "ipo": "2021-07-22",
+   "fatto": true,
+   "giorno0": "2022-01-18",
+   "ingresso": "2022-01-10",
+   "uscita": "2022-01-19",
+   "netto": 0.05378,
+   "contro_spy": 0.02422
+  },
+  {
+   "ticker": "ABSI",
+   "ipo": "2021-07-23",
+   "fatto": true,
+   "giorno0": "2022-01-19",
+   "ingresso": "2022-01-11",
+   "uscita": "2022-01-20",
+   "netto": 0.0468,
+   "contro_spy": -0.00216
+  },
+  {
+   "ticker": "CRBU",
+   "ipo": "2021-07-23",
+   "fatto": true,
+   "giorno0": "2022-01-19",
+   "ingresso": "2022-01-11",
+   "uscita": "2022-01-20",
+   "netto": 0.16066,
+   "contro_spy": 0.11169
+  },
+  {
+   "ticker": "CTKB",
+   "ipo": "2021-07-23",
+   "fatto": true,
+   "giorno0": "2022-01-19",
+   "ingresso": "2022-01-11",
+   "uscita": "2022-01-20",
+   "netto": 0.06768,
+   "contro_spy": 0.01871
+  },
+  {
+   "ticker": "INST",
+   "ipo": "2021-07-23",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "CNM",
+   "ipo": "2021-07-26",
+   "fatto": true,
+   "giorno0": "2022-01-24",
+   "ingresso": "2022-01-14",
+   "uscita": "2022-01-25",
+   "netto": 0.00431,
+   "contro_spy": -0.06078
+  },
+  {
+   "ticker": "CADL",
+   "ipo": "2021-07-28",
+   "fatto": true,
+   "giorno0": "2022-01-24",
+   "ingresso": "2022-01-14",
+   "uscita": "2022-01-25",
+   "netto": -0.0164,
+   "contro_spy": -0.08149
+  },
+  {
+   "ticker": "MLNK",
+   "ipo": "2021-07-28",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "COOK",
+   "ipo": "2021-07-30",
+   "fatto": true,
+   "giorno0": "2022-01-26",
+   "ingresso": "2022-01-19",
+   "uscita": "2022-01-27",
+   "netto": 0.07997,
+   "contro_spy": 0.03457
+  },
+  {
+   "ticker": "INAB",
+   "ipo": "2021-07-30",
+   "fatto": true,
+   "giorno0": "2022-01-26",
+   "ingresso": "2022-01-19",
+   "uscita": "2022-01-27",
+   "netto": 0.174,
+   "contro_spy": 0.1286
+  },
+  {
+   "ticker": "MXCT",
+   "ipo": "2021-07-30",
+   "fatto": true,
+   "giorno0": "2022-01-26",
+   "ingresso": "2022-01-19",
+   "uscita": "2022-01-27",
+   "netto": 0.15084,
+   "contro_spy": 0.10544
+  },
+  {
+   "ticker": "NUVL",
+   "ipo": "2021-07-30",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "RXST",
+   "ipo": "2021-07-30",
+   "fatto": true,
+   "giorno0": "2022-01-26",
+   "ingresso": "2022-01-19",
+   "uscita": "2022-01-27",
+   "netto": 0.16262,
+   "contro_spy": 0.11722
+  },
+  {
+   "ticker": "TNYA",
+   "ipo": "2021-07-30",
+   "fatto": true,
+   "giorno0": "2022-01-26",
+   "ingresso": "2022-01-19",
+   "uscita": "2022-01-27",
+   "netto": -0.02807,
+   "contro_spy": -0.07347
+  },
+  {
+   "ticker": "XLO",
+   "ipo": "2021-07-30",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "OMGA",
+   "ipo": "2021-08-02",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "IVVD",
+   "ipo": "2021-08-06",
+   "fatto": true,
+   "giorno0": "2022-02-02",
+   "ingresso": "2022-01-26",
+   "uscita": "2022-02-03",
+   "netto": -0.11719,
+   "contro_spy": -0.08669
+  },
+  {
+   "ticker": "ELYM",
+   "ipo": "2021-08-11",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "SSBK",
+   "ipo": "2021-08-12",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "NLCP",
+   "ipo": "2021-08-13",
+   "fatto": true,
+   "giorno0": "2022-02-09",
+   "ingresso": "2022-02-02",
+   "uscita": "2022-02-10",
+   "netto": 0.0344,
+   "contro_spy": 0.01684
+  },
+  {
+   "ticker": "DATS",
+   "ipo": "2021-08-16",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "ATLN",
+   "ipo": "2021-08-30",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "TYRA",
+   "ipo": "2021-09-15",
+   "fatto": true,
+   "giorno0": "2022-03-14",
+   "ingresso": "2022-03-07",
+   "uscita": "2022-03-15",
+   "netto": 0.07485,
+   "contro_spy": 0.09092
+  },
+  {
+   "ticker": "KTTA",
+   "ipo": "2021-09-16",
+   "fatto": true,
+   "giorno0": "2022-03-15",
+   "ingresso": "2022-03-08",
+   "uscita": "2022-03-16",
+   "netto": -0.07612,
+   "contro_spy": -0.02958
+  },
+  {
+   "ticker": "PRCT",
+   "ipo": "2021-09-16",
+   "fatto": true,
+   "giorno0": "2022-03-15",
+   "ingresso": "2022-03-08",
+   "uscita": "2022-03-16",
+   "netto": -0.29932,
+   "contro_spy": -0.25278
+  },
+  {
+   "ticker": "TWKS",
+   "ipo": "2021-09-16",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "ACT",
+   "ipo": "2021-09-17",
+   "fatto": true,
+   "giorno0": "2022-03-16",
+   "ingresso": "2022-03-09",
+   "uscita": "2022-03-17",
+   "netto": -0.08466,
+   "contro_spy": -0.0527
+  },
+  {
+   "ticker": "AKA",
+   "ipo": "2021-09-23",
+   "fatto": true,
+   "giorno0": "2022-03-22",
+   "ingresso": "2022-03-15",
+   "uscita": "2022-03-23",
+   "netto": -0.06361,
+   "contro_spy": -0.01901
+  },
+  {
+   "ticker": "RELY",
+   "ipo": "2021-09-24",
+   "fatto": true,
+   "giorno0": "2022-03-23",
+   "ingresso": "2022-03-16",
+   "uscita": "2022-03-24",
+   "netto": -0.09979,
+   "contro_spy": -0.06244
+  },
+  {
+   "ticker": "STER",
+   "ipo": "2021-09-24",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "HLTHQ",
+   "ipo": "2021-09-27",
+   "fatto": true,
+   "giorno0": "2022-03-28",
+   "ingresso": "2022-03-21",
+   "uscita": "2022-03-29",
+   "netto": 0.25211,
+   "contro_spy": 0.29073
+  },
+  {
+   "ticker": "OLPX",
+   "ipo": "2021-10-01",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "FWRG",
+   "ipo": "2021-10-04",
+   "fatto": true,
+   "giorno0": "2022-04-04",
+   "ingresso": "2022-03-28",
+   "uscita": "2022-04-05",
+   "netto": -0.0306,
+   "contro_spy": -0.04131
+  },
+  {
+   "ticker": "LTH",
+   "ipo": "2021-10-08",
+   "fatto": true,
+   "giorno0": "2022-04-06",
+   "ingresso": "2022-03-30",
+   "uscita": "2022-04-07",
+   "netto": 0.02995,
+   "contro_spy": 0.0083
+  },
+  {
+   "ticker": "PYXS",
+   "ipo": "2021-10-08",
+   "fatto": true,
+   "giorno0": "2022-04-06",
+   "ingresso": "2022-03-30",
+   "uscita": "2022-04-07",
+   "netto": 0.07068,
+   "contro_spy": 0.04904
+  },
+  {
+   "ticker": "CGTX",
+   "ipo": "2021-10-12",
+   "fatto": true,
+   "giorno0": "2022-04-11",
+   "ingresso": "2022-04-04",
+   "uscita": "2022-04-12",
+   "netto": 0.07709,
+   "contro_spy": 0.03657
+  },
+  {
+   "ticker": "HCTI",
+   "ipo": "2021-10-14",
+   "fatto": true,
+   "giorno0": "2022-04-12",
+   "ingresso": "2022-04-05",
+   "uscita": "2022-04-13",
+   "netto": -0.03524,
+   "contro_spy": -0.05236
+  },
+  {
+   "ticker": "FNA",
+   "ipo": "2021-10-18",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "CNTX",
+   "ipo": "2021-10-20",
+   "fatto": false,
+   "motivo": "prezzo sotto 3 $"
+  },
+  {
+   "ticker": "CYN",
+   "ipo": "2021-10-21",
+   "fatto": true,
+   "giorno0": "2022-04-19",
+   "ingresso": "2022-04-11",
+   "uscita": "2022-04-20",
+   "netto": 0.126,
+   "contro_spy": 0.13689
+  },
+  {
+   "ticker": "COCO",
+   "ipo": "2021-10-22",
+   "fatto": true,
+   "giorno0": "2022-04-20",
+   "ingresso": "2022-04-12",
+   "uscita": "2022-04-21",
+   "netto": -0.15761,
+   "contro_spy": -0.15814
+  },
+  {
+   "ticker": "AIP",
+   "ipo": "2021-10-28",
+   "fatto": true,
+   "giorno0": "2022-04-26",
+   "ingresso": "2022-04-19",
+   "uscita": "2022-04-27",
+   "netto": 0.03227,
+   "contro_spy": -0.03013
+  },
+  {
+   "ticker": "AIRS",
+   "ipo": "2021-10-29",
+   "fatto": true,
+   "giorno0": "2022-04-27",
+   "ingresso": "2022-04-20",
+   "uscita": "2022-04-28",
+   "netto": 0.03899,
+   "contro_spy": 0.00099
+  },
+  {
+   "ticker": "DTC",
+   "ipo": "2021-10-29",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "UDMY",
+   "ipo": "2021-10-29",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "AURA",
+   "ipo": "2021-11-01",
+   "fatto": true,
+   "giorno0": "2022-05-02",
+   "ingresso": "2022-04-25",
+   "uscita": "2022-05-03",
+   "netto": -0.01968,
+   "contro_spy": -0.04799
+  },
+  {
+   "ticker": "BFRI",
+   "ipo": "2021-11-01",
+   "fatto": true,
+   "giorno0": "2022-05-02",
+   "ingresso": "2022-04-25",
+   "uscita": "2022-05-03",
+   "netto": 0.06389,
+   "contro_spy": 0.03558
+  },
+  {
+   "ticker": "SONX",
+   "ipo": "2021-11-01",
+   "fatto": true,
+   "giorno0": "2022-05-02",
+   "ingresso": "2022-04-25",
+   "uscita": "2022-05-03",
+   "netto": 0.01903,
+   "contro_spy": -0.00928
+  },
+  {
+   "ticker": "TRDA",
+   "ipo": "2021-11-01",
+   "fatto": true,
+   "giorno0": "2022-05-02",
+   "ingresso": "2022-04-25",
+   "uscita": "2022-05-03",
+   "netto": 0.1037,
+   "contro_spy": 0.07539
+  },
+  {
+   "ticker": "CMTG",
+   "ipo": "2021-11-04",
+   "fatto": true,
+   "giorno0": "2022-05-03",
+   "ingresso": "2022-04-26",
+   "uscita": "2022-05-04",
+   "netto": -0.02135,
+   "contro_spy": 0.0098
+  },
+  {
+   "ticker": "CDRE",
+   "ipo": "2021-11-05",
+   "fatto": true,
+   "giorno0": "2022-05-04",
+   "ingresso": "2022-04-27",
+   "uscita": "2022-05-05",
+   "netto": -0.06132,
+   "contro_spy": -0.06962
+  },
+  {
+   "ticker": "IOBT",
+   "ipo": "2021-11-08",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "HTZ",
+   "ipo": "2021-11-10",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "SOPA",
+   "ipo": "2021-11-10",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "SWAG",
+   "ipo": "2021-11-10",
+   "fatto": false,
+   "motivo": "prezzo sotto 3 $"
+  },
+  {
+   "ticker": "BJDX",
+   "ipo": "2021-11-12",
+   "fatto": true,
+   "giorno0": "2022-05-11",
+   "ingresso": "2022-05-04",
+   "uscita": "2022-05-12",
+   "netto": 0.18858,
+   "contro_spy": 0.103
+  },
+  {
+   "ticker": "BLZE",
+   "ipo": "2021-11-12",
+   "fatto": true,
+   "giorno0": "2022-05-11",
+   "ingresso": "2022-05-04",
+   "uscita": "2022-05-12",
+   "netto": 0.4136,
+   "contro_spy": 0.32802
+  },
+  {
+   "ticker": "EXFY",
+   "ipo": "2021-11-12",
+   "fatto": true,
+   "giorno0": "2022-05-11",
+   "ingresso": "2022-05-04",
+   "uscita": "2022-05-12",
+   "netto": 0.01433,
+   "contro_spy": -0.07125
+  },
+  {
+   "ticker": "LVLU",
+   "ipo": "2021-11-12",
+   "fatto": true,
+   "giorno0": "2022-05-11",
+   "ingresso": "2022-05-04",
+   "uscita": "2022-05-12",
+   "netto": 0.08275,
+   "contro_spy": -0.00283
+  },
+  {
+   "ticker": "TIVC",
+   "ipo": "2021-11-12",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "WEAV",
+   "ipo": "2021-11-12",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "PIK",
+   "ipo": "2021-11-15",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "BTBD",
+   "ipo": "2021-11-16",
+   "fatto": false,
+   "motivo": "prezzo sotto 3 $"
+  },
+  {
+   "ticker": "REFI",
+   "ipo": "2021-12-09",
+   "fatto": true,
+   "giorno0": "2022-06-07",
+   "ingresso": "2022-05-31",
+   "uscita": "2022-06-08",
+   "netto": -0.02996,
+   "contro_spy": -0.03411
+  },
+  {
+   "ticker": "VINE",
+   "ipo": "2021-12-14",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "IMMX",
+   "ipo": "2021-12-17",
+   "fatto": false,
+   "motivo": "prezzo sotto 3 $"
+  },
+  {
+   "ticker": "SKWD",
+   "ipo": "2023-01-13",
+   "fatto": true,
+   "giorno0": "2023-07-12",
+   "ingresso": "2023-07-05",
+   "uscita": "2023-07-13",
+   "netto": 0.0131,
+   "contro_spy": 0.02761
+  },
+  {
+   "ticker": "MGOL",
+   "ipo": "2023-01-17",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "CVKD",
+   "ipo": "2023-01-23",
+   "fatto": true,
+   "giorno0": "2023-07-24",
+   "ingresso": "2023-07-17",
+   "uscita": "2023-07-25",
+   "netto": 0.24191,
+   "contro_spy": 0.25211
+  },
+  {
+   "ticker": "GNLX",
+   "ipo": "2023-01-26",
+   "fatto": true,
+   "giorno0": "2023-07-25",
+   "ingresso": "2023-07-18",
+   "uscita": "2023-07-26",
+   "netto": 0.18522,
+   "contro_spy": 0.18813
+  },
+  {
+   "ticker": "LSDIF",
+   "ipo": "2023-02-10",
+   "fatto": true,
+   "giorno0": "2023-08-09",
+   "ingresso": "2023-08-02",
+   "uscita": "2023-08-10",
+   "netto": 0.16556,
+   "contro_spy": 0.15618
+  },
+  {
+   "ticker": "MLYS",
+   "ipo": "2023-02-10",
+   "fatto": true,
+   "giorno0": "2023-08-09",
+   "ingresso": "2023-08-02",
+   "uscita": "2023-08-10",
+   "netto": 0.02883,
+   "contro_spy": 0.01945
+  },
+  {
+   "ticker": "BFRG",
+   "ipo": "2023-02-16",
+   "fatto": true,
+   "giorno0": "2023-08-15",
+   "ingresso": "2023-08-08",
+   "uscita": "2023-08-16",
+   "netto": 0.19844,
+   "contro_spy": 0.17814
+  },
+  {
+   "ticker": "GXAI",
+   "ipo": "2023-02-16",
+   "fatto": true,
+   "giorno0": "2023-08-15",
+   "ingresso": "2023-08-08",
+   "uscita": "2023-08-16",
+   "netto": 0.08448,
+   "contro_spy": 0.06418
+  },
+  {
+   "ticker": "BABY",
+   "ipo": "2023-03-07",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "MGRX",
+   "ipo": "2023-03-22",
+   "fatto": true,
+   "giorno0": "2023-09-18",
+   "ingresso": "2023-09-11",
+   "uscita": "2023-09-19",
+   "netto": 0.19354,
+   "contro_spy": 0.18422
+  },
+  {
+   "ticker": "TPET",
+   "ipo": "2023-04-19",
+   "fatto": true,
+   "giorno0": "2023-10-16",
+   "ingresso": "2023-10-09",
+   "uscita": "2023-10-17",
+   "netto": 0.16626,
+   "contro_spy": 0.17489
+  },
+  {
+   "ticker": "USGO",
+   "ipo": "2023-04-20",
+   "fatto": true,
+   "giorno0": "2023-10-17",
+   "ingresso": "2023-10-10",
+   "uscita": "2023-10-18",
+   "netto": 0.04786,
+   "contro_spy": 0.0379
+  },
+  {
+   "ticker": "TRNR",
+   "ipo": "2023-05-01",
+   "fatto": true,
+   "giorno0": "2023-10-30",
+   "ingresso": "2023-10-23",
+   "uscita": "2023-10-31",
+   "netto": -0.05854,
+   "contro_spy": -0.06392
+  },
+  {
+   "ticker": "KVUE",
+   "ipo": "2023-05-04",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "SLRN",
+   "ipo": "2023-05-05",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "ATMU",
+   "ipo": "2023-05-26",
+   "fatto": true,
+   "giorno0": "2023-11-22",
+   "ingresso": "2023-11-15",
+   "uscita": "2023-11-24",
+   "netto": -0.04661,
+   "contro_spy": -0.03412
+  },
+  {
+   "ticker": "CAVA",
+   "ipo": "2023-06-16",
+   "fatto": true,
+   "giorno0": "2023-12-13",
+   "ingresso": "2023-12-06",
+   "uscita": "2023-12-14",
+   "netto": -0.12685,
+   "contro_spy": -0.08892
+  },
+  {
+   "ticker": "AZTR",
+   "ipo": "2023-06-21",
+   "fatto": true,
+   "giorno0": "2023-12-18",
+   "ingresso": "2023-12-11",
+   "uscita": "2023-12-19",
+   "netto": -0.01787,
+   "contro_spy": 0.01411
+  },
+  {
+   "ticker": "BOF",
+   "ipo": "2023-06-21",
+   "fatto": false,
+   "motivo": "prezzo sotto 3 $"
+  },
+  {
+   "ticker": "GENK",
+   "ipo": "2023-06-29",
+   "fatto": true,
+   "giorno0": "2023-12-26",
+   "ingresso": "2023-12-18",
+   "uscita": "2023-12-27",
+   "netto": -0.03374,
+   "contro_spy": -0.02412
+  },
+  {
+   "ticker": "INTS",
+   "ipo": "2023-06-30",
+   "fatto": true,
+   "giorno0": "2023-12-27",
+   "ingresso": "2023-12-19",
+   "uscita": "2023-12-28",
+   "netto": -0.21061,
+   "contro_spy": -0.20671
+  },
+  {
+   "ticker": "KGS",
+   "ipo": "2023-06-30",
+   "fatto": true,
+   "giorno0": "2023-12-27",
+   "ingresso": "2023-12-19",
+   "uscita": "2023-12-28",
+   "netto": -0.03394,
+   "contro_spy": -0.03005
+  },
+  {
+   "ticker": "SVV",
+   "ipo": "2023-06-30",
+   "fatto": true,
+   "giorno0": "2023-12-27",
+   "ingresso": "2023-12-19",
+   "uscita": "2023-12-28",
+   "netto": -0.14248,
+   "contro_spy": -0.13859
+  },
+  {
+   "ticker": "SXTP",
+   "ipo": "2023-07-13",
+   "fatto": true,
+   "giorno0": "2024-01-09",
+   "ingresso": "2024-01-02",
+   "uscita": "2024-01-10",
+   "netto": -0.03913,
+   "contro_spy": -0.03085
+  },
+  {
+   "ticker": "APGE",
+   "ipo": "2023-07-17",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "TSBX",
+   "ipo": "2023-07-24",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "SRFM",
+   "ipo": "2023-07-26",
+   "fatto": true,
+   "giorno0": "2024-01-22",
+   "ingresso": "2024-01-12",
+   "uscita": "2024-01-23",
+   "netto": 0.04224,
+   "contro_spy": 0.0594
+  },
+  {
+   "ticker": "LQR",
+   "ipo": "2023-08-10",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "NRXS",
+   "ipo": "2023-08-11",
+   "fatto": false,
+   "motivo": "prezzo sotto 3 $"
+  },
+  {
+   "ticker": "SPGC",
+   "ipo": "2023-08-16",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "SRM",
+   "ipo": "2023-08-16",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "NMRA",
+   "ipo": "2023-09-18",
+   "fatto": true,
+   "giorno0": "2024-03-18",
+   "ingresso": "2024-03-11",
+   "uscita": "2024-03-19",
+   "netto": 0.21271,
+   "contro_spy": 0.22451
+  },
+  {
+   "ticker": "CART",
+   "ipo": "2023-09-20",
+   "fatto": true,
+   "giorno0": "2024-03-18",
+   "ingresso": "2024-03-11",
+   "uscita": "2024-03-19",
+   "netto": -0.08217,
+   "contro_spy": -0.07038
+  },
+  {
+   "ticker": "NCL",
+   "ipo": "2023-10-20",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "AIRE",
+   "ipo": "2023-10-23",
+   "fatto": true,
+   "giorno0": "2024-04-22",
+   "ingresso": "2024-04-15",
+   "uscita": "2024-04-23",
+   "netto": 0.28108,
+   "contro_spy": 0.28346
+  },
+  {
+   "ticker": "LXEO",
+   "ipo": "2023-11-06",
+   "fatto": true,
+   "giorno0": "2024-05-06",
+   "ingresso": "2024-04-29",
+   "uscita": "2024-05-07",
+   "netto": -0.10187,
+   "contro_spy": -0.08799
+  },
+  {
+   "ticker": "CRGX",
+   "ipo": "2023-11-13",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "SGN",
+   "ipo": "2023-11-15",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "SHIM",
+   "ipo": "2023-11-15",
+   "fatto": true,
+   "giorno0": "2024-05-13",
+   "ingresso": "2024-05-06",
+   "uscita": "2024-05-14",
+   "netto": 0.34135,
+   "contro_spy": 0.35438
+  },
+  {
+   "ticker": "ELAB",
+   "ipo": "2023-11-22",
+   "fatto": true,
+   "giorno0": "2024-05-20",
+   "ingresso": "2024-05-13",
+   "uscita": "2024-05-21",
+   "netto": -0.04846,
+   "contro_spy": -0.0284
+  },
+  {
+   "ticker": "INHD",
+   "ipo": "2023-12-04",
+   "fatto": true,
+   "giorno0": "2024-06-03",
+   "ingresso": "2024-05-24",
+   "uscita": "2024-06-04",
+   "netto": -0.18925,
+   "contro_spy": -0.19123
+  },
+  {
+   "ticker": "CGON",
+   "ipo": "2024-01-25",
+   "fatto": true,
+   "giorno0": "2024-07-23",
+   "ingresso": "2024-07-16",
+   "uscita": "2024-07-24",
+   "netto": 0.10819,
+   "contro_spy": 0.06636
+  },
+  {
+   "ticker": "AVBP",
+   "ipo": "2024-01-26",
+   "fatto": true,
+   "giorno0": "2024-07-24",
+   "ingresso": "2024-07-17",
+   "uscita": "2024-07-25",
+   "netto": -0.08583,
+   "contro_spy": -0.1191
+  },
+  {
+   "ticker": "BTSG",
+   "ipo": "2024-01-26",
+   "fatto": true,
+   "giorno0": "2024-07-24",
+   "ingresso": "2024-07-17",
+   "uscita": "2024-07-25",
+   "netto": -0.03025,
+   "contro_spy": -0.06352
+  },
+  {
+   "ticker": "FBLG",
+   "ipo": "2024-01-31",
+   "fatto": true,
+   "giorno0": "2024-07-29",
+   "ingresso": "2024-07-22",
+   "uscita": "2024-07-30",
+   "netto": -0.07173,
+   "contro_spy": -0.09454
+  },
+  {
+   "ticker": "GUTS",
+   "ipo": "2024-02-02",
+   "fatto": true,
+   "giorno0": "2024-07-31",
+   "ingresso": "2024-07-24",
+   "uscita": "2024-08-01",
+   "netto": 0.2882,
+   "contro_spy": 0.29149
+  },
+  {
+   "ticker": "ANRO",
+   "ipo": "2024-02-05",
+   "fatto": true,
+   "giorno0": "2024-08-05",
+   "ingresso": "2024-07-29",
+   "uscita": "2024-08-06",
+   "netto": 0.26663,
+   "contro_spy": 0.22512
+  },
+  {
+   "ticker": "AHR",
+   "ipo": "2024-02-08",
+   "fatto": true,
+   "giorno0": "2024-08-06",
+   "ingresso": "2024-07-30",
+   "uscita": "2024-08-07",
+   "netto": -0.01122,
+   "contro_spy": -0.05428
+  },
+  {
+   "ticker": "KYTX",
+   "ipo": "2024-02-08",
+   "fatto": true,
+   "giorno0": "2024-08-06",
+   "ingresso": "2024-07-30",
+   "uscita": "2024-08-07",
+   "netto": 0.19229,
+   "contro_spy": 0.14922
+  },
+  {
+   "ticker": "PMNT",
+   "ipo": "2024-02-09",
+   "fatto": false,
+   "motivo": "prezzo sotto 3 $"
+  },
+  {
+   "ticker": "MGX",
+   "ipo": "2024-02-12",
+   "fatto": true,
+   "giorno0": "2024-08-12",
+   "ingresso": "2024-08-05",
+   "uscita": "2024-08-13",
+   "netto": 0.10685,
+   "contro_spy": 0.15451
+  },
+  {
+   "ticker": "CHRO",
+   "ipo": "2024-02-20",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "VHAI",
+   "ipo": "2024-02-23",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "SMXT",
+   "ipo": "2024-02-28",
+   "fatto": true,
+   "giorno0": "2024-08-26",
+   "ingresso": "2024-08-19",
+   "uscita": "2024-08-27",
+   "netto": 0.15905,
+   "contro_spy": 0.16254
+  },
+  {
+   "ticker": "ALAB",
+   "ipo": "2024-03-21",
+   "fatto": true,
+   "giorno0": "2024-09-17",
+   "ingresso": "2024-09-10",
+   "uscita": "2024-09-18",
+   "netto": -0.22253,
+   "contro_spy": -0.19955
+  },
+  {
+   "ticker": "RDDT",
+   "ipo": "2024-03-21",
+   "fatto": true,
+   "giorno0": "2024-09-17",
+   "ingresso": "2024-09-10",
+   "uscita": "2024-09-18",
+   "netto": -0.1294,
+   "contro_spy": -0.10642
+  },
+  {
+   "ticker": "BOLD",
+   "ipo": "2024-03-28",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "MAMO",
+   "ipo": "2024-04-03",
+   "fatto": true,
+   "giorno0": "2024-09-30",
+   "ingresso": "2024-09-23",
+   "uscita": "2024-10-01",
+   "netto": 0.0232,
+   "contro_spy": 0.02136
+  },
+  {
+   "ticker": "PACS",
+   "ipo": "2024-04-12",
+   "fatto": true,
+   "giorno0": "2024-10-09",
+   "ingresso": "2024-10-02",
+   "uscita": "2024-10-10",
+   "netto": -0.00023,
+   "contro_spy": 0.01255
+  },
+  {
+   "ticker": "CTRI",
+   "ipo": "2024-04-18",
+   "fatto": true,
+   "giorno0": "2024-10-15",
+   "ingresso": "2024-10-08",
+   "uscita": "2024-10-16",
+   "netto": -0.16888,
+   "contro_spy": -0.15295
+  },
+  {
+   "ticker": "IBTA",
+   "ipo": "2024-04-18",
+   "fatto": true,
+   "giorno0": "2024-10-15",
+   "ingresso": "2024-10-08",
+   "uscita": "2024-10-16",
+   "netto": -0.10161,
+   "contro_spy": -0.08568
+  },
+  {
+   "ticker": "SERV",
+   "ipo": "2024-04-19",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "LOAR",
+   "ipo": "2024-04-26",
+   "fatto": true,
+   "giorno0": "2024-10-23",
+   "ingresso": "2024-10-16",
+   "uscita": "2024-10-24",
+   "netto": -0.05448,
+   "contro_spy": -0.05974
+  },
+  {
+   "ticker": "NNE",
+   "ipo": "2024-05-09",
+   "fatto": true,
+   "giorno0": "2024-11-05",
+   "ingresso": "2024-10-29",
+   "uscita": "2024-11-06",
+   "netto": 0.07852,
+   "contro_spy": 0.09445
+  },
+  {
+   "ticker": "PAL",
+   "ipo": "2024-05-10",
+   "fatto": true,
+   "giorno0": "2024-11-06",
+   "ingresso": "2024-10-30",
+   "uscita": "2024-11-07",
+   "netto": -0.11552,
+   "contro_spy": -0.08862
+  },
+  {
+   "ticker": "SVCO",
+   "ipo": "2024-05-10",
+   "fatto": true,
+   "giorno0": "2024-11-06",
+   "ingresso": "2024-10-30",
+   "uscita": "2024-11-07",
+   "netto": -0.06775,
+   "contro_spy": -0.04085
+  },
+  {
+   "ticker": "BTOC",
+   "ipo": "2024-05-15",
+   "fatto": true,
+   "giorno0": "2024-11-11",
+   "ingresso": "2024-11-04",
+   "uscita": "2024-11-12",
+   "netto": 0.0835,
+   "contro_spy": 0.13104
+  },
+  {
+   "ticker": "KDLY",
+   "ipo": "2024-05-15",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "BOW",
+   "ipo": "2024-05-24",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "FLYE",
+   "ipo": "2024-06-05",
+   "fatto": true,
+   "giorno0": "2024-12-02",
+   "ingresso": "2024-11-22",
+   "uscita": "2024-12-03",
+   "netto": 0.03009,
+   "contro_spy": 0.04419
+  },
+  {
+   "ticker": "RAPP",
+   "ipo": "2024-06-07",
+   "fatto": true,
+   "giorno0": "2024-12-04",
+   "ingresso": "2024-11-26",
+   "uscita": "2024-12-05",
+   "netto": 0.08266,
+   "contro_spy": 0.09266
+  },
+  {
+   "ticker": "WAY",
+   "ipo": "2024-06-07",
+   "fatto": true,
+   "giorno0": "2024-12-04",
+   "ingresso": "2024-11-26",
+   "uscita": "2024-12-05",
+   "netto": 0.01008,
+   "contro_spy": 0.02009
+  },
+  {
+   "ticker": "TBN",
+   "ipo": "2024-06-27",
+   "fatto": true,
+   "giorno0": "2024-12-24",
+   "ingresso": "2024-12-17",
+   "uscita": "2024-12-26",
+   "netto": -0.11523,
+   "contro_spy": -0.11676
+  },
+  {
+   "ticker": "WBTN",
+   "ipo": "2024-06-27",
+   "fatto": true,
+   "giorno0": "2024-12-24",
+   "ingresso": "2024-12-17",
+   "uscita": "2024-12-26",
+   "netto": -0.05806,
+   "contro_spy": -0.05959
+  },
+  {
+   "ticker": "ALMS",
+   "ipo": "2024-06-28",
+   "fatto": true,
+   "giorno0": "2024-12-26",
+   "ingresso": "2024-12-18",
+   "uscita": "2024-12-27",
+   "netto": 0.03389,
+   "contro_spy": 0.0522
+  },
+  {
+   "ticker": "LSH",
+   "ipo": "2024-06-28",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "ARDT",
+   "ipo": "2024-07-18",
+   "fatto": true,
+   "giorno0": "2025-01-14",
+   "ingresso": "2025-01-06",
+   "uscita": "2025-01-15",
+   "netto": 0.12317,
+   "contro_spy": 0.11883
+  },
+  {
+   "ticker": "ARTV",
+   "ipo": "2024-07-22",
+   "fatto": true,
+   "giorno0": "2025-01-21",
+   "ingresso": "2025-01-13",
+   "uscita": "2025-01-22",
+   "netto": 0.13491,
+   "contro_spy": 0.17799
+  },
+  {
+   "ticker": "CON",
+   "ipo": "2024-07-26",
+   "fatto": true,
+   "giorno0": "2025-01-22",
+   "ingresso": "2025-01-14",
+   "uscita": "2025-01-23",
+   "netto": -0.1663,
+   "contro_spy": -0.11896
+  },
+  {
+   "ticker": "LINE",
+   "ipo": "2024-07-26",
+   "fatto": true,
+   "giorno0": "2025-01-22",
+   "ingresso": "2025-01-14",
+   "uscita": "2025-01-23",
+   "netto": -0.08996,
+   "contro_spy": -0.04263
+  },
+  {
+   "ticker": "ACTU",
+   "ipo": "2024-08-13",
+   "fatto": true,
+   "giorno0": "2025-02-10",
+   "ingresso": "2025-02-03",
+   "uscita": "2025-02-11",
+   "netto": 0.13103,
+   "contro_spy": 0.14364
+  },
+  {
+   "ticker": "SPAI",
+   "ipo": "2024-08-29",
+   "fatto": true,
+   "giorno0": "2025-02-25",
+   "ingresso": "2025-02-18",
+   "uscita": "2025-02-26",
+   "netto": -0.06541,
+   "contro_spy": -0.09313
+  },
+  {
+   "ticker": "BCAX",
+   "ipo": "2024-09-13",
+   "fatto": true,
+   "giorno0": "2025-03-12",
+   "ingresso": "2025-03-05",
+   "uscita": "2025-03-13",
+   "netto": 0.09282,
+   "contro_spy": 0.03856
+  },
+  {
+   "ticker": "ZBIO",
+   "ipo": "2024-09-13",
+   "fatto": true,
+   "giorno0": "2025-03-12",
+   "ingresso": "2025-03-05",
+   "uscita": "2025-03-13",
+   "netto": -0.26431,
+   "contro_spy": -0.31858
+  },
+  {
+   "ticker": "IBO",
+   "ipo": "2024-09-17",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "KAPA",
+   "ipo": "2024-09-17",
+   "fatto": true,
+   "giorno0": "2025-03-17",
+   "ingresso": "2025-03-10",
+   "uscita": "2025-03-18",
+   "netto": -0.03283,
+   "contro_spy": -0.03204
+  },
+  {
+   "ticker": "BIOA",
+   "ipo": "2024-09-26",
+   "fatto": true,
+   "giorno0": "2025-03-25",
+   "ingresso": "2025-03-18",
+   "uscita": "2025-03-26",
+   "netto": 0.05118,
+   "contro_spy": 0.06772
+  },
+  {
+   "ticker": "GRDN",
+   "ipo": "2024-09-26",
+   "fatto": true,
+   "giorno0": "2025-03-25",
+   "ingresso": "2025-03-18",
+   "uscita": "2025-03-26",
+   "netto": 0.03575,
+   "contro_spy": 0.0523
+  },
+  {
+   "ticker": "BKV",
+   "ipo": "2024-09-27",
+   "fatto": true,
+   "giorno0": "2025-03-26",
+   "ingresso": "2025-03-19",
+   "uscita": "2025-03-27",
+   "netto": 0.0042,
+   "contro_spy": 0.00712
+  },
+  {
+   "ticker": "LGCY",
+   "ipo": "2024-09-27",
+   "fatto": true,
+   "giorno0": "2025-03-26",
+   "ingresso": "2025-03-19",
+   "uscita": "2025-03-27",
+   "netto": 0.038,
+   "contro_spy": 0.04092
+  },
+  {
+   "ticker": "ZENA",
+   "ipo": "2024-09-30",
+   "fatto": false,
+   "motivo": "prezzo sotto 3 $"
+  },
+  {
+   "ticker": "FVR",
+   "ipo": "2024-10-02",
+   "fatto": true,
+   "giorno0": "2025-03-31",
+   "ingresso": "2025-03-24",
+   "uscita": "2025-04-01",
+   "netto": 0.03603,
+   "contro_spy": 0.01319
+  },
+  {
+   "ticker": "SARO",
+   "ipo": "2024-10-02",
+   "fatto": true,
+   "giorno0": "2025-03-31",
+   "ingresso": "2025-03-24",
+   "uscita": "2025-04-01",
+   "netto": 0.05715,
+   "contro_spy": 0.03432
+  },
+  {
+   "ticker": "KLC",
+   "ipo": "2024-10-09",
+   "fatto": true,
+   "giorno0": "2025-04-07",
+   "ingresso": "2025-03-31",
+   "uscita": "2025-04-08",
+   "netto": 0.03142,
+   "contro_spy": -0.08105
+  },
+  {
+   "ticker": "CAMP",
+   "ipo": "2024-10-11",
+   "fatto": true,
+   "giorno0": "2025-04-09",
+   "ingresso": "2025-04-02",
+   "uscita": "2025-04-10",
+   "netto": 0.39426,
+   "contro_spy": 0.32351
+  },
+  {
+   "ticker": "CBLL",
+   "ipo": "2024-10-11",
+   "fatto": true,
+   "giorno0": "2025-04-09",
+   "ingresso": "2025-04-02",
+   "uscita": "2025-04-10",
+   "netto": 0.41048,
+   "contro_spy": 0.33973
+  },
+  {
+   "ticker": "UPB",
+   "ipo": "2024-10-11",
+   "fatto": true,
+   "giorno0": "2025-04-09",
+   "ingresso": "2025-04-02",
+   "uscita": "2025-04-10",
+   "netto": 0.00387,
+   "contro_spy": -0.06688
+  },
+  {
+   "ticker": "ROLR",
+   "ipo": "2024-10-23",
+   "fatto": false,
+   "motivo": "prezzo sotto 3 $"
+  },
+  {
+   "ticker": "INGM",
+   "ipo": "2024-10-24",
+   "fatto": true,
+   "giorno0": "2025-04-22",
+   "ingresso": "2025-04-14",
+   "uscita": "2025-04-23",
+   "netto": -0.07484,
+   "contro_spy": -0.08171
+  },
+  {
+   "ticker": "SEPN",
+   "ipo": "2024-10-25",
+   "fatto": true,
+   "giorno0": "2025-04-23",
+   "ingresso": "2025-04-15",
+   "uscita": "2025-04-24",
+   "netto": -0.03703,
+   "contro_spy": -0.02014
+  },
+  {
+   "ticker": "IZTC",
+   "ipo": "2024-11-12",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "CASK",
+   "ipo": "2024-11-25",
+   "fatto": false,
+   "motivo": "primo prezzo lontano dall'IPO"
+  },
+  {
+   "ticker": "VENU",
+   "ipo": "2024-11-27",
+   "fatto": true,
+   "giorno0": "2025-05-27",
+   "ingresso": "2025-05-19",
+   "uscita": "2025-05-28",
+   "netto": -0.25375,
+   "contro_spy": -0.26572
+  },
+  {
+   "ticker": "JUNS",
+   "ipo": "2024-12-02",
+   "fatto": true,
+   "giorno0": "2025-06-02",
+   "ingresso": "2025-05-23",
+   "uscita": "2025-06-03",
+   "netto": -0.38097,
+   "contro_spy": -0.35165
+  },
+  {
+   "ticker": "ZSPC",
+   "ipo": "2024-12-06",
+   "fatto": true,
+   "giorno0": "2025-06-04",
+   "ingresso": "2025-05-28",
+   "uscita": "2025-06-05",
+   "netto": 0.01778,
+   "contro_spy": 0.02683
+  },
+  {
+   "ticker": "AVR",
+   "ipo": "2024-12-13",
+   "fatto": true,
+   "giorno0": "2025-06-11",
+   "ingresso": "2025-06-04",
+   "uscita": "2025-06-12",
+   "netto": -0.03743,
+   "contro_spy": -0.0243
+  },
+  {
+   "ticker": "TOPP",
+   "ipo": "2025-01-22",
+   "fatto": true,
+   "giorno0": "2025-07-21",
+   "ingresso": "2025-07-14",
+   "uscita": "2025-07-22",
+   "netto": -0.03381,
+   "contro_spy": -0.02733
+  },
+  {
+   "ticker": "BBNX",
+   "ipo": "2025-01-31",
+   "fatto": true,
+   "giorno0": "2025-07-30",
+   "ingresso": "2025-07-23",
+   "uscita": "2025-07-31",
+   "netto": -0.14676,
+   "contro_spy": -0.15012
+  },
+  {
+   "ticker": "MAZE",
+   "ipo": "2025-01-31",
+   "fatto": true,
+   "giorno0": "2025-07-30",
+   "ingresso": "2025-07-23",
+   "uscita": "2025-07-31",
+   "netto": 0.15383,
+   "contro_spy": 0.15047
+  },
+  {
+   "ticker": "MTSR",
+   "ipo": "2025-01-31",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "SION",
+   "ipo": "2025-02-07",
+   "fatto": true,
+   "giorno0": "2025-08-06",
+   "ingresso": "2025-07-30",
+   "uscita": "2025-08-07",
+   "netto": 0.01648,
+   "contro_spy": 0.013
+  },
+  {
+   "ticker": "AARD",
+   "ipo": "2025-02-13",
+   "fatto": true,
+   "giorno0": "2025-08-12",
+   "ingresso": "2025-08-05",
+   "uscita": "2025-08-13",
+   "netto": 0.09757,
+   "contro_spy": 0.12451
+  },
+  {
+   "ticker": "AGH",
+   "ipo": "2025-02-13",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "KRMN",
+   "ipo": "2025-02-13",
+   "fatto": true,
+   "giorno0": "2025-08-12",
+   "ingresso": "2025-08-05",
+   "uscita": "2025-08-13",
+   "netto": -0.03858,
+   "contro_spy": -0.01163
+  },
+  {
+   "ticker": "NPB",
+   "ipo": "2025-02-14",
+   "fatto": true,
+   "giorno0": "2025-08-13",
+   "ingresso": "2025-08-06",
+   "uscita": "2025-08-14",
+   "netto": -0.11548,
+   "contro_spy": -0.09624
+  },
+  {
+   "ticker": "SAIL",
+   "ipo": "2025-02-14",
+   "fatto": true,
+   "giorno0": "2025-08-13",
+   "ingresso": "2025-08-06",
+   "uscita": "2025-08-14",
+   "netto": 0.01026,
+   "contro_spy": 0.02949
+  },
+  {
+   "ticker": "XHLD",
+   "ipo": "2025-02-14",
+   "fatto": true,
+   "giorno0": "2025-08-13",
+   "ingresso": "2025-08-06",
+   "uscita": "2025-08-14",
+   "netto": 0.04556,
+   "contro_spy": 0.06479
+  },
+  {
+   "ticker": "WGRX",
+   "ipo": "2025-02-21",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "ADVB",
+   "ipo": "2025-03-06",
+   "fatto": true,
+   "giorno0": "2025-09-02",
+   "ingresso": "2025-08-25",
+   "uscita": "2025-09-03",
+   "netto": 0.0525,
+   "contro_spy": 0.05448
+  },
+  {
+   "ticker": "TBH",
+   "ipo": "2025-03-07",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "MWYN",
+   "ipo": "2025-03-12",
+   "fatto": false,
+   "motivo": "prezzo sotto 3 $"
+  },
+  {
+   "ticker": "NTHI",
+   "ipo": "2025-03-25",
+   "fatto": true,
+   "giorno0": "2025-09-22",
+   "ingresso": "2025-09-15",
+   "uscita": "2025-09-23",
+   "netto": -0.20157,
+   "contro_spy": -0.19531
+  },
+  {
+   "ticker": "SMA",
+   "ipo": "2025-04-02",
+   "fatto": true,
+   "giorno0": "2025-09-29",
+   "ingresso": "2025-09-22",
+   "uscita": "2025-09-30",
+   "netto": -0.03202,
+   "contro_spy": -0.03301
+  },
+  {
+   "ticker": "FATN",
+   "ipo": "2025-04-07",
+   "fatto": true,
+   "giorno0": "2025-10-06",
+   "ingresso": "2025-09-29",
+   "uscita": "2025-10-07",
+   "netto": -0.01949,
+   "contro_spy": -0.0113
+  },
+  {
+   "ticker": "ATHR",
+   "ipo": "2025-04-11",
+   "fatto": true,
+   "giorno0": "2025-10-08",
+   "ingresso": "2025-10-01",
+   "uscita": "2025-10-09",
+   "netto": 0.06125,
+   "contro_spy": 0.0653
+  },
+  {
+   "ticker": "AII",
+   "ipo": "2025-05-08",
+   "fatto": true,
+   "giorno0": "2025-11-04",
+   "ingresso": "2025-10-28",
+   "uscita": "2025-11-05",
+   "netto": -0.04368,
+   "contro_spy": -0.05748
+  },
+  {
+   "ticker": "APUS",
+   "ipo": "2025-05-09",
+   "fatto": true,
+   "giorno0": "2025-11-05",
+   "ingresso": "2025-10-29",
+   "uscita": "2025-11-06",
+   "netto": -0.24842,
+   "contro_spy": -0.27327
+  },
+  {
+   "ticker": "ARAI",
+   "ipo": "2025-05-15",
+   "fatto": true,
+   "giorno0": "2025-11-11",
+   "ingresso": "2025-11-04",
+   "uscita": "2025-11-12",
+   "netto": 0.16284,
+   "contro_spy": 0.17489
+  },
+  {
+   "ticker": "OMDA",
+   "ipo": "2025-06-09",
+   "fatto": true,
+   "giorno0": "2025-12-08",
+   "ingresso": "2025-12-01",
+   "uscita": "2025-12-09",
+   "netto": 0.15444,
+   "contro_spy": 0.15851
+  },
+  {
+   "ticker": "ASIC",
+   "ipo": "2025-06-11",
+   "fatto": true,
+   "giorno0": "2025-12-08",
+   "ingresso": "2025-12-01",
+   "uscita": "2025-12-09",
+   "netto": -0.02504,
+   "contro_spy": -0.02097
+  },
+  {
+   "ticker": "AIRO",
+   "ipo": "2025-06-16",
+   "fatto": true,
+   "giorno0": "2025-12-15",
+   "ingresso": "2025-12-08",
+   "uscita": "2025-12-16",
+   "netto": 0.19803,
+   "contro_spy": 0.19107
+  },
+  {
+   "ticker": "SLDE",
+   "ipo": "2025-06-18",
+   "fatto": true,
+   "giorno0": "2025-12-15",
+   "ingresso": "2025-12-08",
+   "uscita": "2025-12-16",
+   "netto": -0.10897,
+   "contro_spy": -0.11594
+  },
+  {
+   "ticker": "CAI",
+   "ipo": "2025-06-20",
+   "fatto": true,
+   "giorno0": "2025-12-17",
+   "ingresso": "2025-12-10",
+   "uscita": "2025-12-18",
+   "netto": -0.03804,
+   "contro_spy": -0.05419
+  },
+  {
+   "ticker": "CV",
+   "ipo": "2025-07-03",
+   "fatto": true,
+   "giorno0": "2025-12-30",
+   "ingresso": "2025-12-22",
+   "uscita": "2025-12-31",
+   "netto": 0.17335,
+   "contro_spy": 0.1691
+  },
+  {
+   "ticker": "LHAI",
+   "ipo": "2025-07-25",
+   "fatto": true,
+   "giorno0": "2026-01-21",
+   "ingresso": "2026-01-13",
+   "uscita": "2026-01-22",
+   "netto": 0.69647,
+   "contro_spy": 0.68957
+  },
+  {
+   "ticker": "AMBQ",
+   "ipo": "2025-07-31",
+   "fatto": true,
+   "giorno0": "2026-01-27",
+   "ingresso": "2026-01-20",
+   "uscita": "2026-01-28",
+   "netto": 0.0006,
+   "contro_spy": 0.02693
+  },
+  {
+   "ticker": "FIG",
+   "ipo": "2025-07-31",
+   "fatto": true,
+   "giorno0": "2026-01-27",
+   "ingresso": "2026-01-20",
+   "uscita": "2026-01-28",
+   "netto": -0.09285,
+   "contro_spy": -0.06652
+  },
+  {
+   "ticker": "SI",
+   "ipo": "2025-08-01",
+   "fatto": true,
+   "giorno0": "2026-01-28",
+   "ingresso": "2026-01-21",
+   "uscita": "2026-01-29",
+   "netto": -0.00166,
+   "contro_spy": 0.01094
+  },
+  {
+   "ticker": "HTFL",
+   "ipo": "2025-08-08",
+   "fatto": true,
+   "giorno0": "2026-02-04",
+   "ingresso": "2026-01-28",
+   "uscita": "2026-02-05",
+   "netto": 0.15431,
+   "contro_spy": 0.12871
+  },
+  {
+   "ticker": "MIAX",
+   "ipo": "2025-08-14",
+   "fatto": true,
+   "giorno0": "2026-02-10",
+   "ingresso": "2026-02-03",
+   "uscita": "2026-02-11",
+   "netto": -0.01146,
+   "contro_spy": -0.00794
+  },
+  {
+   "ticker": "NUTR",
+   "ipo": "2025-08-15",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "LBRX",
+   "ipo": "2025-09-12",
+   "fatto": true,
+   "giorno0": "2026-03-11",
+   "ingresso": "2026-03-04",
+   "uscita": "2026-03-12",
+   "netto": -0.03213,
+   "contro_spy": -0.05997
+  },
+  {
+   "ticker": "FRMI",
+   "ipo": "2025-10-01",
+   "fatto": true,
+   "giorno0": "2026-03-30",
+   "ingresso": "2026-03-23",
+   "uscita": "2026-03-31",
+   "netto": 0.18225,
+   "contro_spy": 0.17456
+  },
+  {
+   "ticker": "CBK",
+   "ipo": "2025-10-02",
+   "fatto": true,
+   "giorno0": "2026-03-31",
+   "ingresso": "2026-03-24",
+   "uscita": "2026-04-01",
+   "netto": -0.07344,
+   "contro_spy": -0.07029
+  },
+  {
+   "ticker": "TTRX",
+   "ipo": "2025-10-08",
+   "fatto": true,
+   "giorno0": "2026-04-06",
+   "ingresso": "2026-03-27",
+   "uscita": "2026-04-07",
+   "netto": 0.0189,
+   "contro_spy": 0.05853
+  },
+  {
+   "ticker": "ALH",
+   "ipo": "2025-10-09",
+   "fatto": true,
+   "giorno0": "2026-04-07",
+   "ingresso": "2026-03-30",
+   "uscita": "2026-04-08",
+   "netto": -0.21821,
+   "contro_spy": -0.14852
+  },
+  {
+   "ticker": "PXED",
+   "ipo": "2025-10-09",
+   "fatto": true,
+   "giorno0": "2026-04-07",
+   "ingresso": "2026-03-30",
+   "uscita": "2026-04-08",
+   "netto": 0.00598,
+   "contro_spy": 0.07567
+  },
+  {
+   "ticker": "XZO",
+   "ipo": "2025-11-05",
+   "fatto": true,
+   "giorno0": "2026-05-04",
+   "ingresso": "2026-04-27",
+   "uscita": "2026-05-05",
+   "netto": -0.06569,
+   "contro_spy": -0.05367
+  },
+  {
+   "ticker": "OTH",
+   "ipo": "2025-11-14",
+   "fatto": false,
+   "motivo": "nessun prezzo"
+  },
+  {
+   "ticker": "PARK",
+   "ipo": "2025-12-03",
+   "fatto": true,
+   "giorno0": "2026-06-01",
+   "ingresso": "2026-05-22",
+   "uscita": "2026-06-02",
+   "netto": -0.08427,
+   "contro_spy": -0.06559
+  },
+  {
+   "ticker": "LMRI",
+   "ipo": "2025-12-12",
+   "fatto": true,
+   "giorno0": "2026-06-10",
+   "ingresso": "2026-06-03",
+   "uscita": "2026-06-11",
+   "netto": -0.23523,
+   "contro_spy": -0.25708
+  },
+  {
+   "ticker": "WLTH",
+   "ipo": "2025-12-12",
+   "fatto": true,
+   "giorno0": "2026-06-10",
+   "ingresso": "2026-06-03",
+   "uscita": "2026-06-11",
+   "netto": 0.24,
+   "contro_spy": 0.21815
+  },
+  {
+   "ticker": "MDLN",
+   "ipo": "2025-12-18",
+   "fatto": true,
+   "giorno0": "2026-06-16",
+   "ingresso": "2026-06-09",
+   "uscita": "2026-06-17",
+   "netto": -0.02139,
+   "contro_spy": -0.01608
+  }
+ ]
+}

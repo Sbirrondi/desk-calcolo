@@ -1,0 +1,59 @@
+name: Sensori del mattino
+
+# Catene di opzioni dei simboli USA di config/simboli_mercato.txt (tutti, in ordine alfabetico), quote Polymarket sugli
+# eventi macro e rotazione dei settori (config/settori.yaml). Solo dati di mercato pubblici.
+on:
+  workflow_dispatch:
+  workflow_run:                # subito dopo le chiusure: i cron di GitHub a volte non partono
+    workflows: ["Chiusure del mattino"]
+    types: [completed]
+  schedule:
+    - cron: "43 5 * * 1-5"   # riserva, prima che il desk legga i file (06:38)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sensori
+  cancel-in-progress: false
+
+jobs:
+  sensori:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e .
+      - name: Salta la riserva se il giro di oggi c'è già, con le opzioni
+        id: guardia
+        run: |
+          if [ "${{ github.event_name }}" != "workflow_dispatch" ] && grep -q "\"data\": \"$(date -u +%F)\"" dati/alternativi/ultimo.json 2>/dev/null && ! grep -q "\"opzioni\": \[\]" dati/alternativi/ultimo.json; then
+            echo "fatto=si" >> "$GITHUB_OUTPUT"; else echo "fatto=no" >> "$GITHUB_OUTPUT"; fi
+      - name: Opzioni, Polymarket e settori
+        if: steps.guardia.outputs.fatto != 'si'
+        run: desk sensori-pubblici
+      - name: Salva
+        if: steps.guardia.outputs.fatto != 'si'
+        run: |
+          git config user.name "ai-desk-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          desk indice-corsa --flusso sensori.yml --esito success --da-git  # B-166: corsa per l'Hub
+          git add dati/alternativi dati/settori
+          git add dati/indice-hub/
+          if git diff --cached --quiet; then echo "Niente da salvare."; exit 0; fi
+          git commit -m "Sensori del mattino $(date -u +%Y-%m-%d)"
+          ok=; for i in 1 2 3; do git pull --rebase -X theirs && git push && ok=1 && break; git rebase --abort || true; sleep 5; done; [ -n "$ok" ]  # corse incrociate: vince la più recente; senza push la corsa fallisce
+      - name: Segna la corsa non riuscita per l'Hub (B-166)
+        if: failure() || cancelled()
+        run: |
+          git config user.name "ai-desk-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git stash -u -q || true
+          desk indice-corsa --flusso sensori.yml --esito ${{ job.status }} || exit 0
+          git add dati/indice-hub/ && git commit -q -m "Corsa non riuscita: sensori.yml $(date -u +%Y-%m-%d)" || exit 0
+          ok=; for i in 1 2 3; do git pull --rebase -X theirs && git push && ok=1 && break; git rebase --abort || true; sleep 5; done; [ -n "$ok" ]  # corse incrociate: vince la più recente; senza push la corsa fallisce

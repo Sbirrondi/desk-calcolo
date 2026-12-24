@@ -216,3 +216,38 @@ def test_cli_solo_trade(desk, capsys):
     radice, csv = desk
     assert main(["paper", "--csv", str(csv), "--oggi", "2026-12-11", "--solo-trade"]) == 0
     assert "kss" in capsys.readouterr().out and not (radice / "dati" / "paper" / "ultimo.md").exists()
+
+
+def test_colonna_con_i_costi_della_mappa_e_segno_non_comprabile(desk):
+    """24/12: accanto al risultato del paper, lo stesso con l'andata e ritorno della mappa sull'ordine vero; il
+    rendimento del paper non cambia. TQQQ (ETF USA a leva) è segnato come non comprabile da un conto UE."""
+    radice, csv = desk
+    leva = BLOCCO_SPY.replace("ticker: SPY", "ticker: TQQQ")
+    _strategia(radice, "leva", "promossa → paper trading", leva)
+    src = pd.read_csv(csv / "SPY.csv")
+    src.to_csv(csv / "TQQQ.csv", index=False)
+    blocco = ("```backtest\ncomponenti: [spy.md, leva.md]\nregola: rischio_pari\n"
+              "parametri: {vol_finestra: 20, ribilancio: 5}\ncosti_bps: 5\n```")
+    _strategia(radice, "combo", "promossa → paper trading", blocco)
+    config = carica_config()
+    paper.esegui(config, date(2026, 11, 2), csv)
+    e = paper.esegui(config, date(2026, 12, 11), csv)
+    per = {x["nome"]: x for x in e["strategie"]}
+    spy, multi, leva, combo = per["spy"], per["multi"], per["leva"], per["combo"]
+    assert spy["trade"] > 0 and not spy["non_comprabile_ue"]
+    # SPY a 1.000 € si compra come S&P 500 UCITS su Xetra: (2,19/1000 + 1 pb) × 2 = 0,458% a giro contro 0,20% della scheda
+    cm = spy["costi_mappa"]
+    assert cm["gambe"] == 1 and cm["ordine_eur"] == 1000
+    assert cm["andata_ritorno_mappa"] == pytest.approx(2 * (2.19 / 1000 + 0.0001))
+    assert spy["rendimento_costi_mappa"] == pytest.approx(
+        spy["rendimento"] - spy["trade"] * (cm["andata_ritorno_mappa"] - 0.002))
+    assert multi["costi_mappa"]["gambe"] == 2 and multi["costi_mappa"]["ordine_eur"] == 500
+    assert leva["non_comprabile_ue"] and leva["costi_mappa"]["non_comprabili_ue"] == ["TQQQ"]
+    assert leva.get("rendimento_costi_mappa") is None
+    assert combo["non_comprabile_ue"] and combo["costi_mappa"]["non_comprabili_ue"] == ["TQQQ"]
+    assert combo["rendimento_costi_mappa"] < combo["rendimento"]
+    md = (radice / "dati" / "paper" / "ultimo.md").read_text(encoding="utf-8")
+    assert "| Con i costi della mappa |" in md
+    riga_leva = next(r for r in md.splitlines() if r.startswith("|") and "| leva" in r)
+    assert "⛔ *non comprabile da un conto UE* (TQQQ: versione comprabile con QQQ3" in riga_leva and "| n.d. |" in riga_leva
+    assert "non è replicabile così com'è" in md

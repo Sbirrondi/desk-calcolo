@@ -273,3 +273,39 @@ previsioni:
   scritta: *id001
   ff_titolo: Industrial Production m/m
   perche: Due cali di fila (ottobre e novembre); nessun motivo forte per scostarsi dal caso.
+- id: lavoro-dic-negativi
+  evento: lavoro USA di dicembre (8/1/2027)
+  data_evento: 2027-01-08
+  serie: PAYEMS
+  osservazione: '2026-12-01'
+  precedente: '2026-11-01'
+  misura: variazione
+  decimali: 0
+  confronto: <
+  soglia: 0
+  p_desk: 0.2
+  p_caso: 0.33
+  p_mercato: null
+  motivo: calibrazione
+  scritta: 2026-12-23
+  ff_titolo: Non-Farm Employment Change
+  perche: Due dei tre ultimi mesi vicini a zero (+3 e −6 mila); Polymarket il 23/12 dava 0,13 a un dato negativo. Esito
+    di coda della mappa di gennaio (analisi/claude/2026-12-23-esiti-eventi-gennaio.md); stesso evento, stesso caso.
+- id: cpi-dic-core-basso
+  evento: CPI USA di dicembre (13/1/2027)
+  data_evento: 2027-01-13
+  serie: CPILFESL
+  osservazione: '2026-12-01'
+  precedente: '2026-11-01'
+  misura: variazione_pct
+  decimali: 1
+  confronto: <=
+  soglia: 0.1
+  p_desk: 0.2
+  p_caso: 0.12
+  p_mercato: null
+  motivo: calibrazione
+  scritta: 2026-12-23
+  ff_titolo: Core CPI m/m
+  perche: Core di novembre +0,24%; Polymarket il 23/12 dava 0,34 a «0,1% o meno». Il desk sta sotto il mercato senza un motivo
+    forte (novembre era 0,2, non 0,1), quindi è calibrazione. Stesso evento, stesso caso.

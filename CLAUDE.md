@@ -13,6 +13,7 @@ privato), che si ferma se trova parole del portafoglio; i verdetti tornano indie
 | Backtest delle strategie | push in `idee/strategie/`, a mano | walk-forward, costi, Sharpe deflazionato; verdetto nella scheda |
 | Robustezza delle promosse | domenica 07:15 UTC, a mano | parametri vicini, sottoperiodi, costi doppi |
 | Banco di prova | sabato 21:37 UTC, a mano | tutte le regole su tutti i mercati |
+| Sensori del mattino | dopo le chiusure (lun-sab), 05:43 UTC di riserva | opzioni dei simboli USA, quote Polymarket, rotazione dei settori |
 | Test | PR e push di codice | `pytest -q` |
 
 ## Regole

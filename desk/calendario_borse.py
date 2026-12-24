@@ -5,9 +5,10 @@ calendario conosce solo i fine settimana e lo dice (`coperto`).
 """
 from __future__ import annotations
 
-from datetime import date, timedelta
+from datetime import date, datetime, time, timedelta
 from functools import lru_cache
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import yaml
 
@@ -66,3 +67,10 @@ def mezza(codice: str, g: date, cal: dict | None = None) -> bool:
 def coperto(codice: str, g: date, cal: dict | None = None) -> bool:
     cal = cal or carica()
     return codice in (CRIPTO, CAMBI) or g.year in cal["borse"][codice]["anni"]
+
+
+def wall_street_aperta(adesso: datetime) -> bool:
+    """Seduta regolare di New York in corso: 9:30-16:00 ora locale, fino alle 13:00 nelle mezze sedute."""
+    ny = adesso.astimezone(ZoneInfo("America/New_York"))
+    fine = time(13) if mezza("XNYS", ny.date()) else time(16)
+    return aperta("XNYS", ny.date()) and time(9, 30) <= ny.time() < fine
