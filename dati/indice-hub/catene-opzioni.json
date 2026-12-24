@@ -2,7 +2,7 @@
  "flusso": "catene-opzioni.yml",
  "nome": "Catene di opzioni a mercato aperto",
  "data": "2026-12-24",
- "quando_utc": "2026-12-24T14:56:31Z",
+ "quando_utc": "2026-12-24T15:08:09Z",
  "esito": "success",
  "file": [
   "dati/opzioni_catene/ultimo.json"
