@@ -2,14 +2,13 @@ name: Catene di opzioni a mercato aperto
 
 # Catene di opzioni di tutti i simboli USA di config/simboli_mercato.txt (in ordine alfabetico). A mercato chiuso Yahoo dà
 # denaro e lettera a zero: il comando controlla che Wall Street sia aperta (feste, mezze sedute, ora legale) e, se non lo è o le
-# quotazioni sono vuote, lascia il file di prima. Più partenze perché GitHub ritarda i cron: vale l'ultima a mercato aperto
-# (le mezze sedute chiudono alle 18:00 UTC).
+# quotazioni sono vuote, lascia il file di prima. Una partenza ogni due ore dal mattino presto, perché GitHub fa partire i cron con 4-8 ore di
+# ritardo (misurato a dicembre 2026): così qualcuna cade a mercato aperto con o senza ritardo, anche nelle mezze sedute
+# (14:30-18:00 UTC). Vale l'ultima buona; quelle fuori orario finiscono in un minuto senza scrivere niente.
 on:
   workflow_dispatch:
   schedule:
-    - cron: "20 15 * * 1-5"
-    - cron: "20 17 * * 1-5"
-    - cron: "20 19 * * 1-5"
+    - cron: "23 6-18/2 * * 1-5"
 
 permissions:
   contents: write
