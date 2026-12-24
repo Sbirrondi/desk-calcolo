@@ -1,0 +1,70 @@
+name: Prova equivalenti UE (temporaneo)
+on:
+  push:
+    branches: [claude/prova-equivalenti]
+permissions:
+  contents: read
+jobs:
+  prova:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q yfinance pandas numpy
+      - name: Misura
+        run: |
+          python3 - <<'PY'
+          import io, json, urllib.request
+          import numpy as np, pandas as pd, yfinance as yf
+          CBOE = "https://cdn.cboe.com/api/global/us_indices/daily_prices/{}_History.csv"
+          def cboe(n):
+              req = urllib.request.Request(CBOE.format(n), headers={"User-Agent": "Mozilla/5.0"})
+              d = pd.read_csv(io.BytesIO(urllib.request.urlopen(req, timeout=60).read()))
+              d.columns = [c.strip().upper() for c in d.columns]
+              s = pd.Series(d.iloc[:, -1].values, index=pd.to_datetime(d["DATE"]))
+              return s.astype(float).sort_index()
+          def yh(t):
+              h = yf.Ticker(t).history(period="max", auto_adjust=True)
+              if h.empty: return None, None
+              h.index = h.index.tz_localize(None).normalize()
+              return h["Close"], h
+          fx, _ = yh("EURUSD=X")
+          COPPIE = [("TQQQ", "QQQ3.L", "USD"), ("TQQQ", "QQQ3.MI", "EUR"), ("TQQQ", "LQQ.PA", "EUR"),
+                    ("SOXL", "3SEM.L", "USD"), ("SOXL", "3SEM.MI", "EUR"), ("SOXL", "3SEM.DE", "EUR"),
+                    ("cboe:BXM", "XYLE.MI", "EUR"), ("cboe:BXM", "XY7D.DE", "EUR"), ("cboe:BXMD", "XYLE.MI", "EUR"),
+                    ("cboe:PUT", "PUTW.L", "USD"), ("cboe:PUT", "PUTW.MI", "EUR"),
+                    ("cboe:CLL", "SPAH.MI", "EUR"), ("cboe:CLL", "5PAH.DE", "EUR"),
+                    ("SVXY", "VIXL.L", "USD"), ("SPY", "SPYL.DE", "EUR")]
+          out = {}
+          for o, e, val in COPPIE:
+              try:
+                  so = cboe(o.split(":")[1]) if o.startswith("cboe:") else yh(o)[0]
+                  se, h = yh(e)
+                  if se is None or so is None:
+                      print(f"{o} -> {e}: nessun dato"); out[f"{o}|{e}"] = {"dati": False}; continue
+                  if val == "EUR":
+                      se = se * fx.reindex(se.index).ffill()
+                  w = pd.concat({"o": so.resample("W-FRI").last(), "e": se.resample("W-FRI").last()}, axis=1).dropna()
+                  r = w.pct_change().dropna()
+                  r = r[(r.abs() < 0.6).all(axis=1)]
+                  n = len(r); anni = n / 52
+                  if n < 20:
+                      print(f"{o} -> {e}: solo {n} settimane"); out[f"{o}|{e}"] = {"settimane": n}; continue
+                  ao = (1 + r.o).prod() ** (1 / anni) - 1; ae = (1 + r.e).prod() ** (1 / anni) - 1
+                  c = r.corr().iloc[0, 1]; b = np.cov(r.e, r.o)[0, 1] / r.o.var()
+                  te = (r.e - r.o).std() * np.sqrt(52)
+                  vol = h["Volume"].tail(60).replace(0, np.nan)
+                  x = {"dal": str(r.index[0].date()), "al": str(r.index[-1].date()), "settimane": n,
+                       "corr": round(c, 3), "beta": round(b, 2), "annuo_orig": round(100 * ao, 2),
+                       "annuo_equiv": round(100 * ae, 2), "scarto_annuo": round(100 * (ae - ao), 2),
+                       "tracking_error": round(100 * te, 2),
+                       "ultimo_prezzo": round(float(h["Close"].iloc[-1]), 2), "ultima_data": str(h.index[-1].date()),
+                       "sedute_zero_volume_60": int(vol.isna().sum()),
+                       "volume_mediano_60": float(vol.median()) if vol.notna().any() else 0}
+                  out[f"{o}|{e}"] = x
+                  print(f"{o} -> {e} ({val}): {json.dumps(x)}")
+              except Exception as ex:
+                  print(f"{o} -> {e}: errore {type(ex).__name__}: {str(ex)[:120]}")
+          print("JSON", json.dumps(out))
+          PY
