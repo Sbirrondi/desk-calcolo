@@ -36,7 +36,11 @@ def esito(e: dict, prezzi: pd.Series, variante: str, capitale: float = CAPITALE)
     dentro = s[(s.index >= inizio) & (s.index <= scad)]
     if len(dentro) < 6:
         return {**base, "fatto": False, "motivo": "prezzi mancanti"}
-    giorno = dentro.index[-6] if variante == VARIANTI[0] else dentro.index[0]
+    # la proroga si conosce solo dopo: le 5 sedute si contano dalla scadenza scritta all'inizio
+    noti = dentro[dentro.index <= pd.Timestamp(e.get("scadenza_iniziale") or e["scadenza"])]
+    if variante == VARIANTI[0] and len(noti) < 6:
+        return {**base, "fatto": False, "motivo": "periodo iniziale più corto di 5 sedute"}
+    giorno = noti.index[-6] if variante == VARIANTI[0] else dentro.index[0]
     p = float(dentro[giorno])
     # il prezzo noto quel giorno: se la società lo alza dopo, chi ha già consegnato riceve comunque quello finale
     noto = e["prezzo"]
@@ -59,8 +63,8 @@ def esito(e: dict, prezzi: pd.Series, variante: str, capitale: float = CAPITALE)
     netto = lordo - ALIQUOTA * max(lordo, 0.0)
     fine = pd.Timestamp(e.get("pagamento") or scad + pd.Timedelta(days=12))
     giorni = (fine - giorno).days
-    # senza la precedenza: quota dei grandi, il resto venduto alla 1ª chiusura dopo la scadenza
-    dopo = s[s.index > scad]
+    # senza la precedenza: quota dei grandi; il resto resta bloccato fino al pagamento e si vende a quella chiusura
+    dopo = s[s.index >= fine]
     quota = e.get("quota_grandi")
     senza = None
     if quota is not None and not dopo.empty and not e.get("ritirata"):
@@ -72,7 +76,7 @@ def esito(e: dict, prezzi: pd.Series, variante: str, capitale: float = CAPITALE)
             "azioni": azioni, "impegno": round(costo, 2), "sconto": round(e["prezzo"] / p - 1, 4), "netto": round(netto, 2),
             "netto_ritenuta_persa": round(netto - RITENUTA_DE * incasso, 2), "giorni": giorni,
             "sp500": round(costo * METRO_ANNUO * giorni / 365, 2), "senza_precedenza": senza,
-            "quota_grandi": quota, "dopo_scadenza": round(float(dopo.iloc[0]) / p - 1, 4) if not dopo.empty else None}
+            "quota_grandi": quota, "dopo_pagamento": round(float(dopo.iloc[0]) / p - 1, 4) if not dopo.empty else None}
 
 
 def sintesi(righe: list[dict]) -> dict:
