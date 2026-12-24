@@ -411,12 +411,12 @@
    "esecuzione": "chiusura",
    "giorni": 7,
    "valore": 1001.31,
-   "rendimento": 0.0013136814546117481,
-   "rendimento_oggi": 0.0011455798269621445,
-   "max_drawdown": -0.0046686183022497385,
+   "rendimento": 0.0013136790586643077,
+   "rendimento_oggi": 0.0011455797378268583,
+   "max_drawdown": -0.004668618624967369,
    "sharpe": null,
    "compra_e_tieni": 0.004283144599510624,
-   "contro_compra_e_tieni": -0.0029694631448988957,
+   "contro_compra_e_tieni": -0.0029694655408462724,
    "curva": {
     "2026-12-15": 998.1,
     "2026-12-16": 995.33,
@@ -439,7 +439,7 @@
     "costo_in_piu": 0.016979999999999995
    },
    "non_comprabile_ue": true,
-   "rendimento_costi_mappa": -0.015666318545388247,
+   "rendimento_costi_mappa": -0.015666320941335687,
    "chiusure_stimate": {
     "EXV1.DE": [
      "2026-12-18",
@@ -1459,12 +1459,12 @@
    "esecuzione": "chiusura",
    "giorni": 2,
    "valore": 1006.73,
-   "rendimento": 0.0067288271098187025,
-   "rendimento_oggi": 0.003285243221973736,
+   "rendimento": 0.006728831290904402,
+   "rendimento_oggi": 0.0032852454805068123,
    "max_drawdown": 0.0,
    "sharpe": null,
    "compra_e_tieni": 0.0068643747573753355,
-   "contro_compra_e_tieni": -0.00013554764755667746,
+   "contro_compra_e_tieni": -0.00013554346647094917,
    "curva": {
     "2026-12-22": 1003.43,
     "2026-12-23": 1006.73
@@ -1482,7 +1482,7 @@
     "costo_in_piu": 0.04292857142857143
    },
    "non_comprabile_ue": true,
-   "rendimento_costi_mappa": -0.036199744318752725,
+   "rendimento_costi_mappa": -0.036199740137667025,
    "chiusure_stimate": {
     "EXV1.DE": [
      "2026-12-18",
@@ -1550,7 +1550,7 @@
    "giorni": 3,
    "valore": 1006.36,
    "rendimento": 0.00636090809163492,
-   "rendimento_oggi": 0.004186669591837149,
+   "rendimento_oggi": 0.004186669591837138,
    "max_drawdown": -0.002022774090752688,
    "sharpe": null,
    "compra_e_tieni": 0.011962049862790147,
@@ -1700,12 +1700,12 @@
    "esecuzione": "chiusura",
    "giorni": 7,
    "valore": 1000.74,
-   "rendimento": 0.0007434313655894087,
-   "rendimento_oggi": 0.0006460358227377219,
-   "max_drawdown": -0.0026341056517046324,
+   "rendimento": 0.000743427481747716,
+   "rendimento_oggi": 0.0006460352758138535,
+   "max_drawdown": -0.0026341043980240286,
    "sharpe": null,
    "compra_e_tieni": 0.003570416318712022,
-   "contro_compra_e_tieni": -0.002826984953122519,
+   "contro_compra_e_tieni": -0.002826988836964233,
    "curva": {
     "2026-12-15": 998.93,
     "2026-12-16": 997.37,
@@ -1728,7 +1728,7 @@
     "costo_in_piu": 0.01707
    },
    "non_comprabile_ue": true,
-   "rendimento_costi_mappa": -0.01632656863441059,
+   "rendimento_costi_mappa": -0.016326572518252282,
    "chiusure_stimate": {
     "EXV1.DE": [
      "2026-12-18",
