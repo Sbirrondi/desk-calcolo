@@ -249,5 +249,5 @@ def test_colonna_con_i_costi_della_mappa_e_segno_non_comprabile(desk):
     md = (radice / "dati" / "paper" / "ultimo.md").read_text(encoding="utf-8")
     assert "| Con i costi della mappa |" in md
     riga_leva = next(r for r in md.splitlines() if r.startswith("|") and "| leva" in r)
-    assert "⛔ *non comprabile da un conto UE* (TQQQ)" in riga_leva and "| n.d. |" in riga_leva
+    assert "⛔ *non comprabile da un conto UE* (TQQQ: versione comprabile con QQQ3" in riga_leva and "| n.d. |" in riga_leva
     assert "non è replicabile così com'è" in md

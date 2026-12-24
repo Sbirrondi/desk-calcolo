@@ -135,6 +135,18 @@ def mappa() -> list[dict]:
 # CLL, PUT) sono proxy di ricerca: si replicano solo con opzioni, non si comprano così come sono.
 NON_COMPRABILI_UE = {"TQQQ", "SOXL", "SVXY", "UVXY", "SQQQ", "VXX"}
 TASSA_FRANCIA = (".PA",)
+# Equivalente comprabile cercato il 24/12 (analisi/claude/2026-12-24-equivalenti-ue-verdetto.md): dove regge c'è una
+# versione comprabile in gara; altrimenti la strategia resta «solo misura», con il motivo.
+MOTIVI_UE = {"TQQQ": "versione comprabile con QQQ3 in gara (-qqq3)",
+             "SOXL": "3SEM, il 3x europeo, scarta 9 punti l'anno",
+             "SVXY": "nessun ETP corto sul VIX in Europa",
+             "cboeidx:BXM": "la covered call UCITS di Global X ha correlazione 0,92, sotto 0,95",
+             "cboeidx:CLL": "nessun collar mensile UCITS; il tail hedge annuo è un altro prodotto",
+             "^PUT": "il PutWrite UCITS non è più quotato"}
+
+
+def motivo_ue(simboli) -> str:
+    return "; ".join(f"{s}: {MOTIVI_UE[s]}" if s in MOTIVI_UE else s for s in simboli)
 
 
 def negoziati(strategia) -> list[str]:

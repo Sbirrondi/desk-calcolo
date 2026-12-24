@@ -455,7 +455,8 @@ def _segno_ue(x: dict) -> str:
     if not x.get("non_comprabile_ue"):
         return ""
     simboli = (x.get("costi_mappa") or {}).get("non_comprabili_ue") or []
-    return f" {SEGNO_UE} *{NON_COMPRABILE}* ({', '.join(simboli)})"
+    stato = "" if simboli == ["TQQQ"] else ", solo misura"
+    return f" {SEGNO_UE} *{NON_COMPRABILE}*{stato} ({mappa_costi.motivo_ue(simboli)})"
 
 
 def _colonna_mappa(x: dict) -> str:
@@ -501,7 +502,8 @@ def testo(esito: dict) -> str:
     if any(x.get("non_comprabile_ue") for x in esito["strategie"]):
         righe += [f"{SEGNO_UE} **{NON_COMPRABILE}**: compra strumenti che un conto UE non può comprare (ETF USA a "
                   "leva o sulla volatilità, indici CBOE che si replicano solo con opzioni). Resta in gara come "
-                  "confronto, non è replicabile così com'è.", ""]
+                  "confronto, non è replicabile così com'è. «Solo misura»: nessun equivalente comprabile che segua "
+                  "l'originale (verifica del 24/12); dove c'è, la versione comprabile è in gara accanto.", ""]
     if any(x.get("non_aggiunge_nucleo") for x in esito["strategie"]):
         righe += [f"† *{contributo_nucleo.ETICHETTA.capitalize()}*: con il 20% del conto non rende più del nucleo 70/30 e "
                   "non toglie più drawdown dei Treasury (regola del 22/12). Resta in paper, ma non si propone per il conto "
