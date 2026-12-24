@@ -34,7 +34,7 @@ def _errore(e: Exception) -> str:
 
 def _scrivi(f: Path, d: dict) -> None:
     f.parent.mkdir(parents=True, exist_ok=True)
-    f.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    f.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
 # ---------------------------------------------------------------- repo pubblico

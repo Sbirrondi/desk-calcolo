@@ -3,7 +3,6 @@ name: Sensori del mattino
 # Catene di opzioni dei simboli USA di config/simboli_mercato.txt (tutti, in ordine alfabetico), quote Polymarket sugli
 # eventi macro e rotazione dei settori (config/settori.yaml). Solo dati di mercato pubblici.
 on:
-  push: {branches: [claude/sensori-del-mattino]}  # prova, da togliere
   workflow_dispatch:
   workflow_run:                # subito dopo le chiusure: i cron di GitHub a volte non partono
     workflows: ["Chiusure del mattino"]
