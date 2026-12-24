@@ -16,6 +16,7 @@ congelato. Rendimenti nella valuta dello strumento (cambio escluso, dichiarato).
 
 from __future__ import annotations
 
+import copy
 import json
 import math
 import re
@@ -30,6 +31,8 @@ import yaml
 from . import backtest as bt
 from . import combinata as cb
 from . import contributo_nucleo
+from . import costi_reali
+from . import mappa_costi
 from . import portafogli as pf
 from .combinata import StrategiaCombinata
 from .config import Config
@@ -209,16 +212,23 @@ def simula_combinata(voce: dict, s, cartella: Path, oggi: date, csv_dir=None) ->
     fine = pd.Timestamp(voce.get("sospesa_il") or oggi.isoformat())
     p = voce["parametri"]
     flussi, trade = {}, 0
+    mappa = {"componenti": len(p["componenti"]), "non_comprabili_ue": [], "costo_in_piu": 0.0}
     for nome, par in p["componenti"].items():
         comp = bt.leggi_strategia(cb.risolvi(cartella, nome).read_text(encoding="utf-8"))
         c = _storici(comp, csv_dir)
         c = c[c.index <= fine]
         if isinstance(comp, pf.StrategiaMulti):
             r, _, pos = pf.rendimenti_multi(c, comp, par)
-            trade += pf._trade_multi(pos[pos.index > dal])
+            aperture = pf._trade_multi(pos[pos.index > dal])
         else:
             r, pos = bt.rendimenti(c.dropna().astype(float), comp, par)
-            trade += bt._trade(pos[pos.index > dal])
+            aperture = bt._trade(pos[pos.index > dal])
+        trade += aperture
+        k = len(p["componenti"])
+        cm = costo_mappa(comp, aperture, CAPITALE / k, par)
+        mappa["non_comprabili_ue"] += [x for x in cm["non_comprabili_ue"] if x not in mappa["non_comprabili_ue"]]
+        if cm["costo_in_piu"] is not None:
+            mappa["costo_in_piu"] += cm["costo_in_piu"] / k
         r.index = pd.DatetimeIndex(r.index).normalize()
         flussi[nome] = r[r.index.day_of_week < 5]
     r = pd.DataFrame(flussi).dropna()
@@ -230,7 +240,26 @@ def simula_combinata(voce: dict, s, cartella: Path, oggi: date, csv_dir=None) ->
     pesi_txt = ", ".join(f"{re.sub(r'^[0-9-]+', '', k)} {v * 100:.0f}%" for k, v in ultimi.items()) or "liquidità"
     return {**metriche(netti[dopo], r.mean(axis=1)), "trade": int(trade),
             "ultimo_prezzo_del": str(r.index[-1].date()) if len(r) else None,
-            "posizione_attuale": pesi_txt, "prossima_seduta": pesi_txt, "cambia": False}
+            "posizione_attuale": pesi_txt, "prossima_seduta": pesi_txt, "cambia": False, "costi_mappa": mappa}
+
+
+def costo_mappa(s, aperture: int, capitale: float = None, parametri: dict | None = None) -> dict:
+    """Costo in più della mappa (`desk/mappa_costi.py`) sull'ordine vero: `capitale` diviso le gambe della scheda."""
+    capitale = CAPITALE if capitale is None else capitale
+    if parametri and hasattr(s, "parametri"):
+        s = copy.copy(s)
+        s.parametri = {**(s.parametri or {}), **parametri}
+    n, _ = costi_reali.gambe(s)
+    return mappa_costi.costo_paper(s, n, int(aperture or 0), float(s.costi_bps), capitale)
+
+
+def _con_costi_mappa(riga: dict) -> None:
+    """Aggiunge accanto al risultato quello con i costi della mappa e il segno «non comprabile da un conto UE»;
+    non riscrive il rendimento del paper."""
+    cm = riga.get("costi_mappa") or {}
+    riga["non_comprabile_ue"] = bool(cm.get("non_comprabili_ue"))
+    if riga.get("rendimento") is not None and cm.get("costo_in_piu") is not None:
+        riga["rendimento_costi_mappa"] = riga["rendimento"] - cm["costo_in_piu"]
 
 
 def simula_trade(voce: dict, t: dict, c: pd.Series, oggi: date) -> dict:
@@ -363,6 +392,9 @@ def esegui(config: Config, oggi: date | None = None, csv_dir=None, leghe: tuple[
             else:
                 riga.update(ticker=s.ticker, regola=s.regola, esecuzione=getattr(s, "esecuzione", "chiusura"))
                 riga.update(simula(voce, s, _storici(s, csv_dir), oggi))
+                riga["costi_mappa"] = costo_mappa(s, riga.get("trade"), parametri=voce.get("parametri"))
+            if riga["lega"] != "trade":
+                _con_costi_mappa(riga)
         except Exception as e:  # un concorrente rotto non ferma gli altri
             riga["errore"] = f"{type(e).__name__}: {e}"
         if bt.STIMATE_CORRENTI:
@@ -416,6 +448,22 @@ def _nota_strategia(x: dict, breve: bool = False) -> str:
     return nota
 
 
+SEGNO_UE, NON_COMPRABILE = "⛔", "non comprabile da un conto UE"
+
+
+def _segno_ue(x: dict) -> str:
+    if not x.get("non_comprabile_ue"):
+        return ""
+    simboli = (x.get("costi_mappa") or {}).get("non_comprabili_ue") or []
+    return f" {SEGNO_UE} *{NON_COMPRABILE}* ({', '.join(simboli)})"
+
+
+def _colonna_mappa(x: dict) -> str:
+    if x.get("rendimento_costi_mappa") is None:
+        return "n.d."
+    return _segno(x["rendimento_costi_mappa"])
+
+
 def testo(esito: dict) -> str:
     righe = [f"## Campionato di paper trading ({esito['data']})", "",
              _nota_regime(esito), "",
@@ -432,19 +480,28 @@ def testo(esito: dict) -> str:
         if not gruppo:
             continue
         righe += [f"### {titolo}", "",
-                  "| # | Concorrente | Oggi | Da inizio | Contro C&T | Drawdown | Sharpe | Posizione |",
-                  "|---:|---|---:|---:|---:|---:|---:|---|"]
+                  "| # | Concorrente | Oggi | Da inizio | Con i costi della mappa | Contro C&T | Drawdown | Sharpe | Posizione |",
+                  "|---:|---|---:|---:|---:|---:|---:|---:|---|"]
         for i, x in enumerate(gruppo, 1):
             if x.get("errore"):
-                righe.append(f"| {i} | {x['nome']} | errore: {x['errore'][:60]} | | | | | |")
+                righe.append(f"| {i} | {x['nome']} | errore: {x['errore'][:60]} | | | | | | |")
                 continue
             nota = "" if x.get("stato") == "attiva" else " (sospesa)"
             if x.get("stato_trade"):
                 nota += f" ({x['stato_trade']}{', ' + x['motivo_uscita'] if x.get('motivo_uscita') else ''})"
-            righe.append(f"| {i} | {x['nome']}{nota}{_nota_strategia(x, breve=True)} | {_segno(x.get('rendimento_oggi'))} | "
-                         f"{_segno(x.get('rendimento'))} | {_segno(x.get('contro_compra_e_tieni'))} | "
+            righe.append(f"| {i} | {x['nome']}{nota}{_nota_strategia(x, breve=True)}{_segno_ue(x)} | "
+                         f"{_segno(x.get('rendimento_oggi'))} | {_segno(x.get('rendimento'))} | {_colonna_mappa(x)} | "
+                         f"{_segno(x.get('contro_compra_e_tieni'))} | "
                          f"{_f(x.get('max_drawdown'), True)} | {_f(x.get('sharpe'))} | {x.get('posizione_attuale')} |")
         righe.append("")
+    if any(x.get("rendimento_costi_mappa") is not None for x in esito["strategie"]):
+        righe += ["«Con i costi della mappa»: lo stesso risultato se ogni apertura pagasse l'andata e ritorno di "
+                  "`desk/mappa_costi.py` sull'ordine vero (1.000 € diviso le posizioni tenute insieme, ETF USA nel loro "
+                  "equivalente UCITS), uscita compresa; il paper resta ai costi della scheda.", ""]
+    if any(x.get("non_comprabile_ue") for x in esito["strategie"]):
+        righe += [f"{SEGNO_UE} **{NON_COMPRABILE}**: compra strumenti che un conto UE non può comprare (ETF USA a "
+                  "leva o sulla volatilità, indici CBOE che si replicano solo con opzioni). Resta in gara come "
+                  "confronto, non è replicabile così com'è.", ""]
     if any(x.get("non_aggiunge_nucleo") for x in esito["strategie"]):
         righe += [f"† *{contributo_nucleo.ETICHETTA.capitalize()}*: con il 20% del conto non rende più del nucleo 70/30 e "
                   "non toglie più drawdown dei Treasury (regola del 22/12). Resta in paper, ma non si propone per il conto "
