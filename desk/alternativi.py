@@ -22,6 +22,7 @@ from datetime import date, datetime, timedelta, timezone
 from statistics import NormalDist
 from typing import Any, Callable, Iterable
 from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
 
 from . import portafoglio
 from .config import Config
@@ -461,6 +462,8 @@ def scarica_opzioni(tickers: list[str], p: dict) -> list[dict]:
         try:
             tk = yf.Ticker(t)
             scadenze = list(tk.options or [])
+            if p.get("solo_quotate"):  # raccolta a mercato aperto: chi scade oggi domattina non c'è più
+                scadenze = [s for s in scadenze if s > date.today().isoformat()]
             if not scadenze:
                 continue
             spot = float(tk.fast_info["last_price"])
@@ -485,6 +488,8 @@ def scarica_opzioni(tickers: list[str], p: dict) -> list[dict]:
                                 "volume": _intero(r.get("volume")), "oi": _intero(r.get("openInterest")),
                                 "iv": _float(r.get("impliedVolatility")), "bid": _float(r.get("bid")),
                                 "ask": _float(r.get("ask")), "ultimo": _float(r.get("lastPrice"))}
+                        if p.get("solo_quotate") and not (riga["bid"] and riga["ask"]):
+                            riga["iv"] = riga["ultimo"] = None  # senza denaro e lettera la volatilità di Yahoo è finta
                         if s in vicine:
                             righe.append(riga)
                         if s == mese:
@@ -522,6 +527,63 @@ def catena_compatta(calls, puts, spot: float) -> dict:
 def da_compatta(c: dict) -> dict:
     """Il contrario di `catena_compatta`: righe con i nomi di yfinance, come le legge `desk.opzioni.griglia`."""
     return {lato: [dict(zip(COLONNE_CATENA, r)) for r in c.get(lato) or []] for lato in ("calls", "puts")}
+
+
+# Campi che dipendono dalle quotazioni: a mercato chiuso denaro e lettera sono a zero e la volatilità è spesso finta.
+# Volumi, contratti aperti, max pain e flussi restano quelli del mattino, che ha la seduta intera.
+CAMPI_VOL = ("iv_atm_pct", "strike_atm", "movimento_atteso_pct", "scadenza_movimento", "iv_mese_pct", "scadenza_iv_mese")
+VOL_APERTA, VOL_MATTINO = "mercato aperto", "mattino"
+
+
+def volatilita_di(o: dict) -> dict | None:
+    """Da un riassunto letto a mercato aperto, solo la parte di volatilità; None se manca quella allo strike vicino."""
+    if not o.get("iv_atm_pct"):
+        return None
+    return {**{k: o[k] for k in CAMPI_VOL if o.get(k) is not None},
+            "lettura": {s: {k: m.get(k) for k in ("skew_pp", "atm_pct")} for s, m in (o.get("lettura") or {}).items()}}
+
+
+def con_vol_aperta(opzioni: list[dict], catene: dict | None, giorno: date) -> list[dict]:
+    """Sostituisce la volatilità del mattino con quella della raccolta a Wall Street aperta (`dati/opzioni_catene`), se è
+    dell'ultima seduta. Un titolo è tutto di un metodo o tutto dell'altro: lo dice `vol_fonte`, con l'ora in `vol_letta_il`."""
+    from . import calendario_borse as cb
+
+    creato = str((catene or {}).get("creato") or "")
+    fresca = bool(creato) and creato[:10] >= cb.ultima_seduta("XNYS", giorno).isoformat()
+    fuori = []
+    for o in opzioni:
+        v = (((catene or {}).get("catene") or {}).get(o.get("ticker")) or {}).get("vol") if fresca else None
+        if "errore" in o:
+            fuori.append(o)
+        elif v:
+            letta = v.get("lettura") or {}
+            unita = {s: {**m, "skew_pp": None, "atm_pct": None, **letta.get(s, {})} for s, m in (o.get("lettura") or {}).items()}
+            fuori.append({**{k: x for k, x in o.items() if k not in CAMPI_VOL}, **{k: v[k] for k in CAMPI_VOL if k in v},
+                          "lettura": unita, "vol_fonte": VOL_APERTA, "vol_letta_il": creato})
+        else:
+            fuori.append({**o, "vol_fonte": VOL_MATTINO})
+    return fuori
+
+
+def catene_salvate(config: Config) -> dict | None:
+    try:
+        return json.loads((config.cartella_dati / "opzioni_catene" / "ultimo.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+
+
+def nota_vol(opzioni: list[dict]) -> str:
+    """Una riga che dice da dove viene la volatilità."""
+    aperte = [o for o in opzioni if o.get("vol_fonte") == VOL_APERTA]
+    mattino = [o["ticker"] for o in opzioni if o.get("vol_fonte") == VOL_MATTINO]
+    parti = []
+    if aperte:
+        q = datetime.fromisoformat(aperte[0]["vol_letta_il"].replace("Z", "+00:00")).astimezone(ZoneInfo("Europe/Rome"))
+        parti.append(f"Volatilità e mossa attesa lette a Wall Street aperta il {q:%d/%m/%Y} alle {q:%H:%M} (ora di Roma).")
+    if mattino:
+        chi = f"per {len(mattino)} titol{'o' if len(mattino) == 1 else 'i'} ({', '.join(mattino[:8])}{'…' if len(mattino) > 8 else ''})" if aperte else "per tutti i titoli"
+        parti.append(f"Attenzione: {chi} la volatilità è quella letta al mattino, a mercato chiuso, poco affidabile.")
+    return " ".join(parti)
 
 
 def _intero(v) -> int | None:
@@ -630,6 +692,9 @@ def raccogli(config: Config, oggi: date | None = None, sensori: Iterable[str] = 
             obbligatori = set(u["usa"]) & set(u["book"] + u["tesi"])
             limite = max(p["max_titoli_opzioni"], len(obbligatori))
             esito["opzioni"] = scarica_opzioni(u["usa"], {**p, "max_titoli_opzioni": limite})
+            from .calendario_borse import wall_street_aperta
+            if scrivi and not wall_street_aperta(datetime.now(timezone.utc)):
+                esito["opzioni"] = con_vol_aperta(esito["opzioni"], catene_salvate(config), oggi)
             esito["segnali"] += segnali_opzioni([a for a in esito["opzioni"] if "errore" not in a], p, oggi)
         except Exception as e:  # noqa: BLE001
             esito["errori"]["opzioni"] = f"{type(e).__name__}: {e}"[:300]
@@ -674,6 +739,7 @@ def in_markdown(e: dict) -> str:
     opz = [a for a in e["opzioni"] if "errore" not in a and a.get("movimento_atteso_pct") is not None]
     if opz:
         r += ["", "## Opzioni: movimento atteso e posizionamento (prima scadenza)", "",
+              *([nota_vol(opz), ""] if nota_vol(opz) else []),
               "| Titolo | Scadenza | Mov. atteso | IV ATM | P/C volume | P/C OI | Max pain | Spot |",
               "|---|---|---:|---:|---:|---:|---:|---:|"]
         for a in opz:
