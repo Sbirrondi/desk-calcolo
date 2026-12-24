@@ -24,7 +24,8 @@ from pathlib import Path
 from .regime_storico import FRED, _http
 
 CARTELLA = Path("dati/divari_macro")
-SERIE_FRED = ("DGS2", "DFEDTAR", "DFEDTARU")
+# le ultime tre servono a misurare gli errori delle previsioni di fine anno (calcoli/2026-12-24-previsioni-2027)
+SERIE_FRED = ("DGS2", "DFEDTAR", "DFEDTARU", "DGS10", "DCOILBRENTEU", "DEXUSEU")
 SERIE_YAHOO = {"SPX": "^GSPC", "VIX": "^VIX", "DXY": "DX-Y.NYB", "JPY": "JPY=X", "RAME": "HG=F"}
 DAL = "1971-01-01"
 PASSO = 25          # sedute: dal 23/12 al 29/1
