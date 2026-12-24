@@ -23,6 +23,7 @@ log = logging.getLogger(__name__)
 
 URL_PREDEFINITO = "https://raw.githubusercontent.com/Sbirrondi/desk-calcolo/main/dati/mercato/chiusure.json"
 FILE_SIMBOLI = Path("config") / "simboli_mercato.txt"
+URL_SIMBOLI = "https://raw.githubusercontent.com/Sbirrondi/desk-calcolo/main/config/simboli_mercato.txt"
 FILE_CHIUSURE = Path("dati") / "mercato" / "chiusure.json"
 FILE_BARRE = Path("dati") / "mercato" / "barre.json"  # massimi e minimi per la scheda tecnica (ATR)
 URL_BARRE = "https://raw.githubusercontent.com/Sbirrondi/desk-calcolo/main/dati/mercato/barre.json"
@@ -34,13 +35,14 @@ _ISIN = re.compile(r"[A-Z]{2}[A-Z0-9]{9}\d")
 
 def simboli(config) -> list[str]:
     """Gli stessi simboli che chiede `desk dati`, in ordine alfabetico (non si capisce cosa è nel book)."""
-    from . import fondamentali, ingressi, portafoglio, sconto_holding, simulati, tesorerie
+    from . import fondamentali, ingressi, paper, portafoglio, sconto_holding, simulati, tesorerie
     from .tesi import Registro
 
     tutti = [m["ticker"] for m in config.mercato] + [w["ticker"] for w in config.watchlist]
     tutti += list((config.dati.get("chiusure_pubbliche") or {}).get("simboli_extra") or [])
     tutti += [t.ticker for t in Registro(config.cartella_tesi).aperte()]
     tutti += [v["ticker"] for v in ingressi.leggi(config.radice)[0]]  # liste d'attesa (B-196)
+    tutti += list(paper.simboli_trade(config.radice))  # idee su carta, comprese le due gambe delle coppie (24/12)
     tutti += sconto_holding.simboli_da_scaricare(config.radice)  # holding e loro quote (B-212)
     tutti += tesorerie.simboli_da_scaricare(config.radice)  # società con cripto in cassa e la moneta (B-253)
     tutti += fondamentali.cambi(config)  # DCF e multipli di chi fa i conti in altra valuta (B-267)
@@ -57,6 +59,32 @@ def simboli(config) -> list[str]:
     except ValueError as exc:
         log.warning("Book non letto: %s", exc)
     return sorted({t.strip() for t in tutti if t and t.strip() and not _ISIN.fullmatch(t.strip())})
+
+
+def elenco_in_rete() -> list[str]:  # pragma: no cover - rete
+    with urllib.request.urlopen(URL_SIMBOLI, timeout=30) as r:
+        return _righe_simboli(r.read().decode("utf-8"))
+
+
+def _righe_simboli(testo: str) -> list[str]:
+    return [r.strip() for r in testo.splitlines() if r.strip() and not r.lstrip().startswith("#")]
+
+
+def mancanti(config, pubblico: list[str]) -> dict[str, list[str]]:
+    """{simbolo che il desk segue ma l'elenco pubblico non ha: idee su carta che lo usano}: senza, l'idea non si misura."""
+    from . import paper
+
+    da_idee = paper.simboli_trade(config.radice)
+    return {t: da_idee.get(t, []) for t in simboli(config) if t not in set(pubblico)}
+
+
+def avviso_mancanti(mancano: dict[str, list[str]]) -> str:
+    if not mancano:
+        return ""
+    return ("Senza prezzi, mancano dall'elenco pubblico: "
+            + ", ".join(t + (f" ({', '.join(idee)})" if idee else "") for t, idee in mancano.items())
+            + "\nRimedio: `desk simboli-pubblici --cartella <clone di desk-calcolo> --aggiungi`, PR nel repo pubblico, "
+              "poi avviare chiusure.yml.")
 
 
 # ------------------------------------------------------------------ lato pubblico: scarico e file
@@ -212,8 +240,7 @@ def conserva(dati: dict, barre: dict, dati_prima: dict, barre_prima: dict, giorn
 
 
 def leggi_simboli(percorso: Path) -> list[str]:
-    righe = percorso.read_text(encoding="utf-8").splitlines()
-    return [r.strip() for r in righe if r.strip() and not r.lstrip().startswith("#")]
+    return _righe_simboli(percorso.read_text(encoding="utf-8"))
 
 
 def scrivi(dati: dict, percorso: Path) -> Path:

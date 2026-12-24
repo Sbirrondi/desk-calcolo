@@ -5,6 +5,8 @@ Giravano solo nelle Actions private, ferme dal 20/12. Sono dati di mercato pubbl
 - `raccogli(config)` (repo pubblico, `desk sensori-pubblici`): catene di opzioni di tutti i simboli USA di
   `config/simboli_mercato.txt`, in ordine alfabetico e senza dire quali interessano al desk; quote Polymarket sugli
   eventi macro; forza relativa e rotazione dei settori. Scrive `dati/alternativi/ultimo.json` e `dati/settori/ultimo.json`.
+- `raccogli_catene(config)` (repo pubblico, `desk catene-opzioni`): le catene per la griglia dell'Hub, solo a Wall Street
+  aperta, in `dati/opzioni_catene/ultimo.json`.
 - `importa(config, base, http)` (repo privato, dentro `desk mattino-importa`): tiene solo i titoli seguiti, rimette le
   etichette, ricalcola i segnali e scrive i file che il desk legge da sempre.
 
@@ -25,6 +27,8 @@ from .config import Config
 
 ORIGINE = "repo pubblico"
 SCADENZE_CATENE = 8  # come l'Hub: 6 colonne della griglia più 2 di riserva per le scadenze troppo vicine (B-281)
+FILE_CATENE = "opzioni_catene/ultimo.json"
+QUOTA_MINIMA = 0.25  # sotto, le quotazioni sono quelle vuote del mercato chiuso
 GIORNI_SETTORI = 500
 IN_PARALLELO = 4
 
@@ -56,7 +60,7 @@ def raccogli(config: Config, oggi: date | None = None, simboli: list[str] | None
     from .mercato_pubblico import FILE_SIMBOLI, leggi_simboli
 
     oggi = oggi or date.today()
-    p = {**alt.parametri(config), "scadenze_catene": SCADENZE_CATENE}
+    p = alt.parametri(config)
     elenco = simboli if simboli is not None else leggi_simboli(config.radice / FILE_SIMBOLI)
     usa = sorted(t for t in dict.fromkeys(elenco) if alt.usa(t))
     esito: dict[str, Any] = {"data": oggi.isoformat(), "creato": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
@@ -90,6 +94,38 @@ def raccogli(config: Config, oggi: date | None = None, simboli: list[str] | None
     return {**esito, "errori": errori}
 
 
+def _quota_quotate(catene: dict) -> float:
+    """Quota delle put con denaro e lettera veri: a mercato chiuso Yahoo dà quasi solo zeri (3,5% il 24/12 alle 13:04 UTC)."""
+    put = [r for c in catene.values() for s in c["scadenze"].values() for r in s["puts"]]
+    return sum(1 for r in put if r[1] and r[2] and r[2] >= r[1]) / len(put) if put else 0.0
+
+
+def raccogli_catene(config: Config, adesso: Callable[[], datetime] | None = None, simboli: list[str] | None = None,
+                    opzioni: Callable[[list[str]], list[dict]] | None = None) -> dict[str, Any]:
+    """Repo pubblico, `desk catene-opzioni`: catene di tutti i simboli USA dell'elenco, a Wall Street aperta (B-281).
+    A mercato chiuso, o con troppe quotazioni vuote, il file buono di prima resta com'è."""
+    from .calendario_borse import wall_street_aperta
+    from .mercato_pubblico import FILE_SIMBOLI, leggi_simboli
+
+    adesso = adesso or (lambda: datetime.now(timezone.utc))
+    if not wall_street_aperta(adesso()):
+        return {"scritto": False, "motivo": "Wall Street è chiusa"}
+    p = {**alt.parametri(config), "scadenze_catene": SCADENZE_CATENE}
+    elenco = simboli if simboli is not None else leggi_simboli(config.radice / FILE_SIMBOLI)
+    usa = sorted(t for t in dict.fromkeys(elenco) if alt.usa(t))
+    lette = (opzioni or (lambda s: _opzioni_yahoo(s, p)))(usa)
+    catene = {o["ticker"]: {"spot": o.get("spot"), "scadenze": o["catene"]} for o in lette if o.get("catene")}
+    quota, ora = _quota_quotate(catene), adesso()
+    esito = {"scritto": False, "titoli": len(catene), "su": len(usa), "quota_quotate": round(quota, 3)}
+    if not wall_street_aperta(ora):
+        return {**esito, "motivo": "Wall Street ha chiuso durante la raccolta"}
+    if quota < QUOTA_MINIMA or len(catene) < len(usa) / 2:
+        return {**esito, "motivo": "troppe quotazioni vuote", "guasto": True}
+    _scrivi(config.cartella_dati / FILE_CATENE, {"data": ora.date().isoformat(), "creato": ora.strftime("%Y-%m-%dT%H:%MZ"),
+                                                 "quota_quotate": round(quota, 3), "catene": catene})
+    return {**esito, "scritto": True}
+
+
 # ---------------------------------------------------------------- ritorno nel privato
 
 def _ultimi_insider(cartella: Path) -> tuple[list[dict], str | None]:
@@ -118,8 +154,7 @@ def _alternativi(config: Config, d: dict) -> str | None:
         return None
     p, u = alt.parametri(config), alt.universo(config)
     seguiti = {t: i for i, t in enumerate(u["usa"])}  # book, poi tesi, poi watchlist, come la lettura privata
-    opzioni = sorted(({k: v for k, v in o.items() if k != "catene"} for o in d.get("opzioni") or []
-                      if o.get("ticker") in seguiti), key=lambda o: seguiti[o["ticker"]])
+    opzioni = sorted((o for o in d.get("opzioni") or [] if o.get("ticker") in seguiti), key=lambda o: seguiti[o["ticker"]])
     insider, letti = _ultimi_insider(cartella)
     dal = (giorno - timedelta(days=p["giorni_insider"])).isoformat()
     insider = [x for x in insider if str(x.get("data") or "") >= dal]
@@ -138,17 +173,13 @@ def _alternativi(config: Config, d: dict) -> str | None:
 
 def catene_hub(config: Config, d: dict) -> int:
     """Le catene dei titoli USA seguiti, per l'Hub online quando Yahoo e CBOE non le danno al server (B-281).
-    Scrive `dati/opzioni_catene/ultimo.json` solo se il file pubblico è più recente; restituisce quante."""
-    u = alt.universo(config)
-    seguiti = set(u["usa"])  # book, tesi e watchlist
-    catene = {o["ticker"]: {"spot": o.get("spot"), "scadenze": o["catene"]} for o in d.get("opzioni") or []
-              if o.get("ticker") in seguiti and o.get("catene")}
-    if not catene:
+    Scrive il file solo se la raccolta pubblica è più recente; restituisce quante."""
+    seguiti = set(alt.universo(config)["usa"])  # book, tesi e watchlist
+    catene = {t: c for t, c in (d.get("catene") or {}).items() if t in seguiti}
+    f = config.cartella_dati / FILE_CATENE
+    if not catene or (f.is_file() and json.loads(f.read_text(encoding="utf-8")).get("creato", "") >= d["creato"]):
         return 0
-    f = config.cartella_dati / "opzioni_catene" / "ultimo.json"
-    if f.is_file() and json.loads(f.read_text(encoding="utf-8")).get("data", "") > d["data"]:
-        return 0
-    _scrivi(f, {"data": d["data"], "creato": d.get("creato"), "origine": ORIGINE, "catene": catene})
+    _scrivi(f, {"data": d["data"], "creato": d["creato"], "origine": ORIGINE, "catene": catene})
     return len(catene)
 
 
@@ -158,14 +189,18 @@ def importa(config: Config, base: str, http: Callable[[str], bytes]) -> tuple[li
     nome = "sensori di opzioni e Polymarket"
     try:
         d = json.loads(http(base + "dati/alternativi/ultimo.json").decode("utf-8"))
-        if n := catene_hub(config, d):
-            fatte.append(f"catene di opzioni per l'Hub ({n})")
         if riga := _alternativi(config, d):
             fatte.append(riga)
             from . import sensore_opzioni  # variazioni dall'ultima raccolta: serve il file appena scritto
             sensore_opzioni.raccogli(config, date.fromisoformat(d["data"]))
     except Exception as e:  # noqa: BLE001 - il mattino va avanti
         errori[nome] = _errore(e)
+    try:
+        d = json.loads(http(f"{base}dati/{FILE_CATENE}").decode("utf-8"))
+        if n := catene_hub(config, d):
+            fatte.append(f"catene di opzioni per l'Hub ({n})")
+    except Exception as e:  # noqa: BLE001
+        errori["catene di opzioni"] = _errore(e)
     try:
         d = json.loads(http(base + "dati/settori/ultimo.json").decode("utf-8"))
         f = config.cartella_dati / "settori" / "ultimo.json"

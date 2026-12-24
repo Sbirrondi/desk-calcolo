@@ -1,0 +1,52 @@
+name: Catene di opzioni a mercato aperto
+
+# Catene di opzioni di tutti i simboli USA di config/simboli_mercato.txt (in ordine alfabetico). A mercato chiuso Yahoo dà
+# denaro e lettera a zero: il comando controlla che Wall Street sia aperta (feste, mezze sedute, ora legale) e, se non lo è o le
+# quotazioni sono vuote, lascia il file di prima. Più partenze perché GitHub ritarda i cron: vale l'ultima a mercato aperto
+# (le mezze sedute chiudono alle 18:00 UTC).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "20 15 * * 1-5"
+    - cron: "20 17 * * 1-5"
+    - cron: "20 19 * * 1-5"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catene-opzioni
+  cancel-in-progress: false
+
+jobs:
+  catene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e .
+      - name: Raccogli le catene
+        run: desk catene-opzioni
+      - name: Salva
+        run: |
+          git config user.name "ai-desk-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dati/opzioni_catene 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Niente da salvare."; exit 0; fi
+          desk indice-corsa --flusso catene-opzioni.yml --esito success --da-git
+          git add dati/indice-hub/
+          git commit -m "Catene di opzioni $(date -u +%Y-%m-%d)"
+          ok=; for i in 1 2 3; do git pull --rebase -X theirs && git push && ok=1 && break; git rebase --abort || true; sleep 5; done; [ -n "$ok" ]
+      - name: Segna la corsa non riuscita per l'Hub
+        if: failure() || cancelled()
+        run: |
+          git config user.name "ai-desk-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git stash -u -q || true
+          desk indice-corsa --flusso catene-opzioni.yml --esito ${{ job.status }} || exit 0
+          git add dati/indice-hub/ && git commit -q -m "Corsa non riuscita: catene-opzioni.yml $(date -u +%Y-%m-%d)" || exit 0
+          ok=; for i in 1 2 3; do git pull --rebase -X theirs && git push && ok=1 && break; git rebase --abort || true; sleep 5; done; [ -n "$ok" ]

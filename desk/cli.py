@@ -212,6 +212,39 @@ def _cmd_pagella_letture(args, config) -> int:
     return 0
 
 
+def _cmd_adr(args, config) -> int:
+    from datetime import date
+
+    from . import adr
+    from .mercato_pubblico import FontePubblica
+    from .multipli_valuta import cambio
+    from .tesi import Registro
+
+    try:
+        chiusure = FontePubblica().dati
+        if not args.ticker:
+            d = adr.raccogli(config, chiusure, date.today(), Registro(config.cartella_tesi).aperte())
+            testo = adr.riga(d) if args.riga else adr.in_markdown(d).rstrip()
+        else:
+            t = args.ticker.upper()
+            coppia, voce = adr.valute(config.radice).get(t), adr.leggi(config.radice).get(t)
+            if not coppia:
+                raise ValueError(f"{t}: nei fondamentali del mattino prezzo e conti sono nella stessa valuta, o il titolo manca")
+            if not voce and args.azioni is None:
+                raise ValueError(f"{t} non è in {adr.FILE.as_posix()}: aggiungilo o usa --azioni (azioni ordinarie per titolo)")
+            voce = {**(voce or {}), **({"azioni": args.azioni} if args.azioni else {})}
+            fx = args.cambio or cambio(*coppia, chiusure)
+            if not fx:
+                raise ValueError(f"manca il cambio {coppia[0]}/{coppia[1]}: usa --cambio")
+            testo = adr.conto(t, voce, fx, coppia, args.utile, args.cambio_base, args.multiplo).rstrip()
+    except (OSError, ValueError) as e:
+        print(f"Effetto del cambio non calcolato: {e}", file=sys.stderr)
+        return 1
+    if testo:
+        print(testo)
+    return 0
+
+
 def _cmd_tesorerie(args, config) -> int:
     from datetime import date
 
@@ -314,6 +347,15 @@ def _cmd_quota_actions(args, config) -> int:
     return 0
 
 
+def _cmd_catene_opzioni(args, config) -> int:
+    from .sensori_pubblici import raccogli_catene
+
+    e = raccogli_catene(config)
+    misure = f" ({e['titoli']} titoli su {e['su']}, put quotate {e['quota_quotate']:.0%})" if "titoli" in e else ""
+    print(("Catene di opzioni salvate" if e["scritto"] else f"Resta il file di prima: {e['motivo']}") + misure)
+    return 1 if e.get("guasto") else 0
+
+
 def _cmd_sensori_pubblici(args, config) -> int:
     from .sensori_pubblici import raccogli
 
@@ -344,6 +386,13 @@ def _cmd_mattino_importa(args, config) -> int:
           f"rifiniti: {', '.join(esito['rifiniti']) or 'niente'}")
     for k, v in esito["errori"].items():
         print(f"  errore nel pubblico, {k}: {v}")
+    from . import mercato_pubblico as mp
+
+    try:  # ogni mattina: un'idea nuova con un titolo fuori dall'elenco pubblico resta senza misura
+        if avviso := mp.avviso_mancanti(mp.mancanti(config, mp.elenco_in_rete())):
+            print(avviso)
+    except Exception as e:  # noqa: BLE001 - un avviso in meno non ferma il brief
+        print(f"Elenco pubblico dei simboli non controllato: {type(e).__name__}")
     return 0 if esito["scritti"] else 1
 
 
@@ -1118,6 +1167,24 @@ def _cmd_chiusure_csv(args, config) -> int:
     return 0
 
 
+def _cmd_simboli_pubblici(args, config) -> int:
+    from . import mercato_pubblico as mp
+
+    f = Path(args.cartella) / mp.FILE_SIMBOLI if args.cartella else None
+    pubblico = mp.leggi_simboli(f) if f else mp.elenco_in_rete()
+    mancano = mp.mancanti(config, pubblico)
+    if not mancano:
+        print(f"Elenco pubblico completo: {len(pubblico)} simboli.")
+        return 0
+    if f and args.aggiungi:  # aggiunge soltanto: un simbolo che esiste solo nel pubblico resta
+        note = [r for r in f.read_text(encoding="utf-8").splitlines() if r.startswith("#")]
+        f.write_text("\n".join(note + sorted({*pubblico, *mancano})) + "\n", encoding="utf-8")
+        print(f"Aggiunti a {f}: {', '.join(mancano)}")
+        return 0
+    print(mp.avviso_mancanti(mancano))
+    return 1
+
+
 def _cmd_ordini_limite(args, config) -> int:
     from . import ordini_limite as ol
 
@@ -1569,6 +1636,8 @@ def costruisci_parser() -> argparse.ArgumentParser:
     mpub.set_defaults(func=_cmd_mattino_pubblico)
     spub = sub.add_parser("sensori-pubblici", help="repo pubblico: opzioni, Polymarket e settori (B-270)")
     spub.set_defaults(func=_cmd_sensori_pubblici)
+    cop = sub.add_parser("catene-opzioni", help="repo pubblico: catene di opzioni per l'Hub, solo a Wall Street aperta (B-281)")
+    cop.set_defaults(func=_cmd_catene_opzioni)
     sho = sub.add_parser("sconto-holding", help="sconto delle società di partecipazioni contro la loro fascia solita (B-212)")
     sho.set_defaults(func=_cmd_sconto_holding)
     pl_ = sub.add_parser("pagella-letture", help="pagella delle letture macro e cambi contro «resta tutto com'è»")
@@ -1577,6 +1646,15 @@ def costruisci_parser() -> argparse.ArgumentParser:
     cz_.add_argument("--valida", action="store_true", help="controlla solo config/condizioni.yaml, senza rete")
     cz_.add_argument("--oggi", help="data del controllo (AAAA-MM-GG), per prove")
     cz_.set_defaults(func=_cmd_condizioni)
+    ad = sub.add_parser("adr", help="effetto del cambio su utile e obiettivo di chi è quotato in una valuta e ha i conti in un'altra (B-273)")
+    ad.add_argument("ticker", nargs="?", help="il conto di un titolo solo; senza, tutte le tesi aperte")
+    ad.add_argument("--utile", type=float, help="per azione ordinaria, nella valuta del bilancio")
+    ad.add_argument("--cambio-base", type=float, help="cambio con cui è scritto quell'utile: valuta del prezzo per una del bilancio")
+    ad.add_argument("--cambio", type=float, help="cambio di oggi, se non si vuole quello del mattino")
+    ad.add_argument("--multiplo", type=float, help="P/E della tesi: aggiunge il valore per titolo")
+    ad.add_argument("--azioni", type=float, help="azioni ordinarie per titolo, se manca in config/adr.yaml")
+    ad.add_argument("--riga", action="store_true", help="solo le tesi spostate dal cambio di almeno il 5%%")
+    ad.set_defaults(func=_cmd_adr)
     ts = sub.add_parser("tesorerie", help="valore per azione, warrant compresi, delle società con cripto in cassa (B-253)")
     ts.add_argument("ticker", nargs="?", help="con --moneta e --prezzo: prova a mano, non scrive file")
     ts.add_argument("--moneta", type=float, help="prezzo della moneta in dollari")
@@ -1893,6 +1971,12 @@ def costruisci_parser() -> argparse.ArgumentParser:
     cc = sub.add_parser("chiusure-csv", help="chiusure del repo pubblico come <simbolo>.csv per desk paper --csv (B-124)")
     cc.add_argument("cartella")
     cc.set_defaults(func=_cmd_chiusure_csv)
+
+    spb = sub.add_parser("simboli-pubblici", help="simboli di tesi, idee su carta e simulati che mancano dall'elenco "
+                         "delle chiusure pubbliche (esce 1 se ne manca uno)")
+    spb.add_argument("--cartella", help="clone di desk-calcolo (altrimenti il raw di GitHub)")
+    spb.add_argument("--aggiungi", action="store_true", help="con --cartella: li aggiunge, senza togliere gli altri")
+    spb.set_defaults(func=_cmd_simboli_pubblici)
 
     om = sub.add_parser("ordini-limite", help="B-177: ordini a limite dei simulati e quanto costa aspettare il ritracciamento")
     om.add_argument("--barre", help="barre.json locale (altrimenti il repo pubblico)")
