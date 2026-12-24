@@ -28,7 +28,7 @@ from .config import Config
 URL_BASE = "https://raw.githubusercontent.com/Sbirrondi/desk-calcolo/main/"
 INDICE = "dati/mattino/indice.json"
 CARTELLE = ("macro", "banche_centrali", "fx", "materie_prime", "materie", "calendario", "aste", "stime", "cuscinetto",
-            "ampiezza", "crypto", "flussi_etf", "geopolitica", "depositi", "attese")
+            "ampiezza", "crypto", "flussi_etf", "geopolitica", "depositi", "attese", "fondamentali")
 GIORNI_CONTI = 90
 DATATO = re.compile(r"^\d{4}-\d{2}-\d{2}\.json$")
 
@@ -95,11 +95,15 @@ def _passi() -> list[tuple[str, Callable[[Config], object]]]:
         from .attese_regole import raccogli
         return raccogli(c)
 
+    def fondamentali(c):  # 24/12 (B-265): nome, settore e multipli per le schede Società, ferme al 18/12
+        from .fondamentali import raccogli
+        return raccogli(c)
+
     return [("macro", macro), ("banche centrali", banche), ("apertura macro", apertura), ("fx", fx),
             ("materie prime", materie_prime), ("materie", materie), ("aste treasury", aste), ("stime", stime),
             ("cuscinetto", cuscinetto), ("ampiezza", ampiezza), ("crypto", crypto), ("flussi etf", flussi_etf),
             ("geopolitica", geopolitica), ("depositi", depositi),
-            ("attese", attese)]
+            ("attese", attese), ("fondamentali", fondamentali)]
 
 
 def calendario(config: Config, simboli: list[str], oggi: date | None = None, giorni: int = GIORNI_CONTI,
@@ -315,8 +319,16 @@ def importa(config: Config, base: str = URL_BASE, http: Callable[[str], bytes] =
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(http(base + rel))
         scritti.append(rel)
+    rifiniti, errori = rifinisci(config), dict(ind.get("errori") or {})
+    if "dati/fondamentali/ultimo.json" in scritti:  # B-265: schede delle società con una tesi, che sono private
+        try:
+            from . import societa
+            fatte = societa.dal_pubblico(config, json.loads(http(base + "dati/mercato/chiusure.json").decode("utf-8")))
+            rifiniti.append(f"schede di {len(fatte)} società")
+        except Exception as e:  # noqa: BLE001 - il brief va avanti con le schede di ieri
+            errori["schede delle società"] = f"{type(e).__name__}: {e}"[:300]
     from .indice_corse import importa as importa_corse
 
     corse = importa_corse(config.radice, base, http)  # B-166: esito di ogni workflow pubblico per l'Hub
-    return {"data": ind.get("data"), "scritti": scritti, "saltati": saltati, "errori": ind.get("errori") or {},
-            "rifiniti": rifinisci(config), "corse": len(corse["corse"])}
+    return {"data": ind.get("data"), "scritti": scritti, "saltati": saltati, "errori": errori,
+            "rifiniti": rifiniti, "corse": len(corse["corse"])}
