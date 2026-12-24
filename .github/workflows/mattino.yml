@@ -1,7 +1,7 @@
 name: Dati macro del mattino
 
 # Sensori su dati di mercato pubblici per il brief del desk privato (dal 21/12, Actions private ferme):
-# FRED, banche centrali, apertura macro, cambi, materie prime, revisioni delle stime, fondamentali e calendario dei conti a 90 giorni sui simboli di
+# FRED, banche centrali, apertura macro, cambi, materie prime, revisioni delle stime, fondamentali, bilanci e calendario dei conti a 90 giorni sui simboli di
 # config/simboli_mercato.txt. Niente dati personali. Il privato li riporta con `desk mattino-importa`.
 on:
   workflow_dispatch:
@@ -47,7 +47,7 @@ jobs:
           git config user.name "ai-desk-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           desk indice-corsa --flusso mattino.yml --esito success --da-git  # B-166: corsa per l'Hub
-          git add dati/macro dati/banche_centrali dati/fx dati/materie_prime dati/materie dati/calendario dati/aste dati/stime dati/cuscinetto dati/ampiezza dati/crypto dati/flussi_etf dati/mattino dati/geopolitica dati/depositi dati/attese dati/fondamentali
+          git add dati/macro dati/banche_centrali dati/fx dati/materie_prime dati/materie dati/calendario dati/aste dati/stime dati/cuscinetto dati/ampiezza dati/crypto dati/flussi_etf dati/mattino dati/geopolitica dati/depositi dati/attese dati/fondamentali dati/bilanci
           git add dati/indice-hub/
           if git diff --cached --quiet; then echo "Niente da salvare."; exit 0; fi
           git commit -m "Dati macro del mattino $(date -u +%Y-%m-%d)"

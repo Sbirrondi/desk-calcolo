@@ -99,11 +99,15 @@ def _passi() -> list[tuple[str, Callable[[Config], object]]]:
         from .fondamentali import raccogli
         return raccogli(c)
 
+    def bilanci(c):  # 24/12 (B-266): prospetti di ricambio per l'Hub, i più vecchi per primi
+        from .bilanci import raccogli
+        return raccogli(c)
+
     return [("macro", macro), ("banche centrali", banche), ("apertura macro", apertura), ("fx", fx),
             ("materie prime", materie_prime), ("materie", materie), ("aste treasury", aste), ("stime", stime),
             ("cuscinetto", cuscinetto), ("ampiezza", ampiezza), ("crypto", crypto), ("flussi etf", flussi_etf),
             ("geopolitica", geopolitica), ("depositi", depositi),
-            ("attese", attese), ("fondamentali", fondamentali)]
+            ("attese", attese), ("fondamentali", fondamentali), ("bilanci", bilanci)]
 
 
 def calendario(config: Config, simboli: list[str], oggi: date | None = None, giorni: int = GIORNI_CONTI,
@@ -327,6 +331,13 @@ def importa(config: Config, base: str = URL_BASE, http: Callable[[str], bytes] =
             rifiniti.append(f"schede di {len(fatte)} società")
         except Exception as e:  # noqa: BLE001 - il brief va avanti con le schede di ieri
             errori["schede delle società"] = f"{type(e).__name__}: {e}"[:300]
+    try:  # B-266: fuori dall'indice, perché si scaricano solo i titoli con i conti cambiati
+        from . import bilanci
+        nuovi = bilanci.importa(config, base, http)
+        if nuovi:
+            rifiniti.append(f"bilanci di {len(nuovi)} società")
+    except Exception as e:  # noqa: BLE001 - restano i conti già riportati
+        errori["bilanci"] = f"{type(e).__name__}: {e}"[:300]
     from .indice_corse import importa as importa_corse
 
     corse = importa_corse(config.radice, base, http)  # B-166: esito di ogni workflow pubblico per l'Hub
