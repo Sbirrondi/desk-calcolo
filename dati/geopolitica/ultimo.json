@@ -1,7 +1,7 @@
 {
- "data": "2026-12-24",
+ "data": "2026-12-23",
  "dato_del": "2026-12-21",
- "giorni_dal_dato": 3,
+ "giorni_dal_dato": 2,
  "vecchio": false,
  "stato": "stabile",
  "voci": {
@@ -152,5 +152,5 @@
  "fonte": "https://www.matteoiacoviello.com/gpr.htm",
  "nota": "esce il lunedì; indice di attenzione dei giornali, non una probabilità",
  "errore": null,
- "creato": "2026-12-24T00:30Z"
+ "creato": "2026-12-23T11:58Z"
 }

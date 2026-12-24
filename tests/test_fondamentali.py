@@ -17,10 +17,10 @@ def _cfg(tmp_path):
     return Config(radice=tmp_path, dati={})
 
 
-def test_raccogli_una_scheda_per_azione_e_niente_etf(tmp_path):
+def test_raccogli_una_scheda_per_titolo_e_niente_indici_e_cambi(tmp_path):
     info = {"AAA": INFO, "SPY": {"shortName": "SPDR", "quoteType": "ETF"}, "CCC": {}}
     esito = fo.raccogli(_cfg(tmp_path), OGGI, ["AAA", "SPY", "CCC", "^VIX", "EURUSD=X", "BTC-USD"], info.__getitem__)
-    assert list(esito["schede"]) == ["AAA"]
+    assert list(esito["schede"]) == ["AAA", "SPY"]  # l'ETF tiene nome e tipo, la valutazione lo salta da sé
     s = esito["schede"]["AAA"]
     assert s["nome"] == "Aaa Inc" and s["settore"] == "Technology" and s["data"] == "2026-12-24"
     assert "capitalizzazione" not in s and "pe_forward" not in s and "prezzi" not in s

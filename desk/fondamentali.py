@@ -14,7 +14,7 @@ from typing import Callable
 
 from .config import Config
 
-# campo di Yahoo -> nome nel desk. Solo dati della società, nessun dato del book del PM.
+# campo di Yahoo -> nome nel desk. Solo dati della società, nessun dato del book di Biro.
 CAMPI = {
     "shortName": "nome", "longName": "nome_lungo", "sector": "settore", "industry": "industria",
     "country": "paese", "currency": "valuta", "quoteType": "tipo",
@@ -89,8 +89,6 @@ def raccogli(config: Config, oggi: date | None = None, simboli: list[str] | None
     for t in titoli(simboli if simboli is not None else leggi_simboli(config.radice / FILE_SIMBOLI)):
         try:
             info = scarica(t)
-            if info.get("quoteType") and info["quoteType"] != "EQUITY":
-                continue  # ETF e fondi non hanno una scheda società
             if not (info.get("shortName") or info.get("longName")):
                 raise ValueError("nessun dato")
         except Exception as e:  # noqa: BLE001 - la fonte gratuita a volte fallisce
