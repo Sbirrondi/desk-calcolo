@@ -1,5 +1,5 @@
 {
- "data": "2026-12-24",
+ "data": "2026-12-23",
  "fonte": "feed RSS dei depositi di StockTitan",
  "giorni": 14,
  "letti": [
@@ -13,12 +13,10 @@
   "CRNC",
   "CYPH",
   "DFLI",
-  "DXC",
   "DYN",
   "EXEL",
   "GILT",
   "HHS",
-  "IMXI",
   "IONQ",
   "KTOS",
   "LAES",
@@ -39,13 +37,6 @@
  ],
  "errori": {},
  "depositi": [
-  {
-   "ticker": "MDA",
-   "forma": "6-K",
-   "titolo": "MDA Space Ltd. Current Report (Foreign Issuer)",
-   "depositato_utc": "2026-12-23T13:22:25+00:00",
-   "url": "https://www.stocktitan.net/sec-filings/MDA/6-k-mda-space-ltd-current-report-foreign-issuer-98ca881a9b8f.html"
-  },
   {
    "ticker": "CRNC",
    "forma": "8-K",
@@ -87,13 +78,6 @@
    "titolo": "IonQ, Inc. Reports Material Event",
    "depositato_utc": "2026-12-22T11:02:15+00:00",
    "url": "https://www.stocktitan.net/sec-filings/IONQ/8-k-ion-q-inc-reports-material-event-00443a2562a3.html"
-  },
-  {
-   "ticker": "IMXI",
-   "forma": "DEF 14A",
-   "titolo": "International Money Express, Inc. Definitive Proxy Statement",
-   "depositato_utc": "2026-12-21T21:29:48+00:00",
-   "url": "https://www.stocktitan.net/sec-filings/IMXI/def-14a-international-money-express-inc-definitive-proxy-statement-b1edf8e7841c.html"
   },
   {
    "ticker": "AAOI",
@@ -187,13 +171,6 @@
    "url": "https://www.stocktitan.net/sec-filings/QBTS/8-k-d-wave-quantum-inc-reports-material-event-af9b98733453.html"
   },
   {
-   "ticker": "IMXI",
-   "forma": "8-K",
-   "titolo": "International Money Express, Inc. Reports Material Event",
-   "depositato_utc": "2026-12-14T21:15:28+00:00",
-   "url": "https://www.stocktitan.net/sec-filings/IMXI/8-k-international-money-express-inc-reports-material-event-8a6e97f51e36.html"
-  },
-  {
    "ticker": "RIGL",
    "forma": "8-K",
    "titolo": "Rigel Pharmaceuticals Inc Reports Material Event",
@@ -262,6 +239,27 @@
    "titolo": "BWX Technologies, Inc. Reports Material Event",
    "depositato_utc": "2026-12-10T13:00:39+00:00",
    "url": "https://www.stocktitan.net/sec-filings/BWXT/8-k-bwx-technologies-inc-reports-material-event-85df3df8853a.html"
+  },
+  {
+   "ticker": "WQEY",
+   "forma": "6-K",
+   "titolo": "WISeQey Corp. Current Report (Foreign Issuer)",
+   "depositato_utc": "2026-12-09T21:54:37+00:00",
+   "url": "https://www.stocktitan.net/sec-filings/WQEY/6-k-wi-se-qey-corp-current-report-foreign-issuer-afde3db3a34d.html"
+  },
+  {
+   "ticker": "LAES",
+   "forma": "6-K",
+   "titolo": "SEALSQ Corp Current Report (Foreign Issuer)",
+   "depositato_utc": "2026-12-09T21:52:19+00:00",
+   "url": "https://www.stocktitan.net/sec-filings/LAES/6-k-sealsq-corp-current-report-foreign-issuer-2d4c16738cce.html"
+  },
+  {
+   "ticker": "CYPH",
+   "forma": "8-K",
+   "titolo": "Cypherpunk Technologies Inc. Reports Material Event",
+   "depositato_utc": "2026-12-09T12:05:35+00:00",
+   "url": "https://www.stocktitan.net/sec-filings/CYPH/8-k-cypherpunk-technologies-inc-reports-material-event-0da53e57ef3e.html"
   }
  ]
 }

@@ -14,7 +14,7 @@ import json
 import math
 import re
 import time
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Callable
 
@@ -45,6 +45,7 @@ VOCI = (
     "Net Issuance Payments Of Debt", "Financing Cash Flow", "Changes In Cash", "Free Cash Flow",
 )
 AL_GIORNO = 60          # titoli già raccolti riletti ogni mattina: con circa 230 titoli il giro dura quattro giorni
+VUOTI_GIORNI = 30       # chi non ha prospetti (ETF, indici) si riprova una volta al mese
 TEMPO_S = 480           # il giro del mattino ha 30 minuti in tutto e il resto ne usa circa 10
 _NOME = re.compile(r"[A-Z0-9][A-Z0-9.\-]*")
 
@@ -120,7 +121,8 @@ def raccogli(config: Config, oggi: date | None = None, simboli: list[str] | None
     vuoti = {t: v for t, v in prima["vuoti"].items() if t in elenco}
     visto = {**vuoti, **{t: v["raccolto"] for t, v in letti.items()}}
     mancanti = [t for t in elenco if t not in visto]
-    vecchi = sorted((t for t in visto if visto[t] < oggi.isoformat()), key=lambda t: (visto[t], t))
+    limite = {t: (oggi - timedelta(days=VUOTI_GIORNI) if t in vuoti else oggi).isoformat() for t in visto}
+    vecchi = sorted((t for t in visto if visto[t] < limite[t]), key=lambda t: (visto[t], t))
     errori, fatti = {}, 0
     for t in mancanti + vecchi[:massimo]:
         if orologio() - inizio > tempo_s:
@@ -131,9 +133,10 @@ def raccogli(config: Config, oggi: date | None = None, simboli: list[str] | None
             errori[t] = f"{type(e).__name__}: {e}"[:200]
             continue
         if not dati["prospetti"]:
-            errori[t] = "nessun prospetto"
-            if t not in letti:
-                vuoti[t] = oggi.isoformat()
+            if t in letti:
+                errori[t] = "nessun prospetto"
+            else:
+                vuoti[t], fatti = oggi.isoformat(), fatti + 1
             continue
         testo = json.dumps({"ticker": t, "fonte": "Yahoo Finance", **dati}, ensure_ascii=False, separators=(",", ":"),
                            allow_nan=False)

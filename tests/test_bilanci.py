@@ -110,3 +110,18 @@ def test_importa_salta_i_nomi_strani_e_i_file_che_non_arrivano(tmp_path):
 
     assert bi.importa(_cfg(tmp_path), "", http) == []
     assert json.loads((tmp_path / "dati/bilanci/indice.json").read_text())["titoli"] == {}      # domani ci riprova
+
+
+def test_un_etf_non_e_un_errore_e_si_riprova_dopo_un_mese(tmp_path):
+    cfg, chiesti = _cfg(tmp_path), []
+
+    def scarica(t):
+        chiesti.append(t)
+        return {}
+
+    esito = bi.raccogli(cfg, OGGI, ["SPY"], scarica)
+    assert esito["errori"] == {} and esito["vuoti"] == {"SPY": "2026-12-24"}
+    bi.raccogli(cfg, date(2027, 1, 10), ["SPY"], scarica)
+    assert len(chiesti) == 1
+    bi.raccogli(cfg, date(2027, 1, 24), ["SPY"], scarica)
+    assert len(chiesti) == 2
