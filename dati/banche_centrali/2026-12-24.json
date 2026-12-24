@@ -1,0 +1,403 @@
+{
+ "data": "2026-12-24",
+ "creato": "2026-12-24T04:11Z",
+ "prossima_bce": "2027-02-04",
+ "errori": {},
+ "polymarket": [
+  {
+   "tag": "bce",
+   "evento": "ECB Interest Rates: February 2027",
+   "domanda": "Will the ECB decrease the deposit facility rate by 50+ bps at the February meeting?",
+   "slug": "will-the-ecb-decrease-the-deposit-facility-rate-by-50-bps-at-the-february-2027-meeting",
+   "prob_si": 0.004,
+   "var_1g": 0.0005,
+   "var_1s": -0.014,
+   "volume_24h": 0,
+   "scadenza": "2027-02-04"
+  },
+  {
+   "tag": "bce",
+   "evento": "ECB Interest Rates: February 2027",
+   "domanda": "Will the ECB decrease the deposit facility rate by 25 bps at the February meeting?",
+   "slug": "will-the-ecb-decrease-the-deposit-facility-rate-by-25-bps-at-the-february-2027-meeting",
+   "prob_si": 0.007,
+   "var_1g": 0.0015,
+   "var_1s": 0.0015,
+   "volume_24h": 960,
+   "scadenza": "2027-02-04"
+  },
+  {
+   "tag": "bce",
+   "evento": "ECB Interest Rates: February 2027",
+   "domanda": "Will the ECB make no change to the deposit facility rate at the February meeting?",
+   "slug": "will-the-ecb-make-no-change-to-the-deposit-facility-rate-at-the-february-2027-meeting",
+   "prob_si": 0.93,
+   "var_1g": 0.01,
+   "var_1s": 0.06,
+   "volume_24h": 3690,
+   "scadenza": "2027-02-04"
+  },
+  {
+   "tag": "bce",
+   "evento": "ECB Interest Rates: February 2027",
+   "domanda": "Will the ECB increase the deposit facility rate by 25 bps at the February meeting?",
+   "slug": "will-the-ecb-increase-the-deposit-facility-rate-by-25-bps-at-the-february-2027-meeting",
+   "prob_si": 0.054,
+   "var_1g": 0.0075,
+   "var_1s": -0.0475,
+   "volume_24h": 265,
+   "scadenza": "2027-02-04"
+  },
+  {
+   "tag": "bce",
+   "evento": "ECB Interest Rates: February 2027",
+   "domanda": "Will the ECB increase the deposit facility rate by 50+ bps at the February meeting?",
+   "slug": "will-the-ecb-increase-the-deposit-facility-rate-by-50-bps-at-the-february-2027-meeting",
+   "prob_si": 0.003,
+   "var_1g": null,
+   "var_1s": -0.0035,
+   "volume_24h": 0,
+   "scadenza": "2027-02-04"
+  },
+  {
+   "tag": "bce",
+   "evento": "ECB Interest Rates: April 2027",
+   "domanda": "Will the ECB decrease the deposit facility rate by 50+ bps at the April meeting?",
+   "slug": "will-the-ecb-decrease-the-deposit-facility-rate-by-50-bps-at-the-april-2027-meeting",
+   "prob_si": 0.027,
+   "var_1g": -0.0075,
+   "var_1s": -0.033,
+   "volume_24h": 0,
+   "scadenza": "2027-04-29"
+  },
+  {
+   "tag": "bce",
+   "evento": "ECB Interest Rates: April 2027",
+   "domanda": "Will the ECB decrease the deposit facility rate by 25 bps at the April meeting?",
+   "slug": "will-the-ecb-decrease-the-deposit-facility-rate-by-25-bps-at-the-april-2027-meeting",
+   "prob_si": 0.05,
+   "var_1g": -0.0055,
+   "var_1s": -0.0115,
+   "volume_24h": 30,
+   "scadenza": "2027-04-29"
+  },
+  {
+   "tag": "bce",
+   "evento": "ECB Interest Rates: April 2027",
+   "domanda": "Will the ECB make no change to the deposit facility rate at the April meeting?",
+   "slug": "will-the-ecb-make-no-change-to-the-deposit-facility-rate-at-the-april-2027-meeting",
+   "prob_si": 0.755,
+   "var_1g": 0.04,
+   "var_1s": 0.045,
+   "volume_24h": 100,
+   "scadenza": "2027-04-29"
+  },
+  {
+   "tag": "bce",
+   "evento": "ECB Interest Rates: April 2027",
+   "domanda": "Will the ECB increase the deposit facility rate by 25 bps at the April meeting?",
+   "slug": "will-the-ecb-increase-the-deposit-facility-rate-by-25-bps-at-the-april-2027-meeting",
+   "prob_si": 0.19,
+   "var_1g": null,
+   "var_1s": 0.025,
+   "volume_24h": 0,
+   "scadenza": "2027-04-29"
+  },
+  {
+   "tag": "bce",
+   "evento": "ECB Interest Rates: April 2027",
+   "domanda": "Will the ECB increase the deposit facility rate by 50+ bps at the April meeting?",
+   "slug": "will-the-ecb-increase-the-deposit-facility-rate-by-50-bps-at-the-april-2027-meeting",
+   "prob_si": 0.011,
+   "var_1g": -0.0045,
+   "var_1s": -0.01,
+   "volume_24h": 0,
+   "scadenza": "2027-04-29"
+  },
+  {
+   "tag": "bce",
+   "evento": "ECB Interest Rates: March 2027",
+   "domanda": "Will the ECB decrease the deposit facility rate by 50+ bps at the March meeting?",
+   "slug": "will-the-ecb-decrease-the-deposit-facility-rate-by-50-bps-at-the-march-2027-meeting",
+   "prob_si": 0.01,
+   "var_1g": null,
+   "var_1s": -0.01,
+   "volume_24h": 0,
+   "scadenza": "2027-03-18"
+  },
+  {
+   "tag": "bce",
+   "evento": "ECB Interest Rates: March 2027",
+   "domanda": "Will the ECB decrease the deposit facility rate by 25 bps at the March meeting?",
+   "slug": "will-the-ecb-decrease-the-deposit-facility-rate-by-25-bps-at-the-march-2027-meeting",
+   "prob_si": 0.025,
+   "var_1g": -0.0035,
+   "var_1s": 0.008,
+   "volume_24h": 0,
+   "scadenza": "2027-03-18"
+  },
+  {
+   "tag": "bce",
+   "evento": "ECB Interest Rates: March 2027",
+   "domanda": "Will the ECB make no change to the deposit facility rate at the March meeting?",
+   "slug": "will-the-ecb-make-no-change-to-the-deposit-facility-rate-at-the-march-2027-meeting",
+   "prob_si": 0.53,
+   "var_1g": null,
+   "var_1s": 0.03,
+   "volume_24h": 0,
+   "scadenza": "2027-03-18"
+  },
+  {
+   "tag": "bce",
+   "evento": "ECB Interest Rates: March 2027",
+   "domanda": "Will the ECB increase the deposit facility rate by 25 bps at the March meeting?",
+   "slug": "will-the-ecb-increase-the-deposit-facility-rate-by-25-bps-at-the-march-2027-meeting",
+   "prob_si": 0.44,
+   "var_1g": null,
+   "var_1s": 0.025,
+   "volume_24h": 53,
+   "scadenza": "2027-03-18"
+  },
+  {
+   "tag": "bce",
+   "evento": "ECB Interest Rates: March 2027",
+   "domanda": "Will the ECB increase the deposit facility rate by 50+ bps at the March meeting?",
+   "slug": "will-the-ecb-increase-the-deposit-facility-rate-by-50-bps-at-the-march-2027-meeting",
+   "prob_si": 0.016,
+   "var_1g": null,
+   "var_1s": -0.0015,
+   "volume_24h": 0,
+   "scadenza": "2027-03-18"
+  },
+  {
+   "tag": "bce",
+   "evento": "How many ECB rate hikes in 2027?",
+   "domanda": "Will no ECB rate hikes happen in 2027?",
+   "slug": "will-no-ecb-rate-hikes-happen-in-2027",
+   "prob_si": 0.38,
+   "var_1g": null,
+   "var_1s": null,
+   "volume_24h": 0,
+   "scadenza": "2028-01-01"
+  },
+  {
+   "tag": "bce",
+   "evento": "How many ECB rate hikes in 2027?",
+   "domanda": "Will 1 ECB rate hike happen in 2027?",
+   "slug": "will-1-ecb-rate-hike-happen-in-2027",
+   "prob_si": 0.45,
+   "var_1g": null,
+   "var_1s": null,
+   "volume_24h": 0,
+   "scadenza": "2028-01-01"
+  },
+  {
+   "tag": "bce",
+   "evento": "How many ECB rate hikes in 2027?",
+   "domanda": "Will 2 ECB rate hikes happen in 2027?",
+   "slug": "will-2-ecb-rate-hikes-happen-in-2027",
+   "prob_si": 0.31,
+   "var_1g": null,
+   "var_1s": null,
+   "volume_24h": 0,
+   "scadenza": "2028-01-01"
+  },
+  {
+   "tag": "bce",
+   "evento": "How many ECB rate hikes in 2027?",
+   "domanda": "Will 3 ECB rate hikes happen in 2027?",
+   "slug": "will-3-ecb-rate-hikes-happen-in-2027",
+   "prob_si": 0.205,
+   "var_1g": null,
+   "var_1s": null,
+   "volume_24h": 0,
+   "scadenza": "2028-01-01"
+  },
+  {
+   "tag": "bce",
+   "evento": "How many ECB rate hikes in 2027?",
+   "domanda": "Will 4 ECB rate hikes happen in 2027?",
+   "slug": "will-4-ecb-rate-hikes-happen-in-2027",
+   "prob_si": 0.155,
+   "var_1g": null,
+   "var_1s": null,
+   "volume_24h": 0,
+   "scadenza": "2028-01-01"
+  },
+  {
+   "tag": "bce",
+   "evento": "How many ECB rate hikes in 2027?",
+   "domanda": "Will 5 ECB rate hikes happen in 2027?",
+   "slug": "will-5-ecb-rate-hikes-happen-in-2027",
+   "prob_si": 0.465,
+   "var_1g": null,
+   "var_1s": null,
+   "volume_24h": 0,
+   "scadenza": "2028-01-01"
+  },
+  {
+   "tag": "bce",
+   "evento": "How many ECB rate hikes in 2027?",
+   "domanda": "Will 6 ECB rate hikes happen in 2027?",
+   "slug": "will-6-ecb-rate-hikes-happen-in-2027",
+   "prob_si": 0.445,
+   "var_1g": null,
+   "var_1s": null,
+   "volume_24h": 0,
+   "scadenza": "2028-01-01"
+  },
+  {
+   "tag": "bce",
+   "evento": "How many ECB rate hikes in 2027?",
+   "domanda": "Will 7 ECB rate hikes happen in 2027?",
+   "slug": "will-7-ecb-rate-hikes-happen-in-2027",
+   "prob_si": 0.455,
+   "var_1g": null,
+   "var_1s": null,
+   "volume_24h": 0,
+   "scadenza": "2028-01-01"
+  },
+  {
+   "tag": "bce",
+   "evento": "How many ECB rate hikes in 2027?",
+   "domanda": "Will 8 or more ECB rate hikes happen in 2027?",
+   "slug": "will-8-or-more-ecb-rate-hikes-happen-in-2027",
+   "prob_si": 0.455,
+   "var_1g": null,
+   "var_1s": null,
+   "volume_24h": 0,
+   "scadenza": "2028-01-01"
+  },
+  {
+   "tag": "bce",
+   "evento": "How many ECB rate cuts in 2027?",
+   "domanda": "Will no ECB rate cuts happen in 2027?",
+   "slug": "will-no-ecb-rate-cuts-happen-in-2027",
+   "prob_si": 0.685,
+   "var_1g": null,
+   "var_1s": null,
+   "volume_24h": 0,
+   "scadenza": "2028-01-01"
+  },
+  {
+   "tag": "bce",
+   "evento": "How many ECB rate cuts in 2027?",
+   "domanda": "Will 1 ECB rate cut happen in 2027?",
+   "slug": "will-1-ecb-rate-cut-happen-in-2027",
+   "prob_si": 0.23,
+   "var_1g": null,
+   "var_1s": null,
+   "volume_24h": 0,
+   "scadenza": "2028-01-01"
+  },
+  {
+   "tag": "bce",
+   "evento": "How many ECB rate cuts in 2027?",
+   "domanda": "Will 2 ECB rate cuts happen in 2027?",
+   "slug": "will-2-ecb-rate-cuts-happen-in-2027",
+   "prob_si": 0.095,
+   "var_1g": null,
+   "var_1s": null,
+   "volume_24h": 0,
+   "scadenza": "2028-01-01"
+  },
+  {
+   "tag": "bce",
+   "evento": "How many ECB rate cuts in 2027?",
+   "domanda": "Will 3 ECB rate cuts happen in 2027?",
+   "slug": "will-3-ecb-rate-cuts-happen-in-2027",
+   "prob_si": 0.03,
+   "var_1g": null,
+   "var_1s": null,
+   "volume_24h": 0,
+   "scadenza": "2028-01-01"
+  },
+  {
+   "tag": "bce",
+   "evento": "How many ECB rate cuts in 2027?",
+   "domanda": "Will 4 ECB rate cuts happen in 2027?",
+   "slug": "will-4-ecb-rate-cuts-happen-in-2027",
+   "prob_si": 0.06,
+   "var_1g": null,
+   "var_1s": null,
+   "volume_24h": 0,
+   "scadenza": "2028-01-01"
+  },
+  {
+   "tag": "bce",
+   "evento": "How many ECB rate cuts in 2027?",
+   "domanda": "Will 5 ECB rate cuts happen in 2027?",
+   "slug": "will-5-ecb-rate-cuts-happen-in-2027",
+   "prob_si": 0.055,
+   "var_1g": null,
+   "var_1s": null,
+   "volume_24h": 0,
+   "scadenza": "2028-01-01"
+  },
+  {
+   "tag": "bce",
+   "evento": "How many ECB rate cuts in 2027?",
+   "domanda": "Will 6 ECB rate cuts happen in 2027?",
+   "slug": "will-6-ecb-rate-cuts-happen-in-2027",
+   "prob_si": 0.055,
+   "var_1g": null,
+   "var_1s": null,
+   "volume_24h": 0,
+   "scadenza": "2028-01-01"
+  },
+  {
+   "tag": "bce",
+   "evento": "How many ECB rate cuts in 2027?",
+   "domanda": "Will 7 ECB rate cuts happen in 2027?",
+   "slug": "will-7-ecb-rate-cuts-happen-in-2027",
+   "prob_si": 0.055,
+   "var_1g": null,
+   "var_1s": null,
+   "volume_24h": 0,
+   "scadenza": "2028-01-01"
+  },
+  {
+   "tag": "bce",
+   "evento": "How many ECB rate cuts in 2027?",
+   "domanda": "Will 8 or more ECB rate cuts happen in 2027?",
+   "slug": "will-8-or-more-ecb-rate-cuts-happen-in-2027",
+   "prob_si": 0.055,
+   "var_1g": null,
+   "var_1s": null,
+   "volume_24h": 0,
+   "scadenza": "2028-01-01"
+  }
+ ],
+ "reazione": {
+  "EXV1.DE": {
+   "casi": 40,
+   "mediana_assoluta_giorno": 0.9,
+   "mediana_assoluta_altri": 0.77,
+   "moltiplicatore": 1.16,
+   "su_pct": 62,
+   "peggiore": -3.3,
+   "migliore": 2.24,
+   "mediana_assoluta_dopo": 0.77
+  },
+  "EURUSD=X": {
+   "casi": 40,
+   "mediana_assoluta_giorno": 0.31,
+   "mediana_assoluta_altri": 0.26,
+   "moltiplicatore": 1.2,
+   "su_pct": 60,
+   "peggiore": -1.35,
+   "migliore": 1.61,
+   "mediana_assoluta_dopo": 0.34
+  },
+  "^STOXX50E": {
+   "casi": 40,
+   "mediana_assoluta_giorno": 0.68,
+   "mediana_assoluta_altri": 0.6,
+   "moltiplicatore": 1.13,
+   "su_pct": 60,
+   "peggiore": -3.51,
+   "migliore": 2.33,
+   "mediana_assoluta_dopo": 0.73
+  }
+ }
+}
