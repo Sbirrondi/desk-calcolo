@@ -35,7 +35,7 @@ jobs:
                     ("cboe:BXM", "XYLE.MI", "EUR"), ("cboe:BXM", "XY7D.DE", "EUR"), ("cboe:BXMD", "XYLE.MI", "EUR"),
                     ("cboe:PUT", "PUTW.L", "USD"), ("cboe:PUT", "PUTW.MI", "EUR"),
                     ("cboe:CLL", "SPAH.MI", "EUR"), ("cboe:CLL", "5PAH.DE", "EUR"),
-                    ("SVXY", "VIXL.L", "USD"), ("SPY", "SPYL.DE", "EUR")]
+                    ("SPY", "SPYL.DE", "EUR")]
           out = {}
           for o, e, val in COPPIE:
               try:
@@ -49,6 +49,12 @@ jobs:
                   r = w.pct_change().dropna()
                   r = r[(r.abs() < 0.6).all(axis=1)]
                   n = len(r); anni = n / 52
+                  m = pd.concat({"o": so.resample("ME").last(), "e": se.resample("ME").last()}, axis=1).dropna().pct_change().dropna()
+                  cm = m.corr().iloc[0, 1] if len(m) > 6 else None
+                  bm = np.cov(m.e, m.o)[0, 1] / m.o.var() if len(m) > 6 else None
+                  rl = pd.concat([r.e, r.o, r.o.shift(1)], axis=1).dropna()
+                  X = np.column_stack([np.ones(len(rl)), rl.iloc[:, 1], rl.iloc[:, 2]])
+                  coef = np.linalg.lstsq(X, rl.iloc[:, 0].values, rcond=None)[0]
                   if n < 20:
                       print(f"{o} -> {e}: solo {n} settimane"); out[f"{o}|{e}"] = {"settimane": n}; continue
                   ao = (1 + r.o).prod() ** (1 / anni) - 1; ae = (1 + r.e).prod() ** (1 / anni) - 1
@@ -56,7 +62,9 @@ jobs:
                   te = (r.e - r.o).std() * np.sqrt(52)
                   vol = h["Volume"].tail(60).replace(0, np.nan)
                   x = {"dal": str(r.index[0].date()), "al": str(r.index[-1].date()), "settimane": n,
-                       "corr": round(c, 3), "beta": round(b, 2), "annuo_orig": round(100 * ao, 2),
+                       "corr": round(c, 3), "beta": round(b, 2), "mesi": len(m),
+                       "corr_mese": None if cm is None else round(cm, 3), "beta_mese": None if bm is None else round(bm, 2),
+                       "beta_dimson": round(coef[1] + coef[2], 2), "annuo_orig": round(100 * ao, 2),
                        "annuo_equiv": round(100 * ae, 2), "scarto_annuo": round(100 * (ae - ao), 2),
                        "tracking_error": round(100 * te, 2),
                        "ultimo_prezzo": round(float(h["Close"].iloc[-1]), 2), "ultima_data": str(h.index[-1].date()),
