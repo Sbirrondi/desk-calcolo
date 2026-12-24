@@ -110,11 +110,12 @@ def raccogli_catene(config: Config, adesso: Callable[[], datetime] | None = None
     adesso = adesso or (lambda: datetime.now(timezone.utc))
     if not wall_street_aperta(adesso()):
         return {"scritto": False, "motivo": "Wall Street è chiusa"}
-    p = {**alt.parametri(config), "scadenze_catene": SCADENZE_CATENE}
+    p = {**alt.parametri(config), "scadenze_catene": SCADENZE_CATENE, "solo_quotate": True}
     elenco = simboli if simboli is not None else leggi_simboli(config.radice / FILE_SIMBOLI)
     usa = sorted(t for t in dict.fromkeys(elenco) if alt.usa(t))
     lette = (opzioni or (lambda s: _opzioni_yahoo(s, p)))(usa)
-    catene = {o["ticker"]: {"spot": o.get("spot"), "scadenze": o["catene"]} for o in lette if o.get("catene")}
+    catene = {o["ticker"]: {"spot": o.get("spot"), "scadenze": o["catene"], "vol": alt.volatilita_di(o)}
+              for o in lette if o.get("catene")}
     quota, ora = _quota_quotate(catene), adesso()
     esito = {"scritto": False, "titoli": len(catene), "su": len(usa), "quota_quotate": round(quota, 3)}
     if not wall_street_aperta(ora):
@@ -155,6 +156,7 @@ def _alternativi(config: Config, d: dict) -> str | None:
     p, u = alt.parametri(config), alt.universo(config)
     seguiti = {t: i for i, t in enumerate(u["usa"])}  # book, poi tesi, poi watchlist, come la lettura privata
     opzioni = sorted((o for o in d.get("opzioni") or [] if o.get("ticker") in seguiti), key=lambda o: seguiti[o["ticker"]])
+    opzioni = alt.con_vol_aperta(opzioni, alt.catene_salvate(config), giorno)
     insider, letti = _ultimi_insider(cartella)
     dal = (giorno - timedelta(days=p["giorni_insider"])).isoformat()
     insider = [x for x in insider if str(x.get("data") or "") >= dal]
@@ -187,6 +189,12 @@ def importa(config: Config, base: str, http: Callable[[str], bytes]) -> tuple[li
     """Restituisce (fonti riportate, errori). Un file che manca o è vuoto lascia quello di prima, con la sua data."""
     fatte, errori = [], {}
     nome = "sensori di opzioni e Polymarket"
+    try:  # prima dei sensori, che ne prendono la volatilità
+        d = json.loads(http(f"{base}dati/{FILE_CATENE}").decode("utf-8"))
+        if n := catene_hub(config, d):
+            fatte.append(f"catene di opzioni per l'Hub ({n})")
+    except Exception as e:  # noqa: BLE001
+        errori["catene di opzioni"] = _errore(e)
     try:
         d = json.loads(http(base + "dati/alternativi/ultimo.json").decode("utf-8"))
         if riga := _alternativi(config, d):
@@ -195,12 +203,6 @@ def importa(config: Config, base: str, http: Callable[[str], bytes]) -> tuple[li
             sensore_opzioni.raccogli(config, date.fromisoformat(d["data"]))
     except Exception as e:  # noqa: BLE001 - il mattino va avanti
         errori[nome] = _errore(e)
-    try:
-        d = json.loads(http(f"{base}dati/{FILE_CATENE}").decode("utf-8"))
-        if n := catene_hub(config, d):
-            fatte.append(f"catene di opzioni per l'Hub ({n})")
-    except Exception as e:  # noqa: BLE001
-        errori["catene di opzioni"] = _errore(e)
     try:
         d = json.loads(http(base + "dati/settori/ultimo.json").decode("utf-8"))
         f = config.cartella_dati / "settori" / "ultimo.json"
