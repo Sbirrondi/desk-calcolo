@@ -24,6 +24,7 @@ from . import settori as st
 from .config import Config
 
 ORIGINE = "repo pubblico"
+SCADENZE_CATENE = 8  # come l'Hub: 6 colonne della griglia più 2 di riserva per le scadenze troppo vicine (B-281)
 GIORNI_SETTORI = 500
 IN_PARALLELO = 4
 
@@ -55,7 +56,7 @@ def raccogli(config: Config, oggi: date | None = None, simboli: list[str] | None
     from .mercato_pubblico import FILE_SIMBOLI, leggi_simboli
 
     oggi = oggi or date.today()
-    p = alt.parametri(config)
+    p = {**alt.parametri(config), "scadenze_catene": SCADENZE_CATENE}
     elenco = simboli if simboli is not None else leggi_simboli(config.radice / FILE_SIMBOLI)
     usa = sorted(t for t in dict.fromkeys(elenco) if alt.usa(t))
     esito: dict[str, Any] = {"data": oggi.isoformat(), "creato": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
@@ -117,7 +118,8 @@ def _alternativi(config: Config, d: dict) -> str | None:
         return None
     p, u = alt.parametri(config), alt.universo(config)
     seguiti = {t: i for i, t in enumerate(u["usa"])}  # book, poi tesi, poi watchlist, come la lettura privata
-    opzioni = sorted((o for o in d.get("opzioni") or [] if o.get("ticker") in seguiti), key=lambda o: seguiti[o["ticker"]])
+    opzioni = sorted(({k: v for k, v in o.items() if k != "catene"} for o in d.get("opzioni") or []
+                      if o.get("ticker") in seguiti), key=lambda o: seguiti[o["ticker"]])
     insider, letti = _ultimi_insider(cartella)
     dal = (giorno - timedelta(days=p["giorni_insider"])).isoformat()
     insider = [x for x in insider if str(x.get("data") or "") >= dal]
@@ -134,12 +136,30 @@ def _alternativi(config: Config, d: dict) -> str | None:
     return f"sensori di opzioni e Polymarket ({n} caten{'a' if n == 1 else 'e'})"
 
 
+def catene_hub(config: Config, d: dict) -> int:
+    """Le catene dei titoli USA seguiti, per l'Hub online quando Yahoo e CBOE non le danno al server (B-281).
+    Scrive `dati/opzioni_catene/ultimo.json` solo se il file pubblico è più recente; restituisce quante."""
+    u = alt.universo(config)
+    seguiti = set(u["usa"])  # book, tesi e watchlist
+    catene = {o["ticker"]: {"spot": o.get("spot"), "scadenze": o["catene"]} for o in d.get("opzioni") or []
+              if o.get("ticker") in seguiti and o.get("catene")}
+    if not catene:
+        return 0
+    f = config.cartella_dati / "opzioni_catene" / "ultimo.json"
+    if f.is_file() and json.loads(f.read_text(encoding="utf-8")).get("data", "") > d["data"]:
+        return 0
+    _scrivi(f, {"data": d["data"], "creato": d.get("creato"), "origine": ORIGINE, "catene": catene})
+    return len(catene)
+
+
 def importa(config: Config, base: str, http: Callable[[str], bytes]) -> tuple[list[str], dict[str, str]]:
     """Restituisce (fonti riportate, errori). Un file che manca o è vuoto lascia quello di prima, con la sua data."""
     fatte, errori = [], {}
     nome = "sensori di opzioni e Polymarket"
     try:
         d = json.loads(http(base + "dati/alternativi/ultimo.json").decode("utf-8"))
+        if n := catene_hub(config, d):
+            fatte.append(f"catene di opzioni per l'Hub ({n})")
         if riga := _alternativi(config, d):
             fatte.append(riga)
             from . import sensore_opzioni  # variazioni dall'ultima raccolta: serve il file appena scritto

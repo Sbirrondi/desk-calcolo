@@ -464,15 +464,20 @@ def scarica_opzioni(tickers: list[str], p: dict) -> list[dict]:
             if not scadenze:
                 continue
             spot = float(tk.fast_info["last_price"])
-            righe, righe_vol = [], []
+            righe, righe_vol, catene = [], [], {}
             vicine = scadenze[: p["scadenze_opzioni"]]
             mese = scadenza_per_vol(scadenze, p["giorni_scadenza_vol"])
-            for s in dict.fromkeys([*vicine, mese]):
+            per_hub = scadenze[: int(p.get("scadenze_catene") or 0)]    # B-281: catene compatte per l'Hub online
+            for s in dict.fromkeys([*vicine, mese, *per_hub]):
                 try:
                     catena = tk.option_chain(s)
                 except Exception:  # noqa: BLE001 - la scadenza in più serve solo alla volatilità: le altre restano buone
                     if s in vicine:
                         raise
+                    continue
+                if s in per_hub:
+                    catene[s] = catena_compatta(catena.calls, catena.puts, spot)
+                if s not in vicine and s != mese:
                     continue
                 for tipo, tabella in (("call", catena.calls), ("put", catena.puts)):
                     for _, r in tabella.iterrows():
@@ -487,10 +492,36 @@ def scarica_opzioni(tickers: list[str], p: dict) -> list[dict]:
             esito = analizza_catena(t, spot, righe, p)
             if iv := iv_al_prezzo(righe_vol, spot):
                 esito["iv_mese_pct"], esito["scadenza_iv_mese"] = iv, mese
+            if catene:
+                esito["catene"] = catene
             riassunti.append(esito)
         except Exception as e:  # noqa: BLE001 - un titolo senza opzioni non ferma gli altri
             riassunti.append({"ticker": t, "errore": f"{type(e).__name__}: {e}"[:200]})
     return riassunti
+
+
+# Le put tra il 60% e il 105% del prezzo servono alla griglia della put venduta (desk.opzioni.griglia, strike 70-100%);
+# le call vicine al prezzo alla mossa attesa. Colonne: strike, denaro, lettera, volatilità implicita, open interest.
+CATENA_PUT = (0.60, 1.05)
+CATENA_CALL = (0.90, 1.10)
+COLONNE_CATENA = ("strike", "bid", "ask", "impliedVolatility", "openInterest")
+
+
+def catena_compatta(calls, puts, spot: float) -> dict:
+    """Una scadenza in poche righe: {"calls": [[strike, bid, ask, iv, oi], ...], "puts": [...]}."""
+    def righe(tabella, fascia):
+        out = []
+        for r in (tabella.to_dict("records") if hasattr(tabella, "to_dict") else tabella or []):
+            k = _float(r.get("strike"))
+            if k is not None and fascia[0] * spot <= k <= fascia[1] * spot:
+                out.append([_float(r.get(c)) if c != "openInterest" else _intero(r.get(c)) for c in COLONNE_CATENA])
+        return out
+    return {"calls": righe(calls, CATENA_CALL), "puts": righe(puts, CATENA_PUT)}
+
+
+def da_compatta(c: dict) -> dict:
+    """Il contrario di `catena_compatta`: righe con i nomi di yfinance, come le legge `desk.opzioni.griglia`."""
+    return {lato: [dict(zip(COLONNE_CATENA, r)) for r in c.get(lato) or []] for lato in ("calls", "puts")}
 
 
 def _intero(v) -> int | None:
