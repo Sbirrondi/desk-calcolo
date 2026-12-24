@@ -1,0 +1,1088 @@
+{
+"data": "2026-12-24",
+"errori": {
+"2B7A.DE": "nessun prospetto",
+"2B7B.DE": "nessun prospetto",
+"2B7C.DE": "nessun prospetto",
+"2B7D.DE": "nessun prospetto",
+"CSPX.L": "nessun prospetto",
+"DIA": "nessun prospetto",
+"EEM": "nessun prospetto",
+"EFA": "nessun prospetto",
+"ETHW.AS": "nessun prospetto",
+"EUFN": "nessun prospetto",
+"EWG": "nessun prospetto",
+"EWJ": "nessun prospetto",
+"EWU": "nessun prospetto",
+"EWZ": "nessun prospetto",
+"EXH1.DE": "nessun prospetto",
+"EXH3.DE": "nessun prospetto",
+"EXH4.DE": "nessun prospetto",
+"EXH5.DE": "nessun prospetto",
+"EXH7.DE": "nessun prospetto",
+"EXH9.DE": "nessun prospetto",
+"EXS1.DE": "nessun prospetto",
+"EXV1.DE": "nessun prospetto",
+"EXV2.DE": "nessun prospetto",
+"EXV3.DE": "nessun prospetto",
+"EXV4.DE": "nessun prospetto",
+"EXV5.DE": "nessun prospetto",
+"EXV6.DE": "nessun prospetto",
+"FTSEMIB.MI": "nessun prospetto",
+"GLD": "nessun prospetto",
+"HYG": "nessun prospetto",
+"IBTM.MI": "nessun prospetto",
+"IDTM.L": "nessun prospetto",
+"IEF": "nessun prospetto",
+"IGV": "nessun prospetto",
+"INDA": "nessun prospetto",
+"ITA": "nessun prospetto",
+"IUCD.L": "nessun prospetto",
+"IUES.L": "nessun prospetto",
+"IWD": "nessun prospetto",
+"IWF": "nessun prospetto",
+"IWM": "nessun prospetto",
+"LQD": "nessun prospetto",
+"MCHI": "nessun prospetto",
+"MDY": "nessun prospetto",
+"MTUM": "nessun prospetto",
+"QDVE.DE": "nessun prospetto",
+"QDVG.DE": "nessun prospetto",
+"QDVH.DE": "nessun prospetto",
+"QQQ": "nessun prospetto",
+"QQQ3.L": "nessun prospetto",
+"QUAL": "nessun prospetto",
+"SHY": "nessun prospetto",
+"SMH": "nessun prospetto",
+"SPY": "nessun prospetto",
+"SPYL.DE": "nessun prospetto",
+"TIP": "nessun prospetto",
+"TLT": "nessun prospetto",
+"URA": "nessun prospetto",
+"USMV": "nessun prospetto",
+"UUP": "nessun prospetto",
+"VEGF.DE": "nessun prospetto",
+"VT": "nessun prospetto",
+"VUAA.DE": "nessun prospetto",
+"XBI": "nessun prospetto",
+"XLE": "nessun prospetto",
+"XLF": "nessun prospetto",
+"XLI": "nessun prospetto",
+"XLK": "nessun prospetto",
+"XLP": "nessun prospetto",
+"XLU": "nessun prospetto",
+"XLV": "nessun prospetto",
+"XLY": "nessun prospetto",
+"ZPDD.DE": "nessun prospetto",
+"ZPDE.DE": "nessun prospetto",
+"ZPDF.DE": "nessun prospetto",
+"ZPDH.DE": "nessun prospetto",
+"ZPDI.DE": "nessun prospetto",
+"ZPDM.DE": "nessun prospetto",
+"ZPDS.DE": "nessun prospetto",
+"ZPDT.DE": "nessun prospetto",
+"ZPDU.DE": "nessun prospetto"
+},
+"fonte": "Yahoo Finance",
+"titoli": {
+"AAOI": {
+"impronta": "d2f71cd02e7c7f41",
+"raccolto": "2026-12-24"
+},
+"ACOMO.AS": {
+"impronta": "16739f77a49e3132",
+"raccolto": "2026-12-24"
+},
+"AD.AS": {
+"impronta": "66d85c0b8ed35fd6",
+"raccolto": "2026-12-24"
+},
+"ADBE": {
+"impronta": "33e78c9988ccb99e",
+"raccolto": "2026-12-24"
+},
+"ADYEN.AS": {
+"impronta": "2bafaaccaebf72b4",
+"raccolto": "2026-12-24"
+},
+"AF.PA": {
+"impronta": "bf7700f39decb7b0",
+"raccolto": "2026-12-24"
+},
+"AI.PA": {
+"impronta": "552499ca113f49d4",
+"raccolto": "2026-12-24"
+},
+"AIR.PA": {
+"impronta": "f474db50dd04ba2c",
+"raccolto": "2026-12-24"
+},
+"ALGN": {
+"impronta": "16e477c1feafc9c6",
+"raccolto": "2026-12-24"
+},
+"ALM.MC": {
+"impronta": "2770d1a23b4608d8",
+"raccolto": "2026-12-24"
+},
+"ALMA.HE": {
+"impronta": "83b865e39866838d",
+"raccolto": "2026-12-24"
+},
+"AMAT": {
+"impronta": "f0a0a78399a214ac",
+"raccolto": "2026-12-24"
+},
+"AMD": {
+"impronta": "37eaccddd0e0c054",
+"raccolto": "2026-12-24"
+},
+"AMS.MC": {
+"impronta": "6a2a2f206ea29f75",
+"raccolto": "2026-12-24"
+},
+"AMZN": {
+"impronta": "503c6bb6e1abaec5",
+"raccolto": "2026-12-24"
+},
+"ANT": {
+"impronta": "1bcc34e036edee8a",
+"raccolto": "2026-12-24"
+},
+"APP": {
+"impronta": "e37a31f5567a9beb",
+"raccolto": "2026-12-24"
+},
+"ARGX": {
+"impronta": "27cc531ec26a9ac9",
+"raccolto": "2026-12-24"
+},
+"ASC.MI": {
+"impronta": "dd191aca3629c19f",
+"raccolto": "2026-12-24"
+},
+"ASML": {
+"impronta": "e490356de89a008e",
+"raccolto": "2026-12-24"
+},
+"ASML.AS": {
+"impronta": "18524fde9123c595",
+"raccolto": "2026-12-24"
+},
+"ASR": {
+"impronta": "1a73941a892dd08a",
+"raccolto": "2026-12-24"
+},
+"AVGO": {
+"impronta": "c738175cedd603f3",
+"raccolto": "2026-12-24"
+},
+"AWK": {
+"impronta": "b64c74ddc8975186",
+"raccolto": "2026-12-24"
+},
+"AZM.MI": {
+"impronta": "247f6f514445f3c4",
+"raccolto": "2026-12-24"
+},
+"AZN": {
+"impronta": "969c33b439839d2d",
+"raccolto": "2026-12-24"
+},
+"BAYN.DE": {
+"impronta": "6c12487314ea0a79",
+"raccolto": "2026-12-24"
+},
+"BFF.MI": {
+"impronta": "5c1f04b801549f51",
+"raccolto": "2026-12-24"
+},
+"BIM.PA": {
+"impronta": "0f3d116e57397402",
+"raccolto": "2026-12-24"
+},
+"BKNG": {
+"impronta": "106207748682b0f3",
+"raccolto": "2026-12-24"
+},
+"BMPS.MI": {
+"impronta": "7c3780ef9b25b551",
+"raccolto": "2026-12-24"
+},
+"BN.PA": {
+"impronta": "aa7f708a3f631fab",
+"raccolto": "2026-12-24"
+},
+"BNJ.AS": {
+"impronta": "441e18116a9af6f9",
+"raccolto": "2026-12-24"
+},
+"BNP.PA": {
+"impronta": "9d01ccba7a65b5eb",
+"raccolto": "2026-12-24"
+},
+"BSX": {
+"impronta": "ec7ab721e301c7db",
+"raccolto": "2026-12-24"
+},
+"BWXT": {
+"impronta": "21cdb23f79507a0f",
+"raccolto": "2026-12-24"
+},
+"BZU.MI": {
+"impronta": "a78906cb42e26470",
+"raccolto": "2026-12-24"
+},
+"CAI.MI": {
+"impronta": "5acce5274a48fa25",
+"raccolto": "2026-12-24"
+},
+"CAP.PA": {
+"impronta": "84d7b9f3f0189f31",
+"raccolto": "2026-12-24"
+},
+"CB": {
+"impronta": "6ac07f17948713e8",
+"raccolto": "2026-12-24"
+},
+"CEG": {
+"impronta": "fc3551948655e8d2",
+"raccolto": "2026-12-24"
+},
+"CI": {
+"impronta": "4a5ba9432b2414dd",
+"raccolto": "2026-12-24"
+},
+"CIFR": {
+"impronta": "5af07b996d99d4d6",
+"raccolto": "2026-12-24"
+},
+"CLSK": {
+"impronta": "45ee725bf589137b",
+"raccolto": "2026-12-24"
+},
+"CMB.MI": {
+"impronta": "989bfe4e769a0a77",
+"raccolto": "2026-12-24"
+},
+"CNXC": {
+"impronta": "e3f9d6e1bffc406a",
+"raccolto": "2026-12-24"
+},
+"COIN": {
+"impronta": "49fe391e36d7acb9",
+"raccolto": "2026-12-24"
+},
+"COPN.SW": {
+"impronta": "d6d178f940e9f4f7",
+"raccolto": "2026-12-24"
+},
+"CREX": {
+"impronta": "89cae4601b4270a9",
+"raccolto": "2026-12-24"
+},
+"CRM": {
+"impronta": "54973742a5a7a21a",
+"raccolto": "2026-12-24"
+},
+"CRNC": {
+"impronta": "c8c779ccb7449147",
+"raccolto": "2026-12-24"
+},
+"CYPH": {
+"impronta": "d7d98f898c4ac4d3",
+"raccolto": "2026-12-24"
+},
+"DAL": {
+"impronta": "bb7bba5973384e66",
+"raccolto": "2026-12-24"
+},
+"DFLI": {
+"impronta": "2416af7fc608cda6",
+"raccolto": "2026-12-24"
+},
+"DHL.DE": {
+"impronta": "8575bcf16f4aa506",
+"raccolto": "2026-12-24"
+},
+"DIA.MI": {
+"impronta": "b3e6a8a67a8f70e5",
+"raccolto": "2026-12-24"
+},
+"DIM.PA": {
+"impronta": "3815219b243bbd8b",
+"raccolto": "2026-12-24"
+},
+"DMP.DE": {
+"impronta": "b0e053531af39276",
+"raccolto": "2026-12-24"
+},
+"DPZ": {
+"impronta": "43a1872666c52c39",
+"raccolto": "2026-12-24"
+},
+"DRW3.DE": {
+"impronta": "d8cce86bb5e3ce7d",
+"raccolto": "2026-12-24"
+},
+"DSY.PA": {
+"impronta": "dde65df8d309ecb8",
+"raccolto": "2026-12-24"
+},
+"DTE.DE": {
+"impronta": "dda0ee67c9b11f22",
+"raccolto": "2026-12-24"
+},
+"DXC": {
+"impronta": "fe027f72b129130d",
+"raccolto": "2026-12-24"
+},
+"DYN": {
+"impronta": "f59591b2e538dda3",
+"raccolto": "2026-12-24"
+},
+"EL.PA": {
+"impronta": "8593caa88f6533f6",
+"raccolto": "2026-12-24"
+},
+"ENGI.PA": {
+"impronta": "45448d8a8f5c319a",
+"raccolto": "2026-12-24"
+},
+"ENI.MI": {
+"impronta": "fb1026b1e531d46d",
+"raccolto": "2026-12-24"
+},
+"ENO.MC": {
+"impronta": "5b72b1f1e6fc868b",
+"raccolto": "2026-12-24"
+},
+"EPAM": {
+"impronta": "c1c8bab599ae5e8c",
+"raccolto": "2026-12-24"
+},
+"EQNR": {
+"impronta": "b4840ac67312fa1b",
+"raccolto": "2026-12-24"
+},
+"ES": {
+"impronta": "a8cfaed1f21f75fa",
+"raccolto": "2026-12-24"
+},
+"ETN": {
+"impronta": "e7ad3aa6f8498fe3",
+"raccolto": "2026-12-24"
+},
+"EVN.VI": {
+"impronta": "7537e25fa5dc9c1e",
+"raccolto": "2026-12-24"
+},
+"EXEL": {
+"impronta": "159d745e0e1ccb39",
+"raccolto": "2026-12-24"
+},
+"EXO.AS": {
+"impronta": "2362f824d97d75b4",
+"raccolto": "2026-12-24"
+},
+"FAGR.BR": {
+"impronta": "116fa5f23cb01c00",
+"raccolto": "2026-12-24"
+},
+"FDS": {
+"impronta": "b0f018b9bafd545c",
+"raccolto": "2026-12-24"
+},
+"FISV": {
+"impronta": "81974739bd01e45d",
+"raccolto": "2026-12-24"
+},
+"FOUR": {
+"impronta": "8de0a63b6f8db206",
+"raccolto": "2026-12-24"
+},
+"FRE.DE": {
+"impronta": "a147990feda85f1f",
+"raccolto": "2026-12-24"
+},
+"FRO": {
+"impronta": "d329201d8701b16b",
+"raccolto": "2026-12-24"
+},
+"G.MI": {
+"impronta": "96ea7857460c9266",
+"raccolto": "2026-12-24"
+},
+"GALP.LS": {
+"impronta": "0e9ab0bc98af207b",
+"raccolto": "2026-12-24"
+},
+"GDDY": {
+"impronta": "e7923ecb9c72f0d2",
+"raccolto": "2026-12-24"
+},
+"GILD": {
+"impronta": "a6f4adbdd1fa8b0b",
+"raccolto": "2026-12-24"
+},
+"GILT": {
+"impronta": "4e182b8db9713951",
+"raccolto": "2026-12-24"
+},
+"GLE.PA": {
+"impronta": "a6ccc99931bd0d02",
+"raccolto": "2026-12-24"
+},
+"GMAB": {
+"impronta": "9cf6efb1f7a24e8c",
+"raccolto": "2026-12-24"
+},
+"GOOGL": {
+"impronta": "817db79b36cdae27",
+"raccolto": "2026-12-24"
+},
+"GPN": {
+"impronta": "8c398d7d9c09fc32",
+"raccolto": "2026-12-24"
+},
+"HDB": {
+"impronta": "2101d84e85845b28",
+"raccolto": "2026-12-24"
+},
+"HEI.DE": {
+"impronta": "bc501a886db6089e",
+"raccolto": "2026-12-24"
+},
+"HEIA.AS": {
+"impronta": "544c0817caf1e097",
+"raccolto": "2026-12-24"
+},
+"HHS": {
+"impronta": "04e4ef3cde56db96",
+"raccolto": "2026-12-24"
+},
+"HRB": {
+"impronta": "b9d88969d5901cec",
+"raccolto": "2026-12-24"
+},
+"ILM1.DE": {
+"impronta": "29ed441816ad9b29",
+"raccolto": "2026-12-24"
+},
+"IMCD.AS": {
+"impronta": "ef0518bfb4cdca84",
+"raccolto": "2026-12-24"
+},
+"IMXI": {
+"impronta": "21a869101969a321",
+"raccolto": "2026-12-24"
+},
+"INF.PA": {
+"impronta": "371c44a96203d4b7",
+"raccolto": "2026-12-24"
+},
+"INTU": {
+"impronta": "cac70489abbeb841",
+"raccolto": "2026-12-24"
+},
+"IONQ": {
+"impronta": "54e2a49059482c68",
+"raccolto": "2026-12-24"
+},
+"IOS.DE": {
+"impronta": "5545f81df23c80f3",
+"raccolto": "2026-12-24"
+},
+"IOT.MI": {
+"impronta": "63e2ba8900fb47b1",
+"raccolto": "2026-12-24"
+},
+"IPN.PA": {
+"impronta": "a47c1b712d96f5f4",
+"raccolto": "2026-12-24"
+},
+"IRE.MI": {
+"impronta": "a6e4848de6a0f425",
+"raccolto": "2026-12-24"
+},
+"ISP.MI": {
+"impronta": "16961fecadcb861e",
+"raccolto": "2026-12-24"
+},
+"IT": {
+"impronta": "569e649bd34193fe",
+"raccolto": "2026-12-24"
+},
+"KLAC": {
+"impronta": "057704f3bae73341",
+"raccolto": "2026-12-24"
+},
+"KNEBV.HE": {
+"impronta": "ebf34264fa124989",
+"raccolto": "2026-12-24"
+},
+"KOF": {
+"impronta": "6165c9f2fe08eaa7",
+"raccolto": "2026-12-24"
+},
+"KR": {
+"impronta": "7df6b64970ec3e6a",
+"raccolto": "2026-12-24"
+},
+"KTN.DE": {
+"impronta": "cbc767043c2e915e",
+"raccolto": "2026-12-24"
+},
+"KTOS": {
+"impronta": "d86bc25326367fa6",
+"raccolto": "2026-12-24"
+},
+"LAES": {
+"impronta": "3e68d886feb55fd0",
+"raccolto": "2026-12-24"
+},
+"LDO.MI": {
+"impronta": "b12e0f7c46be4f03",
+"raccolto": "2026-12-24"
+},
+"LDOS": {
+"impronta": "27a164d53a07a64c",
+"raccolto": "2026-12-24"
+},
+"LIGHT.AS": {
+"impronta": "3668dbf37f9eaa34",
+"raccolto": "2026-12-24"
+},
+"LIN": {
+"impronta": "0015e62448651516",
+"raccolto": "2026-12-24"
+},
+"LION": {
+"impronta": "8a88ed3792845347",
+"raccolto": "2026-12-24"
+},
+"LLY": {
+"impronta": "09e4a9efafb55406",
+"raccolto": "2026-12-24"
+},
+"LMT": {
+"impronta": "10fec8d8acdcc0c2",
+"raccolto": "2026-12-24"
+},
+"LOPE": {
+"impronta": "2f62f3de8d76ec10",
+"raccolto": "2026-12-24"
+},
+"LRCX": {
+"impronta": "94deaff0490993cc",
+"raccolto": "2026-12-24"
+},
+"MARA": {
+"impronta": "7ba2d85c41475e2d",
+"raccolto": "2026-12-24"
+},
+"MC.PA": {
+"impronta": "6fbca25d122d5656",
+"raccolto": "2026-12-24"
+},
+"MCD": {
+"impronta": "2d142604cf9f275f",
+"raccolto": "2026-12-24"
+},
+"MDA": {
+"impronta": "c1dceb73814efdaf",
+"raccolto": "2026-12-24"
+},
+"MDT": {
+"impronta": "411cb78f90fc0ae5",
+"raccolto": "2026-12-24"
+},
+"MELI": {
+"impronta": "52426df2ea4a453f",
+"raccolto": "2026-12-24"
+},
+"META": {
+"impronta": "5e5ce9786407e273",
+"raccolto": "2026-12-24"
+},
+"MICC.AS": {
+"impronta": "10be96b593485d9d",
+"raccolto": "2026-12-24"
+},
+"ML.PA": {
+"impronta": "8f1c823903296d75",
+"raccolto": "2026-12-24"
+},
+"MMB.PA": {
+"impronta": "62c61477cc864bde",
+"raccolto": "2026-12-24"
+},
+"MN.MI": {
+"impronta": "6be2ea0cb45e729d",
+"raccolto": "2026-12-24"
+},
+"MRK.DE": {
+"impronta": "7eabedf3e02d90de",
+"raccolto": "2026-12-24"
+},
+"MSFT": {
+"impronta": "894fc7aa250bb307",
+"raccolto": "2026-12-24"
+},
+"MU": {
+"impronta": "b02b501a73314827",
+"raccolto": "2026-12-24"
+},
+"MUV2.DE": {
+"impronta": "f1d7e3cb361ee838",
+"raccolto": "2026-12-24"
+},
+"NA9.DE": {
+"impronta": "32996c07c59b5335",
+"raccolto": "2026-12-24"
+},
+"NESTE.HE": {
+"impronta": "cf7dc47ba841da65",
+"raccolto": "2026-12-24"
+},
+"NGG": {
+"impronta": "f10612cde63045b9",
+"raccolto": "2026-12-24"
+},
+"NOC": {
+"impronta": "99b4c64fe7be6a45",
+"raccolto": "2026-12-24"
+},
+"NOVO-B.CO": {
+"impronta": "2bab6f25030743fa",
+"raccolto": "2026-12-24"
+},
+"NOW": {
+"impronta": "e3bb0c38dbad6495",
+"raccolto": "2026-12-24"
+},
+"NSC": {
+"impronta": "caeffeb0314fe2f4",
+"raccolto": "2026-12-24"
+},
+"NVDA": {
+"impronta": "82c042ea78e90e73",
+"raccolto": "2026-12-24"
+},
+"NVO": {
+"impronta": "894a9d969d06770b",
+"raccolto": "2026-12-24"
+},
+"O": {
+"impronta": "250fce767962c5b2",
+"raccolto": "2026-12-24"
+},
+"OR.PA": {
+"impronta": "cc147318185487f2",
+"raccolto": "2026-12-24"
+},
+"ORCL": {
+"impronta": "c3d59e71efbca360",
+"raccolto": "2026-12-24"
+},
+"ORNBV.HE": {
+"impronta": "ac5f8b7cb117eb40",
+"raccolto": "2026-12-24"
+},
+"ORS.MI": {
+"impronta": "5abd75a287f1d0af",
+"raccolto": "2026-12-24"
+},
+"PAC": {
+"impronta": "14ff479d74daa2ef",
+"raccolto": "2026-12-24"
+},
+"PCG": {
+"impronta": "16133e33cf368524",
+"raccolto": "2026-12-24"
+},
+"PEP": {
+"impronta": "9e6462cfa66d1a06",
+"raccolto": "2026-12-24"
+},
+"PERI": {
+"impronta": "6c89540fa36f47d0",
+"raccolto": "2026-12-24"
+},
+"PGR": {
+"impronta": "2f8263fb923547ba",
+"raccolto": "2026-12-24"
+},
+"PHIA.AS": {
+"impronta": "09d996e2eddc65ed",
+"raccolto": "2026-12-24"
+},
+"PLD": {
+"impronta": "8ad4619967684032",
+"raccolto": "2026-12-24"
+},
+"PM": {
+"impronta": "0730f0b5db458b77",
+"raccolto": "2026-12-24"
+},
+"PRAX": {
+"impronta": "0dc05f429e318f37",
+"raccolto": "2026-12-24"
+},
+"PYPL": {
+"impronta": "e9f49c8a01f66f98",
+"raccolto": "2026-12-24"
+},
+"QBTS": {
+"impronta": "a689b511a713f91d",
+"raccolto": "2026-12-24"
+},
+"R3NK.DE": {
+"impronta": "eb693f007e9787a0",
+"raccolto": "2026-12-24"
+},
+"REGN": {
+"impronta": "be77932c4785d220",
+"raccolto": "2026-12-24"
+},
+"RGTI": {
+"impronta": "29f0b554d203db76",
+"raccolto": "2026-12-24"
+},
+"RHHBY": {
+"impronta": "909f4f069997a455",
+"raccolto": "2026-12-24"
+},
+"RHM.DE": {
+"impronta": "e39f50da9cff15f8",
+"raccolto": "2026-12-24"
+},
+"RIGL": {
+"impronta": "e20e7bdfc297cba5",
+"raccolto": "2026-12-24"
+},
+"RIO": {
+"impronta": "86140f3ced30dba7",
+"raccolto": "2026-12-24"
+},
+"RSSS": {
+"impronta": "3e162df311764c33",
+"raccolto": "2026-12-24"
+},
+"SAIQ": {
+"impronta": "bcf2ea831f68c493",
+"raccolto": "2026-12-24"
+},
+"SAMPO.HE": {
+"impronta": "8f1ae6d2422c302b",
+"raccolto": "2026-12-24"
+},
+"SAN.PA": {
+"impronta": "9cfbb9a77fda2b10",
+"raccolto": "2026-12-24"
+},
+"SAP.DE": {
+"impronta": "d60d385e7455ea48",
+"raccolto": "2026-12-24"
+},
+"SCR.PA": {
+"impronta": "1b7da36e511623af",
+"raccolto": "2026-12-24"
+},
+"SHL.DE": {
+"impronta": "0e08f6371fd0f088",
+"raccolto": "2026-12-24"
+},
+"SIE.DE": {
+"impronta": "9bf608634838d0e0",
+"raccolto": "2026-12-24"
+},
+"SIP.BR": {
+"impronta": "4773b552d2b11ab0",
+"raccolto": "2026-12-24"
+},
+"SLYG.DE": {
+"impronta": "8333ee5c09469fb7",
+"raccolto": "2026-12-24"
+},
+"SMR": {
+"impronta": "a0ef74b33ee61c20",
+"raccolto": "2026-12-24"
+},
+"SNY": {
+"impronta": "fe07515ed915d719",
+"raccolto": "2026-12-24"
+},
+"SOP.PA": {
+"impronta": "0a1bb7d8ea89c63f",
+"raccolto": "2026-12-24"
+},
+"SOUN": {
+"impronta": "b111bef44752e60f",
+"raccolto": "2026-12-24"
+},
+"SPCX": {
+"impronta": "8da38e7b40352eea",
+"raccolto": "2026-12-24"
+},
+"SPGI": {
+"impronta": "14548f038afbd84d",
+"raccolto": "2026-12-24"
+},
+"SPOT": {
+"impronta": "480d9704ce150adc",
+"raccolto": "2026-12-24"
+},
+"SSYS": {
+"impronta": "162cdf0fe97b42cc",
+"raccolto": "2026-12-24"
+},
+"STM": {
+"impronta": "3fda67ae1479a78b",
+"raccolto": "2026-12-24"
+},
+"STMMI.MI": {
+"impronta": "4ab764ce7ccaf594",
+"raccolto": "2026-12-24"
+},
+"STZ": {
+"impronta": "5bcf2c9242347b0a",
+"raccolto": "2026-12-24"
+},
+"SYK": {
+"impronta": "7e7b3af5955f5234",
+"raccolto": "2026-12-24"
+},
+"TASK": {
+"impronta": "fa02dd3e08cc37ea",
+"raccolto": "2026-12-24"
+},
+"TEAM": {
+"impronta": "aef167ec1d297cf3",
+"raccolto": "2026-12-24"
+},
+"TER": {
+"impronta": "e5eeddb5885f41c7",
+"raccolto": "2026-12-24"
+},
+"TFII": {
+"impronta": "1e029a75857f2aef",
+"raccolto": "2026-12-24"
+},
+"THEP.PA": {
+"impronta": "fa1376fd9063d36f",
+"raccolto": "2026-12-24"
+},
+"TMUS": {
+"impronta": "d585e371cfbe4433",
+"raccolto": "2026-12-24"
+},
+"TMV.DE": {
+"impronta": "b1caa2ed00dba4c4",
+"raccolto": "2026-12-24"
+},
+"TRIP": {
+"impronta": "5dbc2d6b6041e283",
+"raccolto": "2026-12-24"
+},
+"TRN.MI": {
+"impronta": "b29a3a706b4f840b",
+"raccolto": "2026-12-24"
+},
+"TSM": {
+"impronta": "5c84fedac7af77eb",
+"raccolto": "2026-12-24"
+},
+"TTE.PA": {
+"impronta": "1f6c48dea14b9ef2",
+"raccolto": "2026-12-24"
+},
+"UBER": {
+"impronta": "1efbd29d7f5ee8b7",
+"raccolto": "2026-12-24"
+},
+"UCB.BR": {
+"impronta": "d3175ac23cdf1c17",
+"raccolto": "2026-12-24"
+},
+"UCG.MI": {
+"impronta": "27baeb6bed22a77b",
+"raccolto": "2026-12-24"
+},
+"UMG.AS": {
+"impronta": "dd86056c32ce94f0",
+"raccolto": "2026-12-24"
+},
+"UNH": {
+"impronta": "6e66407e83a3aacb",
+"raccolto": "2026-12-24"
+},
+"UNP": {
+"impronta": "febfb14c6a5c6746",
+"raccolto": "2026-12-24"
+},
+"VCISY": {
+"impronta": "40e3654daf1ef927",
+"raccolto": "2026-12-24"
+},
+"VICI": {
+"impronta": "6d6a1faeb50fd2b9",
+"raccolto": "2026-12-24"
+},
+"VIE.PA": {
+"impronta": "2413d7a1be74fbb7",
+"raccolto": "2026-12-24"
+},
+"VIRP.PA": {
+"impronta": "dc555f17f6b6c54b",
+"raccolto": "2026-12-24"
+},
+"VIV.PA": {
+"impronta": "a709e4bb6343c453",
+"raccolto": "2026-12-24"
+},
+"VLO": {
+"impronta": "920fb417d18f80dc",
+"raccolto": "2026-12-24"
+},
+"VRT": {
+"impronta": "38e1b870549cea4c",
+"raccolto": "2026-12-24"
+},
+"VRTX": {
+"impronta": "aa3444665b071c2a",
+"raccolto": "2026-12-24"
+},
+"VU.PA": {
+"impronta": "616808cff654684e",
+"raccolto": "2026-12-24"
+},
+"VZ": {
+"impronta": "8edb147f1c3a52e6",
+"raccolto": "2026-12-24"
+},
+"WEX": {
+"impronta": "6b02ff02ffd99811",
+"raccolto": "2026-12-24"
+},
+"WKL.AS": {
+"impronta": "a8e299f13052f452",
+"raccolto": "2026-12-24"
+},
+"WM": {
+"impronta": "ce8c14bb361cc7f8",
+"raccolto": "2026-12-24"
+},
+"WQEY": {
+"impronta": "3b0a2d9586690889",
+"raccolto": "2026-12-24"
+},
+"WSU.DE": {
+"impronta": "e9da13769bc2e010",
+"raccolto": "2026-12-24"
+},
+"WULF": {
+"impronta": "832948edeb08c34f",
+"raccolto": "2026-12-24"
+},
+"YELP": {
+"impronta": "fd74e8f569b12a2a",
+"raccolto": "2026-12-24"
+},
+"ZG": {
+"impronta": "86cf8176a82bb85b",
+"raccolto": "2026-12-24"
+},
+"ZIM": {
+"impronta": "694a7e773445c7c5",
+"raccolto": "2026-12-24"
+},
+"ZTS": {
+"impronta": "1dc111bd6c8bfd7e",
+"raccolto": "2026-12-24"
+}
+},
+"vuoti": {
+"2B7A.DE": "2026-12-24",
+"2B7B.DE": "2026-12-24",
+"2B7C.DE": "2026-12-24",
+"2B7D.DE": "2026-12-24",
+"CSPX.L": "2026-12-24",
+"DIA": "2026-12-24",
+"EEM": "2026-12-24",
+"EFA": "2026-12-24",
+"ETHW.AS": "2026-12-24",
+"EUFN": "2026-12-24",
+"EWG": "2026-12-24",
+"EWJ": "2026-12-24",
+"EWU": "2026-12-24",
+"EWZ": "2026-12-24",
+"EXH1.DE": "2026-12-24",
+"EXH3.DE": "2026-12-24",
+"EXH4.DE": "2026-12-24",
+"EXH5.DE": "2026-12-24",
+"EXH7.DE": "2026-12-24",
+"EXH9.DE": "2026-12-24",
+"EXS1.DE": "2026-12-24",
+"EXV1.DE": "2026-12-24",
+"EXV2.DE": "2026-12-24",
+"EXV3.DE": "2026-12-24",
+"EXV4.DE": "2026-12-24",
+"EXV5.DE": "2026-12-24",
+"EXV6.DE": "2026-12-24",
+"FTSEMIB.MI": "2026-12-24",
+"GLD": "2026-12-24",
+"HYG": "2026-12-24",
+"IBTM.MI": "2026-12-24",
+"IDTM.L": "2026-12-24",
+"IEF": "2026-12-24",
+"IGV": "2026-12-24",
+"INDA": "2026-12-24",
+"ITA": "2026-12-24",
+"IUCD.L": "2026-12-24",
+"IUES.L": "2026-12-24",
+"IWD": "2026-12-24",
+"IWF": "2026-12-24",
+"IWM": "2026-12-24",
+"LQD": "2026-12-24",
+"MCHI": "2026-12-24",
+"MDY": "2026-12-24",
+"MTUM": "2026-12-24",
+"QDVE.DE": "2026-12-24",
+"QDVG.DE": "2026-12-24",
+"QDVH.DE": "2026-12-24",
+"QQQ": "2026-12-24",
+"QQQ3.L": "2026-12-24",
+"QUAL": "2026-12-24",
+"SHY": "2026-12-24",
+"SMH": "2026-12-24",
+"SPY": "2026-12-24",
+"SPYL.DE": "2026-12-24",
+"TIP": "2026-12-24",
+"TLT": "2026-12-24",
+"URA": "2026-12-24",
+"USMV": "2026-12-24",
+"UUP": "2026-12-24",
+"VEGF.DE": "2026-12-24",
+"VT": "2026-12-24",
+"VUAA.DE": "2026-12-24",
+"XBI": "2026-12-24",
+"XLE": "2026-12-24",
+"XLF": "2026-12-24",
+"XLI": "2026-12-24",
+"XLK": "2026-12-24",
+"XLP": "2026-12-24",
+"XLU": "2026-12-24",
+"XLV": "2026-12-24",
+"XLY": "2026-12-24",
+"ZPDD.DE": "2026-12-24",
+"ZPDE.DE": "2026-12-24",
+"ZPDF.DE": "2026-12-24",
+"ZPDH.DE": "2026-12-24",
+"ZPDI.DE": "2026-12-24",
+"ZPDM.DE": "2026-12-24",
+"ZPDS.DE": "2026-12-24",
+"ZPDT.DE": "2026-12-24",
+"ZPDU.DE": "2026-12-24"
+}
+}
