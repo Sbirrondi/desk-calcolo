@@ -54,3 +54,19 @@ def test_eventi_del_file_con_fonte_e_date():
         assert isinstance(e["precedenza"], bool), e["nome"]
         if e["precedenza"]:
             assert pd.Timestamp(e["inizio"]) < pd.Timestamp(e["scadenza"]), e["nome"]
+
+
+def test_azioni_non_prese_si_vendono_solo_al_pagamento():
+    p = pd.Series(10.0, index=G)
+    p.iloc[25:] = 7.0                                            # crolla mentre le azioni consegnate sono bloccate
+    e = _evento(pagamento=str(G[26].date()))
+    presto = re_.esito(_evento(pagamento=str(G[21].date())), p, "prima_seduta")["senza_precedenza"]
+    assert re_.esito(e, p, "prima_seduta")["senza_precedenza"] < presto - 200
+
+
+def test_scadenza_prorogata_non_si_conosce_in_anticipo():
+    p = pd.Series(10.0, index=G)
+    r = re_.esito(_evento(scadenza_iniziale=str(G[14].date())), p, "5_sedute_prima")
+    assert r["giorno"] == str(G[9].date())
+    corta = re_.esito(_evento(scadenza_iniziale=str(G[8].date())), p, "5_sedute_prima")
+    assert not corta["fatto"] and corta["motivo"] == "periodo iniziale più corto di 5 sedute"
