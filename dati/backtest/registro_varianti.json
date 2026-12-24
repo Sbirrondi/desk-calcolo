@@ -427,6 +427,10 @@
   "2026-12-23-tendenza-azioni-fuori-usa": {
    "combinazioni": 2,
    "vicini": 0
+  },
+  "2026-12-24-filtro-200-giorni-nasdaq-leva-qqq3": {
+   "combinazioni": 1,
+   "vicini": 0
   }
  },
  "storia": [
@@ -449,7 +453,11 @@
   {
    "data": "2026-12-23",
    "totale": 384
+  },
+  {
+   "data": "2026-12-24",
+   "totale": 385
   }
  ],
- "totale": 384
+ "totale": 385
 }

@@ -1,12 +1,15 @@
 {
  "flusso": "backtest.yml",
  "nome": "Backtest delle strategie",
- "data": "2026-12-23",
- "quando_utc": "2026-12-23T19:27:07Z",
+ "data": "2026-12-24",
+ "quando_utc": "2026-12-24T08:57:03Z",
  "esito": "success",
  "file": [
-  "dati/backtest/2026-12-23-settori-momento-annuale.json",
+  "dati/backtest/2026-12-24-filtro-200-giorni-nasdaq-leva-qqq3.json",
+  "dati/backtest/2026-12-24-promosse-solide-piu-bassa-volatilita-qqq3.json",
+  "dati/backtest/2026-12-24-promosse-solide-piu-prefestivi-qqq3.json",
+  "dati/backtest/2026-12-24-promosse-solide-rischio-pari-qqq3.json",
   "dati/backtest/registro_varianti.json"
  ],
- "ultimo_successo": "2026-12-23"
+ "ultimo_successo": "2026-12-24"
 }
