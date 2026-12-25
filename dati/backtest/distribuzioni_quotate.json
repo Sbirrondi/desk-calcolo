@@ -1,24 +1,24 @@
 {
- "generato": "2026-12-25 11:16 UTC",
+ "generato": "2026-12-25 11:24 UTC",
  "sintesi": {
   "A_pressione": {
-   "eventi": 34,
-   "mesi": 32,
-   "media_netta": 0.0226,
-   "mediana_netta": 0.02765,
-   "t_per_mese": 0.79,
-   "quota_a_favore": 0.618,
-   "senza_3_migliori": 0.00265,
+   "eventi": 33,
+   "mesi": 31,
+   "media_netta": 0.01442,
+   "mediana_netta": 0.02159,
+   "t_per_mese": 0.43,
+   "quota_a_favore": 0.606,
+   "senza_3_migliori": -0.00328,
    "verdetto": "no"
   },
   "B_rimbalzo": {
-   "eventi": 34,
-   "mesi": 32,
-   "media_netta": 0.0124,
-   "mediana_netta": 0.00941,
-   "t_per_mese": 0.39,
-   "quota_a_favore": 0.559,
-   "senza_3_migliori": -0.01617,
+   "eventi": 33,
+   "mesi": 31,
+   "media_netta": 0.01702,
+   "mediana_netta": 0.01543,
+   "t_per_mese": 0.53,
+   "quota_a_favore": 0.576,
+   "senza_3_migliori": -0.01204,
    "verdetto": "no"
   }
  },
@@ -51,6 +51,7 @@
    "consegna": "1995-06-30",
    "quota": 80,
    "verificata": false,
+   "esclusa": null,
    "A_pressione": -0.02346,
    "B_rimbalzo": 0.16927
   },
@@ -60,7 +61,8 @@
    "consegna": "2000-06-02",
    "quota": 84,
    "verificata": false,
-   "A_pressione": -0.14281,
+   "esclusa": null,
+   "A_pressione": -0.14282,
    "B_rimbalzo": -0.27483
   },
   {
@@ -69,8 +71,9 @@
    "consegna": "2000-12-29",
    "quota": 82,
    "verificata": false,
+   "esclusa": null,
    "A_pressione": 0.22845,
-   "B_rimbalzo": 0.44904
+   "B_rimbalzo": 0.44905
   },
   {
    "simbolo": "GME",
@@ -78,6 +81,7 @@
    "consegna": "2004-11-12",
    "quota": 59,
    "verificata": false,
+   "esclusa": null,
    "A_pressione": 0.04603,
    "B_rimbalzo": 0.22021
   },
@@ -87,7 +91,9 @@
    "consegna": "2005-12-13",
    "quota": 65,
    "verificata": false,
+   "esclusa": null,
    "A_pressione": null,
+   "motivo": "indice senza prezzi in quei giorni",
    "B_rimbalzo": null
   },
   {
@@ -96,6 +102,7 @@
    "consegna": "2006-12-14",
    "quota": 74,
    "verificata": false,
+   "esclusa": null,
    "A_pressione": -0.05402,
    "B_rimbalzo": 0.13502
   },
@@ -105,6 +112,7 @@
    "consegna": "2007-03-30",
    "quota": 89,
    "verificata": false,
+   "esclusa": null,
    "A_pressione": 0.01795,
    "B_rimbalzo": 0.01843
   },
@@ -114,7 +122,9 @@
    "consegna": "2007-11-07",
    "quota": 58,
    "verificata": false,
+   "esclusa": null,
    "A_pressione": null,
+   "motivo": "indice senza prezzi in quei giorni",
    "B_rimbalzo": null
   },
   {
@@ -123,7 +133,9 @@
    "consegna": "2008-11-03",
    "quota": 27,
    "verificata": false,
+   "esclusa": null,
    "A_pressione": null,
+   "motivo": "indice senza prezzi in quei giorni",
    "B_rimbalzo": null
   },
   {
@@ -132,6 +144,7 @@
    "consegna": "2012-01-17",
    "quota": 81,
    "verificata": false,
+   "esclusa": null,
    "A_pressione": 0.15273,
    "B_rimbalzo": 0.0064
   },
@@ -141,7 +154,8 @@
    "consegna": "2014-02-24",
    "quota": 31,
    "verificata": false,
-   "A_pressione": -0.0425,
+   "esclusa": null,
+   "A_pressione": -0.04249,
    "B_rimbalzo": 0.00452
   },
   {
@@ -150,6 +164,7 @@
    "consegna": "2014-12-17",
    "quota": 23,
    "verificata": true,
+   "esclusa": null,
    "A_pressione": 0.10809,
    "B_rimbalzo": 0.14545
   },
@@ -159,6 +174,7 @@
    "consegna": "2016-01-04",
    "quota": 80,
    "verificata": false,
+   "esclusa": null,
    "A_pressione": -0.04582,
    "B_rimbalzo": 0.09527
   },
@@ -168,8 +184,9 @@
    "consegna": "2018-05-16",
    "quota": 70,
    "verificata": false,
+   "esclusa": null,
    "A_pressione": 0.20446,
-   "B_rimbalzo": -0.01746
+   "B_rimbalzo": -0.01747
   },
   {
    "simbolo": "NED.JO",
@@ -177,6 +194,7 @@
    "consegna": "2018-10-15",
    "quota": 32,
    "verificata": true,
+   "esclusa": null,
    "A_pressione": 0.0324,
    "B_rimbalzo": -0.12602
   },
@@ -186,6 +204,7 @@
    "consegna": "2019-02-25",
    "quota": 24,
    "verificata": false,
+   "esclusa": null,
    "A_pressione": -0.06067,
    "B_rimbalzo": -0.13227
   },
@@ -195,6 +214,7 @@
    "consegna": "2019-05-07",
    "quota": 23,
    "verificata": true,
+   "esclusa": null,
    "A_pressione": -0.03671,
    "B_rimbalzo": 0.02815
   },
@@ -204,6 +224,7 @@
    "consegna": "2019-10-11",
    "quota": 15,
    "verificata": false,
+   "esclusa": null,
    "A_pressione": -0.05977,
    "B_rimbalzo": -0.14032
   },
@@ -213,6 +234,7 @@
    "consegna": "2019-12-05",
    "quota": 37,
    "verificata": true,
+   "esclusa": null,
    "A_pressione": 0.07713,
    "B_rimbalzo": -0.43874
   },
@@ -222,6 +244,7 @@
    "consegna": "2020-06-29",
    "quota": 34,
    "verificata": true,
+   "esclusa": null,
    "A_pressione": -0.08466,
    "B_rimbalzo": 0.21164
   },
@@ -231,6 +254,7 @@
    "consegna": "2020-08-31",
    "quota": 28,
    "verificata": true,
+   "esclusa": null,
    "A_pressione": 0.16251,
    "B_rimbalzo": 0.1538
   },
@@ -238,8 +262,9 @@
    "simbolo": "5E2.SI",
    "da": "Sembcorp Industries",
    "consegna": "2020-09-11",
-   "quota": 43,
+   "quota": 70,
    "verificata": false,
+   "esclusa": "aumento di capitale con azioni nuove quotate lo stesso giorno",
    "A_pressione": -0.29538,
    "B_rimbalzo": -0.13723
   },
@@ -249,6 +274,7 @@
    "consegna": "2021-03-22",
    "quota": 39,
    "verificata": true,
+   "esclusa": null,
    "A_pressione": -0.00167,
    "B_rimbalzo": -0.2465
   },
@@ -258,6 +284,7 @@
    "consegna": "2021-06-18",
    "quota": 21,
    "verificata": true,
+   "esclusa": null,
    "A_pressione": 0.06691,
    "B_rimbalzo": -0.25046
   },
@@ -267,6 +294,7 @@
    "consegna": "2021-10-04",
    "quota": 40,
    "verificata": false,
+   "esclusa": null,
    "A_pressione": -0.18349,
    "B_rimbalzo": -0.04834
   },
@@ -276,6 +304,7 @@
    "consegna": "2021-11-08",
    "quota": 12,
    "verificata": true,
+   "esclusa": null,
    "A_pressione": -0.13172,
    "B_rimbalzo": 0.25614
   },
@@ -285,6 +314,7 @@
    "consegna": "2022-03-25",
    "quota": 15,
    "verificata": true,
+   "esclusa": null,
    "A_pressione": -0.00992,
    "B_rimbalzo": 0.04394
   },
@@ -294,6 +324,7 @@
    "consegna": "2022-04-25",
    "quota": 25,
    "verificata": false,
+   "esclusa": null,
    "A_pressione": -0.13813,
    "B_rimbalzo": -0.13948
   },
@@ -303,6 +334,7 @@
    "consegna": "2022-04-25",
    "quota": 27,
    "verificata": false,
+   "esclusa": null,
    "A_pressione": -0.01782,
    "B_rimbalzo": 0.05352
   },
@@ -312,6 +344,7 @@
    "consegna": "2022-05-30",
    "quota": 15,
    "verificata": true,
+   "esclusa": null,
    "A_pressione": -0.15801,
    "B_rimbalzo": -0.01105
   },
@@ -321,6 +354,7 @@
    "consegna": "2022-06-01",
    "quota": 48,
    "verificata": false,
+   "esclusa": null,
    "A_pressione": 0.12738,
    "B_rimbalzo": 0.13481
   },
@@ -330,6 +364,7 @@
    "consegna": "2022-07-01",
    "quota": 43,
    "verificata": false,
+   "esclusa": null,
    "A_pressione": -0.17945,
    "B_rimbalzo": -0.04168
   },
@@ -339,6 +374,7 @@
    "consegna": "2023-03-01",
    "quota": 49,
    "verificata": false,
+   "esclusa": null,
    "A_pressione": -0.18754,
    "B_rimbalzo": 0.17296
   },
@@ -348,6 +384,7 @@
    "consegna": "2023-03-24",
    "quota": 15,
    "verificata": true,
+   "esclusa": null,
    "A_pressione": -0.02459,
    "B_rimbalzo": -0.04803
   },
@@ -357,6 +394,7 @@
    "consegna": "2025-03-31",
    "quota": 85,
    "verificata": false,
+   "esclusa": null,
    "A_pressione": -0.18183,
    "B_rimbalzo": 0.22661
   },
@@ -366,6 +404,7 @@
    "consegna": "2025-06-02",
    "quota": 51,
    "verificata": true,
+   "esclusa": null,
    "A_pressione": 0.178,
    "B_rimbalzo": 0.20097
   },
@@ -375,6 +414,7 @@
    "consegna": "2025-12-31",
    "quota": 12,
    "verificata": false,
+   "esclusa": null,
    "A_pressione": -0.21231,
    "B_rimbalzo": -0.15029
   }
