@@ -19,8 +19,9 @@ def test_eccesso_conta_le_sedute_dalla_consegna():
 def test_eccesso_toglie_la_borsa_e_salta_i_buchi():
     p = pd.Series(range(100, 400), index=GIORNI, dtype=float)
     assert dq.eccesso(p, p * 2, GIORNI[100], 20, 120) == pytest.approx(0.0)
-    assert dq.eccesso(p, p, GIORNI[250], 20, 120) is None                      # finestra non ancora chiusa
-    assert dq.eccesso(p, p, GIORNI[0] - pd.Timedelta(days=60), 20, 120) is None  # titolo senza prezzi alla consegna
+    assert dq.eccesso(p, p, GIORNI[250], 20, 120) == "finestra non ancora chiusa"
+    assert dq.eccesso(p, p, GIORNI[0] - pd.Timedelta(days=60), 20, 120) == "titolo senza prezzi alla consegna"
+    assert dq.eccesso(p, p.iloc[200:], GIORNI[100], 20, 40) == "indice senza prezzi in quei giorni"
 
 
 def test_la_pressione_guadagna_quando_il_titolo_scende():
@@ -28,6 +29,14 @@ def test_la_pressione_guadagna_quando_il_titolo_scende():
     s = dq.sintesi(righe, "A_pressione")
     assert s["eventi"] == 40 and s["verdetto"] == "passa" and s["media_netta"] > 0.04
     assert dq.sintesi([{**r, "A_pressione": 0.05} for r in righe], "A_pressione")["verdetto"] == "no"
+
+
+def test_un_caso_escluso_resta_in_elenco_ma_non_nelle_medie():
+    prezzi = pd.DataFrame({"X": pd.Series(range(100, 400), index=GIORNI, dtype=float), "I": 50.0})
+    caso = {"simbolo": "X", "da": "Y", "consegna": GIORNI[100].date(), "quota": 20, "indice": "US"}
+    out = dq.calcola(prezzi, {"indici": {"US": "I"}, "eventi": [caso, {**caso, "esclusa": "aumento di capitale"}]})
+    assert len(out["eventi"]) == 2 and out["eventi"][1]["B_rimbalzo"] is not None
+    assert out["sintesi"]["B_rimbalzo"]["eventi"] == 1
 
 
 def test_elenco_leggibile_e_senza_doppioni():
