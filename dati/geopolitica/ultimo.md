@@ -1,6 +1,6 @@
 # Rischio geopolitico (indice GPR di Caldara e Iacoviello)
 
-**Dato del 21/12/2026** (3 giorni fa; il file esce il lunedì). Stato: **stabile**.
+**Dato del 21/12/2026** (4 giorni fa; il file esce il lunedì). Stato: **stabile**.
 
 | Serie | Ultimo giorno | Media 7 g | Media 30 g | 7 g / 30 g | Percentile dell'anno |
 |---|---:|---:|---:|---:|---:|

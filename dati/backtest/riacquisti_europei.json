@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-24 22:09 UTC",
+ "generato": "2026-12-24 23:08 UTC",
  "eventi": [
   {
    "nome": "Amadeus FiRe 2023",
@@ -18,7 +18,7 @@
    "sp500": 2.55,
    "senza_precedenza": null,
    "quota_grandi": null,
-   "dopo_scadenza": -0.0658
+   "dopo_pagamento": -0.0338
   },
   {
    "nome": "MBB 2024",
@@ -37,7 +37,7 @@
    "sp500": 2.71,
    "senza_precedenza": -2.77,
    "quota_grandi": 1.0,
-   "dopo_scadenza": -0.0429
+   "dopo_pagamento": 0.0136
   },
   {
    "nome": "edding 2024 (privilegiate)",
@@ -63,9 +63,9 @@
    "netto_ritenuta_persa": -234.17,
    "giorni": 25,
    "sp500": 3.68,
-   "senza_precedenza": -9.93,
+   "senza_precedenza": -2.28,
    "quota_grandi": 0.1377,
-   "dopo_scadenza": -0.0045
+   "dopo_pagamento": 0.0045
   },
   {
    "nome": "All for One 2026",
@@ -84,7 +84,7 @@
    "sp500": 2.73,
    "senza_precedenza": null,
    "quota_grandi": null,
-   "dopo_scadenza": -0.027
+   "dopo_pagamento": -0.0324
   },
   {
    "nome": "Funkwerk 2026",
@@ -108,47 +108,35 @@
    "netto_ritenuta_persa": -203.75,
    "giorni": 20,
    "sp500": 2.95,
-   "senza_precedenza": -81.0,
+   "senza_precedenza": -146.67,
    "quota_grandi": 0.0607,
-   "dopo_scadenza": -0.0764
+   "dopo_pagamento": -0.1465
   },
   {
    "nome": "Elmos 2020",
    "ticker": "ELG.DE",
    "variante": "5_sedute_prima",
-   "fatto": true,
-   "giorno": "2020-03-19",
-   "prezzo": 17.04,
-   "offerta": 17.5,
-   "azioni": 58,
-   "impegno": 996.26,
-   "sconto": 0.027,
-   "netto": 13.87,
-   "netto_ritenuta_persa": -253.84,
-   "giorni": 20,
-   "sp500": 2.95,
-   "senza_precedenza": 11.82,
-   "quota_grandi": 0.6686,
-   "dopo_scadenza": 0.0329
+   "fatto": false,
+   "motivo": "periodo iniziale più corto di 5 sedute"
   },
   {
    "nome": "Elmos 2021",
    "ticker": "ELG.DE",
    "variante": "5_sedute_prima",
    "fatto": true,
-   "giorno": "2021-08-25",
-   "prezzo": 35.65,
+   "giorno": "2021-08-18",
+   "prezzo": 35.2,
    "offerta": 39.0,
-   "azioni": 27,
-   "impegno": 970.36,
-   "sconto": 0.094,
-   "netto": 61.15,
-   "netto_ritenuta_persa": -216.58,
-   "giorni": 13,
-   "sp500": 1.87,
-   "senza_precedenza": 61.15,
+   "azioni": 28,
+   "impegno": 993.53,
+   "sconto": 0.108,
+   "netto": 72.87,
+   "netto_ritenuta_persa": -215.15,
+   "giorni": 20,
+   "sp500": 2.94,
+   "senza_precedenza": 72.87,
    "quota_grandi": 1.0,
-   "dopo_scadenza": 0.1024
+   "dopo_pagamento": 0.0866
   },
   {
    "nome": "ZEAL 2022",
@@ -165,9 +153,9 @@
    "netto_ritenuta_persa": -238.02,
    "giorni": 17,
    "sp500": 2.49,
-   "senza_precedenza": 4.64,
+   "senza_precedenza": 36.85,
    "quota_grandi": 0.35,
-   "dopo_scadenza": 0.0038
+   "dopo_pagamento": 0.0698
   },
   {
    "nome": "ZEAL 2024",
@@ -184,9 +172,9 @@
    "netto_ritenuta_persa": -248.02,
    "giorni": 19,
    "sp500": 2.69,
-   "senza_precedenza": -6.22,
+   "senza_precedenza": 3.64,
    "quota_grandi": 0.288,
-   "dopo_scadenza": 0.0046
+   "dopo_pagamento": 0.0208
   },
   {
    "nome": "Amadeus FiRe 2023",
@@ -205,7 +193,7 @@
    "sp500": 4.66,
    "senza_precedenza": null,
    "quota_grandi": null,
-   "dopo_scadenza": -0.0331
+   "dopo_pagamento": 0.0
   },
   {
    "nome": "MBB 2024",
@@ -224,7 +212,7 @@
    "sp500": 5.64,
    "senza_precedenza": 4.64,
    "quota_grandi": 1.0,
-   "dopo_scadenza": -0.0338
+   "dopo_pagamento": 0.0233
   },
   {
    "nome": "edding 2024 (privilegiate)",
@@ -250,9 +238,9 @@
    "netto_ritenuta_persa": -175.08,
    "giorni": 42,
    "sp500": 6.14,
-   "senza_precedenza": 76.44,
+   "senza_precedenza": 82.71,
    "quota_grandi": 0.1377,
-   "dopo_scadenza": 0.1104
+   "dopo_pagamento": 0.1204
   },
   {
    "nome": "All for One 2026",
@@ -271,7 +259,7 @@
    "sp500": 3.73,
    "senza_precedenza": null,
    "quota_grandi": null,
-   "dopo_scadenza": -0.027
+   "dopo_pagamento": -0.0324
   },
   {
    "nome": "Funkwerk 2026",
@@ -295,9 +283,9 @@
    "netto_ritenuta_persa": -178.98,
    "giorni": 34,
    "sp500": 5.02,
-   "senza_precedenza": -35.24,
+   "senza_precedenza": -103.1,
    "quota_grandi": 0.0607,
-   "dopo_scadenza": -0.0333
+   "dopo_pagamento": -0.1067
   },
   {
    "nome": "Elmos 2020",
@@ -314,9 +302,9 @@
    "netto_ritenuta_persa": -261.37,
    "giorni": 22,
    "sp500": 3.24,
-   "senza_precedenza": -0.45,
+   "senza_precedenza": 43.04,
    "quota_grandi": 0.6686,
-   "dopo_scadenza": 0.0162
+   "dopo_pagamento": 0.1952
   },
   {
    "nome": "Elmos 2021",
@@ -335,7 +323,7 @@
    "sp500": 3.75,
    "senza_precedenza": 86.4,
    "quota_grandi": 1.0,
-   "dopo_scadenza": 0.1375
+   "dopo_pagamento": 0.1071
   },
   {
    "nome": "ZEAL 2022",
@@ -352,9 +340,9 @@
    "netto_ritenuta_persa": -255.21,
    "giorni": 30,
    "sp500": 4.33,
-   "senza_precedenza": -33.85,
+   "senza_precedenza": 4.59,
    "quota_grandi": 0.35,
-   "dopo_scadenza": -0.038
+   "dopo_pagamento": 0.0253
   },
   {
    "nome": "ZEAL 2024",
@@ -371,23 +359,23 @@
    "netto_ritenuta_persa": -248.02,
    "giorni": 23,
    "sp500": 3.26,
-   "senza_precedenza": -6.22,
+   "senza_precedenza": 3.64,
    "quota_grandi": 0.288,
-   "dopo_scadenza": 0.0046
+   "dopo_pagamento": 0.0208
   }
  ],
  "sintesi": {
   "5_sedute_prima": {
    "eventi": 11,
-   "eventi_fatti": 9,
-   "netto_medio": 29.89,
-   "netto_mediano": 25.0,
+   "eventi_fatti": 8,
+   "netto_medio": 33.36,
+   "netto_mediano": 30.11,
    "peggiore": -6.7,
    "migliore": 92.02,
-   "quota_in_guadagno": 0.778,
-   "senza_i_3_migliori": 11.98,
-   "sp500_medio": 2.74,
-   "ritenuta_persa_medio": -237.12,
+   "quota_in_guadagno": 0.75,
+   "senza_i_3_migliori": 11.61,
+   "sp500_medio": 2.84,
+   "ritenuta_persa_medio": -234.85,
    "verdetto": "eventi insufficienti: promettente, da provare dal vivo una volta"
   },
   "prima_seduta": {

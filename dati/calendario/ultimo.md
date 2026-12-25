@@ -1,4 +1,4 @@
-# Calendario della settimana (dal 2026-12-24)
+# Calendario della settimana (dal 2026-12-25)
 
 ## Trimestrali (book, tesi, watchlist)
 - 2027-01-06: STZ, EPS atteso 2.72007
@@ -14,7 +14,7 @@
 - 2027-01-26: UNP, EPS atteso 3.34146
 - 2027-01-27: ASML, EPS atteso 15.38838
 - 2027-01-27: ASML.AS, EPS atteso 15.38838
-- 2027-01-27: LRCX, EPS atteso 2.35019
+- 2027-01-27: LRCX, EPS atteso 2.34941
 - 2027-01-27: META, EPS atteso 8.71875
 - 2027-01-27: MSFT, EPS atteso 4.85089
 - 2027-01-27: NOW, EPS atteso 1.06529
@@ -31,7 +31,7 @@
 - 2027-01-28: STMMI.MI
 - 2027-01-28: SYK, EPS atteso 5.02511
 - 2027-01-28: TMUS, EPS atteso 2.585
-- 2027-01-28: VLO, EPS atteso 17.52069
+- 2027-01-28: VLO, EPS atteso 17.11819
 - 2027-01-28: VZ, EPS atteso 1.15624
 - 2027-01-29: KNEBV.HE, EPS atteso 0.68262
 - 2027-01-29: REGN, EPS atteso 25.70179
@@ -74,10 +74,10 @@
 - 2027-02-09: MICC.AS
 - 2027-02-09: PHIA.AS, EPS atteso 0.56942
 - 2027-02-09: SPCX, EPS atteso 0.36157
-- 2027-02-09: SPGI, EPS atteso 3.97011
+- 2027-02-09: SPGI, EPS atteso 3.9663
 - 2027-02-09: SPOT, EPS atteso 3.20441
 - 2027-02-09: UCG.MI, EPS atteso 1.5342
-- 2027-02-09: ZG, EPS atteso 0.28057
+- 2027-02-09: ZG, EPS atteso 0.27963
 - 2027-02-10: APP, EPS atteso 5.07164
 - 2027-02-10: BFF.MI
 - 2027-02-10: BSX, EPS atteso 0.77516
@@ -143,7 +143,7 @@
 - 2027-02-24: CRM, EPS atteso 3.42843
 - 2027-02-24: FRE.DE, EPS atteso 0.8936
 - 2027-02-24: IONQ, EPS atteso -0.395
-- 2027-02-24: NVDA, EPS atteso 2.86706
+- 2027-02-24: NVDA, EPS atteso 2.87212
 - 2027-02-24: TASK, EPS atteso 0.35111
 - 2027-02-24: VICI, EPS atteso 0.73
 - 2027-02-24: WKL.AS
@@ -156,6 +156,8 @@
 - 2027-02-25: EVN.VI
 - 2027-02-25: FOUR, EPS atteso 1.31939
 - 2027-02-25: GDDY, EPS atteso 2.662
+- 2027-02-25: HEI, EPS atteso 1.62921
+- 2027-02-25: HEI-A
 - 2027-02-25: HEI.DE, EPS atteso 3.54
 - 2027-02-25: INTU, EPS atteso 3.19846
 - 2027-02-25: MARA, EPS atteso -0.17667
@@ -192,6 +194,7 @@
 - 2027-03-05: DHL.DE, EPS atteso 1.13804
 - 2027-03-08: ZIM, EPS atteso 5.66
 - 2027-03-09: G.MI
+- 2027-03-09: HUCK, EPS atteso 0.035
 - 2027-03-10: CREX
 - 2027-03-10: RHM.DE, EPS atteso 16.08473
 - 2027-03-11: ADBE, EPS atteso 7.32007
@@ -207,6 +210,13 @@
 - 2027-03-22: EXO.AS
 - 2027-03-22: LAES
 - 2027-03-24: MU, EPS atteso 43.59166
+- 2027-03-25: DMP.DE
+- 2027-03-25: ILM1.DE
+- 2027-03-25: IRE.MI
+- 2027-03-25: KTN.DE
+- 2027-03-25: TRN.MI, EPS atteso 0.13373
+- 2027-03-25: VU.PA
+- 2027-03-25: WSU.DE
 
 ## Dati macro (USD ed EUR, impatto alto e medio; ora di New York)
 - Nessun dato disponibile.
