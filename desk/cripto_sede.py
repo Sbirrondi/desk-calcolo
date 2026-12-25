@@ -92,6 +92,9 @@ def main(argomenti: list[str]) -> None:
         return
     serie = {n: t for n in nomi if len(t := tabella(candele(n)))}
     posti = scelti(serie)
+    vuoti, giorni = [n for n in nomi if n not in serie], {n: len(v) for n, v in posti.items() if v}
+    print("senza candele:", len(vuoti), " ".join(vuoti))
+    print("giorni fra i primi 30:", " ".join(f"{n}={g}" for n, g in sorted(giorni.items(), key=lambda x: -x[1])))
     primi = sorted(g for v in posti.values() for g in v)
     dal = str(primi[0].date())
     righe = [{"simbolo": n} | r for n, k in serie.items() for r in ordini(k, SENZA_FUNDING, posti.get(n, {}), pd.Timestamp(FINE))]
