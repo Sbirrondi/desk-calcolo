@@ -2,7 +2,7 @@
  "flusso": "paper.yml",
  "nome": "Campionato di paper trading",
  "data": "2026-12-25",
- "quando_utc": "2026-12-25T12:12:55Z",
+ "quando_utc": "2026-12-25T12:20:21Z",
  "esito": "success",
  "file": [
   "dati/backtest/ucits_paper.json",
