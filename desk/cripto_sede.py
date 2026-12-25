@@ -21,8 +21,10 @@ FILE = Path("dati/backtest/cripto_kraken.json")
 FINE = "2026-11-30"
 CROLLO = "2025-10-10"
 MEDIO_MIN, ANNUO_MIN, T_MIN, ORDINI_MIN, GIORNI_MIN = 0.012, 0.075, 1.5, 300, 60
-# Valute, metalli, monete stabili e indici. Le azioni in gettoni finiscono per X e si riconoscono dall'elenco letto prima dei risultati.
-ESCLUSI = set("EUR GBP AUD CAD CHF JPY PAXG XAUT XAU XAG USDC USDT EURC DAI PYUSD USDE USDS USD1 USDG RLUSD TUSD FDUSD".split())
+# Valute, metalli, materie prime, monete stabili, indici, azioni, ETF e società non quotate: elenco letto il 25/12/2026 prima dei risultati.
+ESCLUSI = set("EUR GBP AUD CAD CHF JPY PAXG XAUT XAU XAG USDC USDT EURC DAI PYUSD USDE USDS USD1 USDG RLUSD TUSD FDUSD "
+              "XCU BRENTOIL WTIOIL NATGAS US100 DEFI AAPLX AMZNX COINX CRCLX GOOGLX HOODX METAX MSTRX NVDAX TSLAX SPYX QQQX GLDX SPCXX "
+              "OPENAIX ANTHROPICX MOONSHOTX OURAX AMD INTC MRVL MU NBIS PLTR SNDK SAMSUNG SKHY SOXL SOXS EWY EWZ".split())
 
 
 def gettoni(mercati: list[str], fuori: set[str] = frozenset()) -> list[str]:
