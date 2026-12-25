@@ -1,12 +1,12 @@
 {
- "data": "2026-12-24",
- "creato": "2026-12-24T04:11Z",
- "data_fred": "2026-12-24",
+ "data": "2026-12-25",
+ "creato": "2026-12-25T04:25Z",
+ "data_fred": "2026-12-25",
  "tassi": {
   "FED_BASSO": {
    "nome": "Fed funds, limite basso (%)",
    "fonte": "FRED",
-   "data": "2026-12-23",
+   "data": "2026-12-24",
    "valore": 4.0,
    "var_5g": 0.0,
    "var_20g": 0.25,
@@ -15,7 +15,7 @@
   "FED_ALTO": {
    "nome": "Fed funds, limite alto (%)",
    "fonte": "FRED",
-   "data": "2026-12-23",
+   "data": "2026-12-24",
    "valore": 4.25,
    "var_5g": 0.0,
    "var_20g": 0.25,
@@ -24,7 +24,7 @@
   "BCE_DFR": {
    "nome": "BCE, tasso sui depositi (%)",
    "fonte": "BCE",
-   "data": "2026-12-24",
+   "data": "2026-12-25",
    "valore": 2.75,
    "var_5g": 0.25,
    "var_20g": 0.25,
@@ -33,10 +33,10 @@
   "ESTR": {
    "nome": "€STR (%)",
    "fonte": "BCE",
-   "data": "2026-12-22",
-   "valore": 2.446,
-   "var_5g": 0.003,
-   "var_20g": 0.002,
+   "data": "2026-12-23",
+   "valore": 2.697,
+   "var_5g": 0.254,
+   "var_20g": 0.253,
    "unita": "pp"
   },
   "USA_2A": {
@@ -69,55 +69,55 @@
   "EUR_2A": {
    "nome": "Curva euro AAA 2 anni (%)",
    "fonte": "BCE",
-   "data": "2026-12-22",
-   "valore": 3.0003,
-   "var_5g": 0.079,
-   "var_20g": -0.017,
+   "data": "2026-12-23",
+   "valore": 3.0267,
+   "var_5g": 0.16,
+   "var_20g": 0.058,
    "unita": "pp"
   },
   "EUR_10A": {
    "nome": "Curva euro AAA 10 anni (%)",
    "fonte": "BCE",
-   "data": "2026-12-22",
-   "valore": 3.2798,
-   "var_5g": 0.121,
-   "var_20g": -0.032,
+   "data": "2026-12-23",
+   "valore": 3.2953,
+   "var_5g": 0.143,
+   "var_20g": 0.036,
    "unita": "pp"
   },
   "EUR_30A": {
    "nome": "Curva euro AAA 30 anni (%)",
    "fonte": "BCE",
-   "data": "2026-12-22",
-   "valore": 3.665,
-   "var_5g": 0.099,
-   "var_20g": 0.063,
+   "data": "2026-12-23",
+   "valore": 3.6782,
+   "var_5g": 0.12,
+   "var_20g": 0.102,
    "unita": "pp"
   },
   "USA_10_2": {
    "nome": "Inclinazione 10-2 anni (pp)",
    "fonte": "FRED",
-   "data": "2026-12-23",
-   "valore": 0.17,
-   "var_5g": -0.02,
-   "var_20g": -0.07,
+   "data": "2026-12-24",
+   "valore": 0.19,
+   "var_5g": 0.01,
+   "var_20g": -0.05,
    "unita": "pp"
   },
   "EUR_10_2": {
    "nome": "Inclinazione euro 10-2 anni (pp)",
    "fonte": "BCE",
-   "data": "2026-12-22",
-   "valore": 0.279,
-   "var_5g": 0.042,
-   "var_20g": -0.015,
+   "data": "2026-12-23",
+   "valore": 0.269,
+   "var_5g": -0.017,
+   "var_20g": -0.022,
    "unita": "pp"
   },
   "DIFF_10A": {
    "nome": "Differenziale 10 anni USA meno euro (pp)",
    "fonte": "FRED e BCE",
    "data": "2026-12-22",
-   "valore": 1.74,
-   "var_5g": 0.059,
-   "var_20g": 0.142,
+   "valore": 1.725,
+   "var_5g": 0.037,
+   "var_20g": 0.074,
    "unita": "pp"
   }
  },
@@ -126,10 +126,10 @@
    "area": "USA",
    "nome": "Inclinazione 10-2 anni (pp)",
    "fonte": "FRED",
-   "data": "2026-12-23",
-   "valore": 0.17,
-   "var_5g": -0.02,
-   "var_20g": -0.07,
+   "data": "2026-12-24",
+   "valore": 0.19,
+   "var_5g": 0.01,
+   "var_20g": -0.05,
    "unita": "pp",
    "lettura": "positiva, ferma"
   },
@@ -137,10 +137,10 @@
    "area": "area euro",
    "nome": "Inclinazione euro 10-2 anni (pp)",
    "fonte": "BCE",
-   "data": "2026-12-22",
-   "valore": 0.279,
-   "var_5g": 0.042,
-   "var_20g": -0.015,
+   "data": "2026-12-23",
+   "valore": 0.269,
+   "var_5g": -0.017,
+   "var_20g": -0.022,
    "unita": "pp",
    "lettura": "positiva, ferma"
   }
@@ -149,37 +149,28 @@
   "EURUSD": {
    "nome": "Euro/dollaro",
    "fonte": "BCE",
-   "data": "2026-12-23",
-   "valore": 1.0678,
-   "var_5g": -0.24,
-   "var_20g": -2.35,
-   "unita": "%"
-  },
-  "EURCHF": {
-   "nome": "Euro/franco",
-   "fonte": "BCE",
-   "data": "2026-12-23",
-   "valore": 0.9249,
-   "var_5g": -0.83,
-   "var_20g": 1.81,
+   "data": "2026-12-24",
+   "valore": 1.0695,
+   "var_5g": -0.15,
+   "var_20g": -2.55,
    "unita": "%"
   },
   "EURJPY": {
    "nome": "Euro/yen",
    "fonte": "BCE",
-   "data": "2026-12-23",
-   "valore": 172.73,
-   "var_5g": -0.4,
-   "var_20g": -0.86,
+   "data": "2026-12-24",
+   "valore": 173.21,
+   "var_5g": 0.32,
+   "var_20g": -0.9,
    "unita": "%"
   },
   "EURGBP": {
    "nome": "Euro/sterlina",
    "fonte": "BCE",
-   "data": "2026-12-23",
-   "valore": 0.8367,
-   "var_5g": -0.26,
-   "var_20g": -0.07,
+   "data": "2026-12-24",
+   "valore": 0.8372,
+   "var_5g": -0.16,
+   "var_20g": -0.04,
    "unita": "%"
   },
   "DOLLARO": {
@@ -201,7 +192,7 @@
   {
    "tema": "inflazione attesa",
    "direzione": "stabile",
-   "motivo": "breakeven 5 anni 2,18% (+0,05 pp in 20 giorni)"
+   "motivo": "breakeven 5 anni 2,16% (+0,03 pp in 20 giorni)"
   },
   {
    "tema": "condizioni finanziarie",
@@ -211,7 +202,7 @@
   {
    "tema": "dollaro",
    "direzione": "più forte",
-   "motivo": "dollaro ampio +1,8% in 20 giorni; euro/dollaro -2,4%"
+   "motivo": "dollaro ampio +1,8% in 20 giorni; euro/dollaro -2,5%"
   }
  ],
  "riunioni": [
@@ -220,7 +211,7 @@
    "nome": "Banca del Giappone",
    "giorno": "2027-01-22",
    "ora": "mattina (ora non fissa)",
-   "tra_giorni": 29,
+   "tra_giorni": 28,
    "fonte": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
    "nota": null,
    "piu_probabile": null,
@@ -231,7 +222,7 @@
    "nome": "Fed",
    "giorno": "2027-01-27",
    "ora": "20:00",
-   "tra_giorni": 34,
+   "tra_giorni": 33,
    "fonte": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm",
    "nota": null,
    "piu_probabile": null,
@@ -242,44 +233,44 @@
    "nome": "BCE",
    "giorno": "2027-02-04",
    "ora": "14:15",
-   "tra_giorni": 42,
+   "tra_giorni": 41,
    "fonte": "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
    "nota": null,
    "piu_probabile": {
     "esito": "tassi fermi",
-    "prob": 0.93,
-    "var_1g": 0.01,
+    "prob": 0.95,
+    "var_1g": 0.02,
     "domanda": "Will the ECB make no change to the deposit facility rate at the February meeting?",
-    "volume_24h": 3690
+    "volume_24h": 4199
    },
    "quote": [
     {
      "esito": "tassi fermi",
-     "prob": 0.93,
-     "var_1g": 0.01,
+     "prob": 0.95,
+     "var_1g": 0.02,
      "domanda": "Will the ECB make no change to the deposit facility rate at the February meeting?",
-     "volume_24h": 3690
+     "volume_24h": 4199
     },
     {
      "esito": "rialzo 25 pb",
-     "prob": 0.054,
-     "var_1g": 0.0075,
+     "prob": 0.044,
+     "var_1g": -0.01,
      "domanda": "Will the ECB increase the deposit facility rate by 25 bps at the February meeting?",
-     "volume_24h": 265
+     "volume_24h": 2327
     },
     {
      "esito": "taglio 25 pb",
-     "prob": 0.007,
-     "var_1g": 0.0015,
+     "prob": 0.005,
+     "var_1g": -0.0015,
      "domanda": "Will the ECB decrease the deposit facility rate by 25 bps at the February meeting?",
-     "volume_24h": 960
+     "volume_24h": 1498
     },
     {
      "esito": "taglio 50+ pb",
-     "prob": 0.004,
-     "var_1g": 0.0005,
+     "prob": 0.003,
+     "var_1g": -0.0005,
      "domanda": "Will the ECB decrease the deposit facility rate by 50+ bps at the February meeting?",
-     "volume_24h": 0
+     "volume_24h": 1428
     }
    ]
   },
@@ -288,7 +279,7 @@
    "nome": "Banca d'Inghilterra",
    "giorno": "2027-02-04",
    "ora": "13:00",
-   "tra_giorni": 42,
+   "tra_giorni": 41,
    "fonte": "https://www.bankofengland.co.uk/news/2026/september/monetary-policy-committee-dates-for-2027",
    "nota": null,
    "piu_probabile": null,
@@ -297,5 +288,7 @@
  ],
  "agenda": [],
  "giorni_riunioni": 14,
- "errori": {}
+ "errori": {
+  "EURCHF": "TimeoutError: The read operation timed out"
+ }
 }

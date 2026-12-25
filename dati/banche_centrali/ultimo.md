@@ -1,16 +1,16 @@
-# Banche centrali al 2026-12-24
+# Banche centrali al 2026-12-25
 
 Prossima riunione BCE: **2027-02-04** (annuncio 14:15 CET, conferenza 14:45).
 
 ## Probabilità implicite (Polymarket)
-- Will the ECB decrease the deposit facility rate by 50+ bps at the February meeting?: 0% (volume 24h 0 $, scadenza 2027-02-04)
-- Will the ECB decrease the deposit facility rate by 25 bps at the February meeting?: 1% (volume 24h 960 $, scadenza 2027-02-04)
-- Will the ECB make no change to the deposit facility rate at the February meeting?: 93% (volume 24h 3.690 $, scadenza 2027-02-04)
-- Will the ECB increase the deposit facility rate by 25 bps at the February meeting?: 5% (volume 24h 265 $, scadenza 2027-02-04)
-- Will the ECB increase the deposit facility rate by 50+ bps at the February meeting?: 0% (volume 24h 0 $, scadenza 2027-02-04)
-- Will the ECB decrease the deposit facility rate by 50+ bps at the April meeting?: 3% (volume 24h 0 $, scadenza 2027-04-29)
-- Will the ECB decrease the deposit facility rate by 25 bps at the April meeting?: 5% (volume 24h 30 $, scadenza 2027-04-29)
-- Will the ECB make no change to the deposit facility rate at the April meeting?: 76% (volume 24h 100 $, scadenza 2027-04-29)
+- Will the ECB decrease the deposit facility rate by 50+ bps at the February meeting?: 0% (volume 24h 1.428 $, scadenza 2027-02-04)
+- Will the ECB decrease the deposit facility rate by 25 bps at the February meeting?: 0% (volume 24h 1.498 $, scadenza 2027-02-04)
+- Will the ECB make no change to the deposit facility rate at the February meeting?: 95% (volume 24h 4.199 $, scadenza 2027-02-04)
+- Will the ECB increase the deposit facility rate by 25 bps at the February meeting?: 4% (volume 24h 2.327 $, scadenza 2027-02-04)
+- Will the ECB increase the deposit facility rate by 50+ bps at the February meeting?: 0% (volume 24h 1.345 $, scadenza 2027-02-04)
+- Will no ECB rate cuts happen in 2027?: 46% (volume 24h 4 $, scadenza 2028-01-01)
+- Will 1 ECB rate cut happen in 2027?: 34% (volume 24h 4 $, scadenza 2028-01-01)
+- Will 2 ECB rate cuts happen in 2027?: 18% (volume 24h 4 $, scadenza 2028-01-01)
 
 ## Reazione storica nel giorno della BCE (dal 2022)
 

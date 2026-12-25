@@ -1,5 +1,5 @@
 {
- "data": "2026-12-24",
+ "data": "2026-12-25",
  "fonte": "feed RSS dei depositi di StockTitan",
  "giorni": 14,
  "letti": [
@@ -255,13 +255,6 @@
    "titolo": "SEALSQ Corp Current Report (Foreign Issuer)",
    "depositato_utc": "2026-12-11T15:33:13+00:00",
    "url": "https://www.stocktitan.net/sec-filings/LAES/6-k-sealsq-corp-current-report-foreign-issuer-c03226d5fbd1.html"
-  },
-  {
-   "ticker": "BWXT",
-   "forma": "8-K",
-   "titolo": "BWX Technologies, Inc. Reports Material Event",
-   "depositato_utc": "2026-12-10T13:00:39+00:00",
-   "url": "https://www.stocktitan.net/sec-filings/BWXT/8-k-bwx-technologies-inc-reports-material-event-85df3df8853a.html"
   }
  ]
 }
