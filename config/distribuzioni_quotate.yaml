@@ -1,5 +1,6 @@
 # Azioni di società già quotate consegnate ai soci di un'altra società quotata, in proporzione e senza scelta.
 # consegna = giorno in cui le azioni arrivano ai soci; quota = % del capitale distribuita (arrotondata);
+# esclusa = motivo per cui il caso viola le regole di ammissione (non entra nelle medie);
 # verificata = data letta in un comunicato o avviso ufficiale il 25/12/2026.
 indici: {US: SPY, EU: EXSA.DE, UK: ISF.L, ZA: STX40.JO, HK: 2800.HK, SG: ES3.SI, AU: STW.AX}
 eventi:
@@ -24,7 +25,7 @@ eventi:
   - {simbolo: TIGO, da: Kinnevik, consegna: 2019-12-05, quota: 37, indice: US, verificata: true}
   - {simbolo: FSR.JO, da: RMB Holdings, consegna: 2020-06-29, quota: 34, indice: ZA, verificata: true}
   - {simbolo: CPI.JO, da: PSG, consegna: 2020-08-31, quota: 28, indice: ZA, verificata: true}
-  - {simbolo: 5E2.SI, da: Sembcorp Industries, consegna: 2020-09-11, quota: 43, indice: SG}
+  - {simbolo: 5E2.SI, da: Sembcorp Industries, consegna: 2020-09-11, quota: 70, indice: SG, esclusa: "aumento di capitale con azioni nuove quotate lo stesso giorno"}
   - {simbolo: FRVIA.PA, da: Stellantis, consegna: 2021-03-22, quota: 39, indice: EU, verificata: true}
   - {simbolo: ZAL.DE, da: Kinnevik, consegna: 2021-06-18, quota: 21, indice: EU, verificata: true}
   - {simbolo: XP, da: Itaú, consegna: 2021-10-04, quota: 40, indice: US}

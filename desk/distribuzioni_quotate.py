@@ -21,22 +21,25 @@ PROVE = {"A_pressione": (-10, 10, -1), "B_rimbalzo": (20, 120, 1)}
 MIN_EVENTI = 30
 
 
-def eccesso(prezzi: pd.Series, indice: pd.Series, consegna: pd.Timestamp, da: int, a: int) -> float | None:
-    """Rendimento del titolo meno quello dell'indice tra due sedute contate dalla consegna; None se mancano prezzi."""
+def eccesso(prezzi: pd.Series, indice: pd.Series, consegna: pd.Timestamp, da: int, a: int) -> float | str:
+    """Rendimento del titolo meno quello dell'indice tra due sedute contate dalla consegna; il motivo se non si misura."""
     s = prezzi.dropna()
     zero = int(s.index.searchsorted(consegna))
-    if zero >= len(s) or (s.index[zero] - consegna).days > 7 or zero + da < 0 or zero + a >= len(s):
-        return None
+    if zero >= len(s) or (s.index[zero] - consegna).days > 7 or zero + da < 0:
+        return "titolo senza prezzi alla consegna"
+    if zero + a >= len(s):
+        return "finestra non ancora chiusa"
     t0, t1 = s.index[zero + da], s.index[zero + a]
     b0, b1 = (indice.dropna().loc[:t].tail(1) for t in (t0, t1))
     if b0.empty or (t0 - b0.index[0]).days > 7 or (t1 - b1.index[0]).days > 7:
-        return None
+        return "indice senza prezzi in quei giorni"
     return float(s[t1] / s[t0] - b1.iloc[0] / b0.iloc[0])
 
 
 def sintesi(righe: list[dict], prova: str) -> dict:
     segno = PROVE[prova][2]
-    d = pd.DataFrame([{"mese": r["consegna"][:7], "x": segno * r[prova] - COSTO} for r in righe if r.get(prova) is not None])
+    d = pd.DataFrame([{"mese": r["consegna"][:7], "x": segno * r[prova] - COSTO} for r in righe
+                      if r.get(prova) is not None and not r.get("esclusa")])
     if d.empty:
         return {"eventi": 0, "verdetto": "nessun dato"}
     m = d.groupby("mese")["x"].mean()
@@ -57,13 +60,15 @@ def calcola(prezzi: pd.DataFrame, conf: dict) -> dict:
     righe = []
     for e in conf["eventi"]:
         r = {"simbolo": e["simbolo"], "da": e["da"], "consegna": str(e["consegna"]), "quota": e["quota"],
-             "verificata": bool(e.get("verificata"))}
+             "verificata": bool(e.get("verificata")), "esclusa": e.get("esclusa")}
         ind = conf["indici"][e["indice"]]
         for nome, (da, a, _) in PROVE.items():
-            x = None
+            x = "simbolo senza prezzi"
             if e["simbolo"] in prezzi and ind in prezzi:
                 x = eccesso(prezzi[e["simbolo"]], prezzi[ind], pd.Timestamp(e["consegna"]), da, a)
-            r[nome] = None if x is None else round(x, 5)
+            r[nome] = None if isinstance(x, str) else round(x, 5)
+            if isinstance(x, str):
+                r["motivo"] = x
         righe.append(r)
     return {"sintesi": {p: sintesi(righe, p) for p in PROVE},
             "sintesi_date_verificate": {p: sintesi([r for r in righe if r["verificata"]], p) for p in PROVE}, "eventi": righe}
