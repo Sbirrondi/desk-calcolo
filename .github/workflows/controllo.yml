@@ -16,7 +16,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: prova-serie
+  group: backtest
   cancel-in-progress: false
 
 jobs:
@@ -50,14 +50,32 @@ jobs:
         run: |
           python - <<'PY'
           import os, yfinance as yf, pandas as pd
-          for t in os.environ["SIMBOLI"].split():
+          tt = os.environ["SIMBOLI"].split()
+          for t in tt:
               try:
-                  h = yf.download(t, start="2014-07-01", auto_adjust=False, progress=False, multi_level_index=False)
-                  print("SERIE", t, len(h))
-                  for d, r in h.iterrows():
-                      print("RIGA", t, d.date(), *(f"{r[c]:.3f}" for c in ("High", "Low", "Close", "Adj Close")), int(r["Volume"] or 0))
+                  a = yf.download(t, period="10d", auto_adjust=True, progress=False)
+                  h = yf.Ticker(t).history(period="10d", auto_adjust=True)
+                  ca = a["Close"].iloc[:, 0] if isinstance(a["Close"], pd.DataFrame) else a["Close"]
+                  print(t, "download:", [f"{d.date()}={v:.2f}" if v == v else f"{d.date()}=NaN" for d, v in ca.tail(4).items()],
+                        "| history:", [f"{d.date()}={v:.2f}" for d, v in h["Close"].tail(3).items()])
+                  fi = yf.Ticker(t).fast_info
+                  print(t, "valuta:", fi.get("currency"), "| borsa:", fi.get("exchange"), "| ultimo:", fi.get("lastPrice"))
               except Exception as e:
                   print(t, "errore", e)
+          import urllib.request, io
+          for t in ["COPN.SW", "NOVN.SW"]:
+              try:
+                  h = yf.download(t, period="5d", interval="60m", auto_adjust=True, progress=False)
+                  c = h["Close"].iloc[:, 0] if isinstance(h["Close"], pd.DataFrame) else h["Close"]
+                  c = c.dropna(); print(t, "orarie:", {d: round(float(v), 2) for d, v in c.groupby(c.index.strftime("%Y-%m-%d")).last().items()} if len(c) else "vuote")
+              except Exception as e:
+                  print(t, "orarie errore", e)
+              for url in (f"https://stooq.com/q/d/l/?s={t.lower()}&i=d", f"https://query1.finance.yahoo.com/v8/finance/chart/{t}?range=10d&interval=1d"):
+                  try:
+                      r = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=20).read().decode()[-600:]
+                      print(t, url.split("/")[2], r.replace("\n", " | ")[-400:])
+                  except Exception as e:
+                      print(t, url.split("/")[2], "errore", e)
           PY
       - name: Nucleo 70/30 in euro su prezzi giornalieri (verifica, sola lettura)
         if: inputs.modo == 'nucleo'
