@@ -2,12 +2,10 @@
  "flusso": "setaccio.yml",
  "nome": "Setaccio notturno",
  "data": "2026-12-26",
- "quando_utc": "2026-12-26T10:30:49Z",
+ "quando_utc": "2026-12-26T11:02:35Z",
  "esito": "success",
  "file": [
-  "dati/setaccio/consegne.json",
   "dati/setaccio/coorti/2026-12-26.csv.gz",
-  "dati/setaccio/esiti.json",
   "dati/setaccio/tutti.csv.gz",
   "dati/setaccio/ultimo.json"
  ],
