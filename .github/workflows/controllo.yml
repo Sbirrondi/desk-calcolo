@@ -77,8 +77,6 @@ jobs:
                   x = yf.download(t, start="2000-01-01", auto_adjust=False, progress=False)
                   if len(x): break
               s = x["Close"]; s = (s.iloc[:,0] if isinstance(s, pd.DataFrame) else s).dropna(); s = s[s > 0]
-              if len(s) < 500:
-                  s = yf.Ticker(t).history(period="max", auto_adjust=False)["Close"].dropna(); s.index = s.index.tz_localize(None).normalize()
               c[t] = s; print("DATI", t, len(s), s.index[0].date(), s.index[-1].date(), round(float(s.iloc[-1]),4))
           P = pd.DataFrame(c); P = P[P["SI=F"].notna() & P["GC=F"].notna()].ffill(limit=3)   # sedute COMEX
           R = P.pct_change(fill_method=None)
@@ -136,9 +134,6 @@ jobs:
           print("OGGI indice", round(i27,3), "dal 4° giorno di gennaio 2026:", dict(sorted(((t, ult[t][0]) for t in W), key=lambda k:k[1])))
           wd = {t: W[t]*(1+ult[t][0])/(1+i27) for t in W}
           print("OGGI peso stimato -> obiettivo 2027:", {t: (round(wd[t],2), W[t]) for t in W})
-          for t in ("SI=F","GC=F","CL=F"):
-              q = D[(D.t==t) & D.principale.notna()]; j = q.mese.str.endswith("-01")
-              print("BASE", t, {f: ("gennaio", stat(q[j][f]), "altri mesi", stat(q[~j][f])) for f in FIN[:3]}, "gennaio senza 2026", stat(q[j & (q.mese<"2026")].principale))
           print("CSV"); print(D[D.mese.str.endswith("-01")].round(4).to_csv(index=False))
           print("SERIE SI", " ".join(f"{d:%Y%m%d}:{v:.3f}" for d,v in P["SI=F"].tail(520).items()))
           print("SERIE GC", " ".join(f"{d:%Y%m%d}:{v:.1f}" for d,v in P["GC=F"].tail(520).items()))
