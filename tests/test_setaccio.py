@@ -183,7 +183,8 @@ def test_da_rileggere_prima_chi_manca_poi_chi_ha_pubblicato():
     uni = [{"ticker": "FRESCO"}, {"ticker": "VECCHIO"}, {"ticker": "CONTI", "conti": "2026-12-20"}, {"ticker": "NUOVO"},
            {"ticker": "APPENA", "conti": "2026-12-28"}, {"ticker": "FUTURO", "conti": "2027-01-20"}]
     arch = {"FRESCO": "2026-12-20", "VECCHIO": "2026-12-01", "CONTI": "2026-12-24", "APPENA": "2026-12-28", "FUTURO": "2026-12-20"}
-    assert s.da_rileggere(uni, {k: {"letto": v, "voci": {}} for k, v in arch.items()}, OGGI) == ["NUOVO", "CONTI", "VECCHIO"]
+    assert s.da_rileggere(uni, {k: {"letto": v, "tipi": len(s.TIPI), "voci": {}} for k, v in arch.items()}, OGGI) == ["NUOVO", "CONTI", "VECCHIO"]
+    assert s.da_rileggere(uni[:1], {uni[0]["ticker"]: {"letto": OGGI.isoformat(), "voci": {}}}, OGGI) == [uni[0]["ticker"]]  # mancano le voci nuove
 
 
 def test_europea_vince_se_scambia_almeno_un_decimo_di_new_york():
@@ -191,10 +192,19 @@ def test_europea_vince_se_scambia_almeno_un_decimo_di_new_york():
     assert [r["ticker"] for r in uni] == ["ASML.AS"]
 
 
-def test_ricavi_e_utile_di_riserva():
-    b = bilancio(annualTotalRevenue={}, annualOperatingRevenue={"2025-12-31": 600}, quarterlyNetIncome={})
-    m, _ = s.misure(b, 1.0, 1.0, OGGI)
-    assert m["sale_bev"] == pytest.approx(1.0) and m["niq_be"] == pytest.approx(80 / 4 / 500)
+def test_utile_di_riserva():
+    assert s.misure(bilancio(quarterlyNetIncome={}), 1.0, 1.0, OGGI)[0]["niq_be"] == pytest.approx(80 / 4 / 500)
+
+
+@pytest.mark.parametrize("voci, atteso", [
+    ({"annualGrossProfit": {"2025-12-31": 200}, "annualCostOfRevenue": {"2025-12-31": 400}, "annualOperatingRevenue": {"2025-12-31": 1500}}, 1.0),
+    ({"annualTotalRevenue": {"2024-12-31": 500}, "annualOperatingRevenue": {"2024-12-31": 505, "2025-12-31": 600}}, 1.0),
+    ({"annualTotalRevenue": {"2024-12-31": 500}, "annualOperatingRevenue": {"2024-12-31": 1250, "2025-12-31": 1500}}, None),
+    ({"annualOperatingRevenue": {"2025-12-31": 600}}, None),
+])
+def test_ricavi_operativi_solo_se_confermati(voci, atteso):
+    m, _ = s.misure(bilancio(**{"annualTotalRevenue": {}} | voci), 1.0, 1.0, OGGI)
+    assert m.get("sale_bev") == (pytest.approx(atteso) if atteso else None)
 
 
 def test_una_voce_sparita_dalla_fonte_si_vede():
