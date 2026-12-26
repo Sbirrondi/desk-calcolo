@@ -1,4 +1,4 @@
-# Cambi, carry e scenari del 2026-12-25
+# Cambi, carry e scenari del 2026-12-26
 
 Numeri dal codice (`desk fx`): cambi di riferimento BCE, tassi €STR (BCE), SOFR (FRED o Fed di New York), tassi ufficiali (BRI), posizionamento CFTC (Traders in Financial Futures), quote Polymarket, book dal pacchetto. Le idee sono regole fisse da vagliare: le probabilità le mette l'analista FX.
 
@@ -38,7 +38,7 @@ Differenziale a 2 anni USA meno euro AAA: **1,82 pp** al 2026-12-22 (+0,16 pp in
 
 ## Scenari delle banche centrali
 
-- **BCE** 2027-02-04: prezzato tassi fermi al 95%; nessuna alternativa prezzata sopra la soglia.
+- **BCE** 2027-02-04: prezzato tassi fermi al 94%; nessuna alternativa prezzata sopra la soglia.
 
 ## Il cambio sul book
 

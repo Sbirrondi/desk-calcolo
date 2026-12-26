@@ -1,15 +1,15 @@
-# Cuscinetto dei Treasury · 2026-12-25
+# Cuscinetto dei Treasury · 2026-12-26
 
-Regime: i bond **proteggono** il Nasdaq dalla settimana del 2026-10-23 (9 settimane). Dati fino al 2026-12-18.
+Regime: i bond **proteggono** il Nasdaq dalla settimana del 2026-10-23 (10 settimane). Dati fino al 2026-12-25.
 
 ## Correlazione con QQQ
 
 | Bond | 13 settimane | 52 settimane | 13 in euro | 52 in euro |
 |---|---:|---:|---:|---:|
-| IEF | -0.75 | -0.19 | -0.78 | -0.08 |
-| TLT | -0.75 | -0.22 | -0.82 | -0.16 |
+| IEF | -0.74 | -0.20 | -0.77 | -0.08 |
+| TLT | -0.73 | -0.22 | -0.80 | -0.16 |
 
-## Storia dal 2002-08-09 (1272 settimane)
+## Storia dal 2002-08-09 (1273 settimane)
 
 - I bond proteggevano nel 74% delle settimane.
 - Regime «protegge»: 17 episodi chiusi, durata mediana 50 settimane.

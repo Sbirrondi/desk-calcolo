@@ -1,4 +1,4 @@
-## Campionato di paper trading (2026-12-25)
+## Campionato di paper trading (2026-12-26)
 
 Regime del cockpit non disponibile alla data del resoconto.
 
@@ -17,7 +17,7 @@ Regime del cockpit non disponibile alla data del resoconto.
 | 5 | 2026-12-14-promosse-solide-rischio-pari † (chiusura stimata dalla barra oraria: 2026-12-18, 2026-12-21) ⛔ *non comprabile da un conto UE* (TQQQ: versione comprabile con QQQ3 in gara (-qqq3)) | +0,1% | +0,1% | -1,6% | -0,3% | -0,5% | n.d. | filtro-200-giorni-nasdaq-leva 6%, regime-macro-azioni 36%, rsi2-sp500 29%, settori-europa-momento 16%, tendenza-cripto-cinque 13% |
 | 6 | 2026-12-13-filtro-200-giorni-nasdaq-leva † ⛔ *non comprabile da un conto UE* (TQQQ: versione comprabile con QQQ3 in gara (-qqq3)) | 0,0% | 0,0% | n.d. | -19,1% | 0,0% | n.d. | liquidità |
 | 7 | 2026-12-13-rsi2-sp500 † (Sharpe del backtest favorevole solo in neutro) | 0,0% | 0,0% | 0,0% | -5,3% | 0,0% | n.d. | liquidità |
-| 8 | 2026-12-13-tendenza-cripto-cinque † | 0,0% | 0,0% | 0,0% | -6,6% | 0,0% | n.d. | liquidità |
+| 8 | 2026-12-13-tendenza-cripto-cinque † | 0,0% | 0,0% | 0,0% | -7,1% | 0,0% | n.d. | liquidità |
 | 9 | 2026-12-13-rsi2-sp500-apertura (sospesa) † (Sharpe del backtest favorevole solo in neutro) | 0,0% | 0,0% | 0,0% | -4,1% | 0,0% | n.d. | liquidità |
 
 ### Da rivedere (in prova per la promozione)

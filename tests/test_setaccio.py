@@ -221,3 +221,32 @@ def test_fondi_chiusi_fuori_ma_non_le_banche():
     uni, scarti = s.universo([quota("SMT.L", "Scottish Mortgage Investment Trust PLC", "gb", **fin, **eu), quota("NTRS", "Northern Trust Corporation", **fin),
                               quota("GAB", "The Gabelli Equity Trust Fund", **fin), quota("LAND.L", "Land Trust PLC", "gb", _settore="Real Estate", **eu)], CAMBI)
     assert [r["ticker"] for r in uni] == ["LAND.L", "NTRS"] and scarti == {"fondi chiusi quotati": 2}
+
+
+def _serie(ultimo_anno, n=1200):
+    return pd.Series([80.0] * (n - 252) + [ultimo_anno] * 252, index=pd.bdate_range(end=OGGI, periods=n))
+
+
+def test_avviso_materia_prima_sopra_la_media():
+    p = pd.DataFrame({"BZ=F": _serie(100.0), "GC=F": _serie(60.0), "HG=F": _serie(100.0).where(lambda x: x.index > x.index[600])})
+    q = s.scarti_materie(p, OGGI)
+    assert set(q) == {"petrolio", "oro"}                                 # il rame ha poca storia
+    assert q["petrolio"] == pytest.approx(100 / 84.2 - 1, abs=1e-3)
+    assert s.avviso_materia("Oil & Gas E&P", q) == "petrolio +19%"
+    assert [s.avviso_materia(i, q) for i in ("Gold", "Copper", "Software - Application", None)] == [""] * 4
+    assert s.scarti_materie(p, OGGI + pd.Timedelta(days=30)) == {}       # prezzi fermi
+
+
+def test_avviso_non_cambia_voto_ne_scelta_e_si_misura():
+    r = righe(60, area="USA")
+    senza, con = s.classifica(r), s.classifica([x | {"materia": "petrolio +19%"} for x in r])
+    assert list(senza["voto"]) == list(con["voto"])
+    a, b = s.scegli(senza, [], OGGI), s.scegli(con, [], OGGI)
+    assert a and [x["ticker"] for x in a] == [x["ticker"] for x in b]
+    assert b[0]["materia"] == "petrolio +19%" and "materia" not in a[0]
+    c = con.assign(materia=["petrolio +19%"] * 2 + [None] * 58)
+    giorni = pd.bdate_range(OGGI, periods=30)
+    prezzi = pd.DataFrame({t: [100.0 * (1 + 0.001 * i) ** k for k in range(30)] for i, t in enumerate(c["ticker"])}, index=giorni)
+    e = s.esito_coorte(c, prezzi, OGGI, 21)["USA piccole"]
+    assert e["con_avviso"]["titoli"] == 2 and e["senza_avviso"]["titoli"] == 4
+    assert e["alto"] == pytest.approx((2 * e["con_avviso"]["alto"] + 4 * e["senza_avviso"]["alto"]) / 6, abs=0.02)

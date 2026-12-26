@@ -1,6 +1,6 @@
 {
- "data": "2026-12-25",
- "creato": "2026-12-25T04:26Z",
+ "data": "2026-12-26",
+ "creato": "2026-12-26T11:04Z",
  "materie": {
   "GC=F": {
    "ticker": "GC=F",
@@ -655,13 +655,13 @@
    "nome": "argento",
    "unita": "$/oncia",
    "data": "2026-12-24",
-   "valore": 42.753,
-   "var_20g": 6.74,
-   "var_60g": -28.86,
+   "valore": 42.424,
+   "var_20g": 5.92,
+   "var_60g": -29.41,
    "min_1a": 40.052,
    "max_1a": 115.08,
-   "pos_range_pct": 4,
-   "vol_3m": 47.43,
+   "pos_range_pct": 3,
+   "vol_3m": 47.21,
    "storia": [
     [
      "2025-12-26",
@@ -865,7 +865,7 @@
     ],
     [
      "2026-12-24",
-     42.753
+     42.424
     ]
    ],
    "sopra_media_200": false,
@@ -1951,13 +1951,13 @@
    "nome": "petrolio Brent",
    "unita": "$/barile",
    "data": "2026-12-24",
-   "valore": 88.22,
-   "var_20g": -6.75,
-   "var_60g": -14.79,
+   "valore": 90.8,
+   "var_20g": -4.03,
+   "var_60g": -12.3,
    "min_1a": 59.96,
    "max_1a": 118.35,
-   "pos_range_pct": 48,
-   "vol_3m": 45.89,
+   "pos_range_pct": 53,
+   "vol_3m": 45.63,
    "storia": [
     [
      "2025-12-26",
@@ -2161,7 +2161,7 @@
     ],
     [
      "2026-12-24",
-     88.22
+     90.8
     ]
    ],
    "sopra_media_200": false,
@@ -2173,13 +2173,13 @@
    "nome": "gas naturale USA",
    "unita": "$/MMBtu",
    "data": "2026-12-24",
-   "valore": 3.125,
-   "var_20g": -4.41,
-   "var_60g": 3.27,
+   "valore": 3.444,
+   "var_20g": 5.35,
+   "var_60g": 13.81,
    "min_1a": 2.523,
    "max_1a": 7.46,
-   "pos_range_pct": 12,
-   "vol_3m": 59.88,
+   "pos_range_pct": 19,
+   "vol_3m": 54.62,
    "storia": [
     [
      "2025-12-26",
@@ -2383,7 +2383,7 @@
     ],
     [
      "2026-12-24",
-     3.125
+     3.444
     ]
    ],
    "sopra_media_200": true,
@@ -2821,13 +2821,13 @@
    "nome": "rame",
    "unita": "$/libbra",
    "data": "2026-12-24",
-   "valore": 5.5135,
-   "var_20g": 3.39,
-   "var_60g": -15.94,
+   "valore": 5.455,
+   "var_20g": 2.3,
+   "var_60g": -16.83,
    "min_1a": 5.2225,
    "max_1a": 6.8035,
-   "pos_range_pct": 18,
-   "vol_3m": 26.85,
+   "pos_range_pct": 15,
+   "vol_3m": 26.58,
    "storia": [
     [
      "2025-12-26",
@@ -3031,7 +3031,7 @@
     ],
     [
      "2026-12-24",
-     5.5135
+     5.455
     ]
    ],
    "sopra_media_200": false,
@@ -3468,10 +3468,10 @@
  "rapporti": {
   "ORO_ARGENTO": {
    "data": "2026-12-24",
-   "valore": 85.2969,
-   "percentile": 59,
+   "valore": 85.9584,
+   "percentile": 64,
    "anni": 5,
-   "var_60g": 22.4,
+   "var_60g": 23.4,
    "storia": [
     [
      "2021-10-29",
@@ -4511,16 +4511,16 @@
     ],
     [
      "2026-12-24",
-     85.2969
+     85.9584
     ]
    ]
   },
   "RAME_ORO": {
    "data": "2026-12-24",
    "valore": 0.0015,
-   "percentile": 27,
+   "percentile": 26,
    "anni": 5,
-   "var_60g": -3.5,
+   "var_60g": -4.5,
    "storia": [
     [
      "2021-11-01",
@@ -6080,7 +6080,7 @@
    "p_successo": 0.479,
    "vol_pct": 26.09,
    "sedute": 41,
-   "id": "2026-12-25-materie-gc-short",
+   "id": "2026-12-26-materie-gc-short",
    "chiave": "gc",
    "nome": "oro",
    "ticker": "GC=F",
@@ -6092,7 +6092,7 @@
    "obiettivo": 2822.55,
    "stop_pct": 11.3,
    "stop_pp": null,
-   "scadenza": "2027-02-23",
+   "scadenza": "2027-02-24",
    "nozionale_eur": null,
    "motivi": [
     "momento 12-1 mesi -20,9%",
@@ -6118,27 +6118,27 @@
   {
    "p_obiettivo": 0.072,
    "p_successo": 0.492,
-   "vol_pct": 47.43,
+   "vol_pct": 47.21,
    "sedute": 41,
-   "id": "2026-12-25-materie-si-long",
+   "id": "2026-12-26-materie-si-long",
    "chiave": "si",
    "nome": "argento",
    "ticker": "SI=F",
    "tipo": "inversione",
    "lato": "long",
    "unita": "%",
-   "ingresso": 42.75,
-   "stop": 33.97,
-   "obiettivo": 60.32,
-   "stop_pct": 20.54,
+   "ingresso": 42.42,
+   "stop": 33.75,
+   "obiettivo": 59.77,
+   "stop_pct": 20.44,
    "stop_pp": null,
-   "scadenza": "2027-02-23",
+   "scadenza": "2027-02-24",
    "nozionale_eur": null,
    "motivi": [
     "managed money corto al 4° percentile su 156 settimane",
-    "argento +6,7% nelle ultime 20 sedute, contro la tendenza"
+    "argento +5,9% nelle ultime 20 sedute, contro la tendenza"
    ],
-   "invalidazione": "chiusura sotto 33,97 o scadenza senza obiettivo",
+   "invalidazione": "chiusura sotto 33,75 o scadenza senza obiettivo",
    "prova_caso": {
     "p_caso": 0.492,
     "p_netta": 0.491,
@@ -6155,30 +6155,30 @@
    "stato": "in osservazione"
   },
   {
-   "p_obiettivo": 0.014,
+   "p_obiettivo": 0.015,
    "p_successo": 0.479,
-   "vol_pct": 26.85,
+   "vol_pct": 26.58,
    "sedute": 41,
-   "id": "2026-12-25-materie-hg-short",
+   "id": "2026-12-26-materie-hg-short",
    "chiave": "hg",
    "nome": "rame",
    "ticker": "HG=F",
    "tipo": "tendenza",
    "lato": "short",
    "unita": "%",
-   "ingresso": 5.5135,
-   "stop": 6.1547,
-   "obiettivo": 4.2311,
-   "stop_pct": 11.63,
+   "ingresso": 5.455,
+   "stop": 6.0829,
+   "obiettivo": 4.1993,
+   "stop_pct": 11.51,
    "stop_pp": null,
-   "scadenza": "2027-02-23",
+   "scadenza": "2027-02-24",
    "nozionale_eur": null,
    "motivi": [
     "momento 12-1 mesi -2,1%",
     "prezzo sotto la media a 200 sedute",
     "managed money al 28° percentile (non affollato da questa parte)"
    ],
-   "invalidazione": "chiusura sopra 6,1547 o scadenza senza obiettivo",
+   "invalidazione": "chiusura sopra 6,0829 o scadenza senza obiettivo",
    "prova_caso": {
     "p_caso": 0.479,
     "p_netta": 0.478,

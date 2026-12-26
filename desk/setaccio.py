@@ -24,7 +24,7 @@ import pandas as pd
 
 from desk.bilanci import con_ricavi
 
-VERSIONE = 2  # si alza quando cambia un criterio: gli esiti si contano per versione
+VERSIONE = 3  # si alza quando cambia un criterio: gli esiti si contano per versione
 CARTELLA = Path("dati") / "setaccio"
 ARCHIVIO = Path(".cache") / "setaccio-bilanci.json.gz"  # nella cache delle Actions, non nel repo
 URL = "https://raw.githubusercontent.com/Sbirrondi/desk-calcolo/main/dati/setaccio/"
@@ -63,6 +63,12 @@ RIPOSO_GIORNI = 180
 ORIZZONTI = (21, 63, 126, 252)
 RILETTURA_GIORNI, TEMPO_BILANCI_S = 14, 1200
 COPERTURA_MIN = 0.10     # una misura presente in meno di una società su dieci è una voce sparita dalla fonte
+# Versione 3: industria di Yahoo → materia prima da cui dipende l'utile. Solo un avviso accanto al nome, voto e scelta non cambiano.
+MATERIE = {"petrolio": "BZ=F", "oro": "GC=F", "argento": "SI=F", "rame": "HG=F", "alluminio": "ALI=F", "acciaio": "HRC=F", "carbone": "MTF=F"}
+INDUSTRIE = {"Oil & Gas E&P": "petrolio", "Oil & Gas Integrated": "petrolio", "Oil & Gas Drilling": "petrolio", "Gold": "oro",
+             "Other Precious Metals & Mining": "oro", "Silver": "argento", "Copper": "rame", "Other Industrial Metals & Mining": "rame",
+             "Aluminum": "alluminio", "Steel": "acciaio", "Thermal Coal": "carbone", "Coking Coal": "carbone"}
+SEDUTE_ANNO, SEDUTE_MEDIA_MIN = 252, 1000   # media dell'ultimo anno contro la media di cinque anni, con almeno quattro di storia
 MINIMO_UNIVERSO, MINIMO_CLASSIFICATI = 3000, 2000   # sotto, la fonte è rotta: niente consegne
 
 VOCI = ("TotalAssets", "CashCashEquivalentsAndShortTermInvestments", "CashAndCashEquivalents", "TotalDebt", "StockholdersEquity",
@@ -250,6 +256,22 @@ def misure_prezzo(s: pd.Series, oggi: date) -> tuple[dict[str, float], list[str]
     return m, avvisi
 
 
+def scarti_materie(prezzi: pd.DataFrame, oggi: date) -> dict[str, float]:
+    """Materia prima → quanto la media dell'ultimo anno supera la media di cinque anni. Chi ha poca storia o è fermo manca."""
+    out = {}
+    for nome, simbolo in MATERIE.items():
+        s = prezzi[simbolo].dropna() if simbolo in prezzi else pd.Series(dtype=float)
+        if len(s) >= SEDUTE_MEDIA_MIN and (oggi - s.index[-1].date()).days <= GIORNI_PREZZO:
+            out[nome] = round(float(s.iloc[-SEDUTE_ANNO:].mean() / s.mean() - 1), 3)
+    return out
+
+
+def avviso_materia(industria: str | None, scarti: dict[str, float]) -> str:
+    """«petrolio +12%» se l'utile dipende da una materia prima sopra la sua media, altrimenti vuoto."""
+    nome = INDUSTRIE.get(industria or "")
+    return f"{nome} {scarti[nome]:+.0%}" if scarti.get(nome, 0) > 0 else ""
+
+
 # ---------------------------------------------------------------- classifica e consegne
 
 def gruppo(r: dict) -> str:
@@ -317,6 +339,8 @@ def scheda(r: dict) -> dict:
     base |= {"cap_mln_eur": round(r["cap_eur"] / 1e6), "scambi_mila_eur": round(r["scambi_eur"] / 1e3), "voto": round(r["voto"], 3)}
     base["pilastri"] = {k[2:]: round(v, 2) for k, v in r.items() if k.startswith("p_") and v == v}
     base["misure"] = {k: round(r[k], 4) for k in (*SEGNI, "vol_21") if k in r and r[k] == r[k]}
+    if r.get("materia"):
+        base["materia"] = r["materia"]
     return base
 
 
@@ -344,10 +368,15 @@ def esito_coorte(c: pd.DataFrame, prezzi: pd.DataFrame, dal: date, h: int) -> di
         if len(v) < 20:
             continue
         rr = v["r"].clip(*v["r"].quantile([0.01, 0.99]))
-        alto, basso = rr[v["voto"] > 0.9], rr[v["voto"] <= 0.1]
+        cima = v["voto"] > 0.9
+        alto, basso = rr[cima], rr[v["voto"] <= 0.1]
         out[g] = {"titoli": len(v), "spariti": int(len(y) - len(v)), "media": round(rr.mean() * 100, 2),
                   "alto": round((alto.mean() - rr.mean()) * 100, 2), "basso": round((basso.mean() - rr.mean()) * 100, 2),
                   "correlazione": round(float(v["voto"].rank().corr(v["r"].rank())), 3)}
+        if "materia" in v:  # versione 3: gli stessi titoli in cima, divisi fra chi ha l'avviso e chi no
+            avviso = v["materia"].fillna("") != ""
+            for nome, chi in (("con_avviso", cima & avviso), ("senza_avviso", cima & ~avviso)):
+                out[g][nome] = {"titoli": int(chi.sum()), "alto": round((rr[chi].mean() - rr.mean()) * 100, 2) if chi.any() else None}
     return out or None
 
 
@@ -390,8 +419,39 @@ def _riprova(f, volte: int = 4):  # pragma: no cover - rete
             time.sleep(2 * 3 ** i)
 
 
-def _quote() -> list[dict]:  # pragma: no cover - rete
+def _pagine(condizioni: list) -> list[dict]:  # pragma: no cover - rete
     import yfinance as yf
+    from yfinance import EquityQuery as Q
+
+    out, da = [], 0
+    while True:
+        r = _riprova(lambda: yf.screen(Q("and", condizioni), size=250, offset=da, sortField="intradaymarketcap", sortAsc=False))
+        out += r.get("quotes") or []
+        da += 250  # si va avanti fino al totale dichiarato: una pagina può arrivare corta
+        if da >= (r.get("total") or 0):
+            return out
+
+
+def _materie(oggi: date) -> tuple[dict[str, str], dict[str, float]]:  # pragma: no cover - rete
+    """Ticker → industria legata a una materia prima, e di quanto ogni materia prima sta sopra la sua media.
+
+    È solo un avviso: se la fonte non risponde la classifica esce lo stesso e `materie` in `ultimo.json` resta vuoto."""
+    import yfinance as yf
+    from yfinance import EquityQuery as Q
+
+    borse = [b for bb in BORSE.values() for b in bb]
+    try:
+        industrie = {x["symbol"]: i for i in INDUSTRIE
+                     for x in _pagine([Q("eq", ["industry", i]), Q("gte", ["intradaymarketcap", 4e7]), Q("is-in", ["exchange", *borse])])}
+        p = yf.download(list(MATERIE.values()), period="5y", auto_adjust=True, progress=False)["Close"]
+        p.index = pd.to_datetime(p.index).tz_localize(None)
+        return industrie, scarti_materie(p, oggi)
+    except Exception as e:  # noqa: BLE001 - un avviso mancante non ferma il setaccio
+        print(f"::warning::avviso sulle materie prime non disponibile: {e}", flush=True)
+        return {}, {}
+
+
+def _quote() -> list[dict]:  # pragma: no cover - rete
     from yfinance import EquityQuery as Q
 
     out = []
@@ -399,13 +459,7 @@ def _quote() -> list[dict]:  # pragma: no cover - rete
         for settore in SETTORI:
             condizioni = [Q("eq", ["region", regione]), Q("eq", ["sector", settore]), Q("gte", ["intradaymarketcap", 4e7]),
                           Q("is-in", ["exchange", *borse])]
-            da = 0
-            while True:
-                r = _riprova(lambda: yf.screen(Q("and", condizioni), size=250, offset=da, sortField="intradaymarketcap", sortAsc=False))
-                out += [x | {"_regione": regione, "_settore": settore} for x in r.get("quotes") or []]
-                da += 250  # si va avanti fino al totale dichiarato: una pagina può arrivare corta
-                if da >= (r.get("total") or 0):
-                    break
+            out += [x | {"_regione": regione, "_settore": settore} for x in _pagine(condizioni)]
     return out
 
 
@@ -546,7 +600,9 @@ def corri(radice: Path, oggi: date | None = None) -> int:  # pragma: no cover - 
     print(f"{len(bilanci)} bilanci, {time.time() - t0:.0f} s", flush=True)
     locali = _prezzi(sorted(valute))
     print(f"{locali.shape[1]} serie di prezzi, {time.time() - t0:.0f} s", flush=True)
-    d = classifica(righe_complete(uni, bilanci, locali, cambi, oggi))
+    industrie, materie = _materie(oggi)
+    print(f"{len(industrie)} titoli legati a materie prime, scarti dalla media {materie}", flush=True)
+    d = classifica([r | {"materia": avviso_materia(industrie.get(r["ticker"]), materie)} for r in righe_complete(uni, bilanci, locali, cambi, oggi)])
     classificati = int(d["voto"].notna().sum()) if not d.empty else 0
     coperte, mancanti = copertura(d)
     rotto = len(uni) < MINIMO_UNIVERSO or classificati < MINIMO_CLASSIFICATI or bool(mancanti)
@@ -556,7 +612,7 @@ def corri(radice: Path, oggi: date | None = None) -> int:  # pragma: no cover - 
     elif not rotto:
         consegne += nuovi
     if not rotto and not any(g[:7] == oggi.isoformat()[:7] for g in coorti):
-        c = d[["ticker", "nome", "gruppo", "settore", "valuta", "prezzo", "cap_eur", "voto", "avvisi"]].assign(versione=VERSIONE)
+        c = d[["ticker", "nome", "gruppo", "settore", "valuta", "prezzo", "cap_eur", "voto", "avvisi", "materia"]].assign(versione=VERSIONE)
         (cart / "coorti").mkdir(parents=True, exist_ok=True)
         c.round({"cap_eur": 0, "voto": 4}).to_csv(cart / "coorti" / f"{oggi.isoformat()}.csv.gz", index=False)
         coorti[oggi.isoformat()] = c
@@ -573,7 +629,7 @@ def corri(radice: Path, oggi: date | None = None) -> int:  # pragma: no cover - 
     _scrivi(cart / "ultimo.json", {
         "data": oggi.isoformat(), "generato": datetime.now(timezone.utc).isoformat(timespec="seconds"), "versione": VERSIONE,
         "fonte": "Yahoo Finance", "quotazioni": len(quote), "societa": len(uni), "con_bilancio": len(bilanci), "classificate": classificati,
-        "rotto": rotto, "copertura": coperte, "misure_mancanti": mancanti, "scarti": scarti, "avvisi": d["avvisi"][d["avvisi"] != ""].value_counts().head(10).to_dict() if not d.empty else {},
+        "rotto": rotto, "copertura": coperte, "misure_mancanti": mancanti, "materie": materie, "scarti": scarti, "avvisi": d["avvisi"][d["avvisi"] != ""].value_counts().head(10).to_dict() if not d.empty else {},
         "consegne": nuovi, "gruppi": gruppi, "secondi": round(time.time() - t0)})
     _scrivi(cart / "consegne.json", consegne)
     _scrivi(cart / "esiti.json", esiti)

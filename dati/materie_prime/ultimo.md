@@ -1,6 +1,6 @@
 # Materie prime · curve, scorte e posizionamento
 
-Elaborazione del 2026-12-25.
+Elaborazione del 2026-12-26.
 
 ## Prezzi e curve dei futures
 
@@ -9,8 +9,8 @@ Pendenza: secondo contratto contro il primo. Negativa (backwardation) vuol dire 
 | Materia | Prezzo | Seduta | 20 sedute | 60 sedute | Contratti | Pendenza | Annua |
 |---|---:|---|---:|---:|---|---:|---:|
 | Petrolio WTI | 80,93 | 2026-12-24 | -3,3% | -10,5% | CL=F → CLM27.NYM | -5,1% | -12,3% |
-| Gas naturale USA | 3,12 | 2026-12-24 | -4,4% | +3,3% | NG=F → NGM27.NYM | -17,9% | -42,9% |
-| Rame | 5,51 | 2026-12-24 | +3,4% | -15,9% | HG=F → HGN27.CMX | +1,9% | +3,8% |
+| Gas naturale USA | 3,44 | 2026-12-24 | +5,4% | +13,8% | NG=F → NGM27.NYM | -25,5% | -61,2% |
+| Rame | 5,45 | 2026-12-24 | +2,3% | -16,8% | HG=F → HGN27.CMX | +3,0% | +6,0% |
 | Oro | 3.646,70 | 2026-12-24 | +3,1% | -12,9% | GC=F → GCM27.CMX | +1,7% | +4,1% |
 | Uranio (ETF URA) | 30,71 | 2026-12-24 | +10,8% | -22,9% | URA | n.d. | n.d. |
 

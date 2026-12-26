@@ -1,4 +1,4 @@
-# Calendario della settimana (dal 2026-12-25)
+# Calendario della settimana (dal 2026-12-26)
 
 ## Trimestrali (book, tesi, watchlist)
 - 2027-01-06: STZ, EPS atteso 2.72007
@@ -7,6 +7,7 @@
 - 2027-01-14: TSM, EPS atteso 5.1641
 - 2027-01-15: UNH, EPS atteso 2.40127
 - 2027-01-16: HDB, EPS atteso 0.415
+- 2027-01-21: NFLX, EPS atteso 0.67653
 - 2027-01-21: PLD, EPS atteso 0.75667
 - 2027-01-26: LMT, EPS atteso 8.32213
 - 2027-01-26: MC.PA
@@ -60,6 +61,7 @@
 - 2027-02-04: GLE.PA, EPS atteso 1.8218
 - 2027-02-04: LIN, EPS atteso 4.48875
 - 2027-02-04: LION, EPS atteso 0.19784
+- 2027-02-04: LOG.MC
 - 2027-02-04: PM, EPS atteso 1.80595
 - 2027-02-04: SAMPO.HE, EPS atteso 0.1425
 - 2027-02-04: SHL.DE, EPS atteso 0.51132
@@ -165,7 +167,7 @@
 - 2027-02-25: MMB.PA
 - 2027-02-25: MUV2.DE, EPS atteso 8.25977
 - 2027-02-25: QBTS, EPS atteso -0.06188
-- 2027-02-25: SMR, EPS atteso -0.15426
+- 2027-02-25: SMR, EPS atteso -0.14974
 - 2027-02-25: SOP.PA
 - 2027-02-25: SOUN, EPS atteso -0.04
 - 2027-02-25: UCB.BR
@@ -181,6 +183,7 @@
 - 2027-03-03: AVGO, EPS atteso 3.82818
 - 2027-03-03: MDA, EPS atteso 0.31761
 - 2027-03-03: R3NK.DE, EPS atteso 0.88775
+- 2027-03-03: SEPL.L, EPS atteso 0.28093
 - 2027-03-04: ASC.MI
 - 2027-03-04: AZM.MI
 - 2027-03-04: BNJ.AS
@@ -217,6 +220,7 @@
 - 2027-03-25: TRN.MI, EPS atteso 0.13373
 - 2027-03-25: VU.PA
 - 2027-03-25: WSU.DE
+- 2027-03-26: DIA.MI, EPS atteso 1.145
 
 ## Dati macro (USD ed EUR, impatto alto e medio; ora di New York)
 - Nessun dato disponibile.

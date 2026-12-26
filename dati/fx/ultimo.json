@@ -1,6 +1,6 @@
 {
- "data": "2026-12-25",
- "creato": "2026-12-25T04:26Z",
+ "data": "2026-12-26",
+ "creato": "2026-12-26T11:04Z",
  "coppie": {
   "USD": {
    "coppia": "EURUSD",
@@ -6543,7 +6543,7 @@
    "giorno": "2027-02-04",
    "valuta": "EUR",
    "prezzato": "tassi fermi",
-   "prob_prezzato": 0.95,
+   "prob_prezzato": 0.945,
    "sorpresa": null
   }
  ],
