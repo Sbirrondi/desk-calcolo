@@ -125,3 +125,52 @@ def test_un_etf_non_e_un_errore_e_si_riprova_dopo_un_mese(tmp_path):
     assert len(chiesti) == 1
     bi.raccogli(cfg, date(2027, 1, 24), ["SPY"], scarica)
     assert len(chiesti) == 2
+
+
+def _conto(**voci):
+    return pd.DataFrame(voci.values(), index=[v.replace("_", " ") for v in voci],
+                        columns=pd.to_datetime(["2024-12-31", "2025-12-31"])[-len(next(iter(voci.values()))):], dtype=float)
+
+
+VUOTO = float("nan")
+
+
+@pytest.mark.parametrize("voci, atteso", [
+    ({"Gross_Profit": [40, 50], "Cost_Of_Revenue": [60, 70]}, [100, 120]),                     # il totale per definizione
+    ({"Total_Revenue": [100, VUOTO], "Operating_Revenue": [100, 120]}, [100, 120]),            # confermato dall'anno prima
+    ({"Total_Revenue": [100, VUOTO], "Operating_Revenue": [250, 300]}, [100, None]),           # accise dentro: non vale
+    ({"Operating_Revenue": [200, 210]}, None),                                                 # nessuna conferma
+    ({"Total_Revenue": [100, 120], "Operating_Revenue": [250, 300]}, [100, 120]),              # niente da completare
+])
+def test_ricavi_mancanti_solo_da_numeri_confermati(voci, atteso):
+    """26/12: Yahoo ha smesso di dare «Total Revenue»."""
+    d = bi.con_ricavi(_conto(**voci))
+    if atteso is None:
+        assert "Total Revenue" not in d.index
+    else:
+        assert [None if pd.isna(x) else x for x in d.loc["Total Revenue"]] == atteso
+
+
+def test_importa_non_perde_i_ricavi_gia_raccolti(tmp_path):
+    def file(totale, operativi, date_=("2024-12-31", "2025-12-31")):
+        voci = {"Operating Revenue": operativi, **({"Total Revenue": totale} if totale else {})}
+        return {"ticker": "PM", "prospetti": {"income": {"date": list(date_), "voci": voci}}}
+
+    remoto = {}
+
+    def http(url):
+        return json.dumps(remoto[url]).encode()
+
+    def giro(impronta, conti):
+        remoto.update({"dati/bilanci/indice.json": {"data": "2026-12-28", "titoli": {"PM": {"raccolto": "2026-12-28", "impronta": impronta}}},
+                       "dati/bilanci/PM.json": conti})
+        bi.importa(_cfg(tmp_path), "", http)
+        return bi.leggi(tmp_path / "dati", "PM")["income"].loc["Total Revenue"].tolist()
+
+    assert giro("a", file([100, 110], [250, 275])) == [100, 110]
+    assert giro("b", file(None, [250, 275])) == [100, 110]                                    # la voce sparisce: restano
+    assert giro("c", file(None, [275, 300], ("2025-12-31", "2026-12-31")))[0] == 110          # e restano al giro dopo
+    d = json.loads((tmp_path / "dati" / "bilanci" / "PM.json").read_text())["prospetti"]["income"]["voci"]
+    assert d["Total Revenue"] == [110, None]                                                  # il nuovo anno non si inventa
+    with pytest.raises(KeyError):
+        giro("d", file(None, [280, 300], ("2025-12-31", "2026-12-31")))                       # conto rivisto: non eredita
