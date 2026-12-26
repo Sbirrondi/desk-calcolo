@@ -203,3 +203,11 @@ def test_una_voce_sparita_dalla_fonte_si_vede():
     for x in r:
         x.pop("sale_bev")
     assert s.copertura(s.classifica(r))[1] == ["USA piccole: sale_bev"]
+
+
+def test_fondi_chiusi_fuori_ma_non_le_banche():
+    fin = {"_settore": "Financial Services"}
+    eu = {"currency": "GBp", "regularMarketPrice": 900.0}
+    uni, scarti = s.universo([quota("SMT.L", "Scottish Mortgage Investment Trust PLC", "gb", **fin, **eu), quota("NTRS", "Northern Trust Corporation", **fin),
+                              quota("GAB", "The Gabelli Equity Trust Fund", **fin), quota("LAND.L", "Land Trust PLC", "gb", _settore="Real Estate", **eu)], CAMBI)
+    assert [r["ticker"] for r in uni] == ["LAND.L", "NTRS"] and scarti == {"fondi chiusi quotati": 2}
