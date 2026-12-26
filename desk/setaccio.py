@@ -22,6 +22,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from desk.bilanci import con_ricavi
+
 VERSIONE = 2  # si alza quando cambia un criterio: gli esiti si contano per versione
 CARTELLA = Path("dati") / "setaccio"
 ARCHIVIO = Path(".cache") / "setaccio-bilanci.json.gz"  # nella cache delle Actions, non nel repo
@@ -64,7 +66,7 @@ COPERTURA_MIN = 0.10     # una misura presente in meno di una società su dieci 
 MINIMO_UNIVERSO, MINIMO_CLASSIFICATI = 3000, 2000   # sotto, la fonte è rotta: niente consegne
 
 VOCI = ("TotalAssets", "CashCashEquivalentsAndShortTermInvestments", "CashAndCashEquivalents", "TotalDebt", "StockholdersEquity",
-        "MinorityInterest", "TotalRevenue", "OperatingRevenue", "OperatingIncome", "ReconciledDepreciation", "ResearchAndDevelopment",
+        "MinorityInterest", "TotalRevenue", "OperatingRevenue", "GrossProfit", "CostOfRevenue", "OperatingIncome", "ReconciledDepreciation", "ResearchAndDevelopment",
         "AccountsReceivable", "Inventory", "AccountsPayable", "NetIncome", "OperatingCashFlow", "FreeCashFlow",
         "NetIssuancePaymentsOfDebt", "NetCommonStockIssuance", "FinancingCashFlow")
 TIPI = [f"annual{v}" for v in VOCI] + ["quarterlyNetIncome", "quarterlyTotalAssets", "quarterlyStockholdersEquity", "trailingFreeCashFlow"]
@@ -163,6 +165,14 @@ def _anno_prima(serie: dict, giorno: str) -> str | None:
     return vicine[0] if vicine else None
 
 
+def ricavi(b: dict) -> dict[str, float]:
+    """I ricavi totali per data, completati con la stessa regola dell'Hub (`bilanci.con_ricavi`): dal 26/12/2026 Yahoo li lascia spesso
+    vuoti e i ricavi operativi non sono sempre la stessa cosa (Philip Morris: accise comprese, due volte e mezzo)."""
+    voci = {"Total Revenue": "TotalRevenue", "Operating Revenue": "OperatingRevenue", "Gross Profit": "GrossProfit", "Cost Of Revenue": "CostOfRevenue"}
+    d = con_ricavi(pd.DataFrame({n: pd.Series(b.get(f"annual{v}") or {}, dtype=float) for n, v in voci.items()}).T)
+    return d.loc["Total Revenue"].dropna().to_dict() if not d.empty else {}
+
+
 def misure(b: dict, cap_eur: float | None, cambio_bilancio: float | None, oggi: date) -> tuple[dict[str, float], list[str]]:
     """Le misure di bilancio di una società e gli avvisi. Chi manca resta fuori dal dizionario, mai zero.
 
@@ -183,7 +193,7 @@ def misure(b: dict, cap_eur: float | None, cambio_bilancio: float | None, oggi: 
         debito, capitale, terzi = due("TotalDebt"), due("StockholdersEquity"), due("MinorityInterest")
         cassa = [a if a is not None else c for a, c in zip(cassa1, cassa2)]
         noa = [None if None in (c, e) else (d or 0.0) + (t or 0.0) + e - c for d, t, e, c in zip(debito, terzi, capitale, cassa)]
-        ric = [a if a is not None else c for a, c in zip(due("TotalRevenue"), due("OperatingRevenue"))]  # la prima è vuota dal 26/12
+        ric = ricavi(b).get(ora)
         ocf, ni = due("OperatingCashFlow"), due("NetIncome")
         if ni[0] is not None and (capitale[0] or 0) > 0:
             m["niq_be"] = ni[0] / 4 / capitale[0]   # chi pubblica solo ogni sei mesi; il trimestre, se c'è, lo sostituisce
@@ -194,8 +204,8 @@ def misure(b: dict, cap_eur: float | None, cambio_bilancio: float | None, oggi: 
             m["noa_at"] = noa[0] / base
             if noa[1] is not None:
                 m["noa_gr1a"] = (noa[0] - noa[1]) / at[0]
-            if noa[0] > 0 and ric[0] is not None:
-                m["sale_bev"] = ric[0] / noa[0]
+            if noa[0] > 0 and ric is not None:
+                m["sale_bev"] = ric / noa[0]
         if due("FinancingCashFlow")[0] is not None:  # rendiconto presente: una voce assente vuol dire nessuna emissione
             azioni, prestiti = due("NetCommonStockIssuance")[0] or 0.0, due("NetIssuancePaymentsOfDebt")[0] or 0.0
             m["eqnetis_at"], m["netis_at"] = azioni / at[0], (azioni + prestiti) / at[0]
@@ -416,7 +426,7 @@ def da_rileggere(uni: list[dict], archivio: dict, oggi: date) -> list[str]:
     manca, conti, vecchi = [], [], []
     for r in uni:
         v = archivio.get(r["ticker"])
-        if not v:
+        if not v or v.get("tipi") != len(TIPI):  # letto quando si chiedevano meno voci
             manca.append(r["ticker"])
             continue
         eta = (oggi - date.fromisoformat(v["letto"])).days
@@ -455,7 +465,7 @@ def _bilanci(ticker: list[str], archivio: dict, oggi: date) -> dict:  # pragma: 
                 continue
             except Exception:  # noqa: BLE001 - un titolo che manca non ferma gli altri
                 return
-            archivio[t] = {"letto": oggi.isoformat(), "voci": b}
+            archivio[t] = {"letto": oggi.isoformat(), "tipi": len(TIPI), "voci": b}
             return
 
     with ThreadPoolExecutor(6) as ex:

@@ -47,6 +47,7 @@ VOCI = (
 AL_GIORNO = 60          # titoli già raccolti riletti ogni mattina: con circa 230 titoli il giro dura quattro giorni
 VUOTI_GIORNI = 30       # chi non ha prospetti (ETF, indici) si riprova una volta al mese
 TEMPO_S = 480           # il giro del mattino ha 30 minuti in tutto e il resto ne usa circa 10
+SCARTO_RICAVI = 0.03    # oltre, «Operating Revenue» non sostituisce «Total Revenue» (vedi `con_ricavi`)
 _NOME = re.compile(r"[A-Z0-9][A-Z0-9.\-]*")
 
 
@@ -155,6 +156,54 @@ def raccogli(config: Config, oggi: date | None = None, simboli: list[str] | None
     return esito
 
 
+def _tieni_ricavi(prima: dict, nuovo: dict) -> bool:
+    """Rimette nei conti nuovi i «Total Revenue» già raccolti che Yahoo ha smesso di dare (26/12/2026); True se ne ha rimessi.
+
+    Solo per la stessa data di bilancio e se i ricavi operativi non sono cambiati: un conto rivisto non eredita il numero vecchio."""
+    rimessi = False
+    for nome in ("income", "q_income"):
+        a, b = ((d.get("prospetti") or {}).get(nome) or {} for d in (prima, nuovo))
+        va, vb = a.get("voci") or {}, b.get("voci") or {}
+        if not va.get("Total Revenue") or not vb:
+            continue
+        vuota = [None] * len(b["date"])
+        noti = dict(zip(a["date"], zip(va["Total Revenue"], va.get("Operating Revenue") or [None] * len(a["date"]))))
+        ricavi = list(vb.get("Total Revenue") or vuota)
+        for i, (giorno, operativi) in enumerate(zip(b["date"], vb.get("Operating Revenue") or vuota)):
+            totale, operativi_prima = noti.get(giorno, (None, None))
+            if ricavi[i] is None and totale is not None and operativi == operativi_prima:
+                ricavi[i], rimessi = totale, True
+        if any(x is not None for x in ricavi):
+            vb["Total Revenue"] = ricavi
+    return rimessi
+
+
+def con_ricavi(df: pd.DataFrame) -> pd.DataFrame:
+    """Un conto economico con «Total Revenue» completato dove Yahoo lo lascia vuoto.
+
+    Prima la somma di utile lordo e costo del venduto, che è il totale per definizione; poi «Operating Revenue», solo se in
+    almeno una data si conoscono entrambi e coincidono sempre: per Société Générale il secondo è il doppio dei ricavi veri,
+    per Philip Morris comprende le accise ed è due volte e mezzo. Altrimenti il ricavo resta vuoto: meglio che sbagliato."""
+    if not isinstance(df, pd.DataFrame) or df.empty:
+        return df
+
+    def riga(voce):
+        return pd.to_numeric(df.loc[voce], errors="coerce") if voce in df.index else pd.Series(math.nan, index=df.columns)
+
+    totale, operativi = riga("Total Revenue"), riga("Operating Revenue")
+    if totale.notna().all():
+        return df
+    pieno = totale.fillna(riga("Gross Profit") + riga("Cost Of Revenue"))
+    scarto = (operativi / pieno.where(pieno != 0) - 1).abs().dropna()
+    if len(scarto) and (scarto <= SCARTO_RICAVI).all():
+        pieno = pieno.fillna(operativi)
+    if pieno.isna().all() or pieno.equals(totale):
+        return df
+    df = df.copy()
+    df.loc["Total Revenue"] = pieno
+    return df
+
+
 def importa(config: Config, base: str, http: Callable[[str], bytes]) -> list[str]:
     """Riporta dal repo pubblico i titoli cambiati. Chi non arriva tiene i conti di prima e si richiede domani."""
     remoto = json.loads(http(base + "dati/bilanci/indice.json").decode("utf-8"))
@@ -167,12 +216,18 @@ def importa(config: Config, base: str, http: Callable[[str], bytes]) -> list[str
         if miei.get(t, {}).get("impronta") != v["impronta"] or not f.is_file():
             try:
                 corpo = http(f"{base}dati/bilanci/{t}.json")
-                json.loads(corpo)
+                nuovo = json.loads(corpo)
             except (OSError, ValueError):
                 if t in miei:
                     nuovi[t] = miei[t]
                 continue
             f.parent.mkdir(parents=True, exist_ok=True)
+            try:
+                prima = json.loads(f.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                prima = {}
+            if _tieni_ricavi(prima, nuovo):
+                corpo = json.dumps(nuovo, ensure_ascii=False, separators=(",", ":"), allow_nan=False).encode()
             f.write_bytes(corpo)
             scaricati.append(t)
         nuovi[t] = v
@@ -193,6 +248,8 @@ def leggi(cartella_dati: Path, ticker: str) -> dict | None:
         p = (d.get("prospetti") or {}).get(nome)
         out[nome] = pd.DataFrame.from_dict(p["voci"], orient="index", columns=pd.to_datetime(p["date"]), dtype=float) \
             if p else pd.DataFrame()
+    for nome in ("income", "q_income"):
+        out[nome] = con_ricavi(out[nome])
     attesa = d.get("crescita_attesa") or {}
     out["rev_est"] = pd.DataFrame({"growth": attesa}) if attesa else None
     return out
