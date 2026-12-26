@@ -1,0 +1,67 @@
+name: Setaccio notturno
+
+# Tutte le azioni USA ed europee sopra 50 milioni di euro, classificate con criteri fissi (dati pubblici di Yahoo Finance), in
+# dati/setaccio/. Circa cinque nomi per notte da studiare e gli esiti delle classifiche passate. Ricerca, non un consiglio.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "47 23 * * 1-5"  # a borse USA chiuse
+    - cron: "47 1 * * 2-6"   # riserva: GitHub a volte ritarda o salta le esecuzioni pianificate
+
+permissions:
+  contents: write
+
+concurrency:
+  group: setaccio
+  cancel-in-progress: false
+
+jobs:
+  setaccio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e .
+      - name: Salta la riserva se il giro della notte c'è già
+        id: guardia
+        run: |
+          eta=$(python -c "import json,datetime as d; g=json.load(open('dati/setaccio/ultimo.json')); print(999 if g.get('rotto') else int((d.datetime.now(d.timezone.utc)-d.datetime.fromisoformat(g['generato'])).total_seconds()//3600))" 2>/dev/null || echo 999)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$eta" -lt 12 ]; then echo "fatto=si" >> "$GITHUB_OUTPUT"; else echo "fatto=no" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/cache/restore@v4  # i bilanci già letti: si rileggono solo quelli cambiati o vecchi
+        if: steps.guardia.outputs.fatto != 'si'
+        with:
+          path: .cache/setaccio-bilanci.json.gz
+          key: setaccio-bilanci-${{ github.run_id }}
+          restore-keys: setaccio-bilanci-
+      - name: Setaccio
+        id: corsa
+        if: steps.guardia.outputs.fatto != 'si'
+        run: |
+          set +e; python -m desk.setaccio corri; e=$?; set -e
+          echo "esito=$e" >> "$GITHUB_OUTPUT"
+          [ "$e" -eq 0 ] || [ "$e" -eq 3 ]  # 3 = fonte incompleta: si salva senza consegne, la corsa poi fallisce
+      - uses: actions/cache/save@v4
+        if: always() && steps.corsa.outcome != 'skipped'
+        with:
+          path: .cache/setaccio-bilanci.json.gz
+          key: setaccio-bilanci-${{ github.run_id }}
+      - name: Salva
+        if: steps.guardia.outputs.fatto != 'si'
+        run: |
+          git config user.name "ai-desk-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "${{ steps.corsa.outputs.esito }}" = "3" ]; then esito=failure; else esito=success; fi
+          desk indice-corsa --flusso setaccio.yml --esito $esito --da-git
+          git add dati/setaccio/ dati/indice-hub/
+          if git diff --cached --quiet; then echo "Niente da salvare."; exit 0; fi
+          git commit -m "Setaccio notturno $(date -u +%Y-%m-%d)"
+          ok=; for i in 1 2 3; do git pull --rebase -X theirs && git push && ok=1 && break; git rebase --abort || true; sleep 5; done; [ -n "$ok" ]
+      - name: Fonte incompleta, la corsa non è riuscita
+        if: steps.corsa.outputs.esito == '3'
+        run: |
+          echo "::error::Yahoo ha risposto a metà: nessun nome consegnato"
+          exit 1
