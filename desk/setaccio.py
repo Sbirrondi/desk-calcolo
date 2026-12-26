@@ -22,7 +22,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-VERSIONE = 1  # si alza quando cambia un criterio: gli esiti si contano per versione
+VERSIONE = 2  # si alza quando cambia un criterio: gli esiti si contano per versione
 CARTELLA = Path("dati") / "setaccio"
 ARCHIVIO = Path(".cache") / "setaccio-bilanci.json.gz"  # nella cache delle Actions, non nel repo
 URL = "https://raw.githubusercontent.com/Sbirrondi/desk-calcolo/main/dati/setaccio/"
@@ -97,6 +97,13 @@ def nome_base(nome: str | None) -> str:
     return " ".join(s.split())
 
 
+def fondo(nome: str, settore: str, area: str) -> bool:
+    """Un fondo chiuso quotato (Scottish Mortgage, per esempio) è un paniere, non una società: fuori dai finanziari.
+    Negli USA «Trust» da solo non basta: Northern Trust è una banca."""
+    parole = r"\bfund\b" if area == "USA" else r"\b(trust|fund|vct)\b"
+    return settore == "Financial Services" and bool(re.search(parole, nome, re.I))
+
+
 def _peso(r: dict) -> float:
     return r["scambi_eur"] * (10.0 if r["area"] == "Europa" else 1.0)
 
@@ -125,7 +132,9 @@ def universo(quote: list[dict], cambi: dict[str, float]) -> tuple[list[dict], di
         r = {"ticker": q["symbol"], "nome": q.get("longName") or q.get("shortName") or q["symbol"], "area": area,
              "settore": q["_settore"], "valuta": valuta, "prezzo": prezzo, "cap_eur": cap * cambi[valuta],
              "scambi_eur": (vol or 0.0) * prezzo / div * cambi[valuta], "conti": _giorno(q.get("earningsTimestamp"))}
-        if r["cap_eur"] < CAP_MIN:
+        if fondo(r["nome"], r["settore"], area):
+            fuori("fondi chiusi quotati")
+        elif r["cap_eur"] < CAP_MIN:
             fuori("capitalizzazione sotto 50 milioni")
         elif r["scambi_eur"] < SCAMBI_MIN:
             fuori("scambi sotto 200 mila euro al giorno")
