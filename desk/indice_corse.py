@@ -26,7 +26,7 @@ FLUSSI = {
     "chiusure.yml": "Chiusure del mattino", "finra.yml": "Short interest FINRA", "mattino.yml": "Dati macro del mattino",
     "paper.yml": "Campionato di paper trading", "robustezza.yml": "Robustezza delle promosse",
     "sec-correnti.yml": "Depositi SEC correnti", "sensori.yml": "Opzioni, Polymarket e settori",
-    "volume-short.yml": "Volume short FINRA",
+    "setaccio.yml": "Setaccio notturno", "volume-short.yml": "Volume short FINRA",
 }
 _NOME = re.compile(r"^[a-z0-9][a-z0-9-]*\.yml$")
 
