@@ -248,5 +248,37 @@ def test_avviso_non_cambia_voto_ne_scelta_e_si_misura():
     giorni = pd.bdate_range(OGGI, periods=30)
     prezzi = pd.DataFrame({t: [100.0 * (1 + 0.001 * i) ** k for k in range(30)] for i, t in enumerate(c["ticker"])}, index=giorni)
     e = s.esito_coorte(c, prezzi, OGGI, 21)["USA piccole"]
-    assert e["con_avviso"]["titoli"] == 2 and e["senza_avviso"]["titoli"] == 4
-    assert e["alto"] == pytest.approx((2 * e["con_avviso"]["alto"] + 4 * e["senza_avviso"]["alto"]) / 6, abs=0.02)
+    m = e["avvisi"]["materia"]
+    assert m["con"]["titoli"] == 2 and m["senza"]["titoli"] == 4 and e["avvisi"]["almeno_uno"] == m
+    assert e["alto"] == pytest.approx((2 * m["con"]["alto"] + 4 * m["senza"]["alto"]) / 6, abs=0.02)
+
+
+@pytest.mark.parametrize("voci, atteso", [
+    ({"quarterlyOperatingIncome": {"2026-09-30": 19.9}, "quarterlyOperatingCashFlow": {"2026-09-30": -9.5}}, "ultimo trimestre"),   # AnaptysBio
+    ({"quarterlyOperatingIncome": {"2026-09-30": -5}, "quarterlyOperatingCashFlow": {"2026-09-30": 9}}, ""),                       # il caso opposto no
+    ({"trailingOperatingIncome": {"2026-06-30": 5}, "trailingOperatingCashFlow": {"2026-06-30": -1}}, "dodici mesi"),               # conti semestrali
+    ({"quarterlyOperatingIncome": {"2026-09-30": 5}, "quarterlyOperatingCashFlow": {"2026-03-31": -1}}, ""),                       # date diverse
+    ({"quarterlyOperatingIncome": {"2025-09-30": 5}, "quarterlyOperatingCashFlow": {"2025-09-30": -1}}, ""),                       # vecchi
+])
+def test_avviso_cassa_opposta(voci, atteso):
+    assert s.avviso_cassa(voci, OGGI) == atteso
+
+
+@pytest.mark.parametrize("voci, atteso", [
+    ({"trailingPretaxIncome": {"2026-06-30": 322.6}, "trailingOtherIncomeExpense": {"2026-06-30": 133.2},
+      "trailingNetIncome": {"2026-06-30": 281.8}, "trailingNormalizedIncome": {"2026-06-30": 281.8}}, "41% dell'utile"),            # Blue Bird
+    ({"annualNetIncome": {"2025-12-31": 100}, "annualNormalizedIncome": {"2025-12-31": 60}}, "40% dell'utile"),                      # Europa
+    ({"trailingNetIncome": {"2026-06-30": 100}, "trailingNormalizedIncome": {"2026-06-30": 90}}, ""),
+    ({"trailingNetIncome": {"2026-06-30": 100}, "trailingNormalizedIncome": {"2026-06-30": -50}}, "tutto l'utile"),
+    ({"trailingNetIncome": {"2026-06-30": -100}, "trailingNormalizedIncome": {"2026-06-30": -300}}, ""),                             # in perdita
+    ({}, ""),
+])
+def test_avviso_voci_fuori_gestione(voci, atteso):
+    assert s.avviso_straordinari(voci, OGGI) == atteso
+
+
+def test_segnali_non_per_i_finanziari():
+    b = {"quarterlyOperatingIncome": {"2026-09-30": 5}, "quarterlyOperatingCashFlow": {"2026-09-30": -1}}
+    assert s.segnali({"settore": "Healthcare"}, b, None, {}, OGGI) == {"materia": "", "cassa_opposta": "ultimo trimestre", "straordinari": ""}
+    assert not any(s.segnali({"settore": "Financial Services"}, b, None, {}, OGGI).values())
+    assert len(s.TIPI) == len(set(s.TIPI))
