@@ -1,12 +1,12 @@
 {
  "data": "2026-12-26",
- "generato": "2026-12-26T11:16:15+00:00",
- "versione": 3,
+ "generato": "2026-12-26T11:46:20+00:00",
+ "versione": 4,
  "fonte": "Yahoo Finance",
- "quotazioni": 11390,
+ "quotazioni": 11389,
  "societa": 6084,
- "con_bilancio": 6061,
- "classificate": 5597,
+ "con_bilancio": 6062,
+ "classificate": 5596,
  "rotto": false,
  "copertura": {
   "Europa finanziari": {
@@ -35,8 +35,8 @@
    "netis_at": 0.98,
    "eqnetis_at": 0.98,
    "cop_at": 0.91,
-   "oaccruals_at": 0.97,
-   "niq_be": 0.96,
+   "oaccruals_at": 0.96,
+   "niq_be": 0.95,
    "sale_bev": 0.92,
    "fcf_me": 0.98,
    "niq_at_chg1": 0.26,
@@ -74,19 +74,19 @@
   "acciaio": 0.221
  },
  "scarti": {
-  "senza prezzo, capitalizzazione o cambio": 245,
+  "senza prezzo, capitalizzazione o cambio": 242,
   "prezzo sotto 1 dollaro": 80,
   "scambi sotto 200 mila euro al giorno": 2964,
   "seconda quotazione della stessa società": 431,
-  "capitalizzazione sotto 50 milioni": 1081,
+  "capitalizzazione sotto 50 milioni": 1080,
   "fondi chiusi quotati": 275,
-  "conti in valuta non europea": 230
+  "conti in valuta non europea": 233
  },
  "avvisi": {
   "quasi fermo: forse sotto offerta": 197,
-  "attivo cambiato di oltre tre volte": 152,
+  "attivo cambiato di oltre tre volte": 153,
   "attivo cambiato di oltre tre volte; quasi fermo: forse sotto offerta": 42,
-  "bilancio vecchio": 40,
+  "bilancio vecchio": 41,
   "prezzo vecchio": 1
  },
  "consegne": [
@@ -666,7 +666,7 @@
      "scambi_mila_eur": 30088,
      "voto": 0.973,
      "pilastri": {
-      "redditivita": 0.73,
+      "redditivita": 0.72,
       "momento": 0.91,
       "emissioni": 0.84
      },
@@ -1012,31 +1012,6 @@
      }
     },
     {
-     "ticker": "SKJE.CO",
-     "nome": "Skjern Bank A/S",
-     "area": "Europa",
-     "gruppo": "Europa finanziari",
-     "settore": "Financial Services",
-     "valuta": "DKK",
-     "prezzo": 328.5,
-     "cap_mln_eur": 413,
-     "scambi_mila_eur": 542,
-     "voto": 0.948,
-     "pilastri": {
-      "redditivita": 0.7,
-      "momento": 0.96,
-      "miglioramento": 0.66
-     },
-     "misure": {
-      "noa_gr1a": -0.0726,
-      "noa_at": -0.1812,
-      "niq_be": 0.0368,
-      "niq_at_chg1": 0.0004,
-      "ret_12_1": 0.4763,
-      "vol_21": 32.4036
-     }
-    },
-    {
      "ticker": "SBRE.L",
      "nome": "Sabre Insurance Group plc",
      "area": "Europa",
@@ -1046,7 +1021,7 @@
      "prezzo": 175.6,
      "cap_mln_eur": 506,
      "scambi_mila_eur": 914,
-     "voto": 0.946,
+     "voto": 0.948,
      "pilastri": {
       "redditivita": 0.7,
       "momento": 0.86,
@@ -1066,37 +1041,6 @@
      }
     },
     {
-     "ticker": "CLIG.L",
-     "nome": "City of London Investment Group Plc",
-     "area": "Europa",
-     "gruppo": "Europa finanziari",
-     "settore": "Financial Services",
-     "valuta": "GBP",
-     "prezzo": 530.0,
-     "cap_mln_eur": 312,
-     "scambi_mila_eur": 482,
-     "voto": 0.944,
-     "pilastri": {
-      "redditivita": 0.74,
-      "momento": 0.85,
-      "emissioni": 0.72
-     },
-     "misure": {
-      "noa_gr1a": -0.0269,
-      "noa_at": 0.6857,
-      "netis_at": -0.0053,
-      "eqnetis_at": -0.0053,
-      "cop_at": 0.2161,
-      "oaccruals_at": -0.032,
-      "niq_be": 0.0389,
-      "sale_bev": 0.664,
-      "fcf_me": 0.0898,
-      "ocf_at_chg1": 0.0267,
-      "ret_12_1": 0.293,
-      "vol_21": 24.9753
-     }
-    },
-    {
      "ticker": "OTP.BD",
      "nome": "OTP Bank Nyrt.",
      "area": "Europa",
@@ -1106,7 +1050,7 @@
      "prezzo": 39200.0,
      "cap_mln_eur": 26961,
      "scambi_mila_eur": 53230,
-     "voto": 0.942,
+     "voto": 0.946,
      "pilastri": {
       "redditivita": 0.9,
       "momento": 0.7,
@@ -1135,7 +1079,7 @@
      "prezzo": 1060.0,
      "cap_mln_eur": 772,
      "scambi_mila_eur": 2618,
-     "voto": 0.94,
+     "voto": 0.944,
      "pilastri": {
       "redditivita": 0.65,
       "momento": 0.69,
@@ -1152,6 +1096,62 @@
       "ocf_at_chg1": -0.0008,
       "ret_12_1": 0.1318,
       "vol_21": 54.1756
+     }
+    },
+    {
+     "ticker": "SKJE.CO",
+     "nome": "Skjern Bank A/S",
+     "area": "Europa",
+     "gruppo": "Europa finanziari",
+     "settore": "Financial Services",
+     "valuta": "DKK",
+     "prezzo": 328.5,
+     "cap_mln_eur": 413,
+     "scambi_mila_eur": 542,
+     "voto": 0.942,
+     "pilastri": {
+      "redditivita": 0.7,
+      "momento": 0.96,
+      "miglioramento": 0.65
+     },
+     "misure": {
+      "noa_gr1a": -0.0726,
+      "noa_at": -0.1812,
+      "niq_be": 0.0368,
+      "niq_at_chg1": 0.0004,
+      "ret_12_1": 0.4763,
+      "vol_21": 32.4036
+     }
+    },
+    {
+     "ticker": "CLIG.L",
+     "nome": "City of London Investment Group Plc",
+     "area": "Europa",
+     "gruppo": "Europa finanziari",
+     "settore": "Financial Services",
+     "valuta": "GBP",
+     "prezzo": 530.0,
+     "cap_mln_eur": 312,
+     "scambi_mila_eur": 482,
+     "voto": 0.94,
+     "pilastri": {
+      "redditivita": 0.73,
+      "momento": 0.85,
+      "emissioni": 0.72
+     },
+     "misure": {
+      "noa_gr1a": -0.0269,
+      "noa_at": 0.6857,
+      "netis_at": -0.0053,
+      "eqnetis_at": -0.0053,
+      "cop_at": 0.2161,
+      "oaccruals_at": -0.032,
+      "niq_be": 0.0389,
+      "sale_bev": 0.664,
+      "fcf_me": 0.0898,
+      "ocf_at_chg1": 0.0267,
+      "ret_12_1": 0.293,
+      "vol_21": 24.9753
      }
     },
     {
@@ -1362,35 +1362,6 @@
      }
     },
     {
-     "ticker": "EUROB.AT",
-     "nome": "Eurobank S.A.",
-     "area": "Europa",
-     "gruppo": "Europa finanziari",
-     "settore": "Financial Services",
-     "valuta": "EUR",
-     "prezzo": 4.636,
-     "cap_mln_eur": 16584,
-     "scambi_mila_eur": 70524,
-     "voto": 0.923,
-     "pilastri": {
-      "redditivita": 0.72,
-      "momento": 0.91,
-      "emissioni": 0.61
-     },
-     "misure": {
-      "noa_gr1a": 0.0199,
-      "noa_at": 0.0292,
-      "netis_at": 0.0008,
-      "eqnetis_at": -0.0017,
-      "oaccruals_at": -0.0144,
-      "niq_be": 0.0378,
-      "fcf_me": 0.3482,
-      "ocf_at_chg1": 0.0241,
-      "ret_12_1": 0.3708,
-      "vol_21": 41.1342
-     }
-    },
-    {
      "ticker": "AAS.L",
      "nome": "Aberdeen Asia Focus PLC",
      "area": "Europa",
@@ -1400,7 +1371,7 @@
      "prezzo": 422.0,
      "cap_mln_eur": 671,
      "scambi_mila_eur": 1110,
-     "voto": 0.921,
+     "voto": 0.923,
      "pilastri": {
       "redditivita": 0.82,
       "momento": 0.51,
@@ -1417,6 +1388,35 @@
       "ocf_at_chg1": -0.0019,
       "ret_12_1": 0.0436,
       "vol_21": 58.2699
+     }
+    },
+    {
+     "ticker": "EUROB.AT",
+     "nome": "Eurobank S.A.",
+     "area": "Europa",
+     "gruppo": "Europa finanziari",
+     "settore": "Financial Services",
+     "valuta": "EUR",
+     "prezzo": 4.636,
+     "cap_mln_eur": 16584,
+     "scambi_mila_eur": 70524,
+     "voto": 0.921,
+     "pilastri": {
+      "redditivita": 0.72,
+      "momento": 0.91,
+      "emissioni": 0.61
+     },
+     "misure": {
+      "noa_gr1a": 0.0199,
+      "noa_at": 0.0292,
+      "netis_at": 0.0008,
+      "eqnetis_at": -0.0017,
+      "oaccruals_at": -0.0144,
+      "niq_be": 0.0378,
+      "fcf_me": 0.3482,
+      "ocf_at_chg1": 0.0241,
+      "ret_12_1": 0.3708,
+      "vol_21": 41.1342
      }
     },
     {
@@ -2698,7 +2698,7 @@
       "miglioramento": 0.99,
       "capitale": 0.81,
       "cassa": 0.76,
-      "prezzo": 0.92
+      "prezzo": 0.91
      },
      "misure": {
       "noa_gr1a": -0.0377,
@@ -2729,7 +2729,7 @@
      "voto": 0.998,
      "pilastri": {
       "momento": 0.97,
-      "emissioni": 0.71,
+      "emissioni": 0.7,
       "miglioramento": 0.95,
       "capitale": 0.92,
       "cassa": 0.71,
@@ -2837,7 +2837,7 @@
       "miglioramento": 0.96,
       "capitale": 0.94,
       "cassa": 0.61,
-      "prezzo": 0.88
+      "prezzo": 0.87
      },
      "misure": {
       "noa_gr1a": -0.0724,
@@ -2968,7 +2968,7 @@
       "emissioni": 0.98,
       "miglioramento": 0.95,
       "capitale": 0.69,
-      "cassa": 0.94,
+      "cassa": 0.92,
       "prezzo": 0.41
      },
      "misure": {
@@ -2976,7 +2976,6 @@
       "noa_at": 0.2198,
       "netis_at": -0.121,
       "eqnetis_at": -0.1149,
-      "cop_at": 0.3553,
       "niq_be": 0.2248,
       "sale_bev": 3.0584,
       "fcf_me": 0.0428,
@@ -3032,7 +3031,7 @@
      "pilastri": {
       "momento": 0.34,
       "emissioni": 0.72,
-      "miglioramento": 1.0,
+      "miglioramento": 0.99,
       "capitale": 0.88,
       "cassa": 0.69,
       "prezzo": 0.98
@@ -3087,40 +3086,6 @@
      }
     },
     {
-     "ticker": "BAMNB.AS",
-     "nome": "Koninklijke BAM Groep nv",
-     "area": "Europa",
-     "gruppo": "Europa grandi",
-     "settore": "Industrials",
-     "valuta": "EUR",
-     "prezzo": 14.44,
-     "cap_mln_eur": 3750,
-     "scambi_mila_eur": 9901,
-     "voto": 0.981,
-     "pilastri": {
-      "momento": 0.83,
-      "emissioni": 0.63,
-      "miglioramento": 0.75,
-      "capitale": 0.73,
-      "cassa": 0.72,
-      "prezzo": 0.87
-     },
-     "misure": {
-      "noa_gr1a": -0.0005,
-      "noa_at": 0.1726,
-      "netis_at": -0.0063,
-      "eqnetis_at": -0.0122,
-      "cop_at": 0.2421,
-      "oaccruals_at": -0.0326,
-      "niq_be": 0.0551,
-      "sale_bev": 10.4799,
-      "fcf_me": 0.1221,
-      "ocf_at_chg1": 0.0179,
-      "ret_12_1": 0.3772,
-      "vol_21": 22.2414
-     }
-    },
-    {
      "ticker": "RMV.L",
      "nome": "Rightmove plc",
      "area": "Europa",
@@ -3130,7 +3095,7 @@
      "prezzo": 554.8,
      "cap_mln_eur": 4685,
      "scambi_mila_eur": 24158,
-     "voto": 0.98,
+     "voto": 0.981,
      "pilastri": {
       "momento": 0.39,
       "emissioni": 1.0,
@@ -3154,6 +3119,40 @@
      }
     },
     {
+     "ticker": "BAMNB.AS",
+     "nome": "Koninklijke BAM Groep nv",
+     "area": "Europa",
+     "gruppo": "Europa grandi",
+     "settore": "Industrials",
+     "valuta": "EUR",
+     "prezzo": 14.44,
+     "cap_mln_eur": 3750,
+     "scambi_mila_eur": 9901,
+     "voto": 0.98,
+     "pilastri": {
+      "momento": 0.83,
+      "emissioni": 0.63,
+      "miglioramento": 0.75,
+      "capitale": 0.73,
+      "cassa": 0.72,
+      "prezzo": 0.86
+     },
+     "misure": {
+      "noa_gr1a": -0.0005,
+      "noa_at": 0.1726,
+      "netis_at": -0.0063,
+      "eqnetis_at": -0.0122,
+      "cop_at": 0.2421,
+      "oaccruals_at": -0.0326,
+      "niq_be": 0.0551,
+      "sale_bev": 10.4799,
+      "fcf_me": 0.1221,
+      "ocf_at_chg1": 0.0179,
+      "ret_12_1": 0.3772,
+      "vol_21": 22.2414
+     }
+    },
+    {
      "ticker": "BP.L",
      "nome": "BP p.l.c.",
      "area": "Europa",
@@ -3169,7 +3168,7 @@
       "emissioni": 0.76,
       "miglioramento": 0.55,
       "capitale": 0.74,
-      "cassa": 0.75,
+      "cassa": 0.76,
       "prezzo": 0.96
      },
      "misure": {
@@ -3202,7 +3201,7 @@
      "voto": 0.977,
      "pilastri": {
       "momento": 0.75,
-      "emissioni": 0.87,
+      "emissioni": 0.86,
       "miglioramento": 0.75,
       "capitale": 0.76,
       "cassa": 0.67,
@@ -3307,7 +3306,7 @@
       "momento": 0.92,
       "emissioni": 0.79,
       "miglioramento": 0.73,
-      "capitale": 0.77,
+      "capitale": 0.76,
       "cassa": 0.58,
       "prezzo": 0.65
      },
@@ -3326,41 +3325,8 @@
       "ret_12_1": 0.5589,
       "vol_21": 27.5903
      },
-     "materia": "petrolio +8%"
-    },
-    {
-     "ticker": "DLG.MI",
-     "nome": "De'Longhi S.p.A.",
-     "area": "Europa",
-     "gruppo": "Europa grandi",
-     "settore": "Consumer Cyclical",
-     "valuta": "EUR",
-     "prezzo": 48.38,
-     "cap_mln_eur": 7157,
-     "scambi_mila_eur": 7873,
-     "voto": 0.97,
-     "pilastri": {
-      "momento": 0.75,
-      "emissioni": 0.83,
-      "miglioramento": 0.77,
-      "capitale": 0.85,
-      "cassa": 0.6,
-      "prezzo": 0.63
-     },
-     "misure": {
-      "noa_gr1a": -0.0507,
-      "noa_at": 0.3466,
-      "netis_at": -0.0614,
-      "eqnetis_at": -0.0134,
-      "cop_at": 0.1372,
-      "oaccruals_at": -0.0548,
-      "niq_be": 0.0399,
-      "sale_bev": 2.5237,
-      "fcf_me": 0.0692,
-      "ocf_at_chg1": 0.0186,
-      "ret_12_1": 0.2832,
-      "vol_21": 20.3349
-     }
+     "materia": "petrolio +8%",
+     "straordinari": "41% dell'utile"
     },
     {
      "ticker": "HBR.L",
@@ -3372,10 +3338,10 @@
      "prezzo": 258.4,
      "cap_mln_eur": 4536,
      "scambi_mila_eur": 15985,
-     "voto": 0.969,
+     "voto": 0.97,
      "pilastri": {
       "momento": 0.71,
-      "emissioni": 0.46,
+      "emissioni": 0.47,
       "miglioramento": 0.97,
       "capitale": 0.73,
       "cassa": 0.56,
@@ -3396,6 +3362,41 @@
       "vol_21": 33.5701
      },
      "materia": "petrolio +8%"
+    },
+    {
+     "ticker": "DLG.MI",
+     "nome": "De'Longhi S.p.A.",
+     "area": "Europa",
+     "gruppo": "Europa grandi",
+     "settore": "Consumer Cyclical",
+     "valuta": "EUR",
+     "prezzo": 48.38,
+     "cap_mln_eur": 7157,
+     "scambi_mila_eur": 7873,
+     "voto": 0.969,
+     "pilastri": {
+      "momento": 0.75,
+      "emissioni": 0.83,
+      "miglioramento": 0.76,
+      "capitale": 0.85,
+      "cassa": 0.6,
+      "prezzo": 0.63
+     },
+     "misure": {
+      "noa_gr1a": -0.0507,
+      "noa_at": 0.3466,
+      "netis_at": -0.0614,
+      "eqnetis_at": -0.0134,
+      "cop_at": 0.1372,
+      "oaccruals_at": -0.0548,
+      "niq_be": 0.0399,
+      "sale_bev": 2.5237,
+      "fcf_me": 0.0692,
+      "ocf_at_chg1": 0.0186,
+      "ret_12_1": 0.2832,
+      "vol_21": 20.3349
+     },
+     "cassa_opposta": "ultimo trimestre"
     },
     {
      "ticker": "DEC.PA",
@@ -3551,7 +3552,7 @@
       "miglioramento": 0.75,
       "capitale": 0.85,
       "cassa": 0.36,
-      "prezzo": 0.75
+      "prezzo": 0.74
      },
      "misure": {
       "noa_gr1a": -0.136,
@@ -3582,7 +3583,7 @@
      "pilastri": {
       "momento": 0.36,
       "emissioni": 0.99,
-      "miglioramento": 0.6,
+      "miglioramento": 0.59,
       "capitale": 0.87,
       "cassa": 0.89,
       "prezzo": 0.62
@@ -3758,7 +3759,7 @@
       "miglioramento": 0.64,
       "capitale": 0.54,
       "cassa": 0.59,
-      "prezzo": 0.82
+      "prezzo": 0.81
      },
      "misure": {
       "noa_gr1a": 0.0079,
@@ -3810,6 +3811,41 @@
      }
     },
     {
+     "ticker": "SECT-B.ST",
+     "nome": "Sectra AB (publ)",
+     "area": "Europa",
+     "gruppo": "Europa grandi",
+     "settore": "Healthcare",
+     "valuta": "SEK",
+     "prezzo": 420.6,
+     "cap_mln_eur": 7221,
+     "scambi_mila_eur": 7774,
+     "voto": 0.949,
+     "pilastri": {
+      "momento": 0.79,
+      "emissioni": 0.96,
+      "miglioramento": 0.59,
+      "capitale": 0.92,
+      "cassa": 0.84,
+      "prezzo": 0.14
+     },
+     "misure": {
+      "noa_gr1a": -0.0576,
+      "noa_at": 0.1077,
+      "netis_at": -0.0898,
+      "eqnetis_at": -0.0898,
+      "cop_at": 0.1685,
+      "oaccruals_at": -0.1193,
+      "niq_be": 0.0681,
+      "sale_bev": 8.767,
+      "fcf_me": 0.0095,
+      "niq_at_chg1": 0.0078,
+      "ocf_at_chg1": -0.0003,
+      "ret_12_1": 0.3137,
+      "vol_21": 42.451
+     }
+    },
+    {
      "ticker": "SHEL.L",
      "nome": "Shell plc",
      "area": "Europa",
@@ -3819,7 +3855,7 @@
      "prezzo": 3836.0,
      "cap_mln_eur": 256704,
      "scambi_mila_eur": 443869,
-     "voto": 0.949,
+     "voto": 0.947,
      "pilastri": {
       "momento": 0.79,
       "emissioni": 0.91,
@@ -3844,41 +3880,6 @@
       "vol_21": 28.5682
      },
      "materia": "petrolio +8%"
-    },
-    {
-     "ticker": "SECT-B.ST",
-     "nome": "Sectra AB (publ)",
-     "area": "Europa",
-     "gruppo": "Europa grandi",
-     "settore": "Healthcare",
-     "valuta": "SEK",
-     "prezzo": 420.6,
-     "cap_mln_eur": 7221,
-     "scambi_mila_eur": 7774,
-     "voto": 0.947,
-     "pilastri": {
-      "momento": 0.79,
-      "emissioni": 0.96,
-      "miglioramento": 0.6,
-      "capitale": 0.92,
-      "cassa": 0.84,
-      "prezzo": 0.14
-     },
-     "misure": {
-      "noa_gr1a": -0.0576,
-      "noa_at": 0.1077,
-      "netis_at": -0.0898,
-      "eqnetis_at": -0.0898,
-      "cop_at": 0.1685,
-      "oaccruals_at": -0.1193,
-      "niq_be": 0.0681,
-      "sale_bev": 8.767,
-      "fcf_me": 0.0095,
-      "niq_at_chg1": 0.0078,
-      "ocf_at_chg1": -0.0003,
-      "ret_12_1": 0.3137,
-      "vol_21": 42.451
-     }
     },
     {
      "ticker": "TIETO.HE",
@@ -3928,7 +3929,7 @@
      "pilastri": {
       "momento": 0.7,
       "emissioni": 0.18,
-      "miglioramento": 0.98,
+      "miglioramento": 0.97,
       "capitale": 0.97,
       "cassa": 0.58,
       "prezzo": 0.83
@@ -3962,7 +3963,7 @@
      "pilastri": {
       "momento": 0.69,
       "emissioni": 0.93,
-      "miglioramento": 0.76,
+      "miglioramento": 0.75,
       "capitale": 0.57,
       "cassa": 0.57,
       "prezzo": 0.71
@@ -4051,38 +4052,39 @@
    ],
    "ultimi": [
     {
-     "ticker": "FRAS.L",
-     "nome": "Frasers Group Plc",
+     "ticker": "ANTO.L",
+     "nome": "Antofagasta plc",
      "area": "Europa",
      "gruppo": "Europa grandi",
-     "settore": "Consumer Cyclical",
+     "settore": "Basic Materials",
      "valuta": "GBP",
-     "prezzo": 981.0,
-     "cap_mln_eur": 4944,
-     "scambi_mila_eur": 6362,
+     "prezzo": 2904.0,
+     "cap_mln_eur": 34199,
+     "scambi_mila_eur": 44015,
      "voto": 0.062,
      "pilastri": {
-      "momento": 0.83,
-      "emissioni": 0.35,
-      "miglioramento": 0.02,
-      "capitale": 0.03,
-      "cassa": 0.41,
-      "prezzo": 0.08
+      "momento": 0.07,
+      "emissioni": 0.18,
+      "miglioramento": 0.72,
+      "capitale": 0.15,
+      "cassa": 0.49,
+      "prezzo": 0.1
      },
      "misure": {
-      "noa_gr1a": 0.1537,
-      "noa_at": 0.8953,
-      "netis_at": 0.0549,
-      "eqnetis_at": -0.0028,
-      "cop_at": 0.1099,
-      "oaccruals_at": -0.0322,
-      "niq_be": 0.0387,
-      "sale_bev": 1.1594,
-      "fcf_me": -0.0172,
-      "ocf_at_chg1": -0.0939,
-      "ret_12_1": 0.377,
-      "vol_21": 33.5352
-     }
+      "noa_gr1a": 0.0987,
+      "noa_at": 0.7331,
+      "netis_at": 0.0637,
+      "eqnetis_at": 0.0,
+      "cop_at": 0.1803,
+      "oaccruals_at": -0.066,
+      "niq_be": 0.032,
+      "sale_bev": 0.5195,
+      "fcf_me": -0.0062,
+      "ocf_at_chg1": 0.0153,
+      "ret_12_1": -0.2204,
+      "vol_21": 30.5626
+     },
+     "materia": "rame +33%"
     },
     {
      "ticker": "NETC.CO",
@@ -4116,7 +4118,8 @@
       "ocf_at_chg1": -0.0609,
       "ret_12_1": 0.0774,
       "vol_21": 22.0698
-     }
+     },
+     "cassa_opposta": "ultimo trimestre"
     },
     {
      "ticker": "CSG.AS",
@@ -4151,6 +4154,35 @@
      }
     },
     {
+     "ticker": "BEAN.SW",
+     "nome": "BELIMO Holding AG",
+     "area": "Europa",
+     "gruppo": "Europa grandi",
+     "settore": "Industrials",
+     "valuta": "CHF",
+     "prezzo": 819.5,
+     "cap_mln_eur": 10911,
+     "scambi_mila_eur": 16973,
+     "voto": 0.058,
+     "pilastri": {
+      "momento": 0.3,
+      "emissioni": 0.39,
+      "miglioramento": 0.07,
+      "cassa": 0.51,
+      "prezzo": 0.13
+     },
+     "misure": {
+      "netis_at": 0.0061,
+      "eqnetis_at": -0.0005,
+      "cop_at": 0.273,
+      "oaccruals_at": -0.0037,
+      "fcf_me": 0.0083,
+      "ocf_at_chg1": -0.0447,
+      "ret_12_1": -0.0226,
+      "vol_21": 30.2505
+     }
+    },
+    {
      "ticker": "LISP.SW",
      "nome": "Chocoladefabriken Lindt & Sprüngli AG",
      "area": "Europa",
@@ -4160,7 +4192,7 @@
      "prezzo": 8360.0,
      "cap_mln_eur": 20670,
      "scambi_mila_eur": 36017,
-     "voto": 0.058,
+     "voto": 0.056,
      "pilastri": {
       "momento": 0.06,
       "emissioni": 0.66,
@@ -4182,35 +4214,6 @@
       "ocf_at_chg1": -0.0719,
       "ret_12_1": -0.2793,
       "vol_21": 22.5666
-     }
-    },
-    {
-     "ticker": "BEAN.SW",
-     "nome": "BELIMO Holding AG",
-     "area": "Europa",
-     "gruppo": "Europa grandi",
-     "settore": "Industrials",
-     "valuta": "CHF",
-     "prezzo": 819.5,
-     "cap_mln_eur": 10911,
-     "scambi_mila_eur": 16973,
-     "voto": 0.056,
-     "pilastri": {
-      "momento": 0.3,
-      "emissioni": 0.39,
-      "miglioramento": 0.07,
-      "cassa": 0.51,
-      "prezzo": 0.13
-     },
-     "misure": {
-      "netis_at": 0.0061,
-      "eqnetis_at": -0.0005,
-      "cop_at": 0.273,
-      "oaccruals_at": -0.0037,
-      "fcf_me": 0.0083,
-      "ocf_at_chg1": -0.0447,
-      "ret_12_1": -0.0226,
-      "vol_21": 30.2505
      }
     },
     {
@@ -4263,7 +4266,7 @@
       "emissioni": 0.09,
       "miglioramento": 0.58,
       "capitale": 0.22,
-      "cassa": 0.3,
+      "cassa": 0.29,
       "prezzo": 0.4
      },
      "misure": {
@@ -4296,7 +4299,7 @@
      "pilastri": {
       "momento": 0.2,
       "emissioni": 0.04,
-      "miglioramento": 0.71,
+      "miglioramento": 0.7,
       "capitale": 0.15,
       "cassa": 0.43,
       "prezzo": 0.14
@@ -4399,7 +4402,7 @@
       "momento": 0.11,
       "emissioni": 0.55,
       "miglioramento": 0.22,
-      "capitale": 0.51,
+      "capitale": 0.5,
       "cassa": 0.19,
       "prezzo": 0.03
      },
@@ -4484,7 +4487,8 @@
       "ocf_at_chg1": -0.0142,
       "ret_12_1": -0.1004,
       "vol_21": 23.7949
-     }
+     },
+     "straordinari": "61% dell'utile"
     },
     {
      "ticker": "DESN.SW",
@@ -4603,7 +4607,7 @@
      "pilastri": {
       "momento": 0.04,
       "emissioni": 0.31,
-      "miglioramento": 0.89,
+      "miglioramento": 0.88,
       "capitale": 0.15,
       "cassa": 0.16,
       "prezzo": 0.02
@@ -4692,40 +4696,6 @@
      }
     },
     {
-     "ticker": "ORSTED.CO",
-     "nome": "Ørsted A/S",
-     "area": "Europa",
-     "gruppo": "Europa grandi",
-     "settore": "Utilities",
-     "valuta": "DKK",
-     "prezzo": 156.85,
-     "cap_mln_eur": 27717,
-     "scambi_mila_eur": 29163,
-     "voto": 0.033,
-     "pilastri": {
-      "momento": 0.35,
-      "emissioni": 0.01,
-      "miglioramento": 0.5,
-      "capitale": 0.44,
-      "cassa": 0.2,
-      "prezzo": 0.03
-     },
-     "misure": {
-      "noa_gr1a": 0.035,
-      "noa_at": 0.568,
-      "netis_at": 0.2023,
-      "eqnetis_at": 0.1614,
-      "cop_at": 0.0651,
-      "oaccruals_at": -0.0579,
-      "niq_be": -0.0069,
-      "sale_bev": 0.3748,
-      "fcf_me": -0.09,
-      "ocf_at_chg1": 0.0031,
-      "ret_12_1": 0.0114,
-      "vol_21": 28.4559
-     }
-    },
-    {
      "ticker": "EDPR.LS",
      "nome": "EDP Renewables, S.A.",
      "area": "Europa",
@@ -4735,7 +4705,7 @@
      "prezzo": 14.05,
      "cap_mln_eur": 14889,
      "scambi_mila_eur": 13798,
-     "voto": 0.031,
+     "voto": 0.033,
      "pilastri": {
       "momento": 0.46,
       "emissioni": 0.29,
@@ -4757,6 +4727,41 @@
      }
     },
     {
+     "ticker": "ORSTED.CO",
+     "nome": "Ørsted A/S",
+     "area": "Europa",
+     "gruppo": "Europa grandi",
+     "settore": "Utilities",
+     "valuta": "DKK",
+     "prezzo": 156.85,
+     "cap_mln_eur": 27717,
+     "scambi_mila_eur": 29163,
+     "voto": 0.031,
+     "pilastri": {
+      "momento": 0.35,
+      "emissioni": 0.01,
+      "miglioramento": 0.5,
+      "capitale": 0.44,
+      "cassa": 0.2,
+      "prezzo": 0.03
+     },
+     "misure": {
+      "noa_gr1a": 0.035,
+      "noa_at": 0.568,
+      "netis_at": 0.2023,
+      "eqnetis_at": 0.1614,
+      "cop_at": 0.0651,
+      "oaccruals_at": -0.0579,
+      "niq_be": -0.0069,
+      "sale_bev": 0.3748,
+      "fcf_me": -0.09,
+      "ocf_at_chg1": 0.0031,
+      "ret_12_1": 0.0114,
+      "vol_21": 28.4559
+     },
+     "cassa_opposta": "ultimo trimestre"
+    },
+    {
      "ticker": "MOWI.OL",
      "nome": "Mowi ASA",
      "area": "Europa",
@@ -4769,7 +4774,7 @@
      "voto": 0.03,
      "pilastri": {
       "momento": 0.26,
-      "emissioni": 0.19,
+      "emissioni": 0.2,
       "miglioramento": 0.42,
       "capitale": 0.04,
       "cassa": 0.31,
@@ -4843,7 +4848,7 @@
       "miglioramento": 0.05,
       "capitale": 0.53,
       "cassa": 0.37,
-      "prezzo": 0.16
+      "prezzo": 0.17
      },
      "misure": {
       "noa_gr1a": 0.0689,
@@ -4962,7 +4967,8 @@
       "ocf_at_chg1": -0.0185,
       "ret_12_1": 0.2893,
       "vol_21": 21.9423
-     }
+     },
+     "straordinari": "tutto l'utile"
     },
     {
      "ticker": "ADYEN.AS",
@@ -5042,7 +5048,7 @@
      "voto": 0.017,
      "pilastri": {
       "momento": 0.04,
-      "emissioni": 0.21,
+      "emissioni": 0.22,
       "miglioramento": 0.36,
       "capitale": 0.56,
       "cassa": 0.18,
@@ -5130,7 +5136,8 @@
       "ocf_at_chg1": -0.1771,
       "ret_12_1": 0.0613,
       "vol_21": 24.3423
-     }
+     },
+     "cassa_opposta": "ultimo trimestre"
     },
     {
      "ticker": "CAPT.OL",
@@ -5196,7 +5203,8 @@
       "ocf_at_chg1": -0.012,
       "ret_12_1": -0.0853,
       "vol_21": 25.6934
-     }
+     },
+     "cassa_opposta": "dodici mesi"
     },
     {
      "ticker": "SESG.PA",
@@ -5298,7 +5306,8 @@
       "ocf_at_chg1": -0.0179,
       "ret_12_1": -0.3996,
       "vol_21": 33.5321
-     }
+     },
+     "cassa_opposta": "ultimo trimestre"
     },
     {
      "ticker": "AG1.DE",
@@ -5314,7 +5323,7 @@
      "pilastri": {
       "momento": 0.01,
       "emissioni": 0.15,
-      "miglioramento": 0.38,
+      "miglioramento": 0.37,
       "capitale": 0.02,
       "cassa": 0.38,
       "prezzo": 0.06
@@ -5333,7 +5342,8 @@
       "ocf_at_chg1": -0.0619,
       "ret_12_1": -0.4831,
       "vol_21": 40.7031
-     }
+     },
+     "cassa_opposta": "ultimo trimestre"
     },
     {
      "ticker": "SENSO.HE",
@@ -5405,7 +5415,7 @@
   },
   "Europa piccole": {
    "societa": 944,
-   "classificate": 924,
+   "classificate": 923,
    "primi": [
     {
      "ticker": "PNOR.OL",
@@ -5525,7 +5535,7 @@
       "momento": 0.86,
       "emissioni": 1.0,
       "miglioramento": 0.98,
-      "capitale": 0.97,
+      "capitale": 0.98,
       "cassa": 0.91,
       "prezzo": 0.41
      },
@@ -5590,9 +5600,9 @@
      "pilastri": {
       "momento": 0.92,
       "emissioni": 0.54,
-      "miglioramento": 0.87,
+      "miglioramento": 0.88,
       "capitale": 0.77,
-      "cassa": 0.93,
+      "cassa": 0.94,
       "prezzo": 0.91
      },
      "misure": {
@@ -5621,7 +5631,7 @@
      "prezzo": 618.0,
      "cap_mln_eur": 294,
      "scambi_mila_eur": 558,
-     "voto": 0.994,
+     "voto": 0.993,
      "pilastri": {
       "momento": 0.9,
       "emissioni": 0.84,
@@ -5762,7 +5772,7 @@
      "pilastri": {
       "momento": 0.83,
       "emissioni": 0.87,
-      "miglioramento": 0.84,
+      "miglioramento": 0.85,
       "capitale": 0.78,
       "cassa": 0.82,
       "prezzo": 0.67
@@ -6020,7 +6030,7 @@
      "prezzo": 119.0,
      "cap_mln_eur": 133,
      "scambi_mila_eur": 455,
-     "voto": 0.981,
+     "voto": 0.98,
      "pilastri": {
       "momento": 0.99,
       "emissioni": 0.83,
@@ -6058,7 +6068,7 @@
      "pilastri": {
       "momento": 0.88,
       "emissioni": 0.92,
-      "miglioramento": 0.76,
+      "miglioramento": 0.77,
       "capitale": 0.69,
       "cassa": 0.35,
       "prezzo": 0.98
@@ -6095,7 +6105,7 @@
       "emissioni": 0.47,
       "miglioramento": 0.95,
       "capitale": 0.92,
-      "cassa": 0.93,
+      "cassa": 0.94,
       "prezzo": 0.43
      },
      "misure": {
@@ -6177,7 +6187,8 @@
       "ocf_at_chg1": -0.0073,
       "ret_12_1": 0.2215,
       "vol_21": 17.666
-     }
+     },
+     "straordinari": "28% dell'utile"
     },
     {
      "ticker": "PLSV.OL",
@@ -6193,7 +6204,7 @@
      "pilastri": {
       "momento": 0.73,
       "emissioni": 0.98,
-      "miglioramento": 0.68,
+      "miglioramento": 0.69,
       "capitale": 0.71,
       "cassa": 0.58,
       "prezzo": 0.89
@@ -6333,9 +6344,9 @@
       "momento": 0.52,
       "emissioni": 0.81,
       "miglioramento": 0.78,
-      "capitale": 0.93,
+      "capitale": 0.94,
       "cassa": 0.87,
-      "prezzo": 0.62
+      "prezzo": 0.61
      },
      "misure": {
       "noa_gr1a": -0.2905,
@@ -6427,11 +6438,11 @@
      "prezzo": 934.0,
      "cap_mln_eur": 1622,
      "scambi_mila_eur": 4794,
-     "voto": 0.968,
+     "voto": 0.967,
      "pilastri": {
       "momento": 0.96,
       "emissioni": 0.64,
-      "miglioramento": 0.68,
+      "miglioramento": 0.69,
       "capitale": 0.88,
       "cassa": 0.53,
       "prezzo": 0.79
@@ -6501,7 +6512,7 @@
       "emissioni": 0.51,
       "miglioramento": 0.87,
       "capitale": 0.73,
-      "cassa": 0.67,
+      "cassa": 0.68,
       "prezzo": 0.71
      },
      "misure": {
@@ -6518,7 +6529,8 @@
       "ocf_at_chg1": 0.081,
       "ret_12_1": 3.8415,
       "vol_21": 76.8784
-     }
+     },
+     "cassa_opposta": "ultimo trimestre"
     },
     {
      "ticker": "GURN.SW",
@@ -6668,7 +6680,7 @@
       "momento": 0.96,
       "emissioni": 0.51,
       "miglioramento": 0.97,
-      "capitale": 0.38,
+      "capitale": 0.39,
       "cassa": 0.76,
       "prezzo": 0.83
      },
@@ -6857,7 +6869,8 @@
       "ocf_at_chg1": 0.0032,
       "ret_12_1": -0.1791,
       "vol_21": 21.9941
-     }
+     },
+     "cassa_opposta": "dodici mesi"
     },
     {
      "ticker": "AKTR.AT",
@@ -6925,7 +6938,8 @@
       "ocf_at_chg1": -0.0652,
       "ret_12_1": -0.3143,
       "vol_21": 123.2519
-     }
+     },
+     "straordinari": "tutto l'utile"
     },
     {
      "ticker": "BYLOT.AT",
@@ -6994,7 +7008,8 @@
       "ocf_at_chg1": -0.0161,
       "ret_12_1": -0.6985,
       "vol_21": 36.1629
-     }
+     },
+     "cassa_opposta": "ultimo trimestre"
     },
     {
      "ticker": "ENVIP.OL",
@@ -7011,7 +7026,7 @@
       "momento": 0.08,
       "emissioni": 0.05,
       "miglioramento": 0.42,
-      "capitale": 0.54,
+      "capitale": 0.55,
       "cassa": 0.25,
       "prezzo": 0.06
      },
@@ -7066,6 +7081,40 @@
      }
     },
     {
+     "ticker": "VLTSA.PA",
+     "nome": "Voltalia SA",
+     "area": "Europa",
+     "gruppo": "Europa piccole",
+     "settore": "Utilities",
+     "valuta": "EUR",
+     "prezzo": 3.525,
+     "cap_mln_eur": 461,
+     "scambi_mila_eur": 486,
+     "voto": 0.034,
+     "pilastri": {
+      "momento": 0.05,
+      "emissioni": 0.32,
+      "miglioramento": 0.5,
+      "capitale": 0.24,
+      "cassa": 0.23,
+      "prezzo": 0.02
+     },
+     "misure": {
+      "noa_gr1a": 0.0397,
+      "noa_at": 0.8197,
+      "netis_at": 0.0784,
+      "eqnetis_at": 0.0,
+      "cop_at": 0.0353,
+      "oaccruals_at": -0.0766,
+      "niq_be": -0.0336,
+      "sale_bev": 0.1811,
+      "fcf_me": -0.4111,
+      "ocf_at_chg1": -0.0005,
+      "ret_12_1": -0.5475,
+      "vol_21": 31.4
+     }
+    },
+    {
      "ticker": "COG.WA",
      "nome": "Cognor Holding S.A.",
      "area": "Europa",
@@ -7075,7 +7124,7 @@
      "prezzo": 4.786,
      "cap_mln_eur": 250,
      "scambi_mila_eur": 738,
-     "voto": 0.034,
+     "voto": 0.033,
      "pilastri": {
       "momento": 0.26,
       "emissioni": 0.12,
@@ -7100,40 +7149,6 @@
       "vol_21": 69.8019
      },
      "materia": "acciaio +22%"
-    },
-    {
-     "ticker": "VLTSA.PA",
-     "nome": "Voltalia SA",
-     "area": "Europa",
-     "gruppo": "Europa piccole",
-     "settore": "Utilities",
-     "valuta": "EUR",
-     "prezzo": 3.525,
-     "cap_mln_eur": 461,
-     "scambi_mila_eur": 486,
-     "voto": 0.032,
-     "pilastri": {
-      "momento": 0.05,
-      "emissioni": 0.32,
-      "miglioramento": 0.5,
-      "capitale": 0.24,
-      "cassa": 0.23,
-      "prezzo": 0.02
-     },
-     "misure": {
-      "noa_gr1a": 0.0397,
-      "noa_at": 0.8197,
-      "netis_at": 0.0784,
-      "eqnetis_at": 0.0,
-      "cop_at": 0.0353,
-      "oaccruals_at": -0.0766,
-      "niq_be": -0.0336,
-      "sale_bev": 0.1811,
-      "fcf_me": -0.4111,
-      "ocf_at_chg1": -0.0005,
-      "ret_12_1": -0.5475,
-      "vol_21": 31.4
-     }
     },
     {
      "ticker": "SWC.L",
@@ -7369,7 +7384,8 @@
       "ocf_at_chg1": -0.0416,
       "ret_12_1": -0.2812,
       "vol_21": 41.5039
-     }
+     },
+     "cassa_opposta": "dodici mesi"
     },
     {
      "ticker": "DFENS.OL",
@@ -7518,7 +7534,7 @@
      "prezzo": 1.034,
      "cap_mln_eur": 478,
      "scambi_mila_eur": 661,
-     "voto": 0.019,
+     "voto": 0.02,
      "pilastri": {
       "momento": 0.44,
       "emissioni": 0.13,
@@ -7540,7 +7556,9 @@
       "ocf_at_chg1": -0.0918,
       "ret_12_1": -0.0326,
       "vol_21": 28.3753
-     }
+     },
+     "cassa_opposta": "dodici mesi",
+     "straordinari": "39% dell'utile"
     },
     {
      "ticker": "PANR.L",
@@ -7675,7 +7693,8 @@
       "ocf_at_chg1": -0.1133,
       "ret_12_1": 0.2863,
       "vol_21": 72.3343
-     }
+     },
+     "cassa_opposta": "dodici mesi"
     },
     {
      "ticker": "AVTX.AS",
@@ -7918,7 +7937,7 @@
      "prezzo": 33.7,
      "cap_mln_eur": 59,
      "scambi_mila_eur": 220,
-     "voto": 0.006,
+     "voto": 0.007,
      "pilastri": {
       "momento": 0.05,
       "emissioni": 0.08,
@@ -8622,6 +8641,7 @@
       "eqnetis_at": -0.0083,
       "oaccruals_at": -0.0512,
       "niq_be": 0.113,
+      "fcf_me": -0.0113,
       "niq_at_chg1": 0.0276,
       "ocf_at_chg1": -0.001,
       "ret_12_1": 0.1136,
@@ -9414,6 +9434,37 @@
      }
     },
     {
+     "ticker": "NLY",
+     "nome": "Annaly Capital Management, Inc.",
+     "area": "USA",
+     "gruppo": "USA finanziari",
+     "settore": "Real Estate",
+     "valuta": "USD",
+     "prezzo": 18.2,
+     "cap_mln_eur": 13433,
+     "scambi_mila_eur": 242733,
+     "voto": 0.041,
+     "pilastri": {
+      "redditivita": 0.05,
+      "momento": 0.24,
+      "emissioni": 0.35,
+      "miglioramento": 0.07
+     },
+     "misure": {
+      "noa_gr1a": 0.1023,
+      "noa_at": 0.4609,
+      "netis_at": 0.072,
+      "eqnetis_at": 0.0,
+      "oaccruals_at": 0.0098,
+      "niq_be": -0.0633,
+      "fcf_me": 0.1854,
+      "niq_at_chg1": -0.0135,
+      "ocf_at_chg1": -0.0269,
+      "ret_12_1": -0.125,
+      "vol_21": 25.2948
+     }
+    },
+    {
      "ticker": "CMTG",
      "nome": "Claros Mortgage Trust, Inc.",
      "area": "USA",
@@ -9423,7 +9474,7 @@
      "prezzo": 1.46,
      "cap_mln_eur": 193,
      "scambi_mila_eur": 1830,
-     "voto": 0.041,
+     "voto": 0.04,
      "pilastri": {
       "redditivita": 0.09,
       "momento": 0.03,
@@ -9454,7 +9505,7 @@
      "prezzo": 4.36,
      "cap_mln_eur": 130,
      "scambi_mila_eur": 2647,
-     "voto": 0.04,
+     "voto": 0.039,
      "pilastri": {
       "redditivita": 0.08,
       "momento": 0.06,
@@ -9485,7 +9536,7 @@
      "prezzo": 73.93,
      "cap_mln_eur": 4136,
      "scambi_mila_eur": 52670,
-     "voto": 0.039,
+     "voto": 0.038,
      "pilastri": {
       "redditivita": 0.13,
       "momento": 0.37,
@@ -9518,7 +9569,7 @@
      "prezzo": 6.5,
      "cap_mln_eur": 604,
      "scambi_mila_eur": 5667,
-     "voto": 0.038,
+     "voto": 0.037,
      "pilastri": {
       "redditivita": 0.24,
       "momento": 0.18,
@@ -9537,37 +9588,6 @@
       "ocf_at_chg1": 0.1327,
       "ret_12_1": -0.2076,
       "vol_21": 28.9351
-     }
-    },
-    {
-     "ticker": "PSEC",
-     "nome": "Prospect Capital Corporation",
-     "area": "USA",
-     "gruppo": "USA finanziari",
-     "settore": "Financial Services",
-     "valuta": "USD",
-     "prezzo": 1.25,
-     "cap_mln_eur": 666,
-     "scambi_mila_eur": 9413,
-     "voto": 0.037,
-     "pilastri": {
-      "redditivita": 0.1,
-      "momento": 0.13,
-      "emissioni": 0.35,
-      "miglioramento": 0.07
-     },
-     "misure": {
-      "noa_gr1a": -0.0437,
-      "noa_at": 0.6978,
-      "netis_at": -0.0369,
-      "eqnetis_at": 0.0,
-      "oaccruals_at": -0.0562,
-      "niq_be": -0.0075,
-      "fcf_me": 0.8705,
-      "niq_at_chg1": -0.0153,
-      "ocf_at_chg1": 0.0032,
-      "ret_12_1": -0.3027,
-      "vol_21": 69.5342
      }
     },
     {
@@ -9604,31 +9624,34 @@
      }
     },
     {
-     "ticker": "CHMI",
-     "nome": "Cherry Hill Mortgage Investment Corporation",
+     "ticker": "PSEC",
+     "nome": "Prospect Capital Corporation",
      "area": "USA",
      "gruppo": "USA finanziari",
-     "settore": "Real Estate",
+     "settore": "Financial Services",
      "valuta": "USD",
-     "prezzo": 2.18,
-     "cap_mln_eur": 77,
-     "scambi_mila_eur": 462,
+     "prezzo": 1.25,
+     "cap_mln_eur": 666,
+     "scambi_mila_eur": 9413,
      "voto": 0.035,
      "pilastri": {
       "redditivita": 0.1,
-      "emissioni": 0.18,
-      "miglioramento": 0.19
+      "momento": 0.13,
+      "emissioni": 0.35,
+      "miglioramento": 0.07
      },
      "misure": {
-      "noa_gr1a": -0.0063,
-      "noa_at": 0.2205,
-      "netis_at": 0.0054,
-      "eqnetis_at": 0.0096,
-      "oaccruals_at": -0.008,
-      "niq_be": -0.0069,
-      "fcf_me": 0.5219,
-      "niq_at_chg1": -0.004,
-      "ocf_at_chg1": 0.0155
+      "noa_gr1a": -0.0437,
+      "noa_at": 0.6978,
+      "netis_at": -0.0369,
+      "eqnetis_at": 0.0,
+      "oaccruals_at": -0.0562,
+      "niq_be": -0.0075,
+      "fcf_me": 0.8705,
+      "niq_at_chg1": -0.0153,
+      "ocf_at_chg1": 0.0032,
+      "ret_12_1": -0.3027,
+      "vol_21": 69.5342
      }
     },
     {
@@ -9663,6 +9686,34 @@
      }
     },
     {
+     "ticker": "CHMI",
+     "nome": "Cherry Hill Mortgage Investment Corporation",
+     "area": "USA",
+     "gruppo": "USA finanziari",
+     "settore": "Real Estate",
+     "valuta": "USD",
+     "prezzo": 2.18,
+     "cap_mln_eur": 77,
+     "scambi_mila_eur": 462,
+     "voto": 0.033,
+     "pilastri": {
+      "redditivita": 0.1,
+      "emissioni": 0.18,
+      "miglioramento": 0.19
+     },
+     "misure": {
+      "noa_gr1a": -0.0063,
+      "noa_at": 0.2205,
+      "netis_at": 0.0054,
+      "eqnetis_at": 0.0096,
+      "oaccruals_at": -0.008,
+      "niq_be": -0.0069,
+      "fcf_me": 0.5219,
+      "niq_at_chg1": -0.004,
+      "ocf_at_chg1": 0.0155
+     }
+    },
+    {
      "ticker": "IRS",
      "nome": "IRSA Inversiones y Representaciones Sociedad Anónima",
      "area": "USA",
@@ -9672,7 +9723,7 @@
      "prezzo": 11.92,
      "cap_mln_eur": 945,
      "scambi_mila_eur": 2684,
-     "voto": 0.033,
+     "voto": 0.032,
      "pilastri": {
       "redditivita": 0.11,
       "momento": 0.13,
@@ -9704,7 +9755,7 @@
      "prezzo": 14.51,
      "cap_mln_eur": 271,
      "scambi_mila_eur": 259,
-     "voto": 0.032,
+     "voto": 0.031,
      "pilastri": {
       "redditivita": 0.06,
       "momento": 0.16,
@@ -9737,7 +9788,7 @@
      "prezzo": 2.3,
      "cap_mln_eur": 87,
      "scambi_mila_eur": 1782,
-     "voto": 0.031,
+     "voto": 0.03,
      "pilastri": {
       "momento": 0.1,
       "emissioni": 0.35,
@@ -9768,7 +9819,7 @@
      "prezzo": 2.93,
      "cap_mln_eur": 199,
      "scambi_mila_eur": 355,
-     "voto": 0.03,
+     "voto": 0.029,
      "pilastri": {
       "redditivita": 0.07,
       "momento": 0.03,
@@ -9799,7 +9850,7 @@
      "prezzo": 8.09,
      "cap_mln_eur": 657,
      "scambi_mila_eur": 2360,
-     "voto": 0.029,
+     "voto": 0.028,
      "pilastri": {
       "redditivita": 0.08,
       "momento": 0.01,
@@ -9827,7 +9878,7 @@
      "prezzo": 6.76,
      "cap_mln_eur": 530,
      "scambi_mila_eur": 11573,
-     "voto": 0.028,
+     "voto": 0.026,
      "pilastri": {
       "redditivita": 0.04,
       "momento": 0.1,
@@ -9858,7 +9909,7 @@
      "prezzo": 18.49,
      "cap_mln_eur": 1378,
      "scambi_mila_eur": 21639,
-     "voto": 0.026,
+     "voto": 0.025,
      "pilastri": {
       "redditivita": 0.39,
       "momento": 0.06,
@@ -9891,7 +9942,7 @@
      "prezzo": 7.42,
      "cap_mln_eur": 201,
      "scambi_mila_eur": 547,
-     "voto": 0.025,
+     "voto": 0.024,
      "pilastri": {
       "redditivita": 0.03,
       "momento": 0.11,
@@ -9910,37 +9961,6 @@
       "ocf_at_chg1": -0.0057,
       "ret_12_1": -0.3637,
       "vol_21": 43.5077
-     }
-    },
-    {
-     "ticker": "NLY",
-     "nome": "Annaly Capital Management, Inc.",
-     "area": "USA",
-     "gruppo": "USA finanziari",
-     "settore": "Real Estate",
-     "valuta": "USD",
-     "prezzo": 18.2,
-     "cap_mln_eur": 13433,
-     "scambi_mila_eur": 242733,
-     "voto": 0.024,
-     "pilastri": {
-      "redditivita": 0.05,
-      "momento": 0.24,
-      "emissioni": 0.15,
-      "miglioramento": 0.07
-     },
-     "misure": {
-      "noa_gr1a": 0.1023,
-      "noa_at": 0.4609,
-      "netis_at": 0.0934,
-      "eqnetis_at": 0.0215,
-      "oaccruals_at": 0.0098,
-      "niq_be": -0.0633,
-      "fcf_me": 0.1854,
-      "niq_at_chg1": -0.0135,
-      "ocf_at_chg1": -0.0269,
-      "ret_12_1": -0.125,
-      "vol_21": 25.2948
      }
     },
     {
@@ -10021,7 +10041,7 @@
      "pilastri": {
       "redditivita": 0.04,
       "momento": 0.12,
-      "emissioni": 0.19,
+      "emissioni": 0.18,
       "miglioramento": 0.12
      },
      "misure": {
@@ -10287,37 +10307,6 @@
      }
     },
     {
-     "ticker": "SAR",
-     "nome": "Saratoga Investment Corp.",
-     "area": "USA",
-     "gruppo": "USA finanziari",
-     "settore": "Financial Services",
-     "valuta": "USD",
-     "prezzo": 9.58,
-     "cap_mln_eur": 140,
-     "scambi_mila_eur": 1776,
-     "voto": 0.012,
-     "pilastri": {
-      "redditivita": 0.08,
-      "momento": 0.06,
-      "emissioni": 0.16,
-      "miglioramento": 0.06
-     },
-     "misure": {
-      "noa_gr1a": 0.0824,
-      "noa_at": 0.9401,
-      "netis_at": -0.0313,
-      "eqnetis_at": 0.0169,
-      "oaccruals_at": 0.1094,
-      "niq_be": -0.0189,
-      "fcf_me": -1.0383,
-      "niq_at_chg1": -0.0163,
-      "ocf_at_chg1": -0.2431,
-      "ret_12_1": -0.4807,
-      "vol_21": 43.3825
-     }
-    },
-    {
      "ticker": "ARR",
      "nome": "ARMOUR Residential REIT, Inc.",
      "area": "USA",
@@ -10327,7 +10316,7 @@
      "prezzo": 11.87,
      "cap_mln_eur": 1650,
      "scambi_mila_eur": 48594,
-     "voto": 0.011,
+     "voto": 0.012,
      "pilastri": {
       "redditivita": 0.02,
       "momento": 0.17,
@@ -10346,6 +10335,37 @@
       "ocf_at_chg1": -0.0134,
       "ret_12_1": -0.216,
       "vol_21": 32.447
+     }
+    },
+    {
+     "ticker": "SAR",
+     "nome": "Saratoga Investment Corp.",
+     "area": "USA",
+     "gruppo": "USA finanziari",
+     "settore": "Financial Services",
+     "valuta": "USD",
+     "prezzo": 9.58,
+     "cap_mln_eur": 140,
+     "scambi_mila_eur": 1776,
+     "voto": 0.011,
+     "pilastri": {
+      "redditivita": 0.08,
+      "momento": 0.06,
+      "emissioni": 0.16,
+      "miglioramento": 0.06
+     },
+     "misure": {
+      "noa_gr1a": 0.0824,
+      "noa_at": 0.9401,
+      "netis_at": -0.0313,
+      "eqnetis_at": 0.0169,
+      "oaccruals_at": 0.1094,
+      "niq_be": -0.0189,
+      "fcf_me": -1.0383,
+      "niq_at_chg1": -0.0163,
+      "ocf_at_chg1": -0.2431,
+      "ret_12_1": -0.4807,
+      "vol_21": 43.3825
      }
     },
     {
@@ -10948,7 +10968,8 @@
       "ocf_at_chg1": 0.0279,
       "ret_12_1": -0.1628,
       "vol_21": 37.7157
-     }
+     },
+     "cassa_opposta": "ultimo trimestre"
     },
     {
      "ticker": "NTAP",
@@ -11203,7 +11224,8 @@
       "ocf_at_chg1": -0.0064,
       "ret_12_1": 0.1681,
       "vol_21": 47.839
-     }
+     },
+     "straordinari": "82% dell'utile"
     },
     {
      "ticker": "AAPL",
@@ -11298,7 +11320,8 @@
       "ocf_at_chg1": -0.0018,
       "ret_12_1": 0.3706,
       "vol_21": 67.0465
-     }
+     },
+     "cassa_opposta": "ultimo trimestre"
     },
     {
      "ticker": "YOU",
@@ -11329,7 +11352,8 @@
       "ocf_at_chg1": 0.0383,
       "ret_12_1": 0.4232,
       "vol_21": 57.8249
-     }
+     },
+     "cassa_opposta": "ultimo trimestre"
     },
     {
      "ticker": "GTX",
@@ -11438,7 +11462,7 @@
      "voto": 0.982,
      "pilastri": {
       "emissioni": 0.99,
-      "capitale": 0.75,
+      "capitale": 0.76,
       "cassa": 0.93
      },
      "misure": {
@@ -11582,7 +11606,8 @@
       "ocf_at_chg1": -0.066,
       "ret_12_1": 0.448,
       "vol_21": 43.6889
-     }
+     },
+     "straordinari": "62% dell'utile"
     },
     {
      "ticker": "ANET",
@@ -11804,7 +11829,8 @@
       "ocf_at_chg1": 0.0242,
       "ret_12_1": 2.8876,
       "vol_21": 65.8863
-     }
+     },
+     "straordinari": "90% dell'utile"
     },
     {
      "ticker": "INFY",
@@ -12011,7 +12037,7 @@
      "scambi_mila_eur": 37160,
      "voto": 0.027,
      "pilastri": {
-      "emissioni": 0.25,
+      "emissioni": 0.26,
       "capitale": 0.03,
       "cassa": 0.07
      },
@@ -12029,7 +12055,8 @@
       "ocf_at_chg1": -0.013,
       "ret_12_1": 0.0649,
       "vol_21": 26.4932
-     }
+     },
+     "straordinari": "65% dell'utile"
     },
     {
      "ticker": "HTFL",
@@ -12315,7 +12342,8 @@
       "ocf_at_chg1": -0.0128,
       "ret_12_1": 0.0753,
       "vol_21": 16.858
-     }
+     },
+     "straordinari": "70% dell'utile"
     },
     {
      "ticker": "LOAR",
@@ -12560,7 +12588,8 @@
       "ocf_at_chg1": -0.0761,
       "ret_12_1": -0.1276,
       "vol_21": 65.2504
-     }
+     },
+     "straordinari": "63% dell'utile"
     },
     {
      "ticker": "ACCV",
@@ -12654,7 +12683,8 @@
       "ocf_at_chg1": -0.0222,
       "ret_12_1": -0.0551,
       "vol_21": 96.3187
-     }
+     },
+     "cassa_opposta": "ultimo trimestre"
     },
     {
      "ticker": "QXO",
@@ -12811,7 +12841,9 @@
       "fcf_me": -0.0044,
       "ocf_at_chg1": -0.0012,
       "vol_21": 39.9184
-     }
+     },
+     "cassa_opposta": "ultimo trimestre",
+     "straordinari": "tutto l'utile"
     },
     {
      "ticker": "CRWV",
@@ -12875,7 +12907,9 @@
       "ocf_at_chg1": -0.0383,
       "ret_12_1": -0.0302,
       "vol_21": 111.0145
-     }
+     },
+     "cassa_opposta": "ultimo trimestre",
+     "straordinari": "tutto l'utile"
     },
     {
      "ticker": "ALM",
@@ -12907,7 +12941,8 @@
       "ret_12_1": -0.2342,
       "vol_21": 80.1924
      },
-     "materia": "rame +33%"
+     "materia": "rame +33%",
+     "straordinari": "93% dell'utile"
     },
     {
      "ticker": "APLD",
@@ -13100,7 +13135,8 @@
       "ocf_at_chg1": 0.1648,
       "ret_12_1": -0.5641,
       "vol_21": 114.3985
-     }
+     },
+     "straordinari": "tutto l'utile"
     },
     {
      "ticker": "ASTS",
@@ -13201,7 +13237,8 @@
       "ocf_at_chg1": 0.3338,
       "ret_12_1": 0.503,
       "vol_21": 28.1119
-     }
+     },
+     "cassa_opposta": "ultimo trimestre"
     },
     {
      "ticker": "TZOO",
@@ -13480,7 +13517,8 @@
       "ocf_at_chg1": 0.1424,
       "ret_12_1": 0.0948,
       "vol_21": 39.419
-     }
+     },
+     "cassa_opposta": "ultimo trimestre"
     },
     {
      "ticker": "ZIP",
@@ -13511,7 +13549,8 @@
       "ocf_at_chg1": -0.0496,
       "ret_12_1": 0.3826,
       "vol_21": 56.17
-     }
+     },
+     "straordinari": "93% dell'utile"
     },
     {
      "ticker": "EGAN",
@@ -13669,7 +13708,8 @@
       "ocf_at_chg1": 0.0701,
       "ret_12_1": 0.0868,
       "vol_21": 96.303
-     }
+     },
+     "straordinari": "41% dell'utile"
     },
     {
      "ticker": "SFIX",
@@ -13732,7 +13772,8 @@
       "ocf_at_chg1": 0.0666,
       "ret_12_1": -0.1235,
       "vol_21": 47.3381
-     }
+     },
+     "straordinari": "30% dell'utile"
     },
     {
      "ticker": "FVRR",
@@ -13857,7 +13898,8 @@
       "ocf_at_chg1": 0.2389,
       "ret_12_1": 0.1829,
       "vol_21": 134.8782
-     }
+     },
+     "straordinari": "tutto l'utile"
     },
     {
      "ticker": "MOMO",
@@ -14107,7 +14149,8 @@
       "ocf_at_chg1": -0.0542,
       "ret_12_1": -0.386,
       "vol_21": 62.6683
-     }
+     },
+     "straordinari": "54% dell'utile"
     },
     {
      "ticker": "GUER",
@@ -14360,7 +14403,8 @@
       "ocf_at_chg1": 0.0669,
       "ret_12_1": -0.1419,
       "vol_21": 31.575
-     }
+     },
+     "straordinari": "85% dell'utile"
     },
     {
      "ticker": "INMD",
@@ -14488,7 +14532,8 @@
       "ocf_at_chg1": 0.0013,
       "ret_12_1": 0.0769,
       "vol_21": 53.4103
-     }
+     },
+     "straordinari": "tutto l'utile"
     },
     {
      "ticker": "SBMT",
@@ -14771,7 +14816,8 @@
       "ocf_at_chg1": -0.117,
       "ret_12_1": -0.7192,
       "vol_21": 95.8905
-     }
+     },
+     "straordinari": "tutto l'utile"
     },
     {
      "ticker": "BMM",
@@ -14991,7 +15037,8 @@
       "ocf_at_chg1": 0.1278,
       "ret_12_1": 0.0523,
       "vol_21": 48.3656
-     }
+     },
+     "straordinari": "tutto l'utile"
     },
     {
      "ticker": "LODE",
@@ -15430,7 +15477,8 @@
       "ocf_at_chg1": 0.3743,
       "ret_12_1": 0.0913,
       "vol_21": 130.9256
-     }
+     },
+     "cassa_opposta": "ultimo trimestre"
     },
     {
      "ticker": "ETS",
@@ -15684,5 +15732,5 @@
    ]
   }
  },
- "secondi": 284
+ "secondi": 627
 }
