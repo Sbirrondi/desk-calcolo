@@ -411,12 +411,12 @@
    "esecuzione": "chiusura",
    "giorni": 7,
    "valore": 1001.31,
-   "rendimento": 0.0013136799225068607,
-   "rendimento_oggi": 0.0011455797903441056,
-   "max_drawdown": -0.0046686185985022055,
+   "rendimento": 0.0013136788992063053,
+   "rendimento_oggi": 0.0011455796736050416,
+   "max_drawdown": -0.004668618389353285,
    "sharpe": null,
    "compra_e_tieni": 0.004283144599510624,
-   "contro_compra_e_tieni": -0.0029694646770037705,
+   "contro_compra_e_tieni": -0.0029694657003043403,
    "curva": {
     "2026-12-15": 998.1,
     "2026-12-16": 995.33,
@@ -439,7 +439,7 @@
     "costo_in_piu": 0.016979999999999995
    },
    "non_comprabile_ue": true,
-   "rendimento_costi_mappa": -0.015666320077493134,
+   "rendimento_costi_mappa": -0.01566632110079369,
    "chiusure_stimate": {
     "EXV1.DE": [
      "2026-12-18",
@@ -1461,12 +1461,12 @@
    "esecuzione": "chiusura",
    "giorni": 2,
    "valore": 1006.73,
-   "rendimento": 0.006728831337518004,
-   "rendimento_oggi": 0.0032852454719555857,
+   "rendimento": 0.006728829363489064,
+   "rendimento_oggi": 0.0032852444757912945,
    "max_drawdown": 0.0,
    "sharpe": null,
    "compra_e_tieni": 0.0068643747573753355,
-   "contro_compra_e_tieni": -0.00013554341985729933,
+   "contro_compra_e_tieni": -0.00013554539388633202,
    "curva": {
     "2026-12-22": 1003.43,
     "2026-12-23": 1006.73
@@ -1484,7 +1484,7 @@
     "costo_in_piu": 0.04292857142857143
    },
    "non_comprabile_ue": true,
-   "rendimento_costi_mappa": -0.03619974009105342,
+   "rendimento_costi_mappa": -0.03619974206508236,
    "chiusure_stimate": {
     "EXV1.DE": [
      "2026-12-18",
@@ -1551,12 +1551,12 @@
    "esecuzione": "chiusura",
    "giorni": 3,
    "valore": 1006.36,
-   "rendimento": 0.00636090809163492,
-   "rendimento_oggi": 0.004186669591837157,
+   "rendimento": 0.006360908091635142,
+   "rendimento_oggi": 0.0041866695918371674,
    "max_drawdown": -0.002022774090752799,
    "sharpe": null,
    "compra_e_tieni": 0.011962049862790147,
-   "contro_compra_e_tieni": -0.005601141771155312,
+   "contro_compra_e_tieni": -0.005601141771155085,
    "curva": {
     "2026-12-22": 997.98,
     "2026-12-23": 1002.17,
@@ -1575,7 +1575,7 @@
     "costo_in_piu": 0.0035800000000000003
    },
    "non_comprabile_ue": false,
-   "rendimento_costi_mappa": 0.00278090809163492
+   "rendimento_costi_mappa": 0.002780908091635142
   },
   {
    "nome": "2026-12-13-portafoglio-promosse-rischio-pari",
@@ -1618,12 +1618,12 @@
    "esecuzione": "chiusura",
    "giorni": 9,
    "valore": 1003.77,
-   "rendimento": 0.0037688846372267992,
-   "rendimento_oggi": 0.001060542089044784,
-   "max_drawdown": -0.0004454633288685228,
+   "rendimento": 0.003768884775235737,
+   "rendimento_oggi": 0.0010605420890447842,
+   "max_drawdown": -0.00044546332886874485,
    "sharpe": null,
    "compra_e_tieni": 0.002435365548407731,
-   "contro_compra_e_tieni": 0.0013335190888191164,
+   "contro_compra_e_tieni": 0.0013335192268280026,
    "curva": {
     "2026-12-14": 1000.0,
     "2026-12-15": 1000.0,
@@ -1649,7 +1649,7 @@
     "costo_in_piu": 0.0
    },
    "non_comprabile_ue": true,
-   "rendimento_costi_mappa": 0.0037688846372267992
+   "rendimento_costi_mappa": 0.003768884775235737
   },
   {
    "nome": "2026-12-14-promosse-solide-piu-prefestivi",
@@ -1703,12 +1703,12 @@
    "esecuzione": "chiusura",
    "giorni": 7,
    "valore": 1000.74,
-   "rendimento": 0.0007434298427690944,
-   "rendimento_oggi": 0.0006460355325637358,
-   "max_drawdown": -0.0026341048256025568,
+   "rendimento": 0.0007434261142502674,
+   "rendimento_oggi": 0.0006460349502373964,
+   "max_drawdown": -0.0026341033690404636,
    "sharpe": null,
    "compra_e_tieni": 0.003570416318712022,
-   "contro_compra_e_tieni": -0.002826986475942931,
+   "contro_compra_e_tieni": -0.0028269902044617086,
    "curva": {
     "2026-12-15": 998.93,
     "2026-12-16": 997.37,
@@ -1731,7 +1731,7 @@
     "costo_in_piu": 0.01707
    },
    "non_comprabile_ue": true,
-   "rendimento_costi_mappa": -0.016326570157230904,
+   "rendimento_costi_mappa": -0.01632657388574973,
    "chiusure_stimate": {
     "EXV1.DE": [
      "2026-12-18",
