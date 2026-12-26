@@ -1,0 +1,11 @@
+{
+ "flusso": "cftc.yml",
+ "nome": "Posizionamento CFTC",
+ "data": "2026-12-26",
+ "quando_utc": "2026-12-26T12:48:00Z",
+ "esito": "success",
+ "file": [
+  "dati/cftc/mercati.json"
+ ],
+ "ultimo_successo": "2026-12-26"
+}

@@ -1,19 +1,15 @@
 {
- "rapporto": "2026-12-16",
+ "rapporto": "2026-12-21",
  "contratti": [
   {
-   "giorno": "2026-12-16",
-   "leva_pct_oi": -6.7,
-   "leva_netto": -176284,
-   "gestori_netto": 890877,
-   "var_settimana_pp": -0.4,
-   "percentile": 99,
+   "giorno": "2026-12-21",
+   "leva_pct_oi": -20.1,
+   "leva_netto": -376183,
+   "gestori_netto": 899685,
+   "var_settimana_pp": -13.4,
+   "percentile": 22,
    "settimane": 156,
    "storia": [
-    [
-     "2024-12-31",
-     -15.8
-    ],
     [
      "2025-01-07",
      -16.4
@@ -425,29 +421,29 @@
     [
      "2026-12-16",
      -6.7
+    ],
+    [
+     "2026-12-21",
+     -20.1
     ]
    ],
-   "affollato": "lungo",
+   "affollato": null,
    "sigla": "ES",
    "codice": "13874A",
    "nome": "S&P 500 (E-mini)",
    "gruppo": "indici",
-   "gestori_pct_oi": 33.6,
-   "gestori_percentile": 1
+   "gestori_pct_oi": 48.0,
+   "gestori_percentile": 78
   },
   {
-   "giorno": "2026-12-16",
-   "leva_pct_oi": 2.0,
-   "leva_netto": 6566,
-   "gestori_netto": 71798,
-   "var_settimana_pp": 3.0,
-   "percentile": 95,
+   "giorno": "2026-12-21",
+   "leva_pct_oi": -3.8,
+   "leva_netto": -9957,
+   "gestori_netto": 72801,
+   "var_settimana_pp": -5.8,
+   "percentile": 83,
    "settimane": 156,
    "storia": [
-    [
-     "2024-12-31",
-     -12.7
-    ],
     [
      "2025-01-07",
      -16.2
@@ -859,29 +855,29 @@
     [
      "2026-12-16",
      2.0
+    ],
+    [
+     "2026-12-21",
+     -3.8
     ]
    ],
-   "affollato": "lungo",
+   "affollato": null,
    "sigla": "NQ",
    "codice": "209742",
    "nome": "Nasdaq 100 (E-mini)",
    "gruppo": "indici",
-   "gestori_pct_oi": 21.9,
-   "gestori_percentile": 18
+   "gestori_pct_oi": 28.1,
+   "gestori_percentile": 63
   },
   {
-   "giorno": "2026-12-16",
-   "leva_pct_oi": -1.5,
-   "leva_netto": -8138,
-   "gestori_netto": 8853,
-   "var_settimana_pp": 3.6,
-   "percentile": 99,
+   "giorno": "2026-12-21",
+   "leva_pct_oi": -6.7,
+   "leva_netto": -26229,
+   "gestori_netto": 14553,
+   "var_settimana_pp": -5.2,
+   "percentile": 83,
    "settimane": 156,
    "storia": [
-    [
-     "2024-12-31",
-     -8.6
-    ],
     [
      "2025-01-07",
      -8.5
@@ -1293,29 +1289,29 @@
     [
      "2026-12-16",
      -1.5
+    ],
+    [
+     "2026-12-21",
+     -6.7
     ]
    ],
-   "affollato": "lungo",
+   "affollato": null,
    "sigla": "RTY",
    "codice": "239742",
    "nome": "Russell 2000 (E-mini)",
    "gruppo": "indici",
-   "gestori_pct_oi": 1.6,
-   "gestori_percentile": 8
+   "gestori_pct_oi": 3.7,
+   "gestori_percentile": 21
   },
   {
-   "giorno": "2026-12-16",
-   "leva_pct_oi": -5.6,
-   "leva_netto": -17902,
-   "gestori_netto": 17367,
-   "var_settimana_pp": -0.1,
-   "percentile": 62,
+   "giorno": "2026-12-21",
+   "leva_pct_oi": -5.2,
+   "leva_netto": -15240,
+   "gestori_netto": 19143,
+   "var_settimana_pp": 0.4,
+   "percentile": 69,
    "settimane": 156,
    "storia": [
-    [
-     "2024-12-31",
-     -5.5
-    ],
     [
      "2025-01-07",
      -7.5
@@ -1727,6 +1723,10 @@
     [
      "2026-12-16",
      -5.6
+    ],
+    [
+     "2026-12-21",
+     -5.2
     ]
    ],
    "affollato": null,
@@ -1734,22 +1734,18 @@
    "codice": "1170E1",
    "nome": "VIX",
    "gruppo": "volatilità",
-   "gestori_pct_oi": 5.4,
-   "gestori_percentile": 90
+   "gestori_pct_oi": 6.6,
+   "gestori_percentile": 91
   },
   {
-   "giorno": "2026-12-16",
-   "leva_pct_oi": -31.5,
-   "leva_netto": -1257905,
-   "gestori_netto": 1691431,
-   "var_settimana_pp": -2.1,
-   "percentile": 88,
+   "giorno": "2026-12-21",
+   "leva_pct_oi": -29.6,
+   "leva_netto": -1176027,
+   "gestori_netto": 1593643,
+   "var_settimana_pp": 1.9,
+   "percentile": 92,
    "settimane": 156,
    "storia": [
-    [
-     "2024-12-31",
-     -53.8
-    ],
     [
      "2025-01-07",
      -52.1
@@ -2161,29 +2157,29 @@
     [
      "2026-12-16",
      -31.5
+    ],
+    [
+     "2026-12-21",
+     -29.6
     ]
    ],
-   "affollato": null,
+   "affollato": "lungo",
    "sigla": "ZT",
    "codice": "042601",
    "nome": "Treasury 2 anni",
    "gruppo": "Treasury",
-   "gestori_pct_oi": 42.4,
-   "gestori_percentile": 31
+   "gestori_pct_oi": 40.1,
+   "gestori_percentile": 21
   },
   {
-   "giorno": "2026-12-16",
-   "leva_pct_oi": -34.5,
-   "leva_netto": -2318215,
-   "gestori_netto": 3227918,
-   "var_settimana_pp": 0.2,
-   "percentile": 78,
+   "giorno": "2026-12-21",
+   "leva_pct_oi": -36.9,
+   "leva_netto": -2466638,
+   "gestori_netto": 3298716,
+   "var_settimana_pp": -2.4,
+   "percentile": 70,
    "settimane": 156,
    "storia": [
-    [
-     "2024-12-31",
-     -46.1
-    ],
     [
      "2025-01-07",
      -45.5
@@ -2595,6 +2591,10 @@
     [
      "2026-12-16",
      -34.5
+    ],
+    [
+     "2026-12-21",
+     -36.9
     ]
    ],
    "affollato": null,
@@ -2602,22 +2602,18 @@
    "codice": "044601",
    "nome": "Treasury 5 anni",
    "gruppo": "Treasury",
-   "gestori_pct_oi": 48.0,
-   "gestori_percentile": 67
+   "gestori_pct_oi": 49.4,
+   "gestori_percentile": 73
   },
   {
-   "giorno": "2026-12-16",
-   "leva_pct_oi": -40.2,
-   "leva_netto": -2539222,
-   "gestori_netto": 3194654,
-   "var_settimana_pp": 0.8,
-   "percentile": 28,
+   "giorno": "2026-12-21",
+   "leva_pct_oi": -41.4,
+   "leva_netto": -2607232,
+   "gestori_netto": 3242774,
+   "var_settimana_pp": -1.2,
+   "percentile": 20,
    "settimane": 156,
    "storia": [
-    [
-     "2024-12-31",
-     -33.3
-    ],
     [
      "2025-01-07",
      -31.0
@@ -3029,6 +3025,10 @@
     [
      "2026-12-16",
      -40.2
+    ],
+    [
+     "2026-12-21",
+     -41.4
     ]
    ],
    "affollato": null,
@@ -3036,22 +3036,18 @@
    "codice": "043602",
    "nome": "Treasury 10 anni",
    "gruppo": "Treasury",
-   "gestori_pct_oi": 50.6,
-   "gestori_percentile": 96
+   "gestori_pct_oi": 51.5,
+   "gestori_percentile": 98
   },
   {
-   "giorno": "2026-12-16",
-   "leva_pct_oi": -15.6,
-   "leva_netto": -411164,
-   "gestori_netto": 863738,
-   "var_settimana_pp": -0.7,
-   "percentile": 21,
+   "giorno": "2026-12-21",
+   "leva_pct_oi": -15.2,
+   "leva_netto": -397844,
+   "gestori_netto": 852351,
+   "var_settimana_pp": 0.4,
+   "percentile": 26,
    "settimane": 156,
    "storia": [
-    [
-     "2024-12-31",
-     -15.4
-    ],
     [
      "2025-01-07",
      -13.9
@@ -3463,6 +3459,10 @@
     [
      "2026-12-16",
      -15.6
+    ],
+    [
+     "2026-12-21",
+     -15.2
     ]
    ],
    "affollato": null,
@@ -3470,22 +3470,18 @@
    "codice": "043607",
    "nome": "Treasury 10 anni ultra",
    "gruppo": "Treasury",
-   "gestori_pct_oi": 32.8,
+   "gestori_pct_oi": 32.5,
    "gestori_percentile": 99
   },
   {
-   "giorno": "2026-12-16",
-   "leva_pct_oi": -7.4,
-   "leva_netto": -140211,
-   "gestori_netto": 306844,
-   "var_settimana_pp": -0.3,
+   "giorno": "2026-12-21",
+   "leva_pct_oi": -7.2,
+   "leva_netto": -137015,
+   "gestori_netto": 283968,
+   "var_settimana_pp": 0.2,
    "percentile": 97,
    "settimane": 156,
    "storia": [
-    [
-     "2024-12-31",
-     -25.4
-    ],
     [
      "2025-01-07",
      -23.6
@@ -3897,6 +3893,10 @@
     [
      "2026-12-16",
      -7.4
+    ],
+    [
+     "2026-12-21",
+     -7.2
     ]
    ],
    "affollato": "lungo",
@@ -3904,22 +3904,18 @@
    "codice": "020601",
    "nome": "Treasury 30 anni",
    "gruppo": "Treasury",
-   "gestori_pct_oi": 16.3,
+   "gestori_pct_oi": 15.0,
    "gestori_percentile": 1
   },
   {
-   "giorno": "2026-12-16",
-   "leva_pct_oi": -36.1,
-   "leva_netto": -908600,
-   "gestori_netto": 1051648,
-   "var_settimana_pp": -0.5,
-   "percentile": 38,
+   "giorno": "2026-12-21",
+   "leva_pct_oi": -35.5,
+   "leva_netto": -887734,
+   "gestori_netto": 1041695,
+   "var_settimana_pp": 0.6,
+   "percentile": 42,
    "settimane": 156,
    "storia": [
-    [
-     "2024-12-31",
-     -30.0
-    ],
     [
      "2025-01-07",
      -29.2
@@ -4331,6 +4327,10 @@
     [
      "2026-12-16",
      -36.1
+    ],
+    [
+     "2026-12-21",
+     -35.5
     ]
    ],
    "affollato": null,
@@ -4338,22 +4338,18 @@
    "codice": "020604",
    "nome": "Treasury 30 anni ultra",
    "gruppo": "Treasury",
-   "gestori_pct_oi": 41.8,
-   "gestori_percentile": 53
+   "gestori_pct_oi": 41.6,
+   "gestori_percentile": 51
   },
   {
-   "giorno": "2026-12-16",
-   "leva_pct_oi": 2.6,
-   "leva_netto": 1386,
-   "gestori_netto": 22006,
-   "var_settimana_pp": -2.1,
-   "percentile": 65,
+   "giorno": "2026-12-21",
+   "leva_pct_oi": 11.7,
+   "leva_netto": 5893,
+   "gestori_netto": 18121,
+   "var_settimana_pp": 9.1,
+   "percentile": 83,
    "settimane": 156,
    "storia": [
-    [
-     "2024-12-31",
-     -21.6
-    ],
     [
      "2025-01-07",
      -25.7
@@ -4765,6 +4761,10 @@
     [
      "2026-12-16",
      2.6
+    ],
+    [
+     "2026-12-21",
+     11.7
     ]
    ],
    "affollato": null,
@@ -4772,22 +4772,18 @@
    "codice": "098662",
    "nome": "Dollaro (DXY)",
    "gruppo": "valute",
-   "gestori_pct_oi": 40.9,
-   "gestori_percentile": 92
+   "gestori_pct_oi": 36.0,
+   "gestori_percentile": 74
   },
   {
-   "giorno": "2026-12-16",
-   "leva_pct_oi": -14.2,
-   "leva_netto": -2942,
-   "gestori_netto": 2937,
-   "var_settimana_pp": 0.0,
-   "percentile": 97,
+   "giorno": "2026-12-21",
+   "leva_pct_oi": -29.9,
+   "leva_netto": -5273,
+   "gestori_netto": 1886,
+   "var_settimana_pp": -15.7,
+   "percentile": 92,
    "settimane": 156,
    "storia": [
-    [
-     "2024-12-31",
-     -59.2
-    ],
     [
      "2025-01-07",
      -60.4
@@ -5199,6 +5195,10 @@
     [
      "2026-12-16",
      -14.2
+    ],
+    [
+     "2026-12-21",
+     -29.9
     ]
    ],
    "affollato": "lungo",
@@ -5206,17 +5206,15 @@
    "codice": "133741",
    "nome": "Bitcoin (CME)",
    "gruppo": "crypto",
-   "gestori_pct_oi": 14.2,
-   "gestori_percentile": 13
+   "gestori_pct_oi": 10.7,
+   "gestori_percentile": 4
   }
  ],
  "affollati": [
-  "ES",
-  "NQ",
-  "RTY",
+  "ZT",
   "ZB",
   "BTC"
  ],
  "errori": {},
- "creato": "2026-12-20T17:17Z"
+ "creato": "2026-12-26T12:48Z"
 }
