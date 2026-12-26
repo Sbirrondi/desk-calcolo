@@ -1,0 +1,99 @@
+{
+ "data": "2026-12-26",
+ "creato": "2026-12-26T11:05Z",
+ "derivati": {
+  "BTC": {
+   "fonte": "OKX",
+   "funding_8h_pct": -0.0008,
+   "funding_annuo_pct": -0.8,
+   "oi_usd": 1721181417
+  },
+  "ETH": {
+   "fonte": "OKX",
+   "funding_8h_pct": -0.0036,
+   "funding_annuo_pct": -3.9,
+   "oi_usd": 1064560915
+  }
+ },
+ "miner": {
+  "prezzo_btc": 49349.0,
+  "hashrate_ehs": 848.7,
+  "hashprice_usd_ph_giorno": 26.29,
+  "commissioni_quota_pct": 0.5,
+  "prossimo_aggiustamento_pct": -6.66,
+  "blocchi_all_aggiustamento": 114,
+  "hashprice_20g": 19.48,
+  "var_hashprice_20g_pct": 34.9
+ },
+ "fear_greed": {
+  "oggi": 15,
+  "7g_fa": 12,
+  "30g_fa": 11,
+  "etichetta": "Extreme Fear"
+ },
+ "semaforo": {
+  "stato": "capitolazione",
+  "motivi": [
+   "funding BTC negativo (-1% annuo): pagano i corti",
+   "funding ETH negativo (-4% annuo): pagano i corti",
+   "Fear & Greed 15 (Extreme Fear)"
+  ]
+ },
+ "segnali": [
+  {
+   "ticker": "ETH-USD",
+   "tipo": "crypto_capitolazione",
+   "forza": "media",
+   "messaggio": "Crypto in capitolazione: funding negativo e paura estrema; spesso vicino ai minimi"
+  },
+  {
+   "ticker": "CLSK",
+   "tipo": "hashprice_in_salita",
+   "forza": "media",
+   "messaggio": "CLSK: hashprice +35% in 20 giorni (ora 26.3 $/PH/giorno): margini dei miner in miglioramento"
+  },
+  {
+   "ticker": "CIFR",
+   "tipo": "hashprice_in_salita",
+   "forza": "media",
+   "messaggio": "CIFR: hashprice +35% in 20 giorni (ora 26.3 $/PH/giorno): margini dei miner in miglioramento"
+  },
+  {
+   "ticker": "MARA",
+   "tipo": "hashprice_in_salita",
+   "forza": "media",
+   "messaggio": "MARA: hashprice +35% in 20 giorni (ora 26.3 $/PH/giorno): margini dei miner in miglioramento"
+  },
+  {
+   "ticker": "WULF",
+   "tipo": "hashprice_in_salita",
+   "forza": "media",
+   "messaggio": "WULF: hashprice +35% in 20 giorni (ora 26.3 $/PH/giorno): margini dei miner in miglioramento"
+  },
+  {
+   "ticker": "CLSK",
+   "tipo": "difficolta_in_calo",
+   "forza": "bassa",
+   "messaggio": "CLSK: prossimo aggiustamento di difficoltà stimato -6.7% tra 114 blocchi"
+  },
+  {
+   "ticker": "CIFR",
+   "tipo": "difficolta_in_calo",
+   "forza": "bassa",
+   "messaggio": "CIFR: prossimo aggiustamento di difficoltà stimato -6.7% tra 114 blocchi"
+  },
+  {
+   "ticker": "MARA",
+   "tipo": "difficolta_in_calo",
+   "forza": "bassa",
+   "messaggio": "MARA: prossimo aggiustamento di difficoltà stimato -6.7% tra 114 blocchi"
+  },
+  {
+   "ticker": "WULF",
+   "tipo": "difficolta_in_calo",
+   "forza": "bassa",
+   "messaggio": "WULF: prossimo aggiustamento di difficoltà stimato -6.7% tra 114 blocchi"
+  }
+ ],
+ "errori": {}
+}

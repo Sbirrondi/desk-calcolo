@@ -1,5 +1,5 @@
 {
- "data": "2026-12-25",
+ "data": "2026-12-26",
  "fonte": "feed RSS dei depositi di StockTitan",
  "giorni": 14,
  "letti": [
@@ -220,41 +220,6 @@
    "titolo": "Perion Network Ltd. Current Report (Foreign Issuer)",
    "depositato_utc": "2026-12-14T11:00:53+00:00",
    "url": "https://www.stocktitan.net/sec-filings/PERI/6-k-perion-network-ltd-current-report-foreign-issuer-1aba72a39de1.html"
-  },
-  {
-   "ticker": "WQEY",
-   "forma": "6-K",
-   "titolo": "WISeQey Corp. Current Report (Foreign Issuer)",
-   "depositato_utc": "2026-12-11T21:39:28+00:00",
-   "url": "https://www.stocktitan.net/sec-filings/WQEY/6-k-wi-se-qey-corp-current-report-foreign-issuer-f8af238ff9c5.html"
-  },
-  {
-   "ticker": "LAES",
-   "forma": "6-K",
-   "titolo": "SEALSQ Corp Current Report (Foreign Issuer)",
-   "depositato_utc": "2026-12-11T21:37:32+00:00",
-   "url": "https://www.stocktitan.net/sec-filings/LAES/6-k-sealsq-corp-current-report-foreign-issuer-7dbd801c9927.html"
-  },
-  {
-   "ticker": "AAOI",
-   "forma": "PRE 14A",
-   "titolo": "Applied Optoelectronics, Inc. Preliminary Proxy Statement",
-   "depositato_utc": "2026-12-11T21:06:16+00:00",
-   "url": "https://www.stocktitan.net/sec-filings/AAOI/pre-14a-applied-optoelectronics-inc-preliminary-proxy-statement-e018c05f8b9b.html"
-  },
-  {
-   "ticker": "SAIQ",
-   "forma": "6-K",
-   "titolo": "WISeSat.Space Holdings Corp. Current Report (Foreign Issuer)",
-   "depositato_utc": "2026-12-11T21:05:27+00:00",
-   "url": "https://www.stocktitan.net/sec-filings/SAIQ/6-k-wi-se-sat-space-holdings-corp-current-report-foreign-issuer-ea423b5f555f.html"
-  },
-  {
-   "ticker": "LAES",
-   "forma": "6-K",
-   "titolo": "SEALSQ Corp Current Report (Foreign Issuer)",
-   "depositato_utc": "2026-12-11T15:33:13+00:00",
-   "url": "https://www.stocktitan.net/sec-filings/LAES/6-k-sealsq-corp-current-report-foreign-issuer-c03226d5fbd1.html"
   }
  ]
 }
