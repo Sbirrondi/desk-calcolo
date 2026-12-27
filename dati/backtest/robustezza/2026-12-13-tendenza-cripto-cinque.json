@@ -1,11 +1,11 @@
 {
- "data": "2026-12-21",
+ "data": "2026-12-27",
  "parametri": {
   "vol_finestra": 60,
   "ribilancio": 5,
   "media": 100
  },
- "sharpe_scelta": 0.8528359391513752,
+ "sharpe_scelta": 0.852086008274054,
  "vicini": [
   {
    "parametri": {
@@ -13,7 +13,7 @@
     "ribilancio": 5,
     "media": 100
    },
-   "sharpe": 0.8377893797558766
+   "sharpe": 0.8370527540060758
   },
   {
    "parametri": {
@@ -21,7 +21,7 @@
     "ribilancio": 5,
     "media": 100
    },
-   "sharpe": 0.8429630573677053
+   "sharpe": 0.8422218571722495
   },
   {
    "parametri": {
@@ -29,7 +29,7 @@
     "ribilancio": 4,
     "media": 100
    },
-   "sharpe": 0.8206609263053286
+   "sharpe": 0.8199394418132723
   },
   {
    "parametri": {
@@ -37,7 +37,7 @@
     "ribilancio": 6,
     "media": 100
    },
-   "sharpe": 0.7813298789027561
+   "sharpe": 0.780643143536743
   },
   {
    "parametri": {
@@ -45,7 +45,7 @@
     "ribilancio": 5,
     "media": 75
    },
-   "sharpe": 0.7687950334931251
+   "sharpe": 0.7681266924270407
   },
   {
    "parametri": {
@@ -53,38 +53,38 @@
     "ribilancio": 5,
     "media": 125
    },
-   "sharpe": 0.7514808832267735
+   "sharpe": 0.7508131846204049
   }
  ],
  "vicini_tengono": true,
  "sottoperiodi": [
   {
    "dal": "2018-03-30",
-   "al": "2021-02-24",
-   "sharpe": 1.3670618181794785,
-   "confronto": 1.0044921574073198
+   "al": "2021-02-25",
+   "sharpe": 1.3371825452846322,
+   "confronto": 0.9865507933298167
   },
   {
-   "dal": "2021-02-25",
-   "al": "2024-01-23",
-   "sharpe": 0.6110175720719054,
-   "confronto": 0.33940527448143526
+   "dal": "2021-02-26",
+   "al": "2024-01-25",
+   "sharpe": 0.6406295258216557,
+   "confronto": 0.3556095466778604
   },
   {
-   "dal": "2024-01-24",
-   "al": "2026-12-21",
-   "sharpe": 0.43888251635178743,
-   "confronto": 0.21151505683712837
+   "dal": "2024-01-26",
+   "al": "2026-12-25",
+   "sharpe": 0.44234077182149956,
+   "confronto": 0.2481387240777473
   }
  ],
- "sharpe_fuori_campione": 0.862541755445341,
- "sharpe_costi_doppi": 0.8185923355168798,
- "tentativi_desk": 287,
- "sharpe_deflazionato_desk": 0.9786117062463184,
+ "sharpe_fuori_campione": 0.8628700182723855,
+ "sharpe_costi_doppi": 0.8189592192784675,
+ "tentativi_desk": 385,
+ "sharpe_deflazionato_desk": 0.9782359830546576,
  "costi_bps": 30.0,
  "costo_di_pareggio": {
   "caso": "pareggio",
-  "bps": 451.560275762301
+  "bps": 452.27845189636037
  },
  "tasso_privo_di_rischio": "zero",
  "esito": "solida",

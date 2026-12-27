@@ -1,12 +1,12 @@
 {
- "data": "2026-12-21",
+ "data": "2026-12-27",
  "parametri": {
   "salto": 21,
   "primi": 3,
   "ribilancio": 21,
   "finestra": 252
  },
- "sharpe_scelta": 0.6049068911277736,
+ "sharpe_scelta": 0.6107943232332047,
  "vicini": [
   {
    "parametri": {
@@ -15,7 +15,7 @@
     "ribilancio": 21,
     "finestra": 252
    },
-   "sharpe": 0.5672495385726216
+   "sharpe": 0.5745141925839643
   },
   {
    "parametri": {
@@ -24,7 +24,7 @@
     "ribilancio": 21,
     "finestra": 252
    },
-   "sharpe": 0.5756478844918335
+   "sharpe": 0.5778758253301631
   },
   {
    "parametri": {
@@ -33,7 +33,7 @@
     "ribilancio": 21,
     "finestra": 252
    },
-   "sharpe": 0.5050323620428093
+   "sharpe": 0.5108915182429569
   },
   {
    "parametri": {
@@ -42,7 +42,7 @@
     "ribilancio": 21,
     "finestra": 252
    },
-   "sharpe": 0.5359702413456044
+   "sharpe": 0.5410964091181143
   },
   {
    "parametri": {
@@ -51,7 +51,7 @@
     "ribilancio": 16,
     "finestra": 252
    },
-   "sharpe": 0.5702969658685456
+   "sharpe": 0.5761810311030775
   },
   {
    "parametri": {
@@ -60,7 +60,7 @@
     "ribilancio": 26,
     "finestra": 252
    },
-   "sharpe": 0.5810199628142577
+   "sharpe": 0.5821082270448271
   },
   {
    "parametri": {
@@ -69,7 +69,7 @@
     "ribilancio": 21,
     "finestra": 189
    },
-   "sharpe": 0.523775571931525
+   "sharpe": 0.5267237273277712
   },
   {
    "parametri": {
@@ -78,38 +78,38 @@
     "ribilancio": 21,
     "finestra": 315
    },
-   "sharpe": 0.5573110313229139
+   "sharpe": 0.5621552173525393
   }
  ],
  "vicini_tengono": true,
  "sottoperiodi": [
   {
    "dal": "2008-12-30",
-   "al": "2014-12-22",
-   "sharpe": 0.7691481356780803,
-   "confronto": 0.7342197711356172
+   "al": "2014-12-23",
+   "sharpe": 0.7691245664863507,
+   "confronto": 0.7391359705324703
   },
   {
-   "dal": "2014-12-23",
-   "al": "2020-12-29",
-   "sharpe": 0.28420609040744416,
-   "confronto": 0.4019817239585186
+   "dal": "2014-12-29",
+   "al": "2021-01-04",
+   "sharpe": 0.29029272590448546,
+   "confronto": 0.3965325042453381
   },
   {
-   "dal": "2020-12-30",
-   "al": "2026-12-21",
-   "sharpe": 0.7559140167169363,
-   "confronto": 0.8618174479477165
+   "dal": "2021-01-05",
+   "al": "2026-12-23",
+   "sharpe": 0.7675078670980761,
+   "confronto": 0.8838598712142297
   }
  ],
- "sharpe_fuori_campione": 0.6733739786715692,
- "sharpe_costi_doppi": 0.6203442262614856,
- "tentativi_desk": 287,
- "sharpe_deflazionato_desk": 0.9876516772839727,
+ "sharpe_fuori_campione": 0.6748316896405762,
+ "sharpe_costi_doppi": 0.6217994483246019,
+ "tentativi_desk": 385,
+ "sharpe_deflazionato_desk": 0.9875335764389873,
  "costi_bps": 15.0,
  "costo_di_pareggio": {
   "caso": "pareggio",
-  "bps": 180.48720359737013
+  "bps": 180.90134772059952
  },
  "tasso_privo_di_rischio": "zero",
  "esito": "solida",
