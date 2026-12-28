@@ -1,4 +1,4 @@
-# Sensori macro del 2026-12-26
+# Sensori macro del 2026-12-28
 
 Fonte: FRED (St. Louis Fed), CSV pubblico; date per serie.
 

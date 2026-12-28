@@ -1,6 +1,6 @@
 # Materie prime · curve, scorte e posizionamento
 
-Elaborazione del 2026-12-26.
+Elaborazione del 2026-12-28.
 
 ## Prezzi e curve dei futures
 

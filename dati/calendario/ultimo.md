@@ -1,4 +1,4 @@
-# Calendario della settimana (dal 2026-12-26)
+# Calendario della settimana (dal 2026-12-28)
 
 ## Trimestrali (book, tesi, watchlist)
 - 2027-01-06: STZ, EPS atteso 2.72007
@@ -15,13 +15,16 @@
 - 2027-01-26: UNP, EPS atteso 3.34146
 - 2027-01-27: ASML, EPS atteso 15.38838
 - 2027-01-27: ASML.AS, EPS atteso 15.38838
+- 2027-01-27: DLB, EPS atteso 0.5025
 - 2027-01-27: LRCX, EPS atteso 2.34941
 - 2027-01-27: META, EPS atteso 8.71875
 - 2027-01-27: MSFT, EPS atteso 4.85089
 - 2027-01-27: NOW, EPS atteso 1.06529
 - 2027-01-27: PGR, EPS atteso 4.00885
 - 2027-01-27: TER, EPS atteso 2.12654
+- 2027-01-28: ABT, EPS atteso 1.63935
 - 2027-01-28: DXC, EPS atteso 0.5471
+- 2027-01-28: ELV, EPS atteso 2.06694
 - 2027-01-28: KLAC, EPS atteso 1.4492
 - 2027-01-28: NSC, EPS atteso 3.30306
 - 2027-01-28: RHHBY
@@ -82,6 +85,7 @@
 - 2027-02-09: ZG, EPS atteso 0.27963
 - 2027-02-10: APP, EPS atteso 5.07164
 - 2027-02-10: BFF.MI
+- 2027-02-10: BLBD, EPS atteso -0.14683
 - 2027-02-10: BSX, EPS atteso 0.77516
 - 2027-02-10: FISV, EPS atteso 1.89855
 - 2027-02-10: GILT, EPS atteso 0.125
@@ -180,6 +184,7 @@
 - 2027-03-01: IMXI, EPS atteso 0.22036
 - 2027-03-01: THEP.PA
 - 2027-03-02: RIGL, EPS atteso 1.06958
+- 2027-03-03: ANAB, EPS atteso 0.705
 - 2027-03-03: AVGO, EPS atteso 3.82818
 - 2027-03-03: MDA, EPS atteso 0.31761
 - 2027-03-03: R3NK.DE, EPS atteso 0.88775
@@ -223,4 +228,4 @@
 - 2027-03-26: DIA.MI, EPS atteso 1.145
 
 ## Dati macro (USD ed EUR, impatto alto e medio; ora di New York)
-- Nessun dato disponibile.
+- 2026-12-30 14:00 USD FOMC Meeting Minutes (alto)

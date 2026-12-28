@@ -1,4 +1,4 @@
-# Ampiezza e struttura del mercato del 2026-12-26
+# Ampiezza e struttura del mercato del 2026-12-28
 
 S&P 500 (503 titoli, prezzi Yahoo). **Semaforo: sana**
 - 60% dei titoli sopra la media a 200 sedute
@@ -14,6 +14,6 @@ S&P 500 (503 titoli, prezzi Yahoo). **Semaforo: sana**
 - Treasury lunghi: -0.33
 - oro: +0.50
 - dollaro: -0.05
-- bitcoin: -0.11
+- bitcoin: +0.41
 - high yield: +0.65
 - Correlazione media tra gli 11 settori: 0.43

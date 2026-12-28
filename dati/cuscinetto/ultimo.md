@@ -1,4 +1,4 @@
-# Cuscinetto dei Treasury · 2026-12-26
+# Cuscinetto dei Treasury · 2026-12-28
 
 Regime: i bond **proteggono** il Nasdaq dalla settimana del 2026-10-23 (10 settimane). Dati fino al 2026-12-25.
 
