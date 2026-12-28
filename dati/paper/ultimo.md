@@ -27,8 +27,8 @@ Regime del cockpit non disponibile alla data del resoconto.
 | 1 | 2026-12-13-covered-call-vix † ⛔ *non comprabile da un conto UE*, solo misura (cboeidx:BXM: la covered call UCITS di Global X ha correlazione 0,92, sotto 0,95) | +0,8% | +4,2% | +3,5% | -0,2% | -1,6% | n.d. | lungo SPY 100% |
 | 2 | 2026-12-13-premio-volatilita-svxy † ⛔ *non comprabile da un conto UE*, solo misura (SVXY: nessun ETP corto sul VIX in Europa) | 0,0% | +4,1% | n.d. | -5,2% | -2,4% | n.d. | liquidità |
 | 3 | 2026-12-13-semestre-invernale † | +0,7% | +4,0% | +1,8% | -0,0% | -2,3% | n.d. | lungo SPY 20%, lungo QQQ 20%, lungo DIA 20%, lungo IWM 20%, lungo EFA 20% |
-| 4 | 2026-12-13-rotazione-settori † | +0,9% | +3,6% | +2,0% | -0,1% | -2,6% | n.d. | lungo XLE 33%, lungo XLV 33%, lungo XLP 33% |
-| 5 | 2026-12-14-momento-azioni-eurozona † (Sharpe del backtest favorevole solo in neutro) | +0,1% | +3,6% | +1,0% | +1,4% | -1,4% | n.d. | lungo ASML.AS 20%, lungo TTE.PA 20%, lungo BAYN.DE 20%, lungo DB1.DE 20%, lungo ENI.MI 20% |
+| 4 | 2026-12-14-momento-azioni-eurozona † (Sharpe del backtest favorevole solo in neutro) | +0,1% | +3,6% | +1,0% | +1,4% | -1,4% | n.d. | lungo ASML.AS 20%, lungo TTE.PA 20%, lungo BAYN.DE 20%, lungo DB1.DE 20%, lungo ENI.MI 20% |
+| 5 | 2026-12-13-rotazione-settori † | +0,9% | +3,6% | +2,0% | -0,1% | -2,6% | n.d. | lungo XLE 33%, lungo XLV 33%, lungo XLP 33% |
 | 6 | 2026-12-13-rotazione-paesi-europa † | +1,1% | +2,8% | +1,2% | -0,7% | -2,0% | n.d. | lungo EWP 33%, lungo EWN 33%, lungo EWL 33% |
 | 7 | 2026-12-20-paesi-bassa-volatilita † | +1,2% | +2,8% | +1,6% | +0,2% | 0,0% | n.d. | lungo EWU 33%, lungo EWQ 33%, lungo EWL 33% |
 | 8 | 2026-12-13-watchlist-momento † | +0,8% | +2,7% | +2,5% | -3,1% | -4,2% | n.d. | lungo MSFT 20%, lungo RIGL 20%, lungo AMZN 20%, lungo META 20%, lungo LLY 20% |
