@@ -11,7 +11,7 @@ Regime del cockpit non disponibile alla data del resoconto.
 | # | Concorrente | Oggi | Da inizio | Con i costi della mappa | Contro C&T | Drawdown | Sharpe | Posizione |
 |---:|---|---:|---:|---:|---:|---:|---:|---|
 | 1 | 2026-12-13-settori-europa-momento † (chiusura stimata dalla barra oraria: 2026-12-18, 2026-12-21) | +0,5% | +3,6% | +2,5% | +0,8% | -2,4% | n.d. | lungo EXV1.DE 33%, lungo EXH1.DE 33%, lungo EXH9.DE 33% |
-| 2 | 2026-12-20-settori-europa-bassa-volatilita † (chiusura stimata dalla barra oraria: 2026-12-18, 2026-12-21) | +0,5% | +2,3% | +1,2% | +0,3% | 0,0% | n.d. | lungo EXH9.DE 33%, lungo EXH5.DE 33%, lungo EXH7.DE 33% |
+| 2 | 2026-12-20-settori-europa-bassa-volatilita † (chiusura stimata dalla barra oraria: 2026-12-18, 2026-12-21) | +0,5% | +2,2% | +1,1% | +0,3% | 0,0% | n.d. | lungo EXH9.DE 33%, lungo EXH5.DE 33%, lungo EXH7.DE 33% |
 | 3 | 2026-12-20-settori-bassa-volatilita † | +0,9% | +2,0% | +0,8% | +0,4% | 0,0% | n.d. | lungo XLF 33%, lungo XLP 33%, lungo XLU 33% |
 | 4 | 2026-12-21-spy-volume-short-finra † | +0,8% | +1,6% | +1,2% | 0,0% | 0,0% | n.d. | lungo SPY 100% |
 | 5 | 2026-12-14-promosse-solide-rischio-pari † (chiusura stimata dalla barra oraria: 2026-12-18, 2026-12-21) ⛔ *non comprabile da un conto UE* (TQQQ: versione comprabile con QQQ3 in gara (-qqq3)) | +0,1% | +0,1% | -1,6% | -0,3% | -0,5% | n.d. | filtro-200-giorni-nasdaq-leva 6%, regime-macro-azioni 36%, rsi2-sp500 29%, settori-europa-momento 16%, tendenza-cripto-cinque 13% |
@@ -27,7 +27,7 @@ Regime del cockpit non disponibile alla data del resoconto.
 | 1 | 2026-12-13-covered-call-vix † ⛔ *non comprabile da un conto UE*, solo misura (cboeidx:BXM: la covered call UCITS di Global X ha correlazione 0,92, sotto 0,95) | +0,8% | +4,2% | +3,5% | -0,2% | -1,6% | n.d. | lungo SPY 100% |
 | 2 | 2026-12-13-premio-volatilita-svxy † ⛔ *non comprabile da un conto UE*, solo misura (SVXY: nessun ETP corto sul VIX in Europa) | 0,0% | +4,1% | n.d. | -5,2% | -2,4% | n.d. | liquidità |
 | 3 | 2026-12-13-semestre-invernale † | +0,7% | +4,0% | +1,8% | -0,0% | -2,3% | n.d. | lungo SPY 20%, lungo QQQ 20%, lungo DIA 20%, lungo IWM 20%, lungo EFA 20% |
-| 4 | 2026-12-14-momento-azioni-eurozona † (Sharpe del backtest favorevole solo in neutro) | +0,1% | +3,6% | +1,0% | +1,4% | -1,4% | n.d. | lungo ASML.AS 20%, lungo TTE.PA 20%, lungo BAYN.DE 20%, lungo DB1.DE 20%, lungo ENI.MI 20% |
+| 4 | 2026-12-14-momento-azioni-eurozona † (Sharpe del backtest favorevole solo in neutro) | +0,1% | +3,7% | +1,1% | +1,4% | -1,4% | n.d. | lungo ASML.AS 20%, lungo TTE.PA 20%, lungo BAYN.DE 20%, lungo DB1.DE 20%, lungo ENI.MI 20% |
 | 5 | 2026-12-13-rotazione-settori † | +0,9% | +3,6% | +2,0% | -0,1% | -2,6% | n.d. | lungo XLE 33%, lungo XLV 33%, lungo XLP 33% |
 | 6 | 2026-12-13-rotazione-paesi-europa † | +1,1% | +2,8% | +1,2% | -0,7% | -2,0% | n.d. | lungo EWP 33%, lungo EWN 33%, lungo EWL 33% |
 | 7 | 2026-12-20-paesi-bassa-volatilita † | +1,2% | +2,8% | +1,6% | +0,2% | 0,0% | n.d. | lungo EWU 33%, lungo EWQ 33%, lungo EWL 33% |
