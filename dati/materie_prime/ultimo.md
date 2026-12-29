@@ -1,6 +1,6 @@
 # Materie prime · curve, scorte e posizionamento
 
-Elaborazione del 2026-12-28.
+Elaborazione del 2026-12-29.
 
 ## Prezzi e curve dei futures
 
@@ -8,11 +8,11 @@ Pendenza: secondo contratto contro il primo. Negativa (backwardation) vuol dire 
 
 | Materia | Prezzo | Seduta | 20 sedute | 60 sedute | Contratti | Pendenza | Annua |
 |---|---:|---|---:|---:|---|---:|---:|
-| Petrolio WTI | 80,93 | 2026-12-24 | -3,3% | -10,5% | CL=F → CLM27.NYM | -5,1% | -12,3% |
-| Gas naturale USA | 3,44 | 2026-12-24 | +5,4% | +13,8% | NG=F → NGM27.NYM | -25,5% | -61,2% |
-| Rame | 5,45 | 2026-12-24 | +2,3% | -16,8% | HG=F → HGN27.CMX | +3,0% | +6,0% |
-| Oro | 3.646,70 | 2026-12-24 | +3,1% | -12,9% | GC=F → GCM27.CMX | +1,7% | +4,1% |
-| Uranio (ETF URA) | 30,71 | 2026-12-24 | +10,8% | -22,9% | URA | n.d. | n.d. |
+| Petrolio WTI | 79,89 | 2026-12-28 | -3,8% | -14,0% | CL=F → CLM27.NYM | -4,3% | -10,2% |
+| Gas naturale USA | 2,99 | 2026-12-28 | -14,4% | +0,7% | NG=F → NGM27.NYM | -16,7% | -40,0% |
+| Rame | 5,39 | 2026-12-28 | -2,2% | -16,8% | HG=F → HGN27.CMX | +3,1% | +6,2% |
+| Oro | 3.603,10 | 2026-12-28 | -1,0% | -14,3% | GC=F → GCM27.CMX | +1,7% | +4,1% |
+| Uranio (ETF URA) | 30,42 | 2026-12-28 | +4,3% | -23,2% | URA | n.d. | n.d. |
 
 ## Scorte settimanali EIA
 

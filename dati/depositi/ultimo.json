@@ -1,5 +1,5 @@
 {
- "data": "2026-12-28",
+ "data": "2026-12-29",
  "fonte": "feed RSS dei depositi di StockTitan",
  "giorni": 14,
  "letti": [
@@ -39,6 +39,13 @@
  ],
  "errori": {},
  "depositi": [
+  {
+   "ticker": "WULF",
+   "forma": "8-K",
+   "titolo": "TeraWulf Inc. Reports Material Event",
+   "depositato_utc": "2026-12-28T21:49:19+00:00",
+   "url": "https://www.stocktitan.net/sec-filings/WULF/8-k-tera-wulf-inc-reports-material-event-2237b915535e.html"
+  },
   {
    "ticker": "MDA",
    "forma": "6-K",
@@ -185,41 +192,6 @@
    "titolo": "D-Wave Quantum Inc. Reports Material Event",
    "depositato_utc": "2026-12-16T12:01:34+00:00",
    "url": "https://www.stocktitan.net/sec-filings/QBTS/8-k-d-wave-quantum-inc-reports-material-event-af9b98733453.html"
-  },
-  {
-   "ticker": "IMXI",
-   "forma": "8-K",
-   "titolo": "International Money Express, Inc. Reports Material Event",
-   "depositato_utc": "2026-12-14T21:15:28+00:00",
-   "url": "https://www.stocktitan.net/sec-filings/IMXI/8-k-international-money-express-inc-reports-material-event-8a6e97f51e36.html"
-  },
-  {
-   "ticker": "RIGL",
-   "forma": "8-K",
-   "titolo": "Rigel Pharmaceuticals Inc Reports Material Event",
-   "depositato_utc": "2026-12-14T21:14:50+00:00",
-   "url": "https://www.stocktitan.net/sec-filings/RIGL/8-k-rigel-pharmaceuticals-inc-reports-material-event-ae149789a8ba.html"
-  },
-  {
-   "ticker": "WULF",
-   "forma": "8-K",
-   "titolo": "TeraWulf Inc. Reports Material Event",
-   "depositato_utc": "2026-12-14T12:25:05+00:00",
-   "url": "https://www.stocktitan.net/sec-filings/WULF/8-k-terawulf-inc-reports-material-event-ded78b7444eb.html"
-  },
-  {
-   "ticker": "GILT",
-   "forma": "6-K",
-   "titolo": "Gilat Satellite Networks Ltd Current Report (Foreign Issuer)",
-   "depositato_utc": "2026-12-14T12:00:35+00:00",
-   "url": "https://www.stocktitan.net/sec-filings/GILT/6-k-gilat-satellite-networks-ltd-current-report-foreign-issuer-0a93f31e4e3e.html"
-  },
-  {
-   "ticker": "PERI",
-   "forma": "6-K",
-   "titolo": "Perion Network Ltd. Current Report (Foreign Issuer)",
-   "depositato_utc": "2026-12-14T11:00:53+00:00",
-   "url": "https://www.stocktitan.net/sec-filings/PERI/6-k-perion-network-ltd-current-report-foreign-issuer-1aba72a39de1.html"
   }
  ]
 }
