@@ -1,11 +1,9 @@
 {
  "flusso": "catene-opzioni.yml",
  "nome": "Catene di opzioni a mercato aperto",
- "data": "2026-12-29",
- "quando_utc": "2026-12-29T15:15:11Z",
- "esito": "success",
- "file": [
-  "dati/opzioni_catene/ultimo.json"
- ],
+ "data": "2026-12-30",
+ "quando_utc": "2026-12-30T14:33:08Z",
+ "esito": "failure",
+ "file": [],
  "ultimo_successo": "2026-12-29"
 }
