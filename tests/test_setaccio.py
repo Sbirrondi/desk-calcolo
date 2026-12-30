@@ -1,7 +1,7 @@
 """Setaccio notturno (B-319): dati finti, niente rete."""
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, datetime
 
 import numpy as np
 import pandas as pd
@@ -282,3 +282,8 @@ def test_segnali_non_per_i_finanziari():
     assert s.segnali({"settore": "Healthcare"}, b, None, {}, OGGI) == {"materia": "", "cassa_opposta": "ultimo trimestre", "straordinari": ""}
     assert not any(s.segnali({"settore": "Financial Services"}, b, None, {}, OGGI).values())
     assert len(s.TIPI) == len(set(s.TIPI))
+
+
+@pytest.mark.parametrize("ora, atteso", [("2026-12-28T23:47", "2026-12-28"), ("2026-12-29T04:58", "2026-12-28"), ("2027-01-02T08:40", "2027-01-01")])
+def test_la_corsa_in_ritardo_porta_la_data_della_seduta(ora, atteso):
+    assert s.seduta(datetime.fromisoformat(ora + "+00:00")).isoformat() == atteso

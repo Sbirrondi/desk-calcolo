@@ -1,5 +1,5 @@
 {
- "data": "2026-12-29",
+ "data": "2026-12-30",
  "fonte": "feed RSS dei depositi di StockTitan",
  "giorni": 14,
  "letti": [
@@ -39,6 +39,20 @@
  ],
  "errori": {},
  "depositi": [
+  {
+   "ticker": "LAES",
+   "forma": "6-K",
+   "titolo": "SEALSQ Corp Current Report (Foreign Issuer)",
+   "depositato_utc": "2026-12-29T15:04:30+00:00",
+   "url": "https://www.stocktitan.net/sec-filings/LAES/6-k-sealsq-corp-current-report-foreign-issuer-22e48b46b8c7.html"
+  },
+  {
+   "ticker": "RGTI",
+   "forma": "8-K",
+   "titolo": "Rigetti Computing, Inc. Reports Material Event",
+   "depositato_utc": "2026-12-29T13:10:31+00:00",
+   "url": "https://www.stocktitan.net/sec-filings/RGTI/8-k-rigetti-computing-inc-reports-material-event-37b66862cfab.html"
+  },
   {
    "ticker": "WULF",
    "forma": "8-K",

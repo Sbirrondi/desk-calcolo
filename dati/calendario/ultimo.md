@@ -1,4 +1,4 @@
-# Calendario della settimana (dal 2026-12-29)
+# Calendario della settimana (dal 2026-12-30)
 
 ## Trimestrali (book, tesi, watchlist)
 - 2027-01-06: STZ, EPS atteso 2.72007
@@ -28,7 +28,7 @@
 - 2027-01-28: KLAC, EPS atteso 1.4492
 - 2027-01-28: NSC, EPS atteso 3.30306
 - 2027-01-28: RHHBY
-- 2027-01-28: SAN.PA, EPS atteso 1.5897
+- 2027-01-28: SAN.PA, EPS atteso 1.53804
 - 2027-01-28: SAP.DE, EPS atteso 1.97443
 - 2027-01-28: SNY, EPS atteso 0.86131
 - 2027-01-28: STM, EPS atteso 0.55856
@@ -62,7 +62,7 @@
 - 2027-02-04: CI, EPS atteso 7.11318
 - 2027-02-04: CLSK, EPS atteso -0.43
 - 2027-02-04: GLE.PA, EPS atteso 1.8218
-- 2027-02-04: LIN, EPS atteso 4.48875
+- 2027-02-04: LIN, EPS atteso 4.48834
 - 2027-02-04: LION, EPS atteso 0.19784
 - 2027-02-04: LOG.MC
 - 2027-02-04: PM, EPS atteso 1.80595
@@ -87,18 +87,18 @@
 - 2027-02-10: BFF.MI
 - 2027-02-10: BLBD, EPS atteso -0.14683
 - 2027-02-10: BSX, EPS atteso 0.77516
-- 2027-02-10: FISV, EPS atteso 1.89855
+- 2027-02-10: FISV, EPS atteso 1.89795
 - 2027-02-10: GILT, EPS atteso 0.125
 - 2027-02-10: GMAB
 - 2027-02-10: HEIA.AS, EPS atteso 14.3
 - 2027-02-10: NESTE.HE, EPS atteso 0.89504
 - 2027-02-10: PEP, EPS atteso 2.23356
-- 2027-02-10: TTE.PA, EPS atteso 4.02833
+- 2027-02-10: TTE.PA, EPS atteso 3.85792
 - 2027-02-10: VCISY
 - 2027-02-10: VRT, EPS atteso 2.28833
 - 2027-02-11: ADYEN.AS
 - 2027-02-11: AMAT, EPS atteso 4.36824
-- 2027-02-11: COIN, EPS atteso -0.10704
+- 2027-02-11: COIN, EPS atteso -0.09809
 - 2027-02-11: EL.PA
 - 2027-02-11: ES, EPS atteso 1.12687
 - 2027-02-11: FAGR.BR
@@ -118,7 +118,7 @@
 - 2027-02-16: TFII, EPS atteso 1.36723
 - 2027-02-17: AD.AS, EPS atteso 0.69082
 - 2027-02-17: AWK, EPS atteso 1.4925
-- 2027-02-17: GPN, EPS atteso 3.65578
+- 2027-02-17: GPN, EPS atteso 3.65305
 - 2027-02-17: LOPE, EPS atteso 3.64667
 - 2027-02-17: ORNBV.HE, EPS atteso 1.51115
 - 2027-02-17: PERI, EPS atteso 0.725
@@ -226,6 +226,7 @@
 - 2027-03-25: VU.PA
 - 2027-03-25: WSU.DE
 - 2027-03-26: DIA.MI, EPS atteso 1.145
+- 2027-03-30: FDS, EPS atteso 4.88653
 
 ## Dati macro (USD ed EUR, impatto alto e medio; ora di New York)
 - 2026-12-30 14:00 USD FOMC Meeting Minutes (alto)

@@ -1,0 +1,42 @@
+{
+ "data": "2026-12-30",
+ "creato": "2026-12-30T09:04Z",
+ "errori": {},
+ "ampiezza": {
+  "titoli": 503,
+  "sopra_50_pct": 52.5,
+  "sopra_200_pct": 59.8,
+  "nuovi_massimi": 18,
+  "nuovi_minimi": 1,
+  "con_storia_52s": 500,
+  "avanzate": 207,
+  "discese": 292,
+  "linea_ad_20": 505,
+  "dispersione_20_pct": 7.8
+ },
+ "correlazioni": {
+  "con_spy": {
+   "TLT": -0.33,
+   "GLD": 0.5,
+   "UUP": -0.06,
+   "BTC-USD": 0.41,
+   "HYG": 0.66
+  },
+  "media_settori": 0.43
+ },
+ "semaforo": {
+  "stato": "neutra",
+  "punteggio": 1,
+  "motivi": [
+   "nuovi massimi (18) molto più dei minimi (1)"
+  ]
+ },
+ "segnali": [
+  {
+   "ticker": "SPY",
+   "tipo": "ampiezza_neutra",
+   "forza": "media",
+   "messaggio": "Ampiezza del mercato passata da sana a neutra: nuovi massimi (18) molto più dei minimi (1)"
+  }
+ ]
+}

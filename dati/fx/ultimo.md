@@ -1,25 +1,25 @@
-# Cambi, carry e scenari del 2026-12-29
+# Cambi, carry e scenari del 2026-12-30
 
 Numeri dal codice (`desk fx`): cambi di riferimento BCE, tassi €STR (BCE), SOFR (FRED o Fed di New York), tassi ufficiali (BRI), posizionamento CFTC (Traders in Financial Futures), quote Polymarket, book dal pacchetto. Le idee sono regole fisse da vagliare: le probabilità le mette l'analista FX.
 
 ## Per il brief
 
-- **FX**: euro/dollaro 1,0677 (-2,6% in 20 s., carry -1,51 pp); euro/yen 173,58 (-0,7% in 20 s., carry n.d.); euro/franco 0,9237 (+0,9% in 20 s., carry n.d.); euro/sterlina 0,8354 (+0,0% in 20 s., carry n.d.); differenziale 2a USA-euro 1,84 pp (+0,26 pp in 20 g).
+- **FX**: euro/dollaro 1,0662 (-2,1% in 20 s., carry -1,52 pp); euro/yen 173,57 (-0,2% in 20 s., carry n.d.); euro/franco 0,9242 (+1,0% in 20 s., carry n.d.); euro/sterlina 0,8341 (-0,1% in 20 s., carry n.d.); differenziale 2a USA-euro 1,84 pp (+0,13 pp in 20 g).
 
 ## Coppie contro euro
 
 | Coppia | Data | Cambio | 20 sedute | 60 sedute | Range 1 anno | Vol 3m | Tasso euro | Tasso valuta | Carry euro−valuta | Carry/vol |
 |---|---|---:|---:|---:|---|---:|---:|---:|---:|---:|
-| EURUSD | 2026-12-28 | 1,0677 | -2,6% | -4,9% | 1,0677–1,1974 (0%) | 5,2% | 2,71% | 4,22% (FRED 2026-12-24) | -1,51 pp | -0,29 |
-| EURJPY | 2026-12-28 | 173,58 | -0,7% | -1,9% | 172,65–187,72 (6%) | 5,9% | 2,71% | n.d.% | n.d. | n.d. |
-| EURGBP | 2026-12-28 | 0,8354 | +0,0% | -1,8% | 0,8329–0,8763 (6%) | 2,8% | 2,71% | n.d.% | n.d. | n.d. |
-| EURCHF | 2026-12-28 | 0,9237 | +0,9% | -0,5% | 0,9008–0,9478 (49%) | 5,9% | 2,71% | n.d.% | n.d. | n.d. |
-| EURAUD | 2026-12-28 | 1,6424 | -0,0% | +1,5% | 1,5830–1,7583 (34%) | 6,9% | 2,71% | n.d.% | n.d. | n.d. |
-| EURCAD | 2026-12-28 | 1,5321 | -1,8% | -4,2% | 1,5321–1,6316 (0%) | 4,7% | 2,71% | n.d.% | n.d. | n.d. |
+| EURUSD | 2026-12-29 | 1,0662 | -2,1% | -4,8% | 1,0662–1,1974 (0%) | 5,2% | 2,70% | 4,22% (FRED 2026-12-28) | -1,52 pp | -0,29 |
+| EURJPY | 2026-12-29 | 173,57 | -0,2% | -2,1% | 172,65–187,72 (6%) | 5,9% | 2,70% | n.d.% | n.d. | n.d. |
+| EURGBP | 2026-12-29 | 0,8341 | -0,1% | -1,5% | 0,8329–0,8763 (3%) | 2,8% | 2,70% | n.d.% | n.d. | n.d. |
+| EURCHF | 2026-12-29 | 0,9242 | +1,0% | -0,7% | 0,9008–0,9478 (50%) | 5,9% | 2,70% | n.d.% | n.d. | n.d. |
+| EURAUD | 2026-12-29 | 1,6385 | -0,6% | +1,8% | 1,5830–1,7581 (32%) | 6,8% | 2,70% | n.d.% | n.d. | n.d. |
+| EURCAD | 2026-12-29 | 1,5336 | -1,4% | -4,0% | 1,5321–1,6316 (2%) | 4,7% | 2,70% | n.d.% | n.d. | n.d. |
 
 Fonte dei cambi: BCE.
 
-Differenziale a 2 anni USA meno euro AAA: **1,84 pp** al 2026-12-24 (+0,26 pp in 20 giorni; fonte FRED e BCE).
+Differenziale a 2 anni USA meno euro AAA: **1,84 pp** al 2026-12-28 (+0,13 pp in 20 giorni; fonte FRED e BCE).
 
 ## Posizionamento CFTC (fondi a leva, futures contro dollaro)
 
@@ -38,7 +38,7 @@ Differenziale a 2 anni USA meno euro AAA: **1,84 pp** al 2026-12-24 (+0,26 pp in
 
 ## Scenari delle banche centrali
 
-- **BCE** 2027-02-04: prezzato tassi fermi al 95%; nessuna alternativa prezzata sopra la soglia.
+- **BCE** 2027-02-04: prezzato tassi fermi al 94%; nessuna alternativa prezzata sopra la soglia.
 
 ## Il cambio sul book
 
@@ -50,8 +50,8 @@ Costo in % del nozionale (carry contro più commissioni) a 1, 3 e 6 mesi, a pron
 
 | Coppia | Verso | Carry benchmark | Carry broker | A pronti 1m / 3m / 6m | Future | Future 1m / 3m / 6m |
 |---|---|---:|---:|---|---|---|
-| EURUSD | euro lungo | -1,51 pp | -3,51 pp | -0,31% (-8) **persa** / -0,90% (-11) **persa** / -1,77% (-10) **persa** | M6E | -0,13% (-4) **persa** / -0,39% (-5) **persa** / -0,77% (-4) **persa** |
-| EURUSD | euro corto | +1,51 pp | -0,49 pp | -0,06% (-2) / -0,14% (-2) / -0,27% (-1) | M6E | +0,12% (+3) / +0,36% (+4) / +0,74% (+3) |
+| EURUSD | euro lungo | -1,52 pp | -3,52 pp | -0,31% (-8) **persa** / -0,90% (-11) **persa** / -1,78% (-10) **persa** | M6E | -0,13% (-4) **persa** / -0,39% (-5) **persa** / -0,78% (-4) **persa** |
+| EURUSD | euro corto | +1,52 pp | -0,48 pp | -0,06% (-2) / -0,14% (-2) / -0,26% (-1) | M6E | +0,12% (+3) / +0,37% (+4) / +0,74% (+3) |
 
 Carry col broker nel caso migliore (saldi sopra le soglie senza interessi); il conto preciso per le idee nuove è nel blocco «Da un conto UE». Fonti: tariffe IBKR lette il 22/12/2026; tassi dei benchmark del desk.
 
@@ -62,11 +62,11 @@ Pacchetto minimo di micro future CME per coppia (per gli incroci 1 M6E più l'al
 | Coppia | Contratti | Nozionale | Non pareggiato | Margine | Perdita a 2 ATR | Allo stop tipico |
 |---|---|---:|---:|---:|---:|---:|
 | EURUSD | 1 M6E | 12.500 € | +0 € | 238 € | 131 € | 281 € |
-| EURJPY | 1 M6E + 2 MJY | 12.500 € | +1.903 € | 873 € | 169 € | 341 € |
-| EURGBP | 1 M6E + 2 M6B | 12.500 € | +2.463 € | 623 € | 96 € | 177 € |
-| EURCHF | 1 M6E + 1 MSF | 12.500 € | +1.033 € | 646 € | 160 € | 332 € |
-| EURAUD | 1 M6E + 2 M6A | 12.500 € | -323 € | 636 € | 176 € | 375 € |
-| EURCAD | 1 M6E + 2 MCD | 12.500 € | +554 € | 419 € | 124 € | 259 € |
+| EURJPY | 1 M6E + 2 MJY | 12.500 € | +1.903 € | 874 € | 169 € | 341 € |
+| EURGBP | 1 M6E + 2 M6B | 12.500 € | +2.486 € | 624 € | 95 € | 175 € |
+| EURCHF | 1 M6E + 1 MSF | 12.500 € | +1.025 € | 647 € | 160 € | 331 € |
+| EURAUD | 1 M6E + 2 M6A | 12.500 € | -294 € | 637 € | 174 € | 371 € |
+| EURCAD | 1 M6E + 2 MCD | 12.500 € | +541 € | 420 € | 124 € | 260 € |
 
 Margini di mantenimento CME da una tabella di un broker letta il 22/12/2026 (senza data): verificarli su IBKR prima di usarli. Il pezzo non pareggiato degli incroci è esposto a euro/dollaro.
 
