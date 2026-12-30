@@ -16,7 +16,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: backtest
+  group: fucina-flussi
   cancel-in-progress: false
 
 jobs:
@@ -45,37 +45,19 @@ jobs:
         run: python -m desk.ucits --diagnosi
       - name: Freschezza delle serie europee su Yahoo (sola lettura)
         if: inputs.modo == 'freschezza'
-        env:
-          SIMBOLI: ${{ inputs.simboli }}
         run: |
           python - <<'PY'
-          import os, yfinance as yf, pandas as pd
-          tt = os.environ["SIMBOLI"].split()
-          for t in tt:
+          import yfinance as yf, pandas as pd
+          for t in ("EXSA.DE", "IBCM.DE", "IBCM.AS"):
               try:
-                  a = yf.download(t, period="10d", auto_adjust=True, progress=False)
-                  h = yf.Ticker(t).history(period="10d", auto_adjust=True)
-                  ca = a["Close"].iloc[:, 0] if isinstance(a["Close"], pd.DataFrame) else a["Close"]
-                  print(t, "download:", [f"{d.date()}={v:.2f}" if v == v else f"{d.date()}=NaN" for d, v in ca.tail(4).items()],
-                        "| history:", [f"{d.date()}={v:.2f}" for d, v in h["Close"].tail(3).items()])
-                  fi = yf.Ticker(t).fast_info
-                  print(t, "valuta:", fi.get("currency"), "| borsa:", fi.get("exchange"), "| ultimo:", fi.get("lastPrice"))
+                  x = yf.download(t, start="2003-01-01", auto_adjust=True, progress=False)["Close"]
+                  x = (x.iloc[:, 0] if isinstance(x, pd.DataFrame) else x).dropna()
+                  print("SERIE", t, len(x), x.index[0].date(), x.index[-1].date())
+                  v = [f"{d:%Y%m%d}:{c:.4f}" for d, c in x.items()]
+                  for k in range(0, len(v), 60):
+                      print("DATI", t, ",".join(v[k:k + 60]))
               except Exception as e:
-                  print(t, "errore", e)
-          import urllib.request, io
-          for t in ["COPN.SW", "NOVN.SW"]:
-              try:
-                  h = yf.download(t, period="5d", interval="60m", auto_adjust=True, progress=False)
-                  c = h["Close"].iloc[:, 0] if isinstance(h["Close"], pd.DataFrame) else h["Close"]
-                  c = c.dropna(); print(t, "orarie:", {d: round(float(v), 2) for d, v in c.groupby(c.index.strftime("%Y-%m-%d")).last().items()} if len(c) else "vuote")
-              except Exception as e:
-                  print(t, "orarie errore", e)
-              for url in (f"https://stooq.com/q/d/l/?s={t.lower()}&i=d", f"https://query1.finance.yahoo.com/v8/finance/chart/{t}?range=10d&interval=1d"):
-                  try:
-                      r = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=20).read().decode()[-600:]
-                      print(t, url.split("/")[2], r.replace("\n", " | ")[-400:])
-                  except Exception as e:
-                      print(t, url.split("/")[2], "errore", e)
+                  print("ERRORE", t, e)
           PY
       - name: Nucleo 70/30 in euro su prezzi giornalieri (verifica, sola lettura)
         if: inputs.modo == 'nucleo'
