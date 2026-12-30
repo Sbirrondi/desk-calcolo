@@ -29,6 +29,61 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -e .
+      - name: Prova temporanea minimi materie
+        if: inputs.modo == 'minimi_materie'
+        run: |
+          cat > /tmp/minimi.py <<'PY'
+          import math, statistics as st, warnings
+          warnings.filterwarnings("ignore")
+          import yfinance as yf
+          N={"GC=F":"oro","SI=F":"argento","PL=F":"platino","PA=F":"palladio","HG=F":"rame","CL=F":"wti","BZ=F":"brent","NG=F":"gas","HO=F":"gasolio","RB=F":"benzina",
+             "ZC=F":"mais","ZS=F":"soia","ZW=F":"grano","ZL=F":"olio soia","ZM=F":"farina soia","KC=F":"caffe","SB=F":"zucchero","CT=F":"cotone","LE=F":"bovini","HE=F":"suini"}
+          FRAGILI={"NG=F","RB=F","HO=F","BZ=F"}; L=252; H=60; C=0.002
+          def scarica(t):
+              d=yf.download(t,start="2000-01-01",auto_adjust=False,progress=False)["Close"]
+              s=(d.iloc[:,0] if getattr(d,"ndim",1)==2 else d).dropna()
+              return [(i.date().isoformat(),float(x)) for i,x in s.items() if float(x)>0]
+          def eventi(s,h):
+              p=[x for _,x in s]; base=[-(p[i+h]/p[i]-1) for i in range(L,len(p)-h)]
+              m=st.mean(base); out=[]; ultimo=-10**9
+              for i in range(L,len(p)):
+                  if p[i]<min(p[i-L:i]):
+                      if i-ultimo>60 and i+h<len(p):
+                          g=-(p[i+h]/p[i]-1)
+                          r=[p[j]/p[j-1]-1 for j in range(i-59,i+1)]
+                          stop=2*1.6*st.pstdev(r); es=None
+                          for j in range(i+1,i+h+1):
+                              q=p[j]/p[i]-1
+                              if q>=stop: es=0;break
+                              if q<=-2*stop: es=1;break
+                          out.append((s[i][0],g,g-m-C,es,stop))
+                      ultimo=i
+              return out,m
+          def t_mesi(ev):
+              d={}
+              for e in ev: d.setdefault(e[0][:7],[]).append(e[2])
+              x=[st.mean(v) for v in d.values()]
+              if len(x)<3: return None
+              m=st.mean(x); return m, m/(st.stdev(x)/math.sqrt(len(x))), len(x)
+          def riga(n,ev):
+              r=t_mesi(ev)
+              if r: print(f"{n:34s} casi {len(ev):4d} mesi {r[2]:4d} media {r[0]*100:+6.2f}% t {r[1]:+5.2f} positivi {sum(e[2]>0 for e in ev)/len(ev):.0%}")
+          D={t:scarica(t) for t in N}
+          for t,s in D.items(): print(t,N[t],len(s),s[0][0],s[-1][0],round(s[-1][1],4),"mosse>25%:",sum(abs(b[1]/a[1]-1)>.25 for a,b in zip(s,s[1:])))
+          for h in (60,20):
+              print("==== ORIZZONTE",h); tutti=[]; sani=[]
+              for t,s in D.items():
+                  ev,m=eventi(s,h); tutti+=ev
+                  if t not in FRAGILI: sani+=ev
+                  if h==60: print(f"  {N[t]:12s} casi {len(ev):3d} corto medio {st.mean(e[1] for e in ev)*100 if ev else 0:+6.1f}% corto qualsiasi {m*100:+5.1f}%")
+              riga("tutte",tutti); riga("senza gas/benzina/gasolio/brent",sani)
+              meta=sorted(e[0] for e in tutti)[len(tutti)//2]; print("meta:",meta)
+              riga("prima meta",[e for e in tutti if e[0]<meta]); riga("seconda meta",[e for e in tutti if e[0]>=meta])
+              es=[e[3] for e in tutti if e[3] is not None]; print("obiettivo prima dello stop:",sum(es),"su",len(es),"chiusi; aperti a scadenza",len(tutti)-len(es))
+          print("==== ORO caso per caso (60)")
+          for e in eventi(D["GC=F"],60)[0]: print(e[0],f"corto {e[1]*100:+.1f}% stop {e[4]*100:.1f}% esito {e[3]}")
+          PY
+          python /tmp/minimi.py
       - name: Ricalcolo da zero di tre promosse (B-167)
         if: inputs.modo == 'ricalcolo' || inputs.modo == 'tutti'
         run: python -m desk.controllo_indipendente
