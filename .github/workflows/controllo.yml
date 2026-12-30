@@ -82,6 +82,18 @@ jobs:
               es=[e[3] for e in tutti if e[3] is not None]; print("obiettivo prima dello stop:",sum(es),"su",len(es),"chiusi; aperti a scadenza",len(tutti)-len(es))
           print("==== ORO caso per caso (60)")
           for e in eventi(D["GC=F"],60)[0]: print(e[0],f"corto {e[1]*100:+.1f}% stop {e[4]*100:.1f}% esito {e[3]}")
+          print("==== CONTROLLI CHIESTI DAL CRITICO")
+          def salto(s,data):
+              k=[a for a,_ in s].index(data); p=[x for _,x in s]
+              return any(abs(p[j]/p[j-1]-1)>.25 for j in range(max(1,k-251),min(len(p),k+61)))
+          for nome,cost in (("per mese",C),("per mese senza costi",0)):
+              ev=[(e[0],e[1],e[2]+C-cost,e[3]) for t,s in D.items() for e in eventi(s,60)[0]]; riga(nome,ev)
+          ev=[e for t,s in D.items() for e in eventi(s,60)[0]]
+          print("per caso: media %.2f%%"%(100*st.mean(e[2] for e in ev)))
+          riga("senza finestre con salti >25%",[e for t,s in D.items() for e in eventi(s,60)[0] if not salto(s,e[0])])
+          s=D["GC=F"]; p=[x for _,x in s]; n=len(p)
+          u=[s[i] for i in range(n-70,n) if p[i]<min(p[i-252:i])]
+          print("oro: minimo delle ultime 252 chiusure",min((x,d) for d,x in s[-252:]),"nuovi minimi nelle ultime 70 sedute",u); print("oro ultime",s[-6:])
           PY
           python /tmp/minimi.py
       - name: Ricalcolo da zero di tre promosse (B-167)
