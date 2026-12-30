@@ -1,12 +1,12 @@
 {
- "creato": "2026-12-24T22:59:09+00:00",
+ "creato": "2026-12-30T14:13:35+00:00",
  "oggi": {
-  "data": "2026-12-24",
+  "data": "2026-12-29",
   "stato_a": true,
-  "vix": 14.82,
-  "vol_vista_21": 20.1,
-  "vix_21_sedute": -0.438,
-  "sopra_media_200": true
+  "vix": 15.55,
+  "vol_vista_21": 19.5,
+  "vix_21_sedute": -0.347,
+  "sopra_media_200": false
  },
  "prove": {
   "A1": {
