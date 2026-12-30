@@ -1,11 +1,11 @@
 {
- "data": "2026-12-26",
- "creato": "2026-12-26T11:11Z",
+ "data": "2026-12-29",
+ "creato": "2026-12-29T12:51Z",
  "lista_crisi": {
-  "seduta": "2026-12-24",
-  "spy": 740.23,
+  "seduta": "2026-12-28",
+  "spy": 738.58,
   "massimo_252": 779.09,
-  "calo": 0.0499,
+  "calo": 0.052,
   "soglia": 0.2,
   "armato": true,
   "ultimo_segnale": null,

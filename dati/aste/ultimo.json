@@ -1,21 +1,21 @@
 {
- "data": "2026-12-26",
+ "data": "2026-12-29",
  "fonte": "Tesoro USA (TreasuryDirect + Fiscal Data), aste nominali",
  "scadenze": {
   "2-Year": {
    "termine": "2-Year",
-   "data": "2026-11-23",
-   "cusip": "91282CRY9",
-   "rendimento": 4.7,
-   "bid_to_cover": 2.65,
-   "quota_indiretti": 0.5137562860500775,
-   "quota_dealer": 0.10243929004538936,
-   "dispersione_pb": 4.999999999999982,
-   "z_bid_to_cover": 0.66,
-   "z_quota_indiretti": 0.37,
-   "z_quota_dealer": -0.27,
-   "z_dispersione_pb": -0.55,
-   "giudizio": "normale",
+   "data": "2026-12-28",
+   "cusip": "91282CSC6",
+   "rendimento": 4.864,
+   "bid_to_cover": 2.47,
+   "quota_indiretti": 0.5602398739130435,
+   "quota_dealer": 0.09734202898550724,
+   "dispersione_pb": 6.400000000000006,
+   "z_bid_to_cover": -2.17,
+   "z_quota_indiretti": 1.84,
+   "z_quota_dealer": -0.4,
+   "z_dispersione_pb": 1.46,
+   "giudizio": "debole",
    "aste_in_storia": 12
   },
   "3-Year": {
@@ -36,17 +36,17 @@
   },
   "5-Year": {
    "termine": "5-Year",
-   "data": "2026-11-24",
-   "cusip": "91282CRZ6",
-   "rendimento": 4.719,
-   "bid_to_cover": 2.37,
-   "quota_indiretti": 0.5398212125547097,
-   "quota_dealer": 0.0894020226406105,
-   "dispersione_pb": 6.899999999999995,
-   "z_bid_to_cover": 0.11,
-   "z_quota_indiretti": -0.51,
-   "z_quota_dealer": -0.85,
-   "z_dispersione_pb": 1.08,
+   "data": "2026-12-28",
+   "cusip": "91282CSD4",
+   "rendimento": 4.888,
+   "bid_to_cover": 2.26,
+   "quota_indiretti": 0.6138610780763901,
+   "quota_dealer": 0.09799774650008049,
+   "dispersione_pb": 7.800000000000029,
+   "z_bid_to_cover": -0.74,
+   "z_quota_indiretti": 0.96,
+   "z_quota_dealer": -0.51,
+   "z_dispersione_pb": 1.77,
    "giudizio": "normale",
    "aste_in_storia": 12
   },
@@ -115,13 +115,15 @@
    "aste_in_storia": 12
   }
  },
- "per_il_brief": [],
+ "per_il_brief": [
+  "Asta Treasury 2-Year del 2026-12-28 debole: bid-to-cover 2.47 (z -2.2), dealer 10% (z -0.4), rendimento 4.864% (Tesoro USA)."
+ ],
  "nota": "Coda contro il when-issued non disponibile gratis: si usa la dispersione tra rendimento massimo e mediano.",
  "controllo": {
   "fonte_usata": "TreasuryDirect + Fiscal Data",
   "errori_fonti": {},
-  "righe_scaricate": 546,
-  "aste_valide": 252,
+  "righe_scaricate": 542,
+  "aste_valide": 251,
   "campi_prima_riga": [
    "accruedInterest",
    "accruedInterestPerAmount",
@@ -164,8 +166,8 @@
    "cusip",
    "datedDate"
   ],
-  "ultima_data_scaricata": "2026-12-22",
-  "ultima_asta_valida": "2026-12-22",
+  "ultima_data_scaricata": "2026-12-28",
+  "ultima_asta_valida": "2026-12-28",
   "scartate_recenti": []
  },
  "fonte_indietro": false

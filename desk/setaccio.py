@@ -24,7 +24,7 @@ import pandas as pd
 
 from desk.bilanci import con_ricavi
 
-VERSIONE = 3  # si alza quando cambia un criterio: gli esiti si contano per versione
+VERSIONE = 4  # si alza quando cambia un criterio: gli esiti si contano per versione
 CARTELLA = Path("dati") / "setaccio"
 ARCHIVIO = Path(".cache") / "setaccio-bilanci.json.gz"  # nella cache delle Actions, non nel repo
 URL = "https://raw.githubusercontent.com/Sbirrondi/desk-calcolo/main/dati/setaccio/"
@@ -68,6 +68,11 @@ MATERIE = {"petrolio": "BZ=F", "oro": "GC=F", "argento": "SI=F", "rame": "HG=F",
 INDUSTRIE = {"Oil & Gas E&P": "petrolio", "Oil & Gas Integrated": "petrolio", "Oil & Gas Drilling": "petrolio", "Gold": "oro",
              "Other Precious Metals & Mining": "oro", "Silver": "argento", "Copper": "rame", "Other Industrial Metals & Mining": "rame",
              "Aluminum": "alluminio", "Steel": "acciaio", "Thermal Coal": "carbone", "Coking Coal": "carbone"}
+# Avvisi accanto al nome (versioni 3 e 4): colonna → cosa vuol dire. Non cambiano né voto né scelta.
+SEGNALI = {"materia": "utile legato a una materia prima sopra la sua media",
+           "cassa_opposta": "utile operativo positivo ma cassa della gestione negativa",
+           "straordinari": "utile gonfiato da voci fuori dalla gestione"}
+QUOTA_STRAORDINARI = 0.25   # voci fuori gestione su utile prima delle imposte, o utile oltre quello normalizzato
 SEDUTE_ANNO, SEDUTE_MEDIA_MIN = 252, 1000   # media dell'ultimo anno contro la media di cinque anni, con almeno quattro di storia
 MINIMO_UNIVERSO, MINIMO_CLASSIFICATI = 3000, 2000   # sotto, la fonte è rotta: niente consegne
 
@@ -75,7 +80,10 @@ VOCI = ("TotalAssets", "CashCashEquivalentsAndShortTermInvestments", "CashAndCas
         "MinorityInterest", "TotalRevenue", "OperatingRevenue", "GrossProfit", "CostOfRevenue", "OperatingIncome", "ReconciledDepreciation", "ResearchAndDevelopment",
         "AccountsReceivable", "Inventory", "AccountsPayable", "NetIncome", "OperatingCashFlow", "FreeCashFlow",
         "NetIssuancePaymentsOfDebt", "NetCommonStockIssuance", "FinancingCashFlow")
-TIPI = [f"annual{v}" for v in VOCI] + ["quarterlyNetIncome", "quarterlyTotalAssets", "quarterlyStockholdersEquity", "trailingFreeCashFlow"]
+TIPI = [f"annual{v}" for v in VOCI] + ["quarterlyNetIncome", "quarterlyTotalAssets", "quarterlyStockholdersEquity", "trailingFreeCashFlow",
+                                    "quarterlyOperatingIncome", "quarterlyOperatingCashFlow"]
+TIPI += [f"trailing{v}" for v in ("OperatingIncome", "OperatingCashFlow", "NetIncome")]
+TIPI += [f"{p}{v}" for p in ("trailing", "annual") for v in ("PretaxIncome", "OtherIncomeExpense", "NormalizedIncome")]
 
 
 # ---------------------------------------------------------------- universo
@@ -272,6 +280,45 @@ def avviso_materia(industria: str | None, scarti: dict[str, float]) -> str:
     return f"{nome} {scarti[nome]:+.0%}" if scarti.get(nome, 0) > 0 else ""
 
 
+def _insieme(b: dict, periodo: str, voci: tuple[str, str], oggi: date, giorni: int) -> tuple[float, float] | None:
+    """Le due voci all'ultima data in cui ci sono entrambe, se non è più vecchia di `giorni`."""
+    x, y = (b.get(periodo + v) or {} for v in voci)
+    date_ = [g for g in sorted(set(x) & set(y)) if _n(x[g]) is not None and _n(y[g]) is not None]
+    if not date_ or (oggi - date.fromisoformat(date_[-1])).days > giorni:
+        return None
+    return float(x[date_[-1]]), float(y[date_[-1]])
+
+
+def avviso_cassa(b: dict, oggi: date) -> str:
+    """Utile operativo positivo e cassa della gestione negativa nell'ultimo trimestre; dodici mesi per chi non pubblica trimestri."""
+    for periodo, nome, giorni in (("quarterly", "ultimo trimestre", 270), ("trailing", "dodici mesi", 400)):
+        v = _insieme(b, periodo, ("OperatingIncome", "OperatingCashFlow"), oggi, giorni)
+        if v:
+            return nome if v[0] > 0 > v[1] else ""
+    return ""
+
+
+def avviso_straordinari(b: dict, oggi: date) -> str:
+    """Quanta parte dell'utile viene da fuori la gestione, se è almeno QUOTA_STRAORDINARI. Dodici mesi, o l'ultimo anno se mancano.
+
+    Due letture, vale la più alta: voci non operative sull'utile prima delle imposte (quasi solo USA; la rivalutazione di Blue Bird sta
+    qui, Yahoo non la chiama straordinaria) e utile netto oltre quello che Yahoo normalizza (l'unica per l'Europa)."""
+    quote = []
+    for voci in (("PretaxIncome", "OtherIncomeExpense"), ("NetIncome", "NormalizedIncome")):
+        v = _insieme(b, "trailing", voci, oggi, 400) or _insieme(b, "annual", voci, oggi, GIORNI_BILANCIO)
+        if v and v[0] > 0:
+            quote.append(v[1] / v[0] if voci[1] == "OtherIncomeExpense" else 1 - v[1] / v[0])
+    q = max(quote, default=0.0)
+    return "" if q < QUOTA_STRAORDINARI else "tutto l'utile" if q >= 1 else f"{q:.0%} dell'utile"
+
+
+def segnali(r: dict, b: dict, industria: str | None, materie: dict[str, float], oggi: date) -> dict[str, str]:
+    """Gli avvisi di una società. Per banche, assicurazioni e immobiliari cassa e voci fuori gestione non dicono nulla."""
+    fin = r["settore"] in FINANZIARI
+    return {"materia": avviso_materia(industria, materie), "cassa_opposta": "" if fin else avviso_cassa(b, oggi),
+            "straordinari": "" if fin else avviso_straordinari(b, oggi)}
+
+
 # ---------------------------------------------------------------- classifica e consegne
 
 def gruppo(r: dict) -> str:
@@ -339,9 +386,7 @@ def scheda(r: dict) -> dict:
     base |= {"cap_mln_eur": round(r["cap_eur"] / 1e6), "scambi_mila_eur": round(r["scambi_eur"] / 1e3), "voto": round(r["voto"], 3)}
     base["pilastri"] = {k[2:]: round(v, 2) for k, v in r.items() if k.startswith("p_") and v == v}
     base["misure"] = {k: round(r[k], 4) for k in (*SEGNI, "vol_21") if k in r and r[k] == r[k]}
-    if r.get("materia"):
-        base["materia"] = r["materia"]
-    return base
+    return base | {k: r[k] for k in SEGNALI if r.get(k)}
 
 
 # ---------------------------------------------------------------- esiti
@@ -373,10 +418,11 @@ def esito_coorte(c: pd.DataFrame, prezzi: pd.DataFrame, dal: date, h: int) -> di
         out[g] = {"titoli": len(v), "spariti": int(len(y) - len(v)), "media": round(rr.mean() * 100, 2),
                   "alto": round((alto.mean() - rr.mean()) * 100, 2), "basso": round((basso.mean() - rr.mean()) * 100, 2),
                   "correlazione": round(float(v["voto"].rank().corr(v["r"].rank())), 3)}
-        if "materia" in v:  # versione 3: gli stessi titoli in cima, divisi fra chi ha l'avviso e chi no
-            avviso = v["materia"].fillna("") != ""
-            for nome, chi in (("con_avviso", cima & avviso), ("senza_avviso", cima & ~avviso)):
-                out[g][nome] = {"titoli": int(chi.sum()), "alto": round((rr[chi].mean() - rr.mean()) * 100, 2) if chi.any() else None}
+        avvisi = {k: v[k].fillna("") != "" for k in SEGNALI if k in v}
+        if avvisi:  # gli stessi titoli in cima, divisi fra chi ha l'avviso e chi no
+            avvisi["almeno_uno"] = pd.concat(avvisi, axis=1).any(axis=1)
+            out[g]["avvisi"] = {k: {nome: {"titoli": int(chi.sum()), "alto": round((rr[chi].mean() - rr.mean()) * 100, 2) if chi.any() else None}
+                                    for nome, chi in (("con", cima & a), ("senza", cima & ~a))} for k, a in avvisi.items()}
     return out or None
 
 
@@ -602,7 +648,8 @@ def corri(radice: Path, oggi: date | None = None) -> int:  # pragma: no cover - 
     print(f"{locali.shape[1]} serie di prezzi, {time.time() - t0:.0f} s", flush=True)
     industrie, materie = _materie(oggi)
     print(f"{len(industrie)} titoli legati a materie prime, scarti dalla media {materie}", flush=True)
-    d = classifica([r | {"materia": avviso_materia(industrie.get(r["ticker"]), materie)} for r in righe_complete(uni, bilanci, locali, cambi, oggi)])
+    d = classifica([r | segnali(r, bilanci.get(r["ticker"]) or {}, industrie.get(r["ticker"]), materie, oggi)
+                    for r in righe_complete(uni, bilanci, locali, cambi, oggi)])
     classificati = int(d["voto"].notna().sum()) if not d.empty else 0
     coperte, mancanti = copertura(d)
     rotto = len(uni) < MINIMO_UNIVERSO or classificati < MINIMO_CLASSIFICATI or bool(mancanti)
@@ -612,7 +659,7 @@ def corri(radice: Path, oggi: date | None = None) -> int:  # pragma: no cover - 
     elif not rotto:
         consegne += nuovi
     if not rotto and not any(g[:7] == oggi.isoformat()[:7] for g in coorti):
-        c = d[["ticker", "nome", "gruppo", "settore", "valuta", "prezzo", "cap_eur", "voto", "avvisi", "materia"]].assign(versione=VERSIONE)
+        c = d[["ticker", "nome", "gruppo", "settore", "valuta", "prezzo", "cap_eur", "voto", "avvisi", *SEGNALI]].assign(versione=VERSIONE)
         (cart / "coorti").mkdir(parents=True, exist_ok=True)
         c.round({"cap_eur": 0, "voto": 4}).to_csv(cart / "coorti" / f"{oggi.isoformat()}.csv.gz", index=False)
         coorti[oggi.isoformat()] = c

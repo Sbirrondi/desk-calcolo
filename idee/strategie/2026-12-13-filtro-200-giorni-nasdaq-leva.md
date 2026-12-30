@@ -62,16 +62,6 @@ Verdetto del motore diverso da PROMOSSA, oppure un vantaggio che dipende solo da
 quasi l'80%).
 
 
-## Robustezza (2026-12-21, `desk robustezza`)
-
-**Esito: SOLIDA** · parametri vicini, sottoperiodi e costi doppi reggono.
-
-- Parametri della scelta finale: `{"finestra": 200}`, Sharpe su tutta la storia 0,77.
-- Parametri vicini (±25% gli interi, ±10% i decimali, 2 prove): Sharpe da 0,71 a 0,71.
-- Sottoperiodi (strategia / confronto): 2010-2016 0,61 / 0,90; 2016-2021 1,07 / 1,13; 2021-2026 0,59 / 0,48.
-- Costi doppi: Sharpe fuori campione 0,87 (con i costi normali 0,88).
-- Costo di pareggio: il rendimento composto fuori campione si azzera a 576,85 pb per unità scambiata (la scheda ne usa 10 pb, margine 57,7 volte); parametri scelti fissi, tasso zero, costi nella valuta del titolo (il cambio EUR non è incluso).
-- Sharpe deflazionato contando i 287 tentativi di tutto il desk: 1,00 (informativo: il verdetto usa i tentativi del file).
 
 ## Ripasso del 23/12/2026 (filtro aggiuntivo e correzione per il caso)
 
@@ -118,3 +108,14 @@ Regola del CEO (22/12) in `config/contributo_nucleo.yaml`: per le schede prima d
 | Esito sullo Sharpe | favorevole | favorevole | favorevole |
 
 Storico settimanale ricostruito al 2026-12-23, soggetto a revisioni. Per ogni seduta vale il venerdì precedente. Escluse 0 sedute per dati mancanti o non validi. Servono 60 sedute e due Sharpe calcolabili. Esito favorevole con Sharpe ≥ 0,50 e almeno pari al confronto meno 0,10. La diagnosi non cambia la promozione.
+
+## Robustezza (2026-12-27, `desk robustezza`)
+
+**Esito: SOLIDA** · parametri vicini, sottoperiodi e costi doppi reggono.
+
+- Parametri della scelta finale: `{"finestra": 200}`, Sharpe su tutta la storia 0,77.
+- Parametri vicini (±25% gli interi, ±10% i decimali, 2 prove): Sharpe da 0,71 a 0,71.
+- Sottoperiodi (strategia / confronto): 2010-2016 0,61 / 0,90; 2016-2021 1,06 / 1,13; 2021-2026 0,60 / 0,49.
+- Costi doppi: Sharpe fuori campione 0,86 (con i costi normali 0,87).
+- Costo di pareggio: il rendimento composto fuori campione si azzera a 574,30 pb per unità scambiata (la scheda ne usa 10 pb, margine 57,4 volte); parametri scelti fissi, tasso zero, costi nella valuta del titolo (il cambio EUR non è incluso).
+- Sharpe deflazionato contando i 385 tentativi di tutto il desk: 1,00 (informativo: il verdetto usa i tentativi del file).

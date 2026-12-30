@@ -1,0 +1,12 @@
+{
+ "flusso": "banco.yml",
+ "nome": "Banco di prova",
+ "data": "2026-12-27",
+ "quando_utc": "2026-12-27T01:03:29Z",
+ "esito": "success",
+ "file": [
+  "data/banco/2026-12-27.json",
+  "data/banco/2026-12-27.md"
+ ],
+ "ultimo_successo": "2026-12-27"
+}
