@@ -19,7 +19,7 @@ import re
 import time
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
-from statistics import NormalDist
+from statistics import NormalDist, median
 from typing import Any, Callable, Iterable
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
@@ -293,14 +293,39 @@ FASCIA_STRIKE = (0.7, 1.3)
 
 def interpola(punti: list[tuple[float, float]]) -> float | None:
     """IV a |delta| 0,25. Serve un punto esatto o una coppia ai due lati."""
+    return _interpola(punti)[0]
+
+
+def _interpola(punti: list[tuple[float, float]]) -> tuple[float | None, float | None]:
+    """(IV a |delta| 0,25, distanza fra i due delta usati). Più sono lontani, più la IV è inventata dalla retta (B-299)."""
     punti = sorted(punti)
     for i, (delta, iv) in enumerate(punti):
         if delta == 0.25:
-            return iv
+            return iv, 0.0
         if delta > 0.25 and i:
             d0, iv0 = punti[i - 1]
-            return round(iv0 + (iv - iv0) * (0.25 - d0) / (delta - d0), 8)
-    return None
+            return round(iv0 + (iv - iv0) * (0.25 - d0) / (delta - d0), 8), delta - d0
+    return None, None
+
+
+def _senza_skew(punti: dict[str, list]) -> str:
+    """Perché lo skew non si calcola: dice il lato e i delta che ci sono."""
+    motivi = []
+    for lato in ("put", "call"):
+        delta = sorted(d for d, _ in punti[lato])
+        if not delta:
+            motivi.append(f"{lato} senza volatilità leggibile")
+        elif interpola(punti[lato]) is None:
+            motivi.append(f"{lato} senza strike ai due lati del delta 25 (da {100 * delta[0]:.0f} a {100 * delta[-1]:.0f})")
+    return "; ".join(motivi)
+
+
+def _larghezza(righe: list[dict], spot: float) -> float | None:
+    """Mediana del differenziale denaro-lettera, in % del prezzo medio, sugli strike vicini. None se mancano le quotazioni."""
+    larghi = [200 * (r["ask"] - r["bid"]) / (r["ask"] + r["bid"]) for r in righe
+              if FASCIA_STRIKE[0] * spot <= r["strike"] <= FASCIA_STRIKE[1] * spot
+              and (r.get("bid") or 0) > 0 and (r.get("ask") or 0) >= r["bid"]]
+    return round(median(larghi), 1) if larghi else None
 
 
 def _volatilita(spot: float, righe: list[dict], anni: float) -> dict:
@@ -315,10 +340,11 @@ def _volatilita(spot: float, righe: list[dict], anni: float) -> dict:
         d1 = (math.log(spot / k) + (0.04 + iv * iv / 2) * anni) / (iv * math.sqrt(anni))
         delta = NormalDist().cdf(d1 if lato == "call" else -d1)
         punti[lato].append((delta, iv))
-    put, call = interpola(punti["put"]), interpola(punti["call"])
+    (put, dist_put), (call, dist_call) = _interpola(punti["put"]), _interpola(punti["call"])
     comuni = ivs["put"].keys() & ivs["call"].keys()
     k = min(comuni, key=lambda x: (abs(x - spot), x), default=None)
-    return {"skew_pp": round(100 * (put - call), 3) if put and call else None,
+    affidabile = {"skew_distanza": round(max(dist_put, dist_call), 3)} if put and call else {"skew_motivo": _senza_skew(punti)}
+    return {**affidabile, "skew_pp": round(100 * (put - call), 3) if put and call else None,
             "atm_pct": round(50 * (ivs["put"][k] + ivs["call"][k]), 3)
             if k and abs(k / spot - 1) <= 0.05 else None}
 
@@ -333,6 +359,9 @@ def foto(spot: float, righe: list[dict], oggi: date) -> dict:
             continue
         gruppo = [r for r in righe if r["scadenza"] == sc]
         metriche = _volatilita(spot, gruppo, giorni / 365)
+        metriche["spread_pct"] = _larghezza(gruppo, spot)
+        aperti = [r["oi"] for r in gruppo if r.get("oi") is not None]
+        metriche["oi_quota"] = round(sum(x > 0 for x in aperti) / len(gruppo), 3) if aperti else None
         for campo in ("volume", "oi"):
             for lato in ("put", "call"):
                 valori = [r[campo] for r in gruppo if r["tipo"] == lato and r.get(campo) is not None]
@@ -532,6 +561,7 @@ def da_compatta(c: dict) -> dict:
 # Campi che dipendono dalle quotazioni: a mercato chiuso denaro e lettera sono a zero e la volatilità è spesso finta.
 # Volumi, contratti aperti, max pain e flussi restano quelli del mattino, che ha la seduta intera.
 CAMPI_VOL = ("iv_atm_pct", "strike_atm", "movimento_atteso_pct", "scadenza_movimento", "iv_mese_pct", "scadenza_iv_mese")
+QUALITA_VOL = ("skew_distanza", "skew_motivo", "spread_pct")  # quanto fidarsi dello skew: seguono la lettura da cui viene (B-299)
 VOL_APERTA, VOL_MATTINO = "mercato aperto", "mattino"
 
 
@@ -540,7 +570,7 @@ def volatilita_di(o: dict) -> dict | None:
     if not o.get("iv_atm_pct"):
         return None
     return {**{k: o[k] for k in CAMPI_VOL if o.get(k) is not None},
-            "lettura": {s: {k: m.get(k) for k in ("skew_pp", "atm_pct")} for s, m in (o.get("lettura") or {}).items()}}
+            "lettura": {s: {"skew_pp": m.get("skew_pp"), "atm_pct": m.get("atm_pct"), **{k: m[k] for k in QUALITA_VOL if k in m}} for s, m in (o.get("lettura") or {}).items()}}
 
 
 def con_vol_aperta(opzioni: list[dict], catene: dict | None, giorno: date) -> list[dict]:
@@ -557,7 +587,8 @@ def con_vol_aperta(opzioni: list[dict], catene: dict | None, giorno: date) -> li
             fuori.append(o)
         elif v:
             letta = v.get("lettura") or {}
-            unita = {s: {**m, "skew_pp": None, "atm_pct": None, **letta.get(s, {})} for s, m in (o.get("lettura") or {}).items()}
+            unita = {s: {**{k: x for k, x in m.items() if k not in QUALITA_VOL}, "skew_pp": None, "atm_pct": None, **letta.get(s, {})}
+                     for s, m in (o.get("lettura") or {}).items()}
             fuori.append({**{k: x for k, x in o.items() if k not in CAMPI_VOL}, **{k: v[k] for k in CAMPI_VOL if k in v},
                           "lettura": unita, "vol_fonte": VOL_APERTA, "vol_letta_il": creato})
         else:
