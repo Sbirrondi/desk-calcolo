@@ -606,6 +606,11 @@ def _prezzi(ticker: list[str]) -> pd.DataFrame:  # pragma: no cover - rete
 
 # ---------------------------------------------------------------- corsa
 
+def seduta(ora: datetime) -> date:
+    """Il giorno di borsa appena finito. GitHub ritarda le corse di ore: quella di lunedì notte parte spesso all'alba di martedì (UTC)."""
+    return (ora.astimezone(timezone.utc) - timedelta(hours=12)).date()
+
+
 def _json(f: Path, vuoto):
     return json.loads(f.read_text(encoding="utf-8")) if f.is_file() else vuoto
 
@@ -626,9 +631,11 @@ def righe_complete(uni: list[dict], bilanci: dict, prezzi: pd.DataFrame, cambi: 
 
 
 def corri(radice: Path, oggi: date | None = None) -> int:  # pragma: no cover - rete
-    oggi, cart = oggi or datetime.now(timezone.utc).date(), radice / CARTELLA
+    oggi, cart = oggi or seduta(datetime.now(timezone.utc)), radice / CARTELLA
     t0 = time.time()
     quote = _quote()
+    industrie, materie = _materie(oggi)  # subito: dopo i prezzi il permesso di Yahoo per lo screener è scaduto (401 il 29 e 30/12)
+    print(f"{len(industrie)} titoli legati a materie prime, scarti dalla media {materie}", flush=True)
     storia_cambi = _cambi({unita(q.get("currency"))[0] for q in quote} | {q.get("financialCurrency") for q in quote if q["_regione"] != "us"} & VALUTE_EUROPA)
     cambi = {v: float(x) for v, x in storia_cambi.iloc[-1].items() if x == x}
     uni, scarti = universo(quote, cambi)
@@ -646,8 +653,6 @@ def corri(radice: Path, oggi: date | None = None) -> int:  # pragma: no cover - 
     print(f"{len(bilanci)} bilanci, {time.time() - t0:.0f} s", flush=True)
     locali = _prezzi(sorted(valute))
     print(f"{locali.shape[1]} serie di prezzi, {time.time() - t0:.0f} s", flush=True)
-    industrie, materie = _materie(oggi)
-    print(f"{len(industrie)} titoli legati a materie prime, scarti dalla media {materie}", flush=True)
     d = classifica([r | segnali(r, bilanci.get(r["ticker"]) or {}, industrie.get(r["ticker"]), materie, oggi)
                     for r in righe_complete(uni, bilanci, locali, cambi, oggi)])
     classificati = int(d["voto"].notna().sum()) if not d.empty else 0
