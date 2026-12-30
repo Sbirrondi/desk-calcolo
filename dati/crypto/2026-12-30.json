@@ -1,29 +1,29 @@
 {
  "data": "2026-12-30",
- "creato": "2026-12-30T09:04Z",
+ "creato": "2026-12-30T09:16Z",
  "derivati": {
   "BTC": {
    "fonte": "OKX",
-   "funding_8h_pct": 0.0012,
-   "funding_annuo_pct": 1.4,
-   "oi_usd": 1638966694
+   "funding_8h_pct": 0.001,
+   "funding_annuo_pct": 1.1,
+   "oi_usd": 1634272571
   },
   "ETH": {
    "fonte": "OKX",
-   "funding_8h_pct": 0.0008,
-   "funding_annuo_pct": 0.8,
-   "oi_usd": 1099966093
+   "funding_8h_pct": 0.0009,
+   "funding_annuo_pct": 1.0,
+   "oi_usd": 1096848147
   }
  },
  "miner": {
-  "prezzo_btc": 48783.0,
+  "prezzo_btc": 48727.0,
   "hashrate_ehs": 913.0,
-  "hashprice_usd_ph_giorno": 24.3,
+  "hashprice_usd_ph_giorno": 24.27,
   "commissioni_quota_pct": 1.1,
-  "prossimo_aggiustamento_pct": 7.24,
+  "prossimo_aggiustamento_pct": 6.98,
   "blocchi_all_aggiustamento": 1525,
   "hashprice_20g": 24.47,
-  "var_hashprice_20g_pct": -0.7
+  "var_hashprice_20g_pct": -0.8
  },
  "fear_greed": {
   "oggi": 10,
@@ -42,25 +42,25 @@
    "ticker": "CLSK",
    "tipo": "difficolta_in_salita",
    "forza": "bassa",
-   "messaggio": "CLSK: prossimo aggiustamento di difficoltà stimato +7.2% tra 1525 blocchi"
+   "messaggio": "CLSK: prossimo aggiustamento di difficoltà stimato +7.0% tra 1525 blocchi"
   },
   {
    "ticker": "CIFR",
    "tipo": "difficolta_in_salita",
    "forza": "bassa",
-   "messaggio": "CIFR: prossimo aggiustamento di difficoltà stimato +7.2% tra 1525 blocchi"
+   "messaggio": "CIFR: prossimo aggiustamento di difficoltà stimato +7.0% tra 1525 blocchi"
   },
   {
    "ticker": "MARA",
    "tipo": "difficolta_in_salita",
    "forza": "bassa",
-   "messaggio": "MARA: prossimo aggiustamento di difficoltà stimato +7.2% tra 1525 blocchi"
+   "messaggio": "MARA: prossimo aggiustamento di difficoltà stimato +7.0% tra 1525 blocchi"
   },
   {
    "ticker": "WULF",
    "tipo": "difficolta_in_salita",
    "forza": "bassa",
-   "messaggio": "WULF: prossimo aggiustamento di difficoltà stimato +7.2% tra 1525 blocchi"
+   "messaggio": "WULF: prossimo aggiustamento di difficoltà stimato +7.0% tra 1525 blocchi"
   }
  ],
  "errori": {}
