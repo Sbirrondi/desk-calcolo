@@ -2,7 +2,7 @@
  "flusso": "sensori.yml",
  "nome": "Opzioni, Polymarket e settori",
  "data": "2026-12-30",
- "quando_utc": "2026-12-30T09:04:13Z",
+ "quando_utc": "2026-12-30T09:06:30Z",
  "esito": "success",
  "file": [
   "dati/alternativi/ultimo.json",
