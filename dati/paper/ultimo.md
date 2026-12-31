@@ -48,8 +48,8 @@ Regime del cockpit non disponibile alla data del resoconto.
 | 22 | 2026-12-13-soxl-sopra-media † ⛔ *non comprabile da un conto UE*, solo misura (SOXL: 3SEM, il 3x europeo, scarta 9 punti l'anno) | -0,0% | 0,0% | n.d. | -5,4% | 0,0% | n.d. | liquidità |
 | 23 | 2026-12-20-coppia-banche-francia † (Sharpe del backtest favorevole solo in rialzo) | 0,0% | 0,0% | 0,0% | -3,5% | 0,0% | n.d. | liquidità |
 | 24 | 2026-12-21-paniere-rsi2-europa † | 0,0% | 0,0% | 0,0% | -1,0% | 0,0% | n.d. | liquidità |
-| 25 | 2026-12-24-filtro-200-giorni-nasdaq-leva-qqq3 † (chiusura stimata dalla barra oraria: 2026-12-18) | -0,0% | 0,0% | 0,0% | +5,9% | 0,0% | n.d. | liquidità |
-| 26 | 2026-12-22-titoli-stato-euro-scadenza-momento † (Sharpe del backtest favorevole solo in neutro) (chiusura stimata dalla barra oraria: 2026-12-18) | -0,2% | -0,1% | -0,4% | +0,6% | -0,2% | n.d. | lungo IBGS.AS 100% |
+| 25 | 2026-12-24-filtro-200-giorni-nasdaq-leva-qqq3 † (chiusura stimata dalla barra oraria: 2026-12-18) | -0,0% | 0,0% | 0,0% | +6,0% | 0,0% | n.d. | liquidità |
+| 26 | 2026-12-22-titoli-stato-euro-scadenza-momento † (Sharpe del backtest favorevole solo in neutro) (chiusura stimata dalla barra oraria: 2026-12-18) | -0,2% | -0,1% | -0,4% | +0,7% | -0,2% | n.d. | lungo IBGS.AS 100% |
 | 27 | 2026-12-20-spy-volatilita-gestita † | -0,5% | -0,1% | -0,5% | +0,1% | -0,8% | n.d. | lungo SPY 53% |
 | 28 | 2026-12-24-promosse-solide-piu-bassa-volatilita-qqq3 (Sharpe del backtest favorevole solo in rialzo) (chiusura stimata dalla barra oraria: 2026-12-18) | -0,2% | -0,3% | -4,6% | -0,1% | -0,3% | n.d. | regime-macro-azioni 19%, rsi2-sp500 21%, settori-europa-momento 12%, tendenza-cripto-cinque 9%, settori-bassa-volatilita 18%, settori-europa-bassa-volatilita 17%, filtro-200-giorni-nasdaq-leva-qqq3 5% |
 | 29 | 2026-12-20-tlt-fine-mese † | -0,4% | -0,6% | -1,0% | +0,8% | -0,7% | n.d. | lungo TLT 100% |
