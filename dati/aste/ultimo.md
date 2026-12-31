@@ -1,4 +1,4 @@
-# Aste dei Treasury · 2026-12-30
+# Aste dei Treasury · 2026-12-31
 
 Coda contro il when-issued non disponibile gratis: si usa la dispersione tra rendimento massimo e mediano.
 

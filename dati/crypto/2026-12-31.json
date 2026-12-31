@@ -1,0 +1,91 @@
+{
+ "data": "2026-12-31",
+ "creato": "2026-12-31T04:25Z",
+ "derivati": {
+  "BTC": {
+   "fonte": "OKX",
+   "funding_8h_pct": 0.0076,
+   "funding_annuo_pct": 8.3,
+   "oi_usd": 1773807493
+  },
+  "ETH": {
+   "fonte": "OKX",
+   "funding_8h_pct": 0.0051,
+   "funding_annuo_pct": 5.6,
+   "oi_usd": 1153179226
+  }
+ },
+ "miner": {
+  "prezzo_btc": 51240.0,
+  "hashrate_ehs": 931.4,
+  "hashprice_usd_ph_giorno": 24.9,
+  "commissioni_quota_pct": 0.6,
+  "prossimo_aggiustamento_pct": 6.35,
+  "blocchi_all_aggiustamento": 1409,
+  "hashprice_20g": 21.52,
+  "var_hashprice_20g_pct": 15.7
+ },
+ "fear_greed": {
+  "oggi": 19,
+  "7g_fa": 13,
+  "30g_fa": 12,
+  "etichetta": "Extreme Fear"
+ },
+ "semaforo": {
+  "stato": "neutro",
+  "motivi": [
+   "Fear & Greed 19 (Extreme Fear)"
+  ]
+ },
+ "segnali": [
+  {
+   "ticker": "CLSK",
+   "tipo": "hashprice_in_salita",
+   "forza": "media",
+   "messaggio": "CLSK: hashprice +16% in 20 giorni (ora 24.9 $/PH/giorno): margini dei miner in miglioramento"
+  },
+  {
+   "ticker": "CIFR",
+   "tipo": "hashprice_in_salita",
+   "forza": "media",
+   "messaggio": "CIFR: hashprice +16% in 20 giorni (ora 24.9 $/PH/giorno): margini dei miner in miglioramento"
+  },
+  {
+   "ticker": "MARA",
+   "tipo": "hashprice_in_salita",
+   "forza": "media",
+   "messaggio": "MARA: hashprice +16% in 20 giorni (ora 24.9 $/PH/giorno): margini dei miner in miglioramento"
+  },
+  {
+   "ticker": "WULF",
+   "tipo": "hashprice_in_salita",
+   "forza": "media",
+   "messaggio": "WULF: hashprice +16% in 20 giorni (ora 24.9 $/PH/giorno): margini dei miner in miglioramento"
+  },
+  {
+   "ticker": "CLSK",
+   "tipo": "difficolta_in_salita",
+   "forza": "bassa",
+   "messaggio": "CLSK: prossimo aggiustamento di difficoltà stimato +6.3% tra 1409 blocchi"
+  },
+  {
+   "ticker": "CIFR",
+   "tipo": "difficolta_in_salita",
+   "forza": "bassa",
+   "messaggio": "CIFR: prossimo aggiustamento di difficoltà stimato +6.3% tra 1409 blocchi"
+  },
+  {
+   "ticker": "MARA",
+   "tipo": "difficolta_in_salita",
+   "forza": "bassa",
+   "messaggio": "MARA: prossimo aggiustamento di difficoltà stimato +6.3% tra 1409 blocchi"
+  },
+  {
+   "ticker": "WULF",
+   "tipo": "difficolta_in_salita",
+   "forza": "bassa",
+   "messaggio": "WULF: prossimo aggiustamento di difficoltà stimato +6.3% tra 1409 blocchi"
+  }
+ ],
+ "errori": {}
+}

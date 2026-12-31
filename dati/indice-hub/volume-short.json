@@ -1,11 +1,11 @@
 {
  "flusso": "volume-short.yml",
  "nome": "Volume short FINRA",
- "data": "2026-12-30",
- "quando_utc": "2026-12-30T03:43:17Z",
+ "data": "2026-12-31",
+ "quando_utc": "2026-12-31T03:51:22Z",
  "esito": "success",
  "file": [
   "dati/finra/volume_short/2026.csv"
  ],
- "ultimo_successo": "2026-12-30"
+ "ultimo_successo": "2026-12-31"
 }

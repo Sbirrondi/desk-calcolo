@@ -1,5 +1,5 @@
 {
- "data": "2026-12-30",
+ "data": "2026-12-31",
  "fonte": "feed RSS dei depositi di StockTitan",
  "giorni": 14,
  "letti": [
@@ -178,34 +178,6 @@
    "titolo": "SEALSQ Corp Current Report (Foreign Issuer)",
    "depositato_utc": "2026-12-17T14:43:09+00:00",
    "url": "https://www.stocktitan.net/sec-filings/LAES/6-k-sealsq-corp-current-report-foreign-issuer-b8852f0a70fc.html"
-  },
-  {
-   "ticker": "WULF",
-   "forma": "8-K",
-   "titolo": "TeraWulf Inc. Reports Material Event",
-   "depositato_utc": "2026-12-16T22:06:54+00:00",
-   "url": "https://www.stocktitan.net/sec-filings/WULF/8-k-terawulf-inc-reports-material-event-a86127487758.html"
-  },
-  {
-   "ticker": "PRAX",
-   "forma": "8-K",
-   "titolo": "Praxis Precision Medicines, Inc. Reports Material Event",
-   "depositato_utc": "2026-12-16T21:01:29+00:00",
-   "url": "https://www.stocktitan.net/sec-filings/PRAX/8-k-praxis-precision-medicines-inc-reports-material-event-e75a4730a89a.html"
-  },
-  {
-   "ticker": "APP",
-   "forma": "8-K",
-   "titolo": "AppLovin Corp Reports Material Event",
-   "depositato_utc": "2026-12-16T13:16:38+00:00",
-   "url": "https://www.stocktitan.net/sec-filings/APP/8-k-app-lovin-corp-reports-material-event-5b33a845c8e2.html"
-  },
-  {
-   "ticker": "QBTS",
-   "forma": "8-K",
-   "titolo": "D-Wave Quantum Inc. Reports Material Event",
-   "depositato_utc": "2026-12-16T12:01:34+00:00",
-   "url": "https://www.stocktitan.net/sec-filings/QBTS/8-k-d-wave-quantum-inc-reports-material-event-af9b98733453.html"
   }
  ]
 }

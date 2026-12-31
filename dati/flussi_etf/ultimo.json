@@ -1,5 +1,5 @@
 {
- "data": "2026-12-30",
+ "data": "2026-12-31",
  "fonte": "State Street, file navhist",
  "nota": "Quote create o rimborsate, fonte State Street. Le settimane di scadenza trimestrale e di fine anno gonfiano i flussi di SPY per ragioni tecniche.",
  "fondi": {
@@ -166,15 +166,15 @@
   },
   "GLD": {
    "mercato": "oro",
-   "data": "2026-12-29",
-   "flusso_1g_pct": -0.08,
-   "flusso_5g_pct": -0.22,
-   "flusso_5g_mld": -0.26,
-   "z": -0.2,
+   "data": "2026-12-30",
+   "flusso_1g_pct": -0.11,
+   "flusso_5g_pct": -0.33,
+   "flusso_5g_mld": -0.39,
+   "z": -0.33,
    "giudizio": "normale",
-   "patrimonio_mld": 118.9,
+   "patrimonio_mld": 118.1,
    "indietro": false,
-   "sedute": 5602,
+   "sedute": 5603,
    "dopo_estremi": {
     "media_sempre": 0.85,
     "entrate": {

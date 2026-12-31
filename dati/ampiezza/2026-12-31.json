@@ -1,0 +1,35 @@
+{
+ "data": "2026-12-31",
+ "creato": "2026-12-31T04:25Z",
+ "errori": {},
+ "ampiezza": {
+  "titoli": 503,
+  "sopra_50_pct": 44.1,
+  "sopra_200_pct": 56.4,
+  "nuovi_massimi": 12,
+  "nuovi_minimi": 3,
+  "con_storia_52s": 500,
+  "avanzate": 68,
+  "discese": 435,
+  "linea_ad_20": 129,
+  "dispersione_20_pct": 7.8
+ },
+ "correlazioni": {
+  "con_spy": {
+   "TLT": -0.32,
+   "GLD": 0.5,
+   "UUP": -0.06,
+   "BTC-USD": 0.21,
+   "HYG": 0.66
+  },
+  "media_settori": 0.44
+ },
+ "semaforo": {
+  "stato": "neutra",
+  "punteggio": 1,
+  "motivi": [
+   "nuovi massimi (12) molto più dei minimi (3)"
+  ]
+ },
+ "segnali": []
+}
