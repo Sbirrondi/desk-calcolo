@@ -139,6 +139,7 @@ VUOTO = float("nan")
     ({"Gross_Profit": [40, 50], "Cost_Of_Revenue": [60, 70]}, [100, 120]),                     # il totale per definizione
     ({"Total_Revenue": [100, VUOTO], "Operating_Revenue": [100, 120]}, [100, 120]),            # confermato dall'anno prima
     ({"Total_Revenue": [100, VUOTO], "Operating_Revenue": [250, 300]}, [100, None]),           # accise dentro: non vale
+    ({"Gross_Profit": [0, 0], "Cost_Of_Revenue": [0, 0], "Operating_Revenue": [-40, 30]}, None),   # holding
     ({"Operating_Revenue": [200, 210]}, None),                                                 # nessuna conferma
     ({"Total_Revenue": [100, 120], "Operating_Revenue": [250, 300]}, [100, 120]),              # niente da completare
 ])

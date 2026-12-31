@@ -32,6 +32,10 @@ def testo_semplice(dati: bytes | str) -> str:
 TOLLERANZA = 0.005
 _GUIDA = re.compile(r"\b(expects?|expected|outlook|guidance|anticipates?|forecasts?|projects?|now sees|sees|"
                     r"reaffirm\w*|rais\w+ (?:its|the) \w+|lower\w* (?:its|the) \w+)\b", re.I)
+# un risultato già ottenuto misurato contro la guida («up 97%, above our guidance») non è una previsione
+_CONSUNTIVO = re.compile(r"\b(?:above|ahead of|below|exceed\w*|beat|surpass\w*|within|in line with|(?:high|low|top|upper|lower|mid\w*) "
+                         r"(?:end|half|point) of)\b[^.;]{0,40}\b(?:guidance|outlook|expectations?|forecast)\b", re.I)
+_PREVEDE = re.compile(r"\b(?:expects?|anticipates?|forecasts? (?!range)|projects?|now sees|rais\w+ (?:its|the|our)|we see)\b", re.I)
 _TRA = r"(?:to|and|-|–|—|through)"
 _SCALA = {"thousand": 1e3, "million": 1e6, "billion": 1e9, "m": 1e6, "b": 1e9, "bn": 1e9, None: 1.0, "": 1.0}
 _RICAVI = re.compile(rf"(?:revenue|revenues|net sales|total sales)\b[^.;]{{0,140}}?\$\s?([\d,]+(?:\.\d+)?)\s*"
@@ -40,9 +44,12 @@ _RICAVI = re.compile(rf"(?:revenue|revenues|net sales|total sales)\b[^.;]{{0,140
 _MARGINE = re.compile(rf"gross margins?\b[^.;]{{0,100}}?(\d+(?:\.\d+)?)\s?%(?:\s*{_TRA}\s*(\d+(?:\.\d+)?)\s?%)?", re.I)
 _EPS = re.compile(rf"(?:earnings|income|loss) per (?:diluted |basic )?share|\bEPS\b", re.I)
 _EPS_NUM = re.compile(rf"\(?\$\s?(\(?-?\d+(?:\.\d+)?\)?)\)?(?:\s*{_TRA}\s*\(?\$?\s?(\(?-?\d+(?:\.\d+)?\)?)\)?)?")
-_PERIODO = re.compile(r"(?:for (?:the )?)((?:first|second|third|fourth) quarter(?: of)?(?: (?:fiscal )?(?:year )?"
-                      r"\d{4})?|(?:full|fiscal)[ -]year(?: \d{4})?|fiscal (?:year )?\d{4}|(?:calendar )?year \d{4}|"
-                      r"q[1-4](?: \d{4})?)", re.I)
+_PERIODI = (r"((?:first|second|third|fourth|1st|2nd|3rd|4th) quarter(?: of)?(?: (?:fiscal )?(?:year )?"
+            r"\d{4})?|(?:full|fiscal)[ -]year(?: \d{4})?|fiscal (?:year )?\d{4}|(?:calendar )?year \d{4}|"
+            r"q[1-4](?: \d{4})?)")
+_PERIODO = re.compile(r"(?:for (?:the )?)" + _PERIODI, re.I)
+_PERIODO_NUDO = re.compile(r"\b(?:expects?|anticipates?|forecasts?|outlook)\b[^.;]{0,25}?\b" + _PERIODI, re.I)
+_PASSATO = re.compile(r"\b(?:was|were|grew|rose|fell|increased|decreased|declined|totall?ed|reached|came in|delivered|reported)\b", re.I)
 
 
 def _num(x: str) -> float:
@@ -54,16 +61,17 @@ def _num(x: str) -> float:
 
 _TABELLA = re.compile(r"(?:business outlook|guidance for the|outlook for the)[^.]{0,80}?(?:quarter|year)[^:]{0,60}:?",
                       re.I)
-_PIU_MENO = re.compile(r"^\s*(?:±|\+/-|plus or minus)\s*\$?\s?([\d,]+(?:\.\d+)?)\s*(thousand|million|billion|bn|m|b)?\b"
-                       r"\s*%?", re.I)
+_PIU_MENO = re.compile(r"^,?\s*(?:±|\+/-|plus (?:or|and) minus)\s*\$?\s?([\d,]+(?:\.\d+)?)\s*(thousand|million|billion|bn|m|b)?\b"
+                       r"\s*(%|basis points|bps)?", re.I)
 
 
 def _frasi(testo: str) -> list[tuple[str, bool]]:
     """Frasi di guidance; in più il blocco dopo «Business Outlook» o «guidance for the …», dove molte società mettono
     una tabella (ricavi, margine, utile per azione con ±): il secondo valore dice se è una tabella."""
-    fuori = [(f, False) for f in re.split(r"(?<=[.;])\s+(?=[A-Z(])", testo) if _GUIDA.search(f)]
+    fuori = [(f, False) for f in re.split(r"(?<=[.;])\s+(?=[A-Z(])", testo)
+             if _GUIDA.search(f) and not (_CONSUNTIVO.search(f) and not _PREVEDE.search(f))]
     for m in _TABELLA.finditer(testo):
-        fuori.insert(0, (m.group(0) + " " + testo[m.end():m.end() + 900], True))
+        fuori.insert(0, (testo[m.start():m.end() + 900], True))  # niente spazio in mezzo: spezzava «million»
     return fuori
 
 
@@ -71,25 +79,40 @@ def _forchetta_pm(centro: float, resto: str, scala: float) -> tuple[float, float
     m = _PIU_MENO.match(resto)
     if not m:
         return None
+    if m.group(3) == "%" and scala > 1:  # «$130 billion, plus or minus 3%» è il 3% di 130 miliardi, non 3 miliardi
+        d = abs(centro) * _num(m.group(1)) / 100
+        return centro - d, centro + d
+    if (m.group(3) or "").lower() in ("basis points", "bps"):
+        d = _num(m.group(1)) / 100
+        return centro - d, centro + d
     d = _num(m.group(1)) * (_SCALA[(m.group(2) or "").lower() or None] if m.group(2) else scala)
     return centro - d, centro + d
 
 
 def _periodo(frase: str) -> str | None:
-    m = _PERIODO.search(frase)
+    m = _PERIODO.search(frase) or _PERIODO_NUDO.search(frase)  # «we expect fourth quarter 2026 revenue»
     return re.sub(r"\s+", " ", m.group(1)).lower() if m else None
+
+
+def _primo(rx: re.Pattern, frase: str) -> re.Match | None:
+    """Il primo numero che non sia un risultato già ottenuto («revenues were $127.6 billion»)."""
+    return next((m for m in rx.finditer(frase) if not _PASSATO.search(m.group(0))), None)
 
 
 def estrai(testo: str) -> dict[str, dict]:
     """Prima forchetta trovata per ricavi, margine lordo e utile per azione nelle frasi di guidance."""
     voci: dict[str, dict] = {}
     periodo_prec = None
+    del_gruppo = False  # i ricavi totali valgono più di quelli di un settore, anche se arrivano dopo
     for frase, tabella in _frasi(testo):
         periodo = _periodo(frase) or periodo_prec
         periodo_prec = periodo
         # in tabella la prima colonna è GAAP; nelle frasi conta se la frase dice non GAAP o rettificato
         non_gaap = False if tabella else bool(re.search(r"non-gaap|adjusted", frase, re.I))
-        if "ricavi" not in voci and (m := _RICAVI.search(frase)):
+        m = _primo(_RICAVI, frase)
+        totale = bool(m and re.search(r"\b(?:total|consolidated)\s+(?:net\s+)?$", frase[:m.start()], re.I))
+        if m and ("ricavi" not in voci or (totale and not del_gruppo)):
+            del_gruppo = totale
             scala_alta = _SCALA[(m.group(4) or m.group(2) or "").lower() or None]
             scala_bassa = _SCALA[(m.group(2) or m.group(4) or "").lower() or None]
             basso = _num(m.group(1)) * scala_bassa
@@ -98,7 +121,7 @@ def estrai(testo: str) -> dict[str, dict]:
                 basso, alto = pm
             voci["ricavi"] = {"basso": basso, "alto": alto, "unita": "USD", "periodo": periodo,
                               "non_gaap": False, "frase": frase[:300]}
-        if "margine_lordo" not in voci and (m := _MARGINE.search(frase)):
+        if "margine_lordo" not in voci and (m := _primo(_MARGINE, frase)):
             basso = alto = float(m.group(1))
             if m.group(2):
                 alto = float(m.group(2))
@@ -131,6 +154,8 @@ def confronta(nuova: dict[str, dict], vecchia: dict[str, dict] | None) -> dict[s
         w = (vecchia or {}).get(k)
         if not w:
             esito[k] = "nuova"
+        elif not v.get("periodo") and not w.get("periodo"):
+            esito[k] = "periodo non letto"  # due trimestri diversi sembrerebbero una guida alzata
         elif (v.get("periodo") or "") != (w.get("periodo") or "") or v.get("non_gaap") != w.get("non_gaap"):
             esito[k] = "nuovo periodo"
         else:

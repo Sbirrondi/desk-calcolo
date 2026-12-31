@@ -432,7 +432,9 @@ def righe_brief(a: dict) -> list[str]:
         d = a["differenziale_2a"]
         pezzi.append(f"differenziale 2a USA-euro {_num(d['valore'])} pp ({_pp(d.get('var_20g'))} in 20 g)")
     if pezzi:
-        r.append("**FX**: " + "; ".join(pezzi) + ".")
+        g = next((x["data"] for x in c.values() if x.get("data")), None)
+        quando = f" (cambi BCE del {g[8:10]}/{g[5:7]})" if g else ""
+        r.append(f"**FX**{quando}: " + "; ".join(pezzi) + ".")
     b = a.get("book")
     if b and b["righe"]:
         x = b["righe"][0]

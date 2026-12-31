@@ -34,6 +34,21 @@ class Stato(str, Enum):
 STATI_APERTI = {Stato.bozza, Stato.attiva, Stato.in_revisione, Stato.osservazione}
 
 
+_CLASSI = {"azione": "azioni", "azioni": "azioni", "equity": "azioni", "materie_prime": "materie prime"}
+_ETF_MACRO = {"SPY", "QQQ", "IWM", "TLT", "IEF", "GLD", "EEM", "UUP"}
+
+
+def classe(ticker: str, scritta: str | None) -> str | None:
+    """B-298: la classe scritta in un modo solo; se manca, un titolo che non è un simbolo di mercato né un ETF macro è
+    un'azione. Senza, la tesi resta fuori da schede Società, multipli e DCF."""
+    c = (scritta or "").strip()
+    if c:
+        return _CLASSI.get(c.lower(), c)
+    if ticker.startswith("^") or ticker.endswith(("=X", "=F", "-USD")) or ticker in _ETF_MACRO:
+        return None
+    return "azioni"
+
+
 class Catalizzatore(BaseModel):
     descrizione: str
     data: date | None = None
@@ -158,6 +173,7 @@ class Tesi(BaseModel):
         return v
 
     def model_post_init(self, __context) -> None:
+        self.asset_class = classe(self.ticker, self.asset_class)
         if self.prossima_revisione is None:
             self.prossima_revisione = self.aperta_il + timedelta(days=self.revisione_ogni_giorni)
 
@@ -218,14 +234,18 @@ class Registro:
     def salva(self, tesi: Tesi) -> Path:
         self.cartella.mkdir(parents=True, exist_ok=True)
         percorso = self._percorso(tesi.id)
+        extra: dict = {}
         if percorso.exists():
             prima = self.carica(tesi.id)
+            # Campi scritti a mano che il modello non conosce (es. `base`, `taglia_eur` delle tesi valore): si tengono
+            scritti = leggi_yaml(percorso.read_text(encoding="utf-8")) or {}
+            extra = {k: v for k, v in scritti.items() if k not in Tesi.model_fields}
             if prima.probabilita is not None and prima.stato != Stato.bozza:
                 campi = ("ticker", "aperta_il", "probabilita", "data_verifica",
                          "autore", "asset_class", "condizione_successo", "invalidazione")
                 if tesi.stato == Stato.bozza or any(getattr(prima, k) != getattr(tesi, k) for k in campi):
                     raise ValueError("Previsione già dichiarata: crea una nuova tesi")
-        dati = tesi.model_dump(mode="json")
+        dati = tesi.model_dump(mode="json") | extra
         percorso.write_text(
             yaml.safe_dump(dati, allow_unicode=True, sort_keys=False, width=100),
             encoding="utf-8",
@@ -237,7 +257,12 @@ class Registro:
         tesi = self.carica(id_tesi)
         giorno = giorno or date.today()
         tesi.diario.append(VoceDiario(data=giorno, nota=nota, prezzo=prezzo))
-        tesi.prossima_revisione = giorno + timedelta(days=tesi.revisione_ogni_giorni)
+        fissata = tesi.prossima_revisione
+        nuova = giorno + timedelta(days=tesi.revisione_ogni_giorni)
+        # Una rilettura fissata subito dopo un evento ancora da venire (i conti, un voto) resta dov'è
+        if not (fissata and fissata < nuova and any(
+                c.data and giorno < c.data <= fissata for c in tesi.catalizzatori)):
+            tesi.prossima_revisione = nuova
         self.salva(tesi)
         return tesi
 
@@ -264,6 +289,23 @@ class Allarme(BaseModel):
     messaggio: str
 
 
+OBIETTIVO_MINIMO_OSSERVAZIONE = 0.03
+
+
+def obiettivo_gia_vicino(stato: str | None, direzione: str | None, riferimento: float | None,
+                         obiettivo: float | None) -> bool:
+    """Tesi in osservazione col valore stimato già raggiunto, o a meno del 3%, il giorno in cui è nata: non c'è
+    posizione né strada da fare, quindi «ha raggiunto l'obiettivo» non è una notizia (B-269; Seduta e Plancia: B-271)."""
+    if stato != Stato.osservazione.value or not riferimento or obiettivo is None:
+        return False
+    strada = obiettivo / riferimento - 1 if direzione == Direzione.long.value else 1 - obiettivo / riferimento
+    return strada < OBIETTIVO_MINIMO_OSSERVAZIONE
+
+
+def _obiettivo_gia_vicino(t: Tesi) -> bool:
+    return obiettivo_gia_vicino(t.stato.value, t.direzione.value, t.prezzo_riferimento, t.livelli.obiettivo)
+
+
 def controlla(tesi: Iterable[Tesi], prezzi: dict[str, float | None],
               oggi: date | None = None, giorni_catalizzatori: int = 7) -> list[Allarme]:
     oggi = oggi or date.today()
@@ -275,7 +317,7 @@ def controlla(tesi: Iterable[Tesi], prezzi: dict[str, float | None],
         ob, stop = t.livelli.obiettivo, t.livelli.stop_tesi
         if p is not None and t.direzione != Direzione.neutrale:
             rialzo = t.direzione == Direzione.long
-            if ob is not None and ((rialzo and p >= ob) or (not rialzo and p <= ob)):
+            if ob is not None and not _obiettivo_gia_vicino(t) and ((rialzo and p >= ob) or (not rialzo and p <= ob)):
                 allarmi.append(Allarme(id_tesi=t.id, ticker=t.ticker, tipo="obiettivo",
                     messaggio=f"{t.ticker} a {p:.2f} ha raggiunto l'obiettivo {ob:.2f}: rivedi la tesi"))
             if stop is not None and ((rialzo and p <= stop) or (not rialzo and p >= stop)):

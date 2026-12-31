@@ -1,5 +1,6 @@
 """B-040. Statistiche fuori campione del banco di prova."""
 
+import itertools
 import math
 
 import numpy as np
@@ -99,3 +100,28 @@ def deflazionato(stat: dict, sharpe_annui: list[float], periodi: int) -> float |
     dsr = bt.sharpe_probabilistico(stat["sharpe"] / math.sqrt(periodi), stat["n"],
                                    stat["asimmetria"], stat["curtosi"], soglia)
     return dsr if math.isfinite(dsr) else None
+
+
+def sovradattamento(blocchi: np.ndarray) -> dict | None:
+    """Probabilità di sovradattamento (Bailey, Borwein, López de Prado e Zhu, 2017), righe = periodi, colonne = regole.
+
+    Si divide la storia in tutte le metà possibili. In ognuna si sceglie la regola migliore e si guarda dove finisce
+    nell'altra metà: `pbo` è la quota di volte in cui cade nella metà peggiore. A caso vale circa 0,5.
+    """
+    m = np.asarray(blocchi, dtype=float)
+    if len(m) % 2:
+        m = m[1:]
+    s, n = m.shape
+    if s < 4 or n < 2 or not np.isfinite(m).all():
+        return None
+    sotto, perdite = [], []
+    for scelta in itertools.combinations(range(s), s // 2):
+        dentro = np.zeros(s, dtype=bool)
+        dentro[list(scelta)] = True
+        dopo = m[~dentro].mean(axis=0)
+        k = int(m[dentro].mean(axis=0).argmax())
+        rango = (dopo < dopo[k]).sum() + ((dopo == dopo[k]).sum() + 1) / 2
+        sotto.append(rango / (n + 1) <= 0.5)
+        perdite.append(dopo[k] <= 0)
+    return {"pbo": float(np.mean(sotto)), "in_perdita": float(np.mean(perdite)), "divisioni": len(sotto),
+            "blocchi": s, "regole": n}

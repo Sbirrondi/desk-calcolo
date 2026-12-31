@@ -99,6 +99,7 @@ def media_alla_seduta(prezzi: dict[date, float], seduta: date, n: int) -> float:
 def _storico(cartella: Path, oggi: date, simboli: set[str]):
     """Il pacchetto del lunedì può contenere la chiusura del venerdì."""
     prezzi = defaultdict(dict)
+    provvisori = defaultdict(set)
     regimi = {}
     file = sorted((cartella / "giornalieri").glob("*.json"))
     ultimo = cartella / "ultimo.json"
@@ -124,17 +125,21 @@ def _storico(cartella: Path, oggi: date, simboli: set[str]):
                 continue
             if seduta <= giorno:
                 prezzi[ticker][seduta] = valore
-    _aggiungi_storia_lunga(prezzi, cartella, oggi, simboli)
+                (provvisori[ticker].add if seduta == giorno else provvisori[ticker].discard)(seduta)
+    _aggiungi_storia_lunga(prezzi, cartella, oggi, simboli, provvisori=provvisori)
     return prezzi, regimi
 
 
 FILE_STORIA_LUNGA = Path("mercato") / "chiusure.json"
 
 
-def _aggiungi_storia_lunga(prezzi, cartella: Path, oggi: date, simboli: set[str], dati: dict | None = None) -> None:
+def _aggiungi_storia_lunga(prezzi, cartella: Path, oggi: date, simboli: set[str], dati: dict | None = None,
+                           provvisori: dict[str, set[date]] | None = None) -> None:
     """Riempie le sedute che l'archivio del mattino non ha con le chiusure non aggiustate del repo pubblico
     (`dati/mercato/chiusure.json`, ~2 anni): servono alle condizioni sulla media mobile. Le chiusure del mattino
-    restano quelle che fanno fede dove ci sono. Senza file locale, con `DESK_FONTE=pubblica` (ponte nel container)
+    restano quelle che fanno fede dove ci sono, tranne i `provvisori`: un prezzo datato lo stesso giorno del pacchetto
+    è preso a seduta aperta (petrolio 22/12: 81,35 $ al mattino, 84,34 $ in chiusura) e cede alla chiusura vera (B-321).
+    Senza file locale, con `DESK_FONTE=pubblica` (ponte nel container)
     o `DESK_STORIA_LUNGA=pubblica` (workflow della pagella) si legge dal raw del repo pubblico."""
     if dati is None:
         percorso = cartella / FILE_STORIA_LUNGA
@@ -157,7 +162,8 @@ def _aggiungi_storia_lunga(prezzi, cartella: Path, oggi: date, simboli: set[str]
                 seduta = date.fromisoformat(g)
             except ValueError:
                 continue
-            if seduta <= oggi and seduta not in prezzi[ticker] and isinstance(v, (int, float)) and v > 0 \
+            nuova = seduta not in prezzi[ticker] or seduta in (provvisori or {}).get(ticker, ())
+            if seduta <= oggi and nuova and isinstance(v, (int, float)) and v > 0 \
                     and math.isfinite(v):
                 prezzi[ticker][seduta] = float(v)
 
@@ -318,7 +324,7 @@ def _pagella(oggi: date, esiti: list[dict], attese: dict[str, str]) -> str:
         for e in esiti:
             gruppi["Totale"].append(e)
             for chiave, nome in (("autore", "Autore"), ("asset_class", "Asset class"), ("regime", "Regime")):
-                gruppi[f"{nome} · {e[chiave]}"].append(e)
+                gruppi[f"{nome} · {e.get(chiave) or 'n.d.'}"].append(e)
             if "approvata" in e:  # le righe prima del 13/12 non lo dicono
                 gruppi["Approvate dal PM" if e["approvata"] else "Solo proposte del desk"].append(e)
         for gruppo, campione in gruppi.items():
@@ -498,8 +504,10 @@ def aggiorna(config: Config, oggi: date | None = None) -> Path:
     scadute = [t for t in tutte if t.data_verifica and t.data_verifica <= oggi and (
         (t.stato in aperte and (t.stato != Stato.bozza or t.probabilita is not None))
         or (_chiusa_in_anticipo(t) and t.id not in esiti))]
-    # Le tesi aperte non ancora scadute entrano solo se lo stop è già stato toccato.
-    in_corso = [t for t in tutte if t not in scadute and t.id not in esiti and t.stato in aperte
+    # Le tesi non ancora scadute entrano solo se lo stop è già stato toccato. Vale anche per quelle già chiuse o
+    # invalidate, se lo stop è arrivato entro il giorno della chiusura: l'esito è certo e non aspetta la data (B-321).
+    in_corso = [t for t in tutte if t not in scadute and t.id not in esiti
+                and (t.stato in aperte or _chiusa_in_anticipo(t))
                 and t.probabilita is not None and t.data_verifica and t.data_verifica > oggi
                 and t.livelli.stop_tesi is not None]
     prezzi, regimi = _storico(config.cartella_dati, oggi, {t.ticker for t in scadute + in_corso})
@@ -508,7 +516,7 @@ def aggiorna(config: Config, oggi: date | None = None) -> Path:
     def rettificata(t: Tesi):
         return eventi_societari.rettifica(prezzi[t.ticker], eventi.get(t.ticker, []), t.aperta_il)
 
-    scadute += [t for t in in_corso if stop_toccato(t, rettificata(t)[0], oggi)]
+    scadute += [t for t in in_corso if stop_toccato(t, rettificata(t)[0], min(_chiusa_in_anticipo(t) or oggi, oggi))]
     for t in scadute:
         if Path(t.id).name != t.id or not registro.esiste(t.id) or registro.carica(t.id) != t:
             raise ValueError(f"File e ID della tesi non corrispondono: {t.id}")
@@ -562,7 +570,8 @@ def aggiorna(config: Config, oggi: date | None = None) -> Path:
                 registro.cambia_stato(t.id, Stato.chiusa, motivo, giorno=oggi)
             else:  # già chiusa: si annota l'esito senza cambiare lo stato
                 tesi = registro.carica(t.id)
-                tesi.diario.append(VoceDiario(data=oggi, nota=f"Previsione valutata alla data. {motivo}"))
+                quando = "subito, lo stop era già toccato" if tesi.data_verifica > oggi else "alla data"
+                tesi.diario.append(VoceDiario(data=oggi, nota=f"Previsione valutata {quando}. {motivo}"))
                 registro.salva(tesi)
 
     pagella = config.cartella_dati / "pagella" / f"{oggi}.md"

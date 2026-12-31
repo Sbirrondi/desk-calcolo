@@ -212,6 +212,19 @@ def test_top_cinque_per_strategia_e_distinzione_fra_scarti_e_mancanti():
     assert "costi doppi" in r["classifica"][-2]["motivi"][0]
 
 
+def test_scegliere_la_regola_migliore_del_passato():
+    # Sei regole, sei anni: una vince sempre, quindi la scelta sul passato regge. Una settima ha altre date ed esce.
+    def cella(nome, rendimenti, inizio=2015):
+        return {"strategia": nome, "mercato": "A", "barre": "giorno", "stat": {},
+                "finestre": [{"dal": f"{inizio + i}-01-02"} for i in range(len(rendimenti))],
+                "tbill": {"finestre": [{"rendimento_oos": r} for r in rendimenti]}}
+    celle = [cella(f"s{k}", [k / 100 + (-1) ** (i + k) / 1000 for i in range(6)]) for k in range(6)]
+    celle += [cella("altra", [9.0] * 6, inizio=1990), {"strategia": "x", "mercato": "A", "barre": "giorno", "motivo": "n"}]
+    s = graduatoria._scelta_sul_passato(celle)
+    assert s["mercati"] == 1 and s["pbo_mediana"] == 0 and s["per_mercato"]["A"]["regole"] == 6
+    assert graduatoria._scelta_sul_passato(celle[-1:]) is None
+
+
 def test_workflow_in_sincrono_con_la_matrice():
     workflow = Path(__file__).parents[1] / ".github/workflows/banco.yml"
     cfg = yaml.load(workflow.read_text(), Loader=yaml.BaseLoader)

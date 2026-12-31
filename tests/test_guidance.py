@@ -3,6 +3,8 @@
 import json
 from datetime import date
 
+import pytest
+
 from desk import guidance as gd
 
 VECCHIO = """<html><body><p>Third quarter revenue was $120.5 million, up 20%.</p>
@@ -71,3 +73,32 @@ def test_tabella_con_piu_meno():
     assert v["margine_lordo"]["basso"] == 86.0 and v["margine_lordo"]["alto"] == 88.0
     assert v["eps"]["basso"] == 42.15 and v["eps"]["alto"] == 44.15 and not v["eps"]["non_gaap"]
     assert v["ricavi"]["periodo"] == "second quarter of 2027"
+
+
+def test_il_blocco_dell_outlook_non_spezza_la_parola_million():
+    testo = "Outlook For the full year 2026, the Company expects revenue in the range of $480 million to $500 million."
+    v = gd.estrai(testo)["ricavi"]
+    assert (v["basso"], v["alto"]) == (480e6, 500e6)
+
+
+def test_un_risultato_sopra_la_guida_non_e_una_previsione_e_il_totale_batte_il_settore():
+    testo = ("This brought our consolidated revenue to $35.4 billion, up 97% and above our guidance of $34.8 billion. "
+             "For Q1, we forecast infrastructure software revenue to be $8.6 billion. "
+             "For Q1 2027, we expect consolidated revenue to grow to $38.7 billion.")
+    v = gd.estrai(testo)["ricavi"]
+    assert v["basso"] == 38.7e9 and v["periodo"] == "q1 2027"
+
+
+def test_periodi_non_letti_non_fanno_una_guida_alzata():
+    a, b = ({"ricavi": {"basso": x, "alto": x, "periodo": None}} for x in (76e9, 64e9))
+    assert gd.confronta(a, b) == {"ricavi": "periodo non letto"}
+    v = gd.estrai("We share our guidance today. Under our outlook, consolidated revenues were $127.6 billion, up 25%. "
+                  "We expect 4th quarter 2026 total revenue to be in the range of $73 to $76 billion.")["ricavi"]
+    assert v["alto"] == 76e9 and v["periodo"] == "4th quarter 2026"
+
+
+def test_piu_o_meno_in_percento_e_in_punti_base():
+    v = gd.estrai("For the fourth quarter, revenue is expected to be $130.0 billion, plus or minus 3%. "
+                  "For the fourth quarter, GAAP gross margin is expected to be 71.5%, plus or minus 50 basis points.")
+    assert (v["ricavi"]["basso"], v["ricavi"]["alto"]) == (pytest.approx(126.1e9), pytest.approx(133.9e9))
+    assert (v["margine_lordo"]["basso"], v["margine_lordo"]["alto"]) == (71.0, 72.0)
