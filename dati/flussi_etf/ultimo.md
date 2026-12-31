@@ -1,4 +1,4 @@
-# Flussi degli ETF · 2026-12-30
+# Flussi degli ETF · 2026-12-31
 
 Quote create o rimborsate, fonte State Street. Le settimane di scadenza trimestrale e di fine anno gonfiano i flussi di SPY per ragioni tecniche.
 
@@ -11,7 +11,7 @@ Quote create o rimborsate, fonte State Street. Le settimane di scadenza trimestr
 | small cap USA | SPSM | 2026-12-29 | -0,03% | -0,01 | -0,2 | normale | +0,9% (17) | +0,5% (16) | +0,7% |
 | sviluppati fuori USA | SPDW | 2026-12-29 | +0,00% | +0,00 | -0,5 | normale | -0,2% (43) | -0,4% (10) | +0,3% |
 | emergenti | SPEM | 2026-12-29 | +0,94% | +0,15 | +1,7 | normale | +0,0% (45) | -0,6% (18) | +0,4% |
-| oro | GLD | 2026-12-29 | -0,22% | -0,26 | -0,2 | normale | +0,7% (46) | +1,7% (41) | +0,8% |
+| oro | GLD | 2026-12-30 | -0,33% | -0,39 | -0,3 | normale | +0,7% (46) | +1,7% (41) | +0,8% |
 | Treasury lunghi | SPTL | 2026-12-29 | +0,88% | +0,10 | +0,5 | normale | +0,2% (36) | -0,7% (27) | +0,1% |
 | high yield | JNK | 2026-12-29 | +1,18% | +0,07 | +0,4 | normale | -0,2% (42) | -0,4% (50) | -0,1% |
 | T-bill (parcheggio) | BIL | 2026-12-29 | -2,49% | -1,34 | -1,4 | normale | +0,0% (40) | +0,0% (24) | -0,0% |

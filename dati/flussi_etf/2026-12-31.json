@@ -1,0 +1,262 @@
+{
+ "data": "2026-12-31",
+ "fonte": "State Street, file navhist",
+ "nota": "Quote create o rimborsate, fonte State Street. Le settimane di scadenza trimestrale e di fine anno gonfiano i flussi di SPY per ragioni tecniche.",
+ "fondi": {
+  "SPY": {
+   "mercato": "azioni USA",
+   "data": "2026-12-29",
+   "flusso_1g_pct": 0.17,
+   "flusso_5g_pct": -0.81,
+   "flusso_5g_mld": -6.43,
+   "z": -0.79,
+   "giudizio": "normale",
+   "patrimonio_mld": 787.9,
+   "indietro": false,
+   "sedute": 5179,
+   "dopo_estremi": {
+    "media_sempre": 0.79,
+    "entrate": {
+     "casi": 58,
+     "media": 0.76
+    },
+    "uscite": {
+     "casi": 39,
+     "media": 0.9
+    }
+   }
+  },
+  "XLK": {
+   "mercato": "tecnologia USA",
+   "data": "2026-12-29",
+   "flusso_1g_pct": -0.06,
+   "flusso_5g_pct": 0.66,
+   "flusso_5g_mld": 0.75,
+   "z": 0.52,
+   "giudizio": "normale",
+   "patrimonio_mld": 114.4,
+   "indietro": false,
+   "sedute": 5180,
+   "dopo_estremi": {
+    "media_sempre": 1.24,
+    "entrate": {
+     "casi": 43,
+     "media": 0.67
+    },
+    "uscite": {
+     "casi": 45,
+     "media": 0.96
+    }
+   }
+  },
+  "XLF": {
+   "mercato": "finanza USA",
+   "data": "2026-12-29",
+   "flusso_1g_pct": 0.15,
+   "flusso_5g_pct": -1.88,
+   "flusso_5g_mld": -0.95,
+   "z": -0.98,
+   "giudizio": "normale",
+   "patrimonio_mld": 49.4,
+   "indietro": false,
+   "sedute": 5176,
+   "dopo_estremi": {
+    "media_sempre": 0.46,
+    "entrate": {
+     "casi": 37,
+     "media": 0.51
+    },
+    "uscite": {
+     "casi": 46,
+     "media": 0.88
+    }
+   }
+  },
+  "XLE": {
+   "mercato": "energia USA",
+   "data": "2026-12-29",
+   "flusso_1g_pct": 0.06,
+   "flusso_5g_pct": 1.06,
+   "flusso_5g_mld": 0.41,
+   "z": 0.64,
+   "giudizio": "normale",
+   "patrimonio_mld": 39.5,
+   "indietro": false,
+   "sedute": 5173,
+   "dopo_estremi": {
+    "media_sempre": 0.64,
+    "entrate": {
+     "casi": 53,
+     "media": -0.68
+    },
+    "uscite": {
+     "casi": 44,
+     "media": 0.69
+    }
+   }
+  },
+  "SPSM": {
+   "mercato": "small cap USA",
+   "data": "2026-12-29",
+   "flusso_1g_pct": 0.07,
+   "flusso_5g_pct": -0.03,
+   "flusso_5g_mld": -0.01,
+   "z": -0.22,
+   "giudizio": "normale",
+   "patrimonio_mld": 15.3,
+   "indietro": false,
+   "sedute": 3392,
+   "dopo_estremi": {
+    "media_sempre": 0.72,
+    "entrate": {
+     "casi": 17,
+     "media": 0.91
+    },
+    "uscite": {
+     "casi": 16,
+     "media": 0.48
+    }
+   }
+  },
+  "SPDW": {
+   "mercato": "sviluppati fuori USA",
+   "data": "2026-12-29",
+   "flusso_1g_pct": 0.0,
+   "flusso_5g_pct": 0.0,
+   "flusso_5g_mld": 0.0,
+   "z": -0.46,
+   "giudizio": "normale",
+   "patrimonio_mld": 40.6,
+   "indietro": false,
+   "sedute": 4956,
+   "dopo_estremi": {
+    "media_sempre": 0.29,
+    "entrate": {
+     "casi": 43,
+     "media": -0.19
+    },
+    "uscite": {
+     "casi": 10,
+     "media": -0.37
+    }
+   }
+  },
+  "SPEM": {
+   "mercato": "emergenti",
+   "data": "2026-12-29",
+   "flusso_1g_pct": 0.0,
+   "flusso_5g_pct": 0.94,
+   "flusso_5g_mld": 0.15,
+   "z": 1.7,
+   "giudizio": "normale",
+   "patrimonio_mld": 15.7,
+   "indietro": false,
+   "sedute": 4978,
+   "dopo_estremi": {
+    "media_sempre": 0.36,
+    "entrate": {
+     "casi": 45,
+     "media": 0.01
+    },
+    "uscite": {
+     "casi": 18,
+     "media": -0.59
+    }
+   }
+  },
+  "GLD": {
+   "mercato": "oro",
+   "data": "2026-12-30",
+   "flusso_1g_pct": -0.11,
+   "flusso_5g_pct": -0.33,
+   "flusso_5g_mld": -0.39,
+   "z": -0.33,
+   "giudizio": "normale",
+   "patrimonio_mld": 118.1,
+   "indietro": false,
+   "sedute": 5603,
+   "dopo_estremi": {
+    "media_sempre": 0.85,
+    "entrate": {
+     "casi": 46,
+     "media": 0.72
+    },
+    "uscite": {
+     "casi": 41,
+     "media": 1.73
+    }
+   }
+  },
+  "SPTL": {
+   "mercato": "Treasury lunghi",
+   "data": "2026-12-29",
+   "flusso_1g_pct": 0.15,
+   "flusso_5g_pct": 0.88,
+   "flusso_5g_mld": 0.1,
+   "z": 0.51,
+   "giudizio": "normale",
+   "patrimonio_mld": 11.7,
+   "indietro": false,
+   "sedute": 4929,
+   "dopo_estremi": {
+    "media_sempre": 0.06,
+    "entrate": {
+     "casi": 36,
+     "media": 0.22
+    },
+    "uscite": {
+     "casi": 27,
+     "media": -0.68
+    }
+   }
+  },
+  "JNK": {
+   "mercato": "high yield",
+   "data": "2026-12-29",
+   "flusso_1g_pct": 0.29,
+   "flusso_5g_pct": 1.18,
+   "flusso_5g_mld": 0.07,
+   "z": 0.44,
+   "giudizio": "normale",
+   "patrimonio_mld": 6.3,
+   "indietro": false,
+   "sedute": 4800,
+   "dopo_estremi": {
+    "media_sempre": -0.14,
+    "entrate": {
+     "casi": 42,
+     "media": -0.16
+    },
+    "uscite": {
+     "casi": 50,
+     "media": -0.39
+    }
+   }
+  },
+  "BIL": {
+   "mercato": "T-bill (parcheggio)",
+   "data": "2026-12-29",
+   "flusso_1g_pct": -0.72,
+   "flusso_5g_pct": -2.49,
+   "flusso_5g_mld": -1.34,
+   "z": -1.36,
+   "giudizio": "normale",
+   "patrimonio_mld": 52.4,
+   "indietro": false,
+   "sedute": 4931,
+   "dopo_estremi": {
+    "media_sempre": -0.0,
+    "entrate": {
+     "casi": 40,
+     "media": 0.0
+    },
+    "uscite": {
+     "casi": 24,
+     "media": 0.01
+    }
+   }
+  }
+ },
+ "per_il_brief": [],
+ "errori": {}
+}

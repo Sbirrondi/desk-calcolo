@@ -1,9 +1,9 @@
-# Calendario della settimana (dal 2026-12-30)
+# Calendario della settimana (dal 2026-12-31)
 
 ## Trimestrali (book, tesi, watchlist)
-- 2027-01-06: STZ, EPS atteso 2.72007
+- 2027-01-06: STZ, EPS atteso 2.71771
 - 2027-01-12: CNXC, EPS atteso 2.92
-- 2027-01-12: DAL, EPS atteso 1.393
+- 2027-01-12: DAL, EPS atteso 1.38248
 - 2027-01-14: TSM, EPS atteso 5.1641
 - 2027-01-15: UNH, EPS atteso 2.40127
 - 2027-01-16: HDB, EPS atteso 0.415
@@ -50,7 +50,7 @@
 - 2027-02-03: ALGN, EPS atteso 3.04843
 - 2027-02-03: CRNC, EPS atteso 0.0575
 - 2027-02-03: DSY.PA, EPS atteso 0.43379
-- 2027-02-03: GOOGL, EPS atteso 3.24875
+- 2027-02-03: GOOGL, EPS atteso 3.24937
 - 2027-02-03: LLY, EPS atteso 11.26167
 - 2027-02-03: NOVO-B.CO, EPS atteso 4.43707
 - 2027-02-03: NVO, EPS atteso 4.90825
@@ -87,7 +87,7 @@
 - 2027-02-10: BFF.MI
 - 2027-02-10: BLBD, EPS atteso -0.14683
 - 2027-02-10: BSX, EPS atteso 0.77516
-- 2027-02-10: FISV, EPS atteso 1.89795
+- 2027-02-10: FISV, EPS atteso 1.89704
 - 2027-02-10: GILT, EPS atteso 0.125
 - 2027-02-10: GMAB
 - 2027-02-10: HEIA.AS, EPS atteso 14.3
@@ -97,8 +97,9 @@
 - 2027-02-10: VCISY
 - 2027-02-10: VRT, EPS atteso 2.28833
 - 2027-02-11: ADYEN.AS
+- 2027-02-11: ALNY, EPS atteso 2.44123
 - 2027-02-11: AMAT, EPS atteso 4.36824
-- 2027-02-11: COIN, EPS atteso -0.09809
+- 2027-02-11: COIN, EPS atteso -0.08323
 - 2027-02-11: EL.PA
 - 2027-02-11: ES, EPS atteso 1.12687
 - 2027-02-11: FAGR.BR
@@ -201,7 +202,7 @@
 - 2027-03-05: DHL.DE, EPS atteso 1.13804
 - 2027-03-08: ZIM, EPS atteso 5.66
 - 2027-03-09: G.MI
-- 2027-03-09: HUCK, EPS atteso 0.035
+- 2027-03-09: HUCK, EPS atteso 0.04
 - 2027-03-10: CREX
 - 2027-03-10: RHM.DE, EPS atteso 16.08473
 - 2027-03-11: ADBE, EPS atteso 7.32007
@@ -221,12 +222,14 @@
 - 2027-03-25: DMP.DE
 - 2027-03-25: ILM1.DE
 - 2027-03-25: IRE.MI
+- 2027-03-25: JSE.L
 - 2027-03-25: KTN.DE
 - 2027-03-25: TRN.MI, EPS atteso 0.13373
 - 2027-03-25: VU.PA
 - 2027-03-25: WSU.DE
 - 2027-03-26: DIA.MI, EPS atteso 1.145
 - 2027-03-30: FDS, EPS atteso 4.88653
+- 2027-03-31: BZU.MI
 
 ## Dati macro (USD ed EUR, impatto alto e medio; ora di New York)
-- 2026-12-30 14:00 USD FOMC Meeting Minutes (alto)
+- Nessun dato disponibile.

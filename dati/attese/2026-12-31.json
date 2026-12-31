@@ -1,0 +1,15 @@
+{
+ "data": "2026-12-31",
+ "creato": "2026-12-31T04:32Z",
+ "lista_crisi": {
+  "seduta": "2026-12-30",
+  "spy": 729.61,
+  "massimo_252": 779.09,
+  "calo": 0.0635,
+  "soglia": 0.2,
+  "armato": true,
+  "ultimo_segnale": null,
+  "scatta_oggi": false
+ },
+ "righe_brief": []
+}
