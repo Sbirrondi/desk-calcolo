@@ -10,7 +10,8 @@ pubblici girano nel repo pubblico, ogni mattina prima del brief, e il desk priva
   solite cartelle di `dati/` e l'indice `dati/mattino/indice.json` con i file da riportare.
 - `importa(config)` (repo privato, `desk mattino-importa`): scarica dal raw di GitHub i file dell'indice nelle stesse
   cartelle di `dati/`, poi rimette le parti personali che nel pubblico non ci sono: l'effetto dei cambi sul book
-  (dal pacchetto `dati/ultimo.json`) e le etichette book/tesi del calendario.
+  (dal pacchetto `dati/ultimo.json`) e le etichette book/tesi del calendario. Riprende anche i file datati dei giorni
+  saltati dal privato (`giorni_saltati`, B-322).
 
 Nel pubblico non c'è il book: il controllo delle parole di `strumenti/calcolo_pubblico.py` lo garantisce.
 """
@@ -18,8 +19,9 @@ from __future__ import annotations
 
 import json
 import re
+import urllib.error
 import urllib.request
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from typing import Callable
 
@@ -30,6 +32,7 @@ INDICE = "dati/mattino/indice.json"
 CARTELLE = ("macro", "banche_centrali", "fx", "materie_prime", "materie", "calendario", "aste", "stime", "cuscinetto",
             "ampiezza", "crypto", "flussi_etf", "geopolitica", "depositi", "attese", "fondamentali")
 GIORNI_CONTI = 90
+GIORNI_RECUPERO = 14  # quanto indietro si cercano i giorni saltati
 DATATO = re.compile(r"^\d{4}-\d{2}-\d{2}\.json$")
 
 
@@ -312,6 +315,64 @@ def rifinisci(config: Config) -> list[str]:
     return fatti
 
 
+def giorni_saltati(config: Config, ind: dict, base: str, http: Callable[[str], bytes]) -> tuple[dict, dict[str, str]]:
+    """Dopo un fermo del privato riprende i JSON datati che il pubblico ha tenuto (B-322).
+
+    Per ogni cartella con un file datato nell'indice cerca i giorni mancanti fra il primo presente negli ultimi
+    `GIORNI_RECUPERO` giorni e quello dell'indice. Non tocca i file già scritti né gli `ultimo.*`; i file ripresi
+    portano `recuperato_il`, perché quel giorno il desk non li ha guardati. Le fotografie delle tesi
+    (`dati/istantanee/`) non si ricostruiscono. Restituisce ({"ripresi": {giorno: [cartelle]}, "persi": [giorni]}, errori):
+    «perso» è un giorno che il pubblico non ha in nessuna cartella."""
+    ripresi: dict[str, list[str]] = {}
+    cercati: set[str] = set()
+    errori: dict[str, str] = {}
+    for rel in ind.get("file") or []:
+        if not _sicuro(rel) or not DATATO.match(Path(rel).name):
+            continue
+        cartella, fine = Path(rel).parts[1], date.fromisoformat(Path(rel).stem)
+        presenti = {f.stem for f in (config.radice / rel).parent.glob("????-??-??.json")}
+        inizio = (fine - timedelta(days=GIORNI_RECUPERO)).isoformat()
+        prima = [g for g in presenti if inizio <= g < fine.isoformat()]
+        if not prima:  # cartella nuova: non c'è un archivio da completare
+            continue
+        g = date.fromisoformat(min(prima)) + timedelta(days=1)
+        while g < fine:
+            nome = g.isoformat()
+            if nome not in presenti:
+                cercati.add(nome)
+                try:
+                    dati = json.loads(http(f"{base}dati/{cartella}/{nome}.json").decode("utf-8"))
+                    if isinstance(dati, dict):
+                        dati["recuperato_il"] = date.today().isoformat()
+                    (config.radice / rel).with_name(f"{nome}.json").write_text(
+                        json.dumps(dati, ensure_ascii=False, indent=1), encoding="utf-8")
+                    ripresi.setdefault(nome, []).append(cartella)
+                except urllib.error.HTTPError as e:
+                    if e.code != 404:  # 404: il pubblico quel giorno non l'ha scritto
+                        errori[f"{cartella} del {nome}"] = f"HTTP {e.code}"
+                except Exception as e:  # noqa: BLE001 - si ritenta domattina
+                    errori[f"{cartella} del {nome}"] = f"{type(e).__name__}: {e}"[:300]
+            g += timedelta(days=1)
+    dubbi = {k[-10:] for k in errori}
+    return {"ripresi": dict(sorted(ripresi.items())), "persi": sorted(cercati - set(ripresi) - dubbi)}, errori
+
+
+def saltati_md(saltati: dict) -> str:
+    """Una riga su cosa è tornato e cosa è perso; i fine settimana senza dati si dicono solo quando qualcosa è tornato."""
+    def giorno(g: str) -> str:
+        return f"{date.fromisoformat(g):%d/%m}"
+
+    ripresi = saltati.get("ripresi") or {}
+    persi = [g for g in saltati.get("persi") or [] if ripresi or date.fromisoformat(g).weekday() < 5]
+    parti = []
+    if ripresi:
+        parti.append("tornati " + ", ".join(f"{giorno(g)} ({len(c)} cartell{'a' if len(c) == 1 else 'e'})"
+                                             for g, c in ripresi.items()))
+    if persi:
+        parti.append("assenti anche nel pubblico " + ", ".join(map(giorno, persi)))
+    return f"Giorni saltati: {'; '.join(parti)}" if parti else ""
+
+
 def importa(config: Config, base: str = URL_BASE, http: Callable[[str], bytes] = _http) -> dict:
     ind = json.loads(http(base + INDICE).decode("utf-8"))
     scritti, saltati = [], []
@@ -323,14 +384,12 @@ def importa(config: Config, base: str = URL_BASE, http: Callable[[str], bytes] =
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(http(base + rel))
         scritti.append(rel)
-    rifiniti, errori = rifinisci(config), dict(ind.get("errori") or {})
-    if "dati/fondamentali/ultimo.json" in scritti:  # B-265: schede delle società con una tesi, che sono private
-        try:
-            from . import societa
-            fatte = societa.dal_pubblico(config, json.loads(http(base + "dati/mercato/chiusure.json").decode("utf-8")))
-            rifiniti.append(f"schede di {len(fatte)} società")
-        except Exception as e:  # noqa: BLE001 - il brief va avanti con le schede di ieri
-            errori["schede delle società"] = f"{type(e).__name__}: {e}"[:300]
+    saltati_giorni, cadute_giorni = giorni_saltati(config, ind, base, http)
+    rifiniti, errori = rifinisci(config), dict(ind.get("errori") or {}) | cadute_giorni
+    try:
+        chiusure = json.loads(http(base + "dati/mercato/chiusure.json").decode("utf-8"))
+    except Exception as e:  # noqa: BLE001 - restano le fonti di ieri, con la loro data
+        chiusure, errori["chiusure pubbliche"] = None, f"{type(e).__name__}: {e}"[:300]
     try:  # B-266: fuori dall'indice, perché si scaricano solo i titoli con i conti cambiati
         from . import bilanci
         nuovi = bilanci.importa(config, base, http)
@@ -338,8 +397,58 @@ def importa(config: Config, base: str = URL_BASE, http: Callable[[str], bytes] =
             rifiniti.append(f"bilanci di {len(nuovi)} società")
     except Exception as e:  # noqa: BLE001 - restano i conti già riportati
         errori["bilanci"] = f"{type(e).__name__}: {e}"[:300]
+    if "dati/fondamentali/ultimo.json" in scritti:  # B-302: dopo i bilanci e prima delle schede, che copiano il flusso
+        try:
+            from . import flusso_cassa  # solo nel privato
+            rifiniti.append(f"flusso di cassa dai conti di {len(flusso_cassa.scrivi(config.cartella_dati))} società")
+        except Exception as e:  # noqa: BLE001 - l'Hub non mostra la stima di Yahoo al posto dei conti
+            errori["flusso di cassa"] = f"{type(e).__name__}: {e}"[:300]
+    if "dati/fondamentali/ultimo.json" in scritti:  # B-287: prima delle schede, che copiano la data
+        try:
+            from . import calendario_conti  # solo nel privato
+            file = sorted((config.cartella_dati / "calendario").glob("????-??-??.json"))
+            cal = json.loads(file[-1].read_text(encoding="utf-8")) if file else {}
+            passate = calendario_conti.correggi_profili(config.cartella_dati, cal, date.today())
+            if passate:
+                rifiniti.append(f"data dei prossimi conti di {len(passate)} società")
+        except Exception as e:  # noqa: BLE001 - restano le date di Yahoo
+            errori["date dei conti"] = f"{type(e).__name__}: {e}"[:300]
+    if chiusure and "dati/fondamentali/ultimo.json" in scritti:  # B-272: prima delle schede, che copiano i multipli
+        try:
+            from . import adr, multipli_valuta  # solo nel privato, come le schede
+            corretti = multipli_valuta.correggi_file(config.cartella_dati, chiusure, adr.leggi(config.radice))
+            if corretti:
+                rifiniti.append(f"multipli di {len(corretti)} società (altra valuta o valore d'impresa impossibile)")
+            stime = multipli_valuta.valute_stime(config.cartella_dati, chiusure)
+            if stime:
+                rifiniti.append(f"valuta dell'utile atteso di {len(stime)} società")
+        except Exception as e:  # noqa: BLE001 - restano i multipli di Yahoo
+            errori["multipli in altra valuta"] = f"{type(e).__name__}: {e}"[:300]
+    if chiusure and "dati/fondamentali/ultimo.json" in scritti:  # B-265: schede delle società con una tesi, che sono private
+        try:
+            from . import societa
+            fatte = societa.dal_pubblico(config, chiusure)
+            rifiniti.append(f"schede di {len(fatte)} società")
+        except Exception as e:  # noqa: BLE001 - il brief va avanti con le schede di ieri
+            errori["schede delle società"] = f"{type(e).__name__}: {e}"[:300]
+    try:  # B-288: dopo i bilanci, che dicono da dove viene l'utile
+        from . import utile_ricorrente  # solo nel privato
+        gonfiati = utile_ricorrente.scrivi(config.cartella_dati)
+        if gonfiati:
+            rifiniti.append(f"P/E con utili fuori dalla gestione: {len(gonfiati)} società")
+    except Exception as e:  # noqa: BLE001 - i profili restano come sono
+        errori["utili fuori dalla gestione"] = f"{type(e).__name__}: {e}"[:300]
+    from . import sensori_pubblici  # B-270: prima di `rifai`, che legge le quote Polymarket di oggi
+    riportate, cadute = sensori_pubblici.importa(config, base, http)
+    rifiniti += riportate
+    errori |= cadute
+    if chiusure:  # B-269: mappa, mosse e allerte giravano solo nelle Actions private
+        from . import fonti_ferme  # nel repo pubblico il modulo non c'è: lì `importa` non si usa
+        rifatte, cadute = fonti_ferme.rifai(config, chiusure)
+        rifiniti += rifatte
+        errori |= cadute
     from .indice_corse import importa as importa_corse
 
     corse = importa_corse(config.radice, base, http)  # B-166: esito di ogni workflow pubblico per l'Hub
     return {"data": ind.get("data"), "scritti": scritti, "saltati": saltati, "errori": errori,
-            "rifiniti": rifiniti, "corse": len(corse["corse"])}
+            "rifiniti": rifiniti, "corse": len(corse["corse"]), "giorni_saltati": saltati_giorni}

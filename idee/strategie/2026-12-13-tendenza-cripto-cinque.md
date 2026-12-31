@@ -26,15 +26,6 @@ dal: 2017-11-10
 ## Cosa la smentirebbe
 Sharpe non migliore della versione a due monete o drawdown oltre il 70%.
 
-
-
-## Ripasso del 23/12/2026 (filtro aggiuntivo e correzione per il caso)
-
-**NON DISTINGUIBILE DAL CASO.** L'esito sopra resta valido com'era: questo ripasso si aggiunge, non lo sostituisce.
-- **Dopo tasse e costi, con 1.000 €:** 19,4% l'anno dal 2019-09-06, con circa 22,5 ordini l'anno a 2,19 €. SPY tenuto fa 12,3%, SPY a pari rischio 24,8%. Filtro aggiuntivo: non passato.
-- **Contro il caso:** il rapporto d'informazione contro SPY a pari rischio è 0,08. Per distinguerlo dal caso su circa 300 varianti servirebbe almeno 1,07.
-- Calcolo: `calcoli/2026-12-23-ripasso-promosse/`, nota `analisi/claude/2026-12-23-ripasso-promosse.md`.
-
 ## Backtest (2026-12-23, `desk backtest`)
 
 **Verdetto: PROMOSSA** · supera tutte le soglie.
@@ -88,3 +79,19 @@ Storico settimanale ricostruito al 2026-12-23, soggetto a revisioni. Per ogni se
 - Costi doppi: Sharpe fuori campione 0,82 (con i costi normali 0,86).
 - Costo di pareggio: il rendimento composto fuori campione si azzera a 452,28 pb per unità scambiata (la scheda ne usa 30 pb, margine 15,1 volte); parametri scelti fissi, tasso zero, costi nella valuta del titolo (il cambio EUR non è incluso).
 - Sharpe deflazionato contando i 385 tentativi di tutto il desk: 0,98 (informativo: il verdetto usa i tentativi del file).
+
+## Ripasso del 23/12/2026 (filtro aggiuntivo e correzione per il caso)
+
+**NON DISTINGUIBILE DAL CASO.** L'esito sopra resta valido com'era: questo ripasso si aggiunge, non lo sostituisce.
+- **Dopo tasse e costi, con 1.000 €:** 19,4% l'anno dal 2019-09-06, con circa 22,5 ordini l'anno a 2,19 €. SPY tenuto fa 12,3%, SPY a pari rischio 24,8%. Filtro aggiuntivo: non passato.
+- **Contro il caso:** il rapporto d'informazione contro SPY a pari rischio è 0,08. Per distinguerlo dal caso su circa 300 varianti servirebbe almeno 1,07.
+- Calcolo: `calcoli/2026-12-23-ripasso-promosse/`, nota `analisi/claude/2026-12-23-ripasso-promosse.md`.
+
+## Controllo del 30/12/2026: monete scelte senza il senno di poi
+
+**NON REPLICARE.** L'elenco di questa scheda è scelto oggi: BTC, ETH, XRP, LTC e ADA. Con le cinque monete più scambiate di ogni mese, conosciute allora, e costi di 50 pb per lato:
+- dal 6/9/2019 lo Sharpe scende da 0,90 a 0,49 e il calo massimo passa da −45% a −67%;
+- dal 2022 lo Sharpe è −0,06, con −7,7% l'anno (con le monete della scheda 0,07 e −3,2%).
+
+La regola limita i cali rispetto a tenere, ma dal 2022 non guadagna. La simulazione continua con le sue soglie. Calcolo: `calcoli/2026-12-30-tendenza-cripto/`, nota
+`analisi/claude/2026-12-30-tendenza-cripto-verdetto.md`.

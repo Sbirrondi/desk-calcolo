@@ -26,7 +26,7 @@ import json
 import math
 import re
 from dataclasses import dataclass, field
-from datetime import date, datetime, time, timedelta
+from datetime import date, datetime, time, timedelta, timezone
 from zoneinfo import ZoneInfo
 from pathlib import Path
 from statistics import NormalDist
@@ -774,6 +774,30 @@ def _cripto(ticker: str) -> bool:
     return ticker.endswith("-USD")
 
 
+FUTURE = re.compile(r"(=F|\.(CMX|NYM|CBT|CME))$")
+
+
+def _future(ticker: str) -> bool:
+    return bool(FUTURE.search(ticker))
+
+
+def senza_seduta_aperta(ticker: str, giornaliere: pd.Series, adesso: datetime) -> pd.Series:
+    """Alle 18:00 di New York i future aprono la seduta del giorno dopo, ma fino a mezzanotte Yahoo scrive quel prezzo
+    nella barra del giorno appena finito. Il 31/12/2026 alle 04:23 UTC il rame del 30/12 valeva 6,41 $ invece di 5,48:
+    il dazio era arrivato a seduta chiusa. In quelle ore la barra si toglie e il rammendo la rifà dalle orarie."""
+    ny = adesso.astimezone(ZoneInfo("America/New_York"))
+    if not _future(ticker) or ny.hour < 18 or not len(giornaliere):
+        return giornaliere
+    return giornaliere[[g.date() != ny.date() for g in giornaliere.index]]
+
+
+def senza_sera(ticker: str, orarie: pd.Series) -> pd.Series:
+    """Barre orarie dei future (ora di New York) senza quelle dalle 17:00 in poi: sono già la seduta dopo."""
+    if not _future(ticker) or not len(orarie):
+        return orarie
+    return orarie[pd.DatetimeIndex(orarie.index).hour < 17]
+
+
 def _segna_stimate(ticker: str, c: pd.Series) -> None:
     date = c.attrs.get("rammendate") or []
     if date:
@@ -791,14 +815,17 @@ def rammenda_yahoo(ticker: str, c: pd.Series, forza: bool = False) -> pd.Series:
     oggi = pd.Timestamp.now(tz="UTC").tz_localize(None).normalize()
     if _cripto(ticker):
         c = c[c.index < oggi]
+    elif _future(ticker):  # dalle 18:00 di New York la seduta di oggi è finita e comincia quella di domani
+        oggi = (pd.Timestamp.now(tz="America/New_York") + pd.Timedelta(hours=6)).tz_localize(None).normalize()
     try:
         h = yf.download(ticker, period="10d", interval="60m", auto_adjust=True, progress=False)
         o = h["Close"].iloc[:, 0] if isinstance(h["Close"], pd.DataFrame) else h["Close"]
         idx = pd.to_datetime(o.index)
         if idx.tz is not None:
-            idx = (idx.tz_convert("UTC") if _cripto(ticker) else idx).tz_localize(None)
+            idx = (idx.tz_convert("UTC") if _cripto(ticker) else
+                   idx.tz_convert("America/New_York") if _future(ticker) else idx).tz_localize(None)
         o.index = idx
-        c = rammenda_sedute(ticker, c, o, oggi)
+        c = rammenda_sedute(ticker, c, senza_sera(ticker, o), oggi)
     except Exception:  # noqa: BLE001 - senza orarie resta la serie giornaliera
         return c
     _segna_stimate(ticker, c)
@@ -823,7 +850,8 @@ def storico_yahoo(ticker: str, colonna: str = "Close", barre: str = "giorno") ->
     c.index = indice
     c = c.dropna()
     if barre == "giorno" and colonna == "Close":
-        c = rammenda_yahoo(ticker, c)
+        finite = senza_seduta_aperta(ticker, c, datetime.now(timezone.utc))
+        c = rammenda_yahoo(ticker, finite, forza=len(finite) < len(c))
     return c
 
 

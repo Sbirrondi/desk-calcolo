@@ -193,7 +193,8 @@ def con_ricavi(df: pd.DataFrame) -> pd.DataFrame:
     totale, operativi = riga("Total Revenue"), riga("Operating Revenue")
     if totale.notna().all():
         return df
-    pieno = totale.fillna(riga("Gross Profit") + riga("Cost Of Revenue"))
+    somma = riga("Gross Profit") + riga("Cost Of Revenue")
+    pieno = totale.fillna(somma.where(somma > 0))       # zero nelle holding (Exor) vuol dire voce non usata, non ricavi zero
     scarto = (operativi / pieno.where(pieno != 0) - 1).abs().dropna()
     if len(scarto) and (scarto <= SCARTO_RICAVI).all():
         pieno = pieno.fillna(operativi)

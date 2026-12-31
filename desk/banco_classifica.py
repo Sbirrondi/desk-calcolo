@@ -4,7 +4,7 @@ from collections import Counter, defaultdict
 from statistics import mean, median
 
 from .banco_prova import FINESTRE
-from .banco_stat import deflazionato
+from .banco_stat import deflazionato, sovradattamento
 from .banco_strategie import COSTI_PB, FREQUENZE
 
 SOGLIA_DSR = 0.95
@@ -91,6 +91,32 @@ def _confronto_tbill(gruppi, righe):
     return confronto
 
 
+def _scelta_sul_passato(celle, barre="giorno"):
+    """Per ogni mercato: chi sceglie la regola migliore del passato, dopo sta sopra o sotto la metà delle regole?
+
+    Usa le finestre fuori campione già calcolate, in eccesso sul T-bill, sui periodi comuni a quasi tutte le regole.
+    """
+    mercati = defaultdict(dict)
+    for x in celle:
+        if x.get("barre") == barre and "stat" in x and x.get("tbill"):
+            mercati[x["mercato"]][x["strategia"]] = {
+                f["dal"]: t["rendimento_oos"] for f, t in zip(x["finestre"], x["tbill"]["finestre"]) if f.get("dal")}
+    esiti = {}
+    for mercato, regole in mercati.items():
+        # Le poche regole con un calendario diverso escono, per non restringere i periodi di tutte le altre.
+        presenze = Counter(d for v in regole.values() for d in v)
+        comuni = sorted(d for d, n in presenze.items() if n >= .8 * len(regole))
+        regole = [v for v in regole.values() if all(d in v for d in comuni)]
+        esito = sovradattamento([[v[d] for v in regole] for d in comuni]) if comuni else None
+        if esito:
+            esiti[mercato] = esito
+    if not esiti:
+        return None
+    pbo = [x["pbo"] for x in esiti.values()]
+    return {"mercati": len(esiti), "pbo_mediana": median(pbo), "oltre_meta": mean(p > .5 for p in pbo),
+            "in_perdita": mean(x["in_perdita"] for x in esiti.values()), "per_mercato": esiti}
+
+
 def classifica(dati, celle):
     sharpe = [s for x in celle for s in x.get("prove_sharpe", []) if s is not None]
     gruppi = defaultdict(list)
@@ -106,6 +132,7 @@ def classifica(dati, celle):
     return {"data": dati["data"], "dati": dati, "costi_pb": COSTI_PB,
             "prove_dsr": len(sharpe), "finestre": FINESTRE,
             "classifica": righe, "prime_cinque": top, "celle": celle,
+            "scelta_sul_passato": _scelta_sul_passato(celle),
             "tbill": _confronto_tbill(gruppi, righe)}
 
 
@@ -169,6 +196,14 @@ def markdown(report):
             righe.append(f"- **{x['strategia']}** · " + ". ".join(x["motivi"]) + ".")
         if not casi:
             righe.append("Nessuna.")
+    s = report.get("scelta_sul_passato")
+    if s:
+        righe += ["", "## Scegliere la regola migliore del passato funziona?", "",
+                  f"Su {s['mercati']} mercati, chi avesse scelto la regola migliore in metà della storia si sarebbe "
+                  f"trovato nella metà peggiore delle regole nel {s['pbo_mediana']:.0%} dei casi (valore di mezzo; a caso "
+                  f"sarebbe circa il 50%) e in perdita rispetto al T-bill nel {s['in_perdita']:.0%}. Nel "
+                  f"{s['oltre_meta']:.0%} dei mercati la scelta è peggio del caso. Poche finestre annuali: la misura è "
+                  "indicativa e vale per l'insieme, non per un mercato solo."]
     righe += _tabella_tbill(report["tbill"])
     righe += ["", "## Come leggere la prova", "",
               f"- Finestre mobili, con {COSTI_PB} e {2*COSTI_PB} pb per unità scambiata a scelte fisse. "

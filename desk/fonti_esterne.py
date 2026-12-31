@@ -19,7 +19,7 @@ _ARCHIVIO = "https://api.github.com/repos/Sbirrondi/market-data-archive/releases
 _ERRORI = (OSError, HTTPException, ValueError, KeyError, TypeError, AttributeError, OverflowError)
 
 
-def _scarica(url: str, limite: int, token: str = "", *, binario: bool = False) -> bytes:
+def _scarica(url: str, limite: int, token: str = "", *, binario: bool = False, attesa: float | None = None) -> bytes:
     richiesta = Request(url, headers={
         "Accept": "application/octet-stream" if binario else "application/json",
         "User-Agent": "ai-desk",
@@ -27,7 +27,7 @@ def _scarica(url: str, limite: int, token: str = "", *, binario: bool = False) -
     if token:
         # GitHub reindirizza lo scaricamento degli asset su un altro host.
         richiesta.add_unredirected_header("Authorization", f"Bearer {token}")
-    with urlopen(richiesta, timeout=20 if binario else 5) as risposta:
+    with urlopen(richiesta, timeout=attesa or (20 if binario else 5)) as risposta:
         dati = risposta.read(limite + 1)
     if len(dati) > limite:
         raise ValueError("risposta esterna troppo grande")
@@ -68,6 +68,16 @@ def _archivia(payload: dict, oggi: date, ora: datetime, cartella: Path) -> None:
         pass
 
 
+def _storia(payload: dict, cartella_dati: Path) -> None:
+    """La storia dal 1996 per l'Hub (B-284). Se il cockpit cambia formato resta la copia di ieri, e il regime si legge lo stesso."""
+    try:
+        from . import storia_regime
+
+        storia_regime.salva(payload, cartella_dati)
+    except (*_ERRORI, ImportError, IndexError, StopIteration, ArithmeticError):
+        pass
+
+
 def regime(oggi: date, eta_massima: int, *, archivio: Path | None = None) -> dict:
     risultato = {"disponibile": False, "fonte": COCKPIT, "data": None, "eta_giorni": None}
     try:
@@ -91,6 +101,7 @@ def regime(oggi: date, eta_massima: int, *, archivio: Path | None = None) -> dic
         punteggio = _numero(tattico["punteggio"])
         if archivio is not None:
             _archivia(payload, oggi, ricevuto, archivio)
+            _storia(payload, archivio.parent)
         return {**risultato, "disponibile": True, "nome": nome,
                 "punteggio": punteggio,
                 "esposizione_pct": esposizione, "vol_attesa_pct": volatilita}

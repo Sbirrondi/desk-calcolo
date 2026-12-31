@@ -291,10 +291,49 @@ def _cmd_ingressi(args, config) -> int:
     return 0
 
 
+def _cmd_filone(args, config) -> int:
+    """B-205: segnali e registro del filone revisioni (lunedì), esiti alla 63ª seduta."""
+    import json
+
+    from . import filoni
+    from .mercato_pubblico import FontePubblica
+
+    if args.azione == "valuta":
+        print(filoni.testo_valuta(filoni.valuta(config.radice, FontePubblica().dati), filoni.carica(config.radice)["regola"]), end="")
+        return 0
+    f = config.cartella_dati / "stime" / "ultimo.json"
+    if not f.is_file():
+        print("Mancano le stime: prima `desk mattino-importa`.", file=sys.stderr)
+        return 1
+    dati = json.loads(f.read_text(encoding="utf-8"))
+    if not args.registra:
+        regola = filoni.carica(config.radice)["regola"]
+        print(filoni.testo_registro({"fermo": f"sola lettura, stime del {dati.get('data')}", "registrate": [], "saltate": {},
+                                     "segnali": filoni.segnali(dati.get("righe") or [], regola)}), end="")
+        return 0
+    esito = filoni.registra(config.radice, dati, FontePubblica().dati)
+    print(filoni.testo_registro(esito), end="")
+    return 1 if esito["fermo"] else 0
+
+
+def _cmd_previsioni_data(args, config) -> int:
+    """B-290: fissa le probabilità nuove delle previsioni a data e dice a che punto è il confronto con la regola."""
+    from . import previsioni_data
+
+    nuove = previsioni_data.fissa(config.radice)
+    d = previsioni_data.costruisci(config.radice, date.today())
+    if not d:
+        print("Nessuna previsione a data nei registri.")
+        return 1
+    print((f"Fissate {nuove} previsioni nuove.\n" if nuove else "") + previsioni_data.testo(d), end="")
+    return 1 if d["da_scrivere"] or d["errori"] else 0
+
+
 def _cmd_date_fda(args, config) -> int:
-    from . import date_fda
+    from . import date_fda, previsioni_data
 
     r = date_fda.aggiorna(config, date.today())
+    previsioni_data.fissa(config.radice)  # le previsioni nuove su banche e macro si fissano con le altre
     print(date_fda.testo(r), end="")
     return 1 if r["senza_esito"] else 0
 
@@ -371,7 +410,7 @@ def _cmd_mattino_importa(args, config) -> int:
     from datetime import date
 
     from . import catalizzatori
-    from .mattino_pubblico import importa
+    from .mattino_pubblico import importa, saltati_md
 
     esito = importa(config)
     if esito["scritti"]:
@@ -382,8 +421,13 @@ def _cmd_mattino_importa(args, config) -> int:
     from .hub_portafogli import aggiorna as portafogli_hub
 
     print(portafogli_hub(config))
+    from .pesi_storici import aggiorna as pesi_cambio
+
+    print(pesi_cambio(config))
     print(f"Mattino del {esito['data']} dal repo pubblico: {len(esito['scritti'])} file; "
           f"rifiniti: {', '.join(esito['rifiniti']) or 'niente'}")
+    if riga := saltati_md(esito.get("giorni_saltati") or {}):
+        print(riga)
     for k, v in esito["errori"].items():
         print(f"  errore nel pubblico, {k}: {v}")
     from . import mercato_pubblico as mp
@@ -425,6 +469,9 @@ def _cmd_hub_portafogli(args, config) -> int:
     from .hub_portafogli import genera
 
     print(f"Portafogli dell'Hub scritti in {genera(config)}")
+    from .pesi_storici import aggiorna as pesi_cambio
+
+    print(pesi_cambio(config))
     return 0
 
 
@@ -738,13 +785,68 @@ def _cmd_conti_date(args, config) -> int:
     import json
     from datetime import date
 
-    from .calendario_conti import date_da_confermare, date_md, impostazioni, piani
+    from .calendario_conti import (conti_nei_trade, date_da_confermare, date_delle_tesi, date_md, date_tesi_md, impostazioni,
+                                   note_dei_trade, piani)
+    from .tesi import Registro
 
     file = sorted((config.radice / "dati" / "calendario").glob("????-??-??.json"))
     cal = json.loads(file[-1].read_text(encoding="utf-8")) if file else {}
     p = impostazioni(config)
-    righe = date_da_confermare(piani(config.radice), cal, date.today(), p.get("alias"), int(p["piano_giorni"]))
+    pp, oggi, alias = piani(config.radice), date.today(), p.get("alias")
+    righe = date_da_confermare(pp, cal, oggi, alias, int(p["piano_giorni"]))
     print(date_md(righe, file[-1].stem if file else "(manca)"))
+    # B-287: le stesse date dentro le tesi e i trade su carta
+    tesi = date_delle_tesi([t.model_dump(mode="json") for t in Registro(config.cartella_tesi).tutte()], pp, cal, oggi, alias)
+    try:
+        trade = json.loads((config.cartella_dati / "paper" / "trade.json").read_text(encoding="utf-8")).get("strategie") or []
+    except (OSError, ValueError):
+        trade = []
+    note = note_dei_trade(config.radice, trade)
+    print(date_tesi_md(tesi, conti_nei_trade(trade, note, pp, cal, oggi, alias)), end="")
+    return 0
+
+
+def _cmd_utili_gonfiati(args, config) -> int:
+    from . import utile_ricorrente as ur
+
+    ur.scrivi(config.cartella_dati)
+    print(ur.in_markdown(ur.leggi(config.cartella_dati)), end="")
+    return 0
+
+
+def _cmd_date_spostate(args, config) -> int:
+    from datetime import date
+
+    from . import date_spostate as ds
+    from .calendario_conti import piani
+
+    foto = ds.leggi(config.radice / "dati" / "calendario", date.today(), args.giorni)
+    ultima = foto[max(foto)] if foto else {}
+    con_tesi = {str(e.get("ticker", "")).upper() for e in ultima.get("trimestrali") or [] if e.get("con_tesi")}
+    print(ds.in_markdown(ds.spostate(foto, piani(config.radice)), sorted(foto), con_tesi), end="")
+    return 0
+
+
+def _cmd_settimane(args, config) -> int:
+    from datetime import date
+
+    from . import settimane
+
+    print(settimane.in_markdown(settimane.carica(config.radice / "config" / "esercizi_settimane.yaml"), date.today(), args.ticker), end="")
+    return 0
+
+
+def _cmd_storico_guide(args, config) -> int:
+    from datetime import date
+
+    from . import storico_guide as sg
+
+    voci = sg.carica(config.radice / "config" / "storico_guide.yaml")
+    print(sg.in_markdown(voci, args.ticker), end="")
+    if not args.ticker:
+        mancano = sg.da_fare(sg.conti_dei_piani(config.radice / "agenti" / "conti"), voci, date.today())
+        print(f"\nPiani con un numero sulla guida e nessuno storico: {len(mancano)}. "
+              + ", ".join(f"{t} {d.day}/{d.month}" for d, t in mancano[:20]) + (", …" if len(mancano) > 20 else ""))
     return 0
 
 
@@ -817,14 +919,29 @@ def _cmd_livelli(args, config) -> int:
     from datetime import date as _date
 
     from . import backtest as bt
-    from .livelli import esamina, in_markdown
+    from .livelli import esamina, in_markdown, indice_coppia
 
-    if args.csv:
+    nome, extra = args.ticker, {}
+    if args.coppia:  # B-286: livelli sull'indice della coppia, come nei blocchi ```paper```
+        if args.csv or args.prezzo is not None:
+            print("Con --coppia i livelli sono sull'indice (100 = ultima chiusura): niente --prezzo, e --csv-dir al "
+                  "posto di --csv.", file=sys.stderr)
+            return 2
+        cartella = Path(args.csv_dir) if args.csv_dir else None
+        gambe = [bt.storico_csv(cartella / f"{t}.csv") if cartella else bt.storico_yahoo(t)
+                 for t in (args.ticker, args.coppia)]
+        c, nome, extra = indice_coppia(*gambe, args.beta), f"{args.ticker}/{args.coppia}", {"togli_rumore": True}
+        fonte = (f"indice della coppia (100 = ultima chiusura, beta {args.beta:g}) da "
+                 f"{'CSV' if cartella else 'Yahoo Finance, chiusure giornaliere rettificate'}; i costi per lato sono sul "
+                 "lordo, quindi coprono le quattro operazioni; il prestito dello short non è compreso")
+    elif args.csv or args.csv_dir:
+        args.csv = args.csv or str(Path(args.csv_dir) / f"{args.ticker}.csv")
         c, fonte = bt.storico_csv(Path(args.csv)), f"CSV {Path(args.csv).name}"
     else:  # pragma: no cover - rete
         c, fonte = bt.storico_yahoo(args.ticker), "Yahoo Finance, chiusure giornaliere rettificate"
-    e = esamina(c, args.ticker, stop=args.stop, obiettivo=args.obiettivo, scadenza=_date.fromisoformat(args.scadenza),
-                prezzo=args.prezzo, spinta=args.spinta, costi_bps=args.costi_bps, percorsi=args.percorsi, fonte=fonte)
+    e = esamina(c, nome, stop=args.stop, obiettivo=args.obiettivo, scadenza=_date.fromisoformat(args.scadenza),
+                prezzo=args.prezzo, spinta=args.spinta, costi_bps=args.costi_bps, percorsi=args.percorsi, fonte=fonte,
+                **extra)
     print(json.dumps(e, ensure_ascii=False, indent=2) if args.json else in_markdown(e))
     return 0
 
@@ -876,6 +993,69 @@ def _cmd_coda_tesi(args, config) -> int:
 def _cmd_guidance(args, config) -> int:
     from .guidance import raccogli
     print(raccogli(config, scrivi=not args.prova), end="")
+    return 0
+
+
+def _cmd_lettore_conti(args, config) -> int:
+    """B-320: che cosa è cambiato nel testo dei conti, e il voto della squadra dopo averlo letto."""
+    import json
+    from datetime import date
+    from pathlib import Path
+
+    from . import lettore_conti as lc
+    from . import voto_conti as vc
+
+    def documento(origine: str, data: str | None) -> dict:
+        percorso, _, url = origine.partition("=")  # file=https://fonte
+        return {"dati": Path(percorso).read_bytes(), "data": data, "url": url or None}
+
+    try:
+        if args.misura:
+            f = config.cartella_dati / "mercato" / "chiusure.json"
+            simboli = json.loads(f.read_text(encoding="utf-8")).get("simboli", {}) if f.is_file() else {}
+            print(vc.misura(vc.leggi(config.cartella_dati), simboli))
+            return 0
+        if args.voto is not None:
+            if len(args.ticker) != 1 or not args.data:
+                raise ValueError("per il voto servono un solo titolo e --data dei conti")
+            print(vc.registra(config.cartella_dati, args.ticker[0], date.fromisoformat(args.data), args.voto,
+                              args.perche or "", args.autore, args.sorpresa))
+            return 0
+        if args.trascrizioni:
+            schede = [lc.archivia(config, c) for c in lc.dalle_trascrizioni(Path(args.trascrizioni).read_text(encoding="utf-8"))]
+            print("\n".join(map(str, schede)) or "Nessuna coppia di trascrizioni nel file.")
+            return 0 if schede else 1
+        if args.nuovo:
+            if len(args.ticker) != 1 or not (args.prima and args.data and args.data_prima):
+                raise ValueError("con --nuovo servono un solo titolo, --data, --prima e --data-prima")
+            anno = documento(args.anno_prima, args.data_anno_prima) if args.anno_prima else None
+            c = lc.confronta_conti(args.ticker[0].upper(), documento(args.nuovo, date.fromisoformat(args.data).isoformat()),
+                                   documento(args.prima, date.fromisoformat(args.data_prima).isoformat()), anno)
+            print(lc.archivia(config, c).read_text(encoding="utf-8"), end="")
+            return 0
+        esito = lc.raccogli(config, [t.upper() for t in args.ticker])
+    except (ValueError, OSError) as exc:
+        print(f"Errore: {exc}")
+        return 1
+    for s in esito["schede"]:
+        print(s.read_text(encoding="utf-8") if len(args.ticker) == 1 else s)
+    for t, e in esito["errori"].items():
+        print(f"{t}: non confrontato, {e}")
+    return 0 if esito["schede"] else 1
+
+
+def _cmd_setaccio(args, config) -> int:
+    """B-319: i nomi del setaccio notturno con la squadra che li studia, o il posto in classifica di un titolo."""
+    from . import setaccio_squadre as sq
+
+    if args.verdetto:
+        try:
+            print(sq.registra_verdetto(args.ticker or "", args.verdetto, args.nota or ""))
+        except ValueError as exc:
+            print(f"Errore: {exc}")
+            return 1
+        return 0
+    print(sq.scheda_titolo(args.ticker) if args.ticker else sq.riepilogo(config, giorni=args.giorni))
     return 0
 
 
@@ -976,6 +1156,37 @@ def _cmd_backtest(args, config) -> int:
     return 0
 
 
+def _cmd_prezzato(args, config) -> int:
+    from . import prezzato as pz
+    from .alternativi import catene_salvate
+
+    if args.vol:
+        if not args.prezzo:
+            print("Con --vol serve anche --prezzo.")
+            return 2
+        giorni = (date.fromisoformat(args.scadenza) - date.today()).days
+        if giorni <= 0:
+            print("La scadenza è passata.")
+            return 2
+        r, fonte = pz.da_volatilita(args.prezzo, args.livello, args.vol, giorni, args.carry, args.pendenza), "scrivi la fonte della volatilità"
+    else:
+        import urllib.request
+
+        from .catena_mattino import URL_BASE
+        salvate = pz.catene(catene_salvate(config), lambda: urllib.request.urlopen(
+            URL_BASE + "dati/opzioni_catene/ultimo.json", timeout=30).read())
+        catena = (salvate.get("catene") or {}).get(args.ticker)
+        creato = str(salvate.get("creato") or "")
+        r = pz.da_catena(catena, args.scadenza, args.livello, date.fromisoformat(creato[:10])) if catena and creato else None
+        if r is None:
+            date_viste = ", ".join(list((catena or {}).get("scadenze") or {})) or "nessuna"
+            print(f"{args.ticker}: la catena salvata non basta (scadenze: {date_viste}). Usa --prezzo e --vol con una fonte.")
+            return 1
+        fonte = f"catena delle {creato}"
+    print(pz.testo(args.ticker, args.scadenza, args.livello, r, fonte))
+    return 0
+
+
 def _cmd_scenario_macro(args, config) -> int:
     from . import scenario_macro as sc
 
@@ -1063,6 +1274,15 @@ def _cmd_contributi(args, config) -> int:
 
     print(contributi.testo(contributi.calcola(config, date.fromisoformat(args.oggi) if args.oggi else date.today())),
           end="")
+    return 0
+
+
+def _cmd_verificabili(args, config) -> int:
+    from . import verificabili
+
+    d = verificabili.calcola(config, date.fromisoformat(args.oggi) if args.oggi else date.today())
+    verificabili.scrivi(config, d)
+    print(verificabili.testo(d), end="")
     return 0
 
 
@@ -1272,6 +1492,9 @@ def _cmd_simulati(args, config) -> int:
     from .hub_portafogli import aggiorna as portafogli_hub
 
     print(portafogli_hub(config), file=sys.stderr)
+    from .pesi_storici import aggiorna as pesi_cambio
+
+    print(pesi_cambio(config), file=sys.stderr)
     return 0
 
 
@@ -1665,6 +1888,12 @@ def costruisci_parser() -> argparse.ArgumentParser:
     igr.set_defaults(func=_cmd_ingressi)
     dfd = sub.add_parser("date-fda", help="le nostre probabilità sulle decisioni FDA contro la frequenza storica")
     dfd.set_defaults(func=_cmd_date_fda)
+    prd = sub.add_parser("previsioni-data", help="tutte le previsioni a data contro la regola di base, e gli esiti da scrivere (B-290)")
+    prd.set_defaults(func=_cmd_previsioni_data)
+    flz = sub.add_parser("filone", help="filone delle revisioni delle stime: segnali, registro del lunedì ed esiti (B-205)")
+    flz.add_argument("azione", choices=["revisioni", "valuta"])
+    flz.add_argument("--registra", action="store_true", help="aggiunge i segnali di oggi al registro (solo lunedì, prima delle 12 UTC)")
+    flz.set_defaults(func=_cmd_filone)
     rmb = sub.add_parser("rimborsi", help="quando i creditori delle convertibili possono chiedere i soldi, contro cassa e bitcoin (B-220)")
     rmb.set_defaults(func=_cmd_rimborsi)
     mimp = sub.add_parser("mattino-importa", help="riporta dal repo pubblico i dati macro, FX, materie e calendario")
@@ -1840,6 +2069,9 @@ def costruisci_parser() -> argparse.ArgumentParser:
     lv.add_argument("--costi-bps", type=float, default=10.0, help="costi per lato in punti base")
     lv.add_argument("--percorsi", type=int, default=20_000)
     lv.add_argument("--csv", help="chiusure da CSV (Date, Close) invece che da Yahoo")
+    lv.add_argument("--coppia", help="secondo titolo, venduto allo scoperto: stop e obiettivo sull'indice (100 = oggi)")
+    lv.add_argument("--beta", type=float, default=1.0, help="euro del secondo titolo per ogni euro del primo")
+    lv.add_argument("--csv-dir", help="cartella con un CSV Date,Close per ticker (al posto di Yahoo)")
     lv.add_argument("--json", action="store_true")
     lv.set_defaults(func=_cmd_livelli)
     wa = sub.add_parser("warrant", help="muro dei warrant: azioni potenziali, fascia densa, allerte (B-042)")
@@ -1864,6 +2096,28 @@ def costruisci_parser() -> argparse.ArgumentParser:
     mp = sub.add_parser("materie-prime", help="petrolio, gas, rame, oro, uranio: curve, scorte EIA, COT")
     mp.add_argument("--prova", action="store_true", help="stampa senza scrivere dati/materie_prime/ultimo.md")
     mp.set_defaults(func=_cmd_materie_prime)
+    lco = sub.add_parser("lettore-conti", help="B-320: che cosa è cambiato nel testo dei conti rispetto al trimestre prima")
+    lco.add_argument("ticker", nargs="*", help="titoli USA letti dalla SEC (vuoto: book e tesi)")
+    lco.add_argument("--trascrizioni", help="file con le trascrizioni di Fiscal.ai (codice in docs/LETTORE_CONTI.md)")
+    lco.add_argument("--nuovo", help="comunicato già scaricato, come file oppure file=https://fonte")
+    lco.add_argument("--prima", help="comunicato del trimestre prima, stesso formato")
+    lco.add_argument("--anno-prima", help="comunicato dello stesso trimestre di un anno fa, per togliere la stagionalità")
+    lco.add_argument("--data", help="data dei conti nuovi, AAAA-MM-GG")
+    lco.add_argument("--data-prima")
+    lco.add_argument("--data-anno-prima")
+    lco.add_argument("--voto", type=int, choices=(-2, -1, 0, 1, 2), help="voto al testo, prima della seduta dopo e senza guardare il prezzo")
+    lco.add_argument("--perche", help="motivo del voto, in una riga")
+    lco.add_argument("--sorpresa", type=float, help="sorpresa sull'utile per azione, in per cento")
+    lco.add_argument("--autore", default="claude")
+    lco.add_argument("--misura", action="store_true", help="quanti voti ci sono e, quando bastano, che cosa dicono")
+    lco.set_defaults(func=_cmd_lettore_conti)
+    sta = sub.add_parser("setaccio", help="B-319: nomi usciti dal setaccio notturno USA ed Europa, per squadra")
+    sta.add_argument("ticker", nargs="?", help="posto in classifica di un titolo (dati del venerdì)")
+    sta.add_argument("--giorni", type=int, default=7, help="consegne degli ultimi N giorni")
+    sta.add_argument("--verdetto", choices=["sì", "non ancora", "no"], help="registra il verdetto della squadra su un nome consegnato")
+    sta.add_argument("--nota", help="percorso della nota che spiega il verdetto")
+    sta.set_defaults(func=_cmd_setaccio)
+
     cp = sub.add_parser("coppie", help="B-084: coppie nello stesso settore, cointegrazione walk-forward")
     cp.add_argument("--prova", action="store_true", help="stampa senza scrivere dati/coppie/ultimo.md")
     cp.add_argument("--csv-dir", help="cartella con un CSV Date,Close per ticker (al posto di Yahoo)")
@@ -1885,8 +2139,19 @@ def costruisci_parser() -> argparse.ArgumentParser:
     ca = sub.add_parser("calendario", help="trimestrali di book, tesi e watchlist e dati macro della settimana")
     ca.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/")
     ca.set_defaults(func=_cmd_calendario)
-    cd = sub.add_parser("conti-date", help="date dei conti non confermate nei piani, contro il calendario automatico (B-246)")
+    cd = sub.add_parser("conti-date", help="date dei conti non confermate nei piani, contro il calendario automatico (B-246), e conti dentro tesi e trade (B-287)")
     cd.set_defaults(func=_cmd_conti_date)
+    dsp = sub.add_parser("date-spostate", help="rinvii e anticipi dei conti fra le istantanee del calendario, da verificare (B-313)")
+    dsp.add_argument("--giorni", type=int, default=30, help="quanti giorni indietro guardare (30)")
+    dsp.set_defaults(func=_cmd_date_spostate)
+    st = sub.add_parser("settimane", help="esercizi da 53 settimane: chiusure e confronti di crescita falsati (B-312)")
+    st.add_argument("ticker", nargs="*", help="come in watchlist; senza, tutte le società in elenco")
+    st.set_defaults(func=_cmd_settimane)
+    sg = sub.add_parser("storico-guide", help="prima guida contro attese e risultato, anno per anno: quanto è prudente la società (B-315)")
+    sg.add_argument("ticker", nargs="*", help="come in watchlist; senza, tutte e l'elenco dei piani senza storico")
+    sg.set_defaults(func=_cmd_storico_guide)
+    ug = sub.add_parser("utili-gonfiati", help="P/E bassi per utili che non vengono dalla gestione (B-288)")
+    ug.set_defaults(func=_cmd_utili_gonfiati)
     vo = sub.add_parser("voci", help="voci del web: registro delle chiamate di autori esterni e loro pagella (B-036)")
     vo.add_argument("--solo", help="elenco separato da virgole: stocktwits,seekingalpha,broker,manuali")
     vo.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/")
@@ -1909,6 +2174,13 @@ def costruisci_parser() -> argparse.ArgumentParser:
     fx = sub.add_parser("fx", help="agente FX: cambi contro euro, carry, posizionamento CFTC, idee e scenari")
     fx.add_argument("--prova", action="store_true", help="stampa senza scrivere in dati/fx/")
     fx.set_defaults(func=_cmd_fx)
+    pz = sub.add_parser("prezzato", help="probabilità già nei prezzi (opzioni, o volatilità data a mano) di chiudere sotto un livello")
+    pz.add_argument("ticker"); pz.add_argument("scadenza", help="AAAA-MM-GG"); pz.add_argument("livello", type=float)
+    pz.add_argument("--prezzo", type=float, help="prezzo di oggi, quando manca la catena")
+    pz.add_argument("--vol", type=float, help="volatilità annua in %%, con la fonte scritta nella nota")
+    pz.add_argument("--carry", type=float, default=0.0, help="punti %% annui che alzano il termine (EURUSD: tasso USA meno euro)")
+    pz.add_argument("--pendenza", type=float, default=0.0, help="punti di volatilità in più ogni +10%% di livello (S&P 500 a un anno: circa -3,5)")
+    pz.set_defaults(func=_cmd_prezzato)
     sm = sub.add_parser("scenario-macro", help="attrezzi dell'analista di scenario macro: dimensiona, valida, elenco")
     sms = sm.add_subparsers(dest="azione", required=True)
     smd = sms.add_parser("dimensiona", help="unità sotto la perdita massima per idea, al cambio del giorno")
@@ -2009,6 +2281,9 @@ def costruisci_parser() -> argparse.ArgumentParser:
     co = sub.add_parser("contributi", help="chi ha fatto guadagnare o perdere il book nell'ultima settimana")
     co.add_argument("--oggi")
     co.set_defaults(func=_cmd_contributi)
+    vb = sub.add_parser("verificabili", help="quali tesi si potevano davvero verificare, dalle fotografie del mattino (B-258)")
+    vb.add_argument("--oggi")
+    vb.set_defaults(func=_cmd_verificabili)
     mi = sub.add_parser("misure", help="a che punto è il desk sugli obiettivi del trimestre (dati/misure.json)")
     mi.add_argument("--oggi")
     mi.set_defaults(func=_cmd_misure)

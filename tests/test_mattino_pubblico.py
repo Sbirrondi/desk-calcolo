@@ -116,3 +116,46 @@ def test_rifinisci_mette_le_idee_sul_conto_ue(tmp_path, monkeypatch):
     o = json.loads((tmp_path / "dati/materie/2026-12-22.json").read_text())["idee"][0]
     assert o["ue"]["strumento"] == "1OZ" and "1OZ" in (tmp_path / "dati/materie/ultimo.md").read_text()
     assert mp.rifinisci(cfg) == []  # la seconda volta non rifà nulla
+
+
+def _saltati(tmp_path, pubblici, guasti=()):
+    import urllib.error
+    d = tmp_path / "dati" / "stime"
+    d.mkdir(parents=True)
+    for g in ("2026-12-25", "2026-12-26"):
+        (d / f"{g}.json").write_text('{"mio": 1}', encoding="utf-8")
+    (d / "2026-12-30.json").write_text('{"oggi": 1}', encoding="utf-8")
+    (d / "ultimo.json").write_text('{"oggi": 1}', encoding="utf-8")
+    chiesti = []
+
+    def http(u):
+        chiesti.append(u)
+        if u in guasti:
+            raise urllib.error.HTTPError(u, 503, "giù", None, None)
+        if u not in pubblici:
+            raise urllib.error.HTTPError(u, 404, "non c'è", None, None)
+        return json.dumps(pubblici[u]).encode()
+
+    ind = {"file": ["dati/stime/ultimo.json", "dati/stime/2026-12-30.json", "dati/macro/2026-12-30.json", "../x/2026-12-30.json"]}
+    return mp.giorni_saltati(_cfg(tmp_path), ind, "", http), d, chiesti
+
+
+def test_giorni_saltati_tornano_senza_toccare_quello_che_c_e(tmp_path):
+    """B-322: 28 e 29 nel pubblico, 27 assente."""
+    pubblici = {f"dati/stime/2026-12-{g}.json": {"data": f"2026-12-{g}"} for g in ("26", "28", "29")}
+    (esito, errori), d, chiesti = _saltati(tmp_path, pubblici)
+    assert esito == {"ripresi": {"2026-12-28": ["stime"], "2026-12-29": ["stime"]}, "persi": ["2026-12-27"]}
+    assert not errori and len(chiesti) == 3  # né i giorni già scritti né la cartella senza archivio
+    r = json.loads((d / "2026-12-28.json").read_text())
+    assert r["data"] == "2026-12-28" and r["recuperato_il"]
+    assert (d / "2026-12-26.json").read_text() == '{"mio": 1}' and (d / "ultimo.json").read_text() == '{"oggi": 1}'
+    assert not (tmp_path / "dati" / "istantanee").exists() and not (tmp_path / "dati" / "macro").exists()
+    assert mp.saltati_md(esito) == "Giorni saltati: tornati 28/12 (1 cartella), 29/12 (1 cartella); assenti anche nel pubblico 27/12"
+
+
+def test_giorni_saltati_un_guasto_di_rete_non_e_un_giorno_perso(tmp_path):
+    (esito, errori), _, _ = _saltati(tmp_path, {"dati/stime/2026-12-29.json": {}}, ("dati/stime/2026-12-28.json",))
+    assert esito["persi"] == ["2026-12-27"] and errori == {"stime del 2026-12-28": "HTTP 503"}
+    # la domenica senza dati non si ripete ogni mattina, un feriale perso sì
+    assert mp.saltati_md({"ripresi": {}, "persi": ["2026-12-27"]}) == ""
+    assert "28/12" in mp.saltati_md({"ripresi": {}, "persi": ["2026-12-28"]})

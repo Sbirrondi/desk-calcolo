@@ -56,3 +56,23 @@ def test_rammenda_non_inventa_chiusure_nei_giorni_di_festa():
     # le cripto non hanno feste
     r = rammenda_sedute("BTC-USD", g, o, pd.Timestamp("2026-12-29"))
     assert r.attrs["rammendate"] == ["2026-12-24", "2026-12-28"]
+
+
+def test_la_sera_dei_future_non_diventa_la_chiusura_del_giorno():
+    # 31/12/2026, 04:23 UTC = 23:23 a New York: Yahoo dava 6,4095 $ come rame del 30/12, chiuso a 5,48 prima del dazio
+    from datetime import datetime, timezone
+
+    from desk.backtest import rammenda_sedute, senza_seduta_aperta, senza_sera
+    g = pd.Series([5.4355, 6.4095], pd.to_datetime(["2026-12-29", "2026-12-30"]))
+    sera, giorno = datetime(2026, 12, 31, 4, 23, tzinfo=timezone.utc), datetime(2026, 12, 30, 20, 0, tzinfo=timezone.utc)
+    for t in ("HG=F", "HGH27.CMX"):
+        finite = senza_seduta_aperta(t, g, sera)
+        assert list(finite.index.strftime("%Y-%m-%d")) == ["2026-12-29"]
+        assert len(senza_seduta_aperta(t, g.tz_localize("America/New_York"), sera)) == 1  # come arriva da Yahoo
+        assert len(senza_seduta_aperta(t, g, giorno)) == 2  # di giorno la barra è della seduta giusta
+        o = pd.Series([5.49, 5.48, 6.2, 6.41], pd.to_datetime(["2026-12-30 15:00", "2026-12-30 16:00",
+                                                               "2026-12-30 18:00", "2026-12-30 23:00"]))
+        r = rammenda_sedute(t, finite, senza_sera(t, o), pd.Timestamp("2026-12-31"))
+        assert r["2026-12-30"] == 5.48 and r.attrs["rammendate"] == ["2026-12-30"]
+    assert len(senza_seduta_aperta("SPY", g, sera)) == 2 and len(senza_seduta_aperta("EURUSD=X", g, sera)) == 2
+    assert len(senza_sera("SPYL.DE", o)) == 4

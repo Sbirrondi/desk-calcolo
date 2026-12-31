@@ -8,7 +8,7 @@ import pandas as pd
 import pytest
 
 from desk import backtest as bt
-from desk.banco_stat import deflazionato, monte_carlo, statistiche_dsr
+from desk.banco_stat import deflazionato, monte_carlo, sovradattamento, statistiche_dsr
 
 
 def test_monte_carlo_come_riordinare_percorsi_interi():
@@ -98,3 +98,20 @@ def test_dsr_non_stimabile_json_valido(valori):
     stat = statistiche_dsr(pd.Series(valori, dtype=float), 252)
     assert deflazionato(stat, [0.1, 0.2], 252) is None
     json.dumps(stat, allow_nan=False)
+
+
+def test_sovradattamento_fra_caso_puro_e_vantaggio_vero():
+    # Probabilità che la regola migliore del passato finisca nella metà peggiore dopo (Bailey e altri, 2017).
+    rng = np.random.default_rng(5)
+    caso = [sovradattamento(rng.normal(size=(6, 20)))["pbo"] for _ in range(200)]
+    assert 0.45 < np.mean(caso) < 0.55
+    vero = rng.normal(0, 0.01, size=(6, 20))
+    vero[:, 7] += 0.2
+    x = sovradattamento(vero)
+    assert x == {"pbo": 0.0, "in_perdita": 0.0, "divisioni": 20, "blocchi": 6, "regole": 20}
+    # Chi vince in metà della storia perde nell'altra metà: la scelta sul passato inganna sempre.
+    alterna = np.array([[1, -1, 0], [1, -1, 0], [-1, 1, 0], [-1, 1, 0.0]])
+    assert sovradattamento(alterna)["pbo"] >= 1 / 3
+    # Con blocchi dispari si scarta il più vecchio; troppo pochi dati non danno un numero.
+    assert sovradattamento(np.vstack([np.full(20, 9.0), vero]))["pbo"] == 0.0
+    assert sovradattamento(vero[:3]) is None and sovradattamento(vero[:, :1]) is None
