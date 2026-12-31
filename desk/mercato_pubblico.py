@@ -35,7 +35,7 @@ _ISIN = re.compile(r"[A-Z]{2}[A-Z0-9]{9}\d")
 
 def simboli(config) -> list[str]:
     """Gli stessi simboli che chiede `desk dati`, in ordine alfabetico (non si capisce cosa è nel book)."""
-    from . import fondamentali, ingressi, paper, portafoglio, sconto_holding, simulati, tesorerie
+    from . import filoni, fondamentali, ingressi, paper, portafoglio, sconto_holding, simulati, tesorerie
     from .tesi import Registro
 
     tutti = [m["ticker"] for m in config.mercato] + [w["ticker"] for w in config.watchlist]
@@ -43,6 +43,7 @@ def simboli(config) -> list[str]:
     tutti += [t.ticker for t in Registro(config.cartella_tesi).aperte()]
     tutti += [v["ticker"] for v in ingressi.leggi(config.radice)[0]]  # liste d'attesa (B-196)
     tutti += list(paper.simboli_trade(config.radice))  # idee su carta, comprese le due gambe delle coppie (24/12)
+    tutti += filoni.simboli(config.radice)  # previsioni del filone revisioni e loro indici (B-205)
     tutti += sconto_holding.simboli_da_scaricare(config.radice)  # holding e loro quote (B-212)
     tutti += tesorerie.simboli_da_scaricare(config.radice)  # società con cripto in cassa e la moneta (B-253)
     tutti += fondamentali.cambi(config)  # DCF e multipli di chi fa i conti in altra valuta (B-267)
@@ -141,6 +142,10 @@ def _storia_yahoo(ticker: str, dal: date) -> dict[str, Any]:  # pragma: no cover
 
     tk = yf.Ticker(ticker)
     storia = tk.history(start=dal.isoformat(), auto_adjust=False)
+    from . import backtest as bt  # 22/12: Yahoo lascia vuote alcune chiusure europee recenti, le orarie ci sono
+
+    if bt._future(ticker):  # la sera, a New York, la barra di oggi ha già il prezzo della seduta di domani
+        storia = storia.loc[bt.senza_seduta_aperta(ticker, storia["Close"], datetime.now(timezone.utc)).index]
     chiusure = {g.date().isoformat(): round(float(v), 6) for g, v in storia["Close"].dropna().items()}
     estremi = {g.date().isoformat(): [round(float(h), 6), round(float(lo), 6)]
                for g, h, lo in zip(storia.index, storia["High"], storia["Low"])
@@ -150,7 +155,6 @@ def _storia_yahoo(ticker: str, dal: date) -> dict[str, Any]:  # pragma: no cover
     if "Dividends" in storia:  # per azione, nel giorno dello stacco: li usano i portafogli simulati
         stacchi = {g.date().isoformat(): round(float(v), 6) for g, v in storia["Dividends"].items() if v and v == v}
         out |= {"dividendi": stacchi} if stacchi else {}
-    from . import backtest as bt  # 22/12: Yahoo lascia vuote alcune chiusure europee recenti, le orarie ci sono
     # 23/12: anche negli USA la barra giornaliera del 22/12 mancava alle 04:23 UTC: si rammenda dalle orarie solo se
     # l'ultima chiusura è prima dell'ultima seduta attesa.
     if chiusure and (bt._europeo(ticker) or in_ritardo(ticker, chiusure, datetime.now(timezone.utc).date())):

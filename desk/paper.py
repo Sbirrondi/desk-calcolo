@@ -43,6 +43,8 @@ BLOCCO_PAPER = re.compile(r"```paper\s*\n(.*?)```", re.S)
 LEGHE = {"promosse": "Promosse", "da_rivedere": "Da rivedere (in prova per la promozione)",
          "trade": "Trade del desk"}
 SEDUTE_MINIME_SHARPE = 20
+MESI_FUTURE = "FGHJKMNQUVXZ"  # codici dei mesi di consegna, da gennaio a dicembre
+CONTRATTO = re.compile(r"(?P<radice>[A-Z0-9]{1,3})(?P<mese>[FGHJKMNQUVXZ])(?P<anno>\d{2})\.(?P<borsa>CMX|NYM|CBT|CME)")
 
 
 # ---------------------------------------------------------------- chi gareggia
@@ -81,7 +83,7 @@ def leggi_trade(testo: str) -> dict:
         raise ValueError("Manca il blocco ```paper```")
     d = yaml.safe_load(m.group(1)) or {}
     ammessi = {"ticker", "lato", "entrata", "valida_giorni", "stop", "obiettivo", "scadenza", "costi_bps",
-               "coppia", "beta", "strumento_ue"}
+               "coppia", "beta", "strumento_ue", "contratto"}
     extra = set(d) - ammessi
     if extra:
         raise ValueError(f"Campi non ammessi nel blocco paper: {', '.join(sorted(extra))}")
@@ -92,7 +94,30 @@ def leggi_trade(testo: str) -> dict:
     d.setdefault("costi_bps", 10)
     if d.get("coppia") and d.get("beta") is None:
         raise ValueError("Una coppia vuole anche beta")
+    if d.get("contratto"):
+        controlla_contratto(d)
     return d
+
+
+def controlla_contratto(d: dict) -> None:
+    """Il future continuo di Yahoo (`HG=F`) mescola due scadenze a fine contratto: con `contratto` il trade si misura su
+    una scadenza sola. Deve essere dello stesso future e trattare ancora alla scadenza del trade: chi scade nel mese
+    prima della consegna (energia, .NYM) ha due settimane di margine in più."""
+    nome, radice_continuo = str(d["contratto"]), str(d["ticker"]).removesuffix("=F")
+    m = CONTRATTO.fullmatch(nome)
+    if not m or not str(d["ticker"]).endswith("=F") or m["radice"] != radice_continuo or d.get("coppia"):
+        raise ValueError(f"contratto {nome}: serve una scadenza dello stesso future, per esempio HGH27.CMX per HG=F")
+    if d.get("scadenza"):
+        ultimo = pd.Timestamp(2000 + int(m["anno"]), MESI_FUTURE.index(m["mese"]) + 1, 1)
+        if m["borsa"] == "NYM":
+            ultimo -= pd.Timedelta(days=14)
+        if pd.Timestamp(d["scadenza"]) >= ultimo:
+            raise ValueError(f"contratto {nome}: scade prima del trade ({d['scadenza']}), serve una scadenza più lontana")
+
+
+def simbolo_prezzi(t: dict) -> str:
+    """Il simbolo delle chiusure che misurano il trade: il contratto preciso se c'è, altrimenti il ticker."""
+    return str(t.get("contratto") or t["ticker"])
 
 
 def simboli_trade(radice: Path) -> dict[str, list[str]]:
@@ -106,7 +131,7 @@ def simboli_trade(radice: Path) -> dict[str, list[str]]:
             t = leggi_trade(f.read_text(encoding="utf-8"))
         except (ValueError, yaml.YAMLError):
             continue
-        for s in filter(None, (t["ticker"], t.get("coppia"))):
+        for s in filter(None, (simbolo_prezzi(t), t.get("coppia"))):
             out.setdefault(str(s), []).append(str(f.relative_to(radice)))
     return out
 
@@ -314,7 +339,7 @@ def simula_trade(voce: dict, t: dict, c: pd.Series, oggi: date) -> dict:
                 r[d] -= costo
                 stato, prezzo_out, giorno_out, motivo = "chiuso", px, d, esci
         prec = px
-    pos = "liquidità" if stato != "aperto" else f"{'lungo' if segno > 0 else 'corto'} {t['ticker']} 100%"
+    pos = "liquidità" if stato != "aperto" else f"{'lungo' if segno > 0 else 'corto'} {simbolo_prezzi(t)} 100%"
     return {**metriche(r, c.pct_change().fillna(0)),
             "trade": int(giorno_in is not None), "stato_trade": stato, "motivo_uscita": motivo,
             "entrata": prezzo_in, "entrata_il": str(giorno_in.date()) if giorno_in is not None else None,
@@ -399,8 +424,8 @@ def esegui(config: Config, oggi: date | None = None, csv_dir=None, leghe: tuple[
                     riga.update(ticker=f"{t['ticker']}/{t['coppia']}", regola=f"coppia {t['lato']}",
                                 esecuzione="chiusura", piano=t)
                 else:
-                    c = _chiusure(t["ticker"], csv_dir)
-                    riga.update(ticker=t["ticker"], regola=f"trade {t['lato']}", esecuzione="chiusura", piano=t)
+                    c = _chiusure(simbolo_prezzi(t), csv_dir)
+                    riga.update(ticker=simbolo_prezzi(t), regola=f"trade {t['lato']}", esecuzione="chiusura", piano=t)
                 riga.update(simula_trade(voce, t, c, oggi))
             elif isinstance(s := bt.leggi_strategia(contenuto), StrategiaCombinata):
                 riga.update(ticker=s.ticker, regola=f"portafoglio {s.regola}", esecuzione="chiusura")

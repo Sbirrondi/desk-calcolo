@@ -251,3 +251,33 @@ def test_colonna_con_i_costi_della_mappa_e_segno_non_comprabile(desk):
     riga_leva = next(r for r in md.splitlines() if r.startswith("|") and "| leva" in r)
     assert "⛔ *non comprabile da un conto UE* (TQQQ: versione comprabile con QQQ3" in riga_leva and "| n.d. |" in riga_leva
     assert "non è replicabile così com'è" in md
+
+
+def test_trade_su_un_contratto_preciso(desk, tmp_path):
+    """Il continuo di Yahoo cambia scadenza da solo: con `contratto` il trade si misura su una scadenza sola."""
+    blocco = "```paper\nticker: HG=F\ncontratto: {}\nlato: short\nscadenza: {}\n```"
+    t = paper.leggi_trade(blocco.format("HGH27.CMX", "2027-02-19"))
+    assert paper.simbolo_prezzi(t) == "HGH27.CMX" and paper.simbolo_prezzi({"ticker": "HG=F"}) == "HG=F"
+    for contratto, scadenza in (("GCH27.CMX", "2027-02-19"),   # un altro future
+                                ("HGH27", "2027-02-19"),       # manca la borsa
+                                ("HGH27.CMX", "2027-03-05")):  # già in consegna prima della fine del trade
+        with pytest.raises(ValueError):
+            paper.leggi_trade(blocco.format(contratto, scadenza))
+    energia = "```paper\nticker: CL=F\ncontratto: {}\nscadenza: 2027-02-26\n```"
+    with pytest.raises(ValueError):  # il petrolio di marzo scade a febbraio
+        paper.leggi_trade(energia.format("CLH27.NYM"))
+    assert paper.leggi_trade(energia.format("CLJ27.NYM"))["contratto"] == "CLJ27.NYM"
+    with pytest.raises(ValueError):  # il contratto vale solo per un future continuo
+        paper.leggi_trade("```paper\nticker: TLT\ncontratto: HGH27.CMX\n```")
+
+    radice, csv = desk
+    (radice / "idee" / "trade" / "rame.md").write_text(
+        "# Rame\nFamiglia: macro · Stato: nuova\n\n" + blocco.format("HGH27.CMX", "2027-02-19") + "\n", encoding="utf-8")
+    giorni = pd.bdate_range("2026-11-30", "2026-12-11")
+    for nome, valore in (("HG=F", 5.0), ("HGH27.CMX", 5.5)):
+        pd.DataFrame({"Date": giorni, "Close": valore}).to_csv(csv / f"{nome}.csv", index=False)
+    assert "HGH27.CMX" in paper.simboli_trade(radice) and "HG=F" not in paper.simboli_trade(radice)
+    cfg = carica_config(radice)
+    paper.esegui(cfg, date(2026, 12, 8), csv, leghe=("trade",))
+    rame = next(x for x in paper.esegui(cfg, date(2026, 12, 11), csv, leghe=("trade",))["strategie"] if x["nome"] == "rame")
+    assert rame["ultimo_prezzo"] == 5.5 and rame["ticker"] == "HGH27.CMX"

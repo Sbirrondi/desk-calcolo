@@ -309,3 +309,22 @@ previsioni:
   ff_titolo: Core CPI m/m
   perche: Core di novembre +0,24%; Polymarket il 23/12 dava 0,34 a «0,1% o meno». Il desk sta sotto il mercato senza un motivo
     forte (novembre era 0,2, non 0,1), quindi è calibrazione. Stesso evento, stesso caso.
+- id: fed-gen-rialzo-3112  # riga nuova del 31/12: quella del 23/12 (0,06) era sbagliata, resta e conta come errore
+  evento: Fed del 27/1/2027
+  data_evento: 2027-01-27
+  serie: DFEDTARU
+  osservazione: '2027-01-28'
+  precedente: '2027-01-26'
+  misura: variazione
+  decimali: 2
+  confronto: '>'
+  soglia: 0
+  p_desk: 0.85
+  p_caso: 0.04
+  p_mercato: 0.85
+  motivo: calibrazione
+  scritta: 2026-12-31
+  ff_titolo: Federal Funds Rate
+  ff_livello: true
+  perche: 'Futures sui Fed funds del 31/12 (gennaio 95,83, febbraio 95,645, Yahoo 15:04 di Roma): rialzo prezzato all''85%. Il desk non ha un
+    fatto datato per scostarsi. Stesso evento, stesso caso.'
