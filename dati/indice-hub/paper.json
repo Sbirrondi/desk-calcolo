@@ -2,10 +2,9 @@
  "flusso": "paper.yml",
  "nome": "Campionato di paper trading",
  "data": "2027-01-01",
- "quando_utc": "2027-01-01T04:32:04Z",
+ "quando_utc": "2027-01-01T11:22:01Z",
  "esito": "success",
  "file": [
-  "dati/backtest/fred/DTB3.csv",
   "dati/backtest/ucits_paper.json",
   "dati/paper/ultimo.json",
   "dati/paper/ultimo.md"

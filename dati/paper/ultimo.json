@@ -11,21 +11,6 @@
  },
  "nota": "Soldi virtuali, nessun ordine. Rendimenti nella valuta dello strumento, cambio escluso.",
  "chiusure_stimate": {
-  "ETH-USD": [
-   "2026-12-31"
-  ],
-  "BTC-USD": [
-   "2026-12-31"
-  ],
-  "XRP-USD": [
-   "2026-12-31"
-  ],
-  "LTC-USD": [
-   "2026-12-31"
-  ],
-  "ADA-USD": [
-   "2026-12-31"
-  ],
   "EXV1.DE": [
    "2026-12-18"
   ],
@@ -62,93 +47,17 @@
   "EXH7.DE": [
    "2026-12-18"
   ],
-  "ASML.AS": [
-   "2026-12-31"
-  ],
-  "MC.PA": [
-   "2026-12-31"
-  ],
-  "TTE.PA": [
-   "2026-12-31"
-  ],
-  "SAN.PA": [
-   "2026-12-31"
-  ],
-  "OR.PA": [
-   "2026-12-31"
-  ],
-  "AIR.PA": [
-   "2026-12-31"
-  ],
-  "SU.PA": [
-   "2026-12-31"
-  ],
-  "IBE.MC": [
-   "2026-12-31"
-  ],
-  "BNP.PA": [
-   "2026-12-31"
-  ],
-  "SAN.MC": [
-   "2026-12-31"
-  ],
-  "BBVA.MC": [
-   "2026-12-31"
-  ],
-  "AI.PA": [
-   "2026-12-31"
-  ],
-  "CS.PA": [
-   "2026-12-31"
-  ],
-  "ITX.MC": [
-   "2026-12-31"
-  ],
-  "EL.PA": [
-   "2026-12-31"
-  ],
-  "RMS.PA": [
-   "2026-12-31"
-  ],
-  "DG.PA": [
-   "2026-12-31"
-  ],
-  "SAF.PA": [
-   "2026-12-31"
-  ],
-  "INGA.AS": [
-   "2026-12-31"
-  ],
-  "AD.AS": [
-   "2026-12-31"
-  ],
-  "KER.PA": [
-   "2026-12-31"
-  ],
-  "RI.PA": [
-   "2026-12-31"
-  ],
-  "BN.PA": [
-   "2026-12-31"
-  ],
-  "GLE.PA": [
-   "2026-12-31"
-  ],
   "IBGS.AS": [
-   "2026-12-18",
-   "2026-12-31"
+   "2026-12-18"
   ],
   "IBGM.AS": [
-   "2026-12-18",
-   "2026-12-31"
+   "2026-12-18"
   ],
   "IBGL.AS": [
-   "2026-12-18",
-   "2026-12-31"
+   "2026-12-18"
   ],
   "QQQ3.L": [
-   "2026-12-18",
-   "2026-12-31"
+   "2026-12-18"
   ]
  },
  "strategie": [
@@ -378,12 +287,12 @@
    "esecuzione": "chiusura",
    "giorni": 10,
    "valore": 1002.54,
-   "rendimento": 0.0025418741961131808,
-   "rendimento_oggi": 0.00028568805789934936,
-   "max_drawdown": -0.004668619513373384,
+   "rendimento": 0.0025418753242529846,
+   "rendimento_oggi": 0.00028568806560925596,
+   "max_drawdown": -0.004668619833096632,
    "sharpe": null,
    "compra_e_tieni": 0.006362485315544397,
-   "contro_compra_e_tieni": -0.0038206111194311917,
+   "contro_compra_e_tieni": -0.0038206099912914625,
    "curva": {
     "2026-12-15": 998.1,
     "2026-12-16": 995.33,
@@ -409,7 +318,7 @@
     "costo_in_piu": 0.016979999999999995
    },
    "non_comprabile_ue": true,
-   "rendimento_costi_mappa": -0.014438125803886814,
+   "rendimento_costi_mappa": -0.01443812467574701,
    "chiusure_stimate": {
     "EXV1.DE": [
      "2026-12-18"
@@ -446,21 +355,6 @@
     ],
     "EXH7.DE": [
      "2026-12-18"
-    ],
-    "BTC-USD": [
-     "2026-12-31"
-    ],
-    "ETH-USD": [
-     "2026-12-31"
-    ],
-    "XRP-USD": [
-     "2026-12-31"
-    ],
-    "LTC-USD": [
-     "2026-12-31"
-    ],
-    "ADA-USD": [
-     "2026-12-31"
     ]
    }
   },
@@ -647,8 +541,8 @@
    "rendimento_oggi": 0.0,
    "max_drawdown": 0.0,
    "sharpe": null,
-   "compra_e_tieni": 0.02756958792947395,
-   "contro_compra_e_tieni": -0.027569587929473983,
+   "compra_e_tieni": 0.02809517515211213,
+   "contro_compra_e_tieni": -0.028095175152112233,
    "curva": {
     "2026-12-14": 1000.0,
     "2026-12-15": 1000.0,
@@ -678,24 +572,7 @@
     "costo_in_piu": -0.0
    },
    "non_comprabile_ue": false,
-   "rendimento_costi_mappa": 0.0,
-   "chiusure_stimate": {
-    "BTC-USD": [
-     "2026-12-31"
-    ],
-    "ETH-USD": [
-     "2026-12-31"
-    ],
-    "XRP-USD": [
-     "2026-12-31"
-    ],
-    "LTC-USD": [
-     "2026-12-31"
-    ],
-    "ADA-USD": [
-     "2026-12-31"
-    ]
-   }
+   "rendimento_costi_mappa": 0.0
   },
   {
    "nome": "2026-12-21-spy-volume-short-finra",
@@ -848,78 +725,7 @@
     "costo_in_piu": 0.026012500000000008
    },
    "non_comprabile_ue": false,
-   "rendimento_costi_mappa": 0.024011806118594978,
-   "chiusure_stimate": {
-    "ASML.AS": [
-     "2026-12-31"
-    ],
-    "MC.PA": [
-     "2026-12-31"
-    ],
-    "TTE.PA": [
-     "2026-12-31"
-    ],
-    "SAN.PA": [
-     "2026-12-31"
-    ],
-    "OR.PA": [
-     "2026-12-31"
-    ],
-    "AIR.PA": [
-     "2026-12-31"
-    ],
-    "SU.PA": [
-     "2026-12-31"
-    ],
-    "IBE.MC": [
-     "2026-12-31"
-    ],
-    "BNP.PA": [
-     "2026-12-31"
-    ],
-    "SAN.MC": [
-     "2026-12-31"
-    ],
-    "BBVA.MC": [
-     "2026-12-31"
-    ],
-    "AI.PA": [
-     "2026-12-31"
-    ],
-    "CS.PA": [
-     "2026-12-31"
-    ],
-    "ITX.MC": [
-     "2026-12-31"
-    ],
-    "EL.PA": [
-     "2026-12-31"
-    ],
-    "RMS.PA": [
-     "2026-12-31"
-    ],
-    "DG.PA": [
-     "2026-12-31"
-    ],
-    "SAF.PA": [
-     "2026-12-31"
-    ],
-    "INGA.AS": [
-     "2026-12-31"
-    ],
-    "AD.AS": [
-     "2026-12-31"
-    ],
-    "KER.PA": [
-     "2026-12-31"
-    ],
-    "RI.PA": [
-     "2026-12-31"
-    ],
-    "BN.PA": [
-     "2026-12-31"
-    ]
-   }
+   "rendimento_costi_mappa": 0.024011806118594978
   },
   {
    "nome": "2026-12-13-premio-volatilita-svxy",
@@ -1362,12 +1168,12 @@
    "esecuzione": "chiusura",
    "giorni": 5,
    "valore": 1006.3,
-   "rendimento": 0.006296110652423748,
-   "rendimento_oggi": -0.0014322207461720912,
-   "max_drawdown": -0.002663001252696695,
+   "rendimento": 0.006296111509425106,
+   "rendimento_oggi": -0.0014322197968994136,
+   "max_drawdown": -0.002663000128453885,
    "sharpe": null,
    "compra_e_tieni": 0.007250372044424802,
-   "contro_compra_e_tieni": -0.0009542613920010581,
+   "contro_compra_e_tieni": -0.000954260534999662,
    "curva": {
     "2026-12-22": 1003.33,
     "2026-12-23": 1006.63,
@@ -1388,7 +1194,7 @@
     "costo_in_piu": 0.04292857142857143
    },
    "non_comprabile_ue": true,
-   "rendimento_costi_mappa": -0.03663246077614768,
+   "rendimento_costi_mappa": -0.03663245991914632,
    "chiusure_stimate": {
     "EXV1.DE": [
      "2026-12-18"
@@ -1425,21 +1231,6 @@
     ],
     "EXH7.DE": [
      "2026-12-18"
-    ],
-    "BTC-USD": [
-     "2026-12-31"
-    ],
-    "ETH-USD": [
-     "2026-12-31"
-    ],
-    "XRP-USD": [
-     "2026-12-31"
-    ],
-    "LTC-USD": [
-     "2026-12-31"
-    ],
-    "ADA-USD": [
-     "2026-12-31"
     ]
    }
   },
@@ -1544,12 +1335,12 @@
    "esecuzione": "chiusura",
    "giorni": 10,
    "valore": 1004.73,
-   "rendimento": 0.004725273101257477,
-   "rendimento_oggi": 0.0001611101960723174,
-   "max_drawdown": -0.0026341053111230694,
+   "rendimento": 0.004725269245088981,
+   "rendimento_oggi": 0.0001611102223609153,
+   "max_drawdown": -0.002634105088210048,
    "sharpe": null,
    "compra_e_tieni": 0.00656339117262883,
-   "contro_compra_e_tieni": -0.0018381180713713547,
+   "contro_compra_e_tieni": -0.0018381219275398735,
    "curva": {
     "2026-12-15": 998.93,
     "2026-12-16": 997.37,
@@ -1575,7 +1366,7 @@
     "costo_in_piu": 0.030209999999999997
    },
    "non_comprabile_ue": true,
-   "rendimento_costi_mappa": -0.02548472689874252,
+   "rendimento_costi_mappa": -0.025484730754911016,
    "chiusure_stimate": {
     "EXV1.DE": [
      "2026-12-18"
@@ -1612,21 +1403,6 @@
     ],
     "EXH7.DE": [
      "2026-12-18"
-    ],
-    "BTC-USD": [
-     "2026-12-31"
-    ],
-    "ETH-USD": [
-     "2026-12-31"
-    ],
-    "XRP-USD": [
-     "2026-12-31"
-    ],
-    "LTC-USD": [
-     "2026-12-31"
-    ],
-    "ADA-USD": [
-     "2026-12-31"
     ]
    }
   },
@@ -1897,16 +1673,13 @@
    "rendimento_costi_mappa": -0.0018279581366489727,
    "chiusure_stimate": {
     "IBGS.AS": [
-     "2026-12-18",
-     "2026-12-31"
+     "2026-12-18"
     ],
     "IBGM.AS": [
-     "2026-12-18",
-     "2026-12-31"
+     "2026-12-18"
     ],
     "IBGL.AS": [
-     "2026-12-18",
-     "2026-12-31"
+     "2026-12-18"
     ]
    }
   },
@@ -1951,12 +1724,12 @@
    "esecuzione": "chiusura",
    "giorni": 13,
    "valore": 1001.1,
-   "rendimento": 0.0011005638882652935,
-   "rendimento_oggi": -0.001587377761269035,
-   "max_drawdown": -0.002933547836227013,
+   "rendimento": 0.0011005638868881729,
+   "rendimento_oggi": -0.001587377761269034,
+   "max_drawdown": -0.002933547836227124,
    "sharpe": null,
    "compra_e_tieni": 0.0008618527929418196,
-   "contro_compra_e_tieni": 0.00023871109532342416,
+   "contro_compra_e_tieni": 0.0002387110939463355,
    "curva": {
     "2026-12-14": 1000.0,
     "2026-12-15": 1000.0,
@@ -1986,24 +1759,7 @@
     "costo_in_piu": 0.0
    },
    "non_comprabile_ue": true,
-   "rendimento_costi_mappa": 0.0011005638882652935,
-   "chiusure_stimate": {
-    "BTC-USD": [
-     "2026-12-31"
-    ],
-    "ETH-USD": [
-     "2026-12-31"
-    ],
-    "XRP-USD": [
-     "2026-12-31"
-    ],
-    "LTC-USD": [
-     "2026-12-31"
-    ],
-    "ADA-USD": [
-     "2026-12-31"
-    ]
-   }
+   "rendimento_costi_mappa": 0.0011005638868881729
   },
   {
    "nome": "2026-12-24-promosse-solide-rischio-pari-qqq3",
@@ -2054,12 +1810,12 @@
    "esecuzione": "chiusura",
    "giorni": 2,
    "valore": 1000.22,
-   "rendimento": 0.00021988577057308056,
-   "rendimento_oggi": 0.0002773062269429439,
-   "max_drawdown": -5.740453773406262e-05,
+   "rendimento": 0.00021988546048246072,
+   "rendimento_oggi": 0.00027730622070746614,
+   "max_drawdown": -5.7404841505404036e-05,
    "sharpe": null,
    "compra_e_tieni": 0.0005043772322330664,
-   "contro_compra_e_tieni": -0.00028449146165996806,
+   "contro_compra_e_tieni": -0.000284491771750595,
    "curva": {
     "2026-12-29": 999.94,
     "2026-12-30": 1000.22
@@ -2075,7 +1831,7 @@
     "costo_in_piu": 0.016979999999999995
    },
    "non_comprabile_ue": false,
-   "rendimento_costi_mappa": -0.016760114229426915,
+   "rendimento_costi_mappa": -0.016760114539517534,
    "chiusure_stimate": {
     "EXV1.DE": [
      "2026-12-18"
@@ -2113,24 +1869,8 @@
     "EXH7.DE": [
      "2026-12-18"
     ],
-    "BTC-USD": [
-     "2026-12-31"
-    ],
-    "ETH-USD": [
-     "2026-12-31"
-    ],
-    "XRP-USD": [
-     "2026-12-31"
-    ],
-    "LTC-USD": [
-     "2026-12-31"
-    ],
-    "ADA-USD": [
-     "2026-12-31"
-    ],
     "QQQ3.L": [
-     "2026-12-18",
-     "2026-12-31"
+     "2026-12-18"
     ]
    }
   },
@@ -2186,12 +1926,12 @@
    "esecuzione": "chiusura",
    "giorni": 2,
    "valore": 1000.11,
-   "rendimento": 0.00011442613359524678,
-   "rendimento_oggi": 0.00014430254159700107,
-   "max_drawdown": -2.9872097382144247e-05,
+   "rendimento": 0.00011442635438130289,
+   "rendimento_oggi": 0.00014430262349192897,
+   "max_drawdown": -2.987195850878699e-05,
    "sharpe": null,
    "compra_e_tieni": 0.0004203055864206995,
-   "contro_compra_e_tieni": -0.0003058794528254794,
+   "contro_compra_e_tieni": -0.0003058792320393877,
    "curva": {
     "2026-12-29": 999.97,
     "2026-12-30": 1000.11
@@ -2207,7 +1947,7 @@
     "costo_in_piu": 0.01707
    },
    "non_comprabile_ue": false,
-   "rendimento_costi_mappa": -0.01695557386640475,
+   "rendimento_costi_mappa": -0.016955573645618695,
    "chiusure_stimate": {
     "EXV1.DE": [
      "2026-12-18"
@@ -2245,24 +1985,8 @@
     "EXH7.DE": [
      "2026-12-18"
     ],
-    "BTC-USD": [
-     "2026-12-31"
-    ],
-    "ETH-USD": [
-     "2026-12-31"
-    ],
-    "XRP-USD": [
-     "2026-12-31"
-    ],
-    "LTC-USD": [
-     "2026-12-31"
-    ],
-    "ADA-USD": [
-     "2026-12-31"
-    ],
     "QQQ3.L": [
-     "2026-12-18",
-     "2026-12-31"
+     "2026-12-18"
     ]
    }
   },
@@ -2536,15 +2260,7 @@
     "costo_in_piu": 0.0
    },
    "non_comprabile_ue": false,
-   "rendimento_costi_mappa": 0.0,
-   "chiusure_stimate": {
-    "BNP.PA": [
-     "2026-12-31"
-    ],
-    "GLE.PA": [
-     "2026-12-31"
-    ]
-   }
+   "rendimento_costi_mappa": 0.0
   },
   {
    "nome": "2026-12-21-paniere-rsi2-europa",
@@ -2640,8 +2356,7 @@
    "rendimento_costi_mappa": 0.0,
    "chiusure_stimate": {
     "QQQ3.L": [
-     "2026-12-18",
-     "2026-12-31"
+     "2026-12-18"
     ]
    }
   },
@@ -2704,12 +2419,12 @@
    "esecuzione": "chiusura",
    "giorni": 2,
    "valore": 997.3,
-   "rendimento": -0.0027006164552751954,
-   "rendimento_oggi": -0.0015565859968869836,
-   "max_drawdown": -0.0027006164552751954,
+   "rendimento": -0.0027006155241495744,
+   "rendimento_oggi": -0.0015565857445671882,
+   "max_drawdown": -0.0027006155241495744,
    "sharpe": null,
    "compra_e_tieni": -0.001992724087628961,
-   "contro_compra_e_tieni": -0.0007078923676461955,
+   "contro_compra_e_tieni": -0.0007078914365206402,
    "curva": {
     "2026-12-29": 998.85,
     "2026-12-30": 997.3
@@ -2725,7 +2440,7 @@
     "costo_in_piu": 0.04292857142857143
    },
    "non_comprabile_ue": false,
-   "rendimento_costi_mappa": -0.04562918788384662,
+   "rendimento_costi_mappa": -0.045629186952721,
    "chiusure_stimate": {
     "EXV1.DE": [
      "2026-12-18"
@@ -2763,24 +2478,8 @@
     "EXH7.DE": [
      "2026-12-18"
     ],
-    "BTC-USD": [
-     "2026-12-31"
-    ],
-    "ETH-USD": [
-     "2026-12-31"
-    ],
-    "XRP-USD": [
-     "2026-12-31"
-    ],
-    "LTC-USD": [
-     "2026-12-31"
-    ],
-    "ADA-USD": [
-     "2026-12-31"
-    ],
     "QQQ3.L": [
-     "2026-12-18",
-     "2026-12-31"
+     "2026-12-18"
     ]
    }
   },
@@ -2856,7 +2555,7 @@
    "giorni": 7,
    "valore": 994.18,
    "rendimento": -0.005822360178479147,
-   "rendimento_oggi": -0.00451127644143378,
+   "rendimento_oggi": -0.004511276441433762,
    "max_drawdown": -0.012106261453673994,
    "sharpe": null,
    "compra_e_tieni": -0.011032437714901588,
@@ -3186,12 +2885,7 @@
     "costo_in_piu": 0.0
    },
    "non_comprabile_ue": false,
-   "rendimento_costi_mappa": 0.0,
-   "chiusure_stimate": {
-    "ETH-USD": [
-     "2026-12-31"
-    ]
-   }
+   "rendimento_costi_mappa": 0.0
   },
   {
    "nome": "2026-12-13-tendenza-cripto",
@@ -3239,15 +2933,7 @@
     "costo_in_piu": 0.0
    },
    "non_comprabile_ue": false,
-   "rendimento_costi_mappa": 0.0,
-   "chiusure_stimate": {
-    "BTC-USD": [
-     "2026-12-31"
-    ],
-    "ETH-USD": [
-     "2026-12-31"
-    ]
-   }
+   "rendimento_costi_mappa": 0.0
   },
   {
    "nome": "2026-12-14-deriva-sorpresa-prezzo-medie-usa",
@@ -3340,24 +3026,7 @@
     "costo_in_piu": 0.005560000000000001
    },
    "non_comprabile_ue": false,
-   "rendimento_costi_mappa": -0.009342027222652196,
-   "chiusure_stimate": {
-    "BTC-USD": [
-     "2026-12-31"
-    ],
-    "ETH-USD": [
-     "2026-12-31"
-    ],
-    "XRP-USD": [
-     "2026-12-31"
-    ],
-    "LTC-USD": [
-     "2026-12-31"
-    ],
-    "ADA-USD": [
-     "2026-12-31"
-    ]
-   }
+   "rendimento_costi_mappa": -0.009342027222652196
   }
  ]
 }
