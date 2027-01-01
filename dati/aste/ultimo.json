@@ -1,5 +1,5 @@
 {
- "data": "2026-12-31",
+ "data": "2027-01-01",
  "fonte": "Tesoro USA (TreasuryDirect + Fiscal Data), aste nominali",
  "scadenze": {
   "2-Year": {
@@ -123,7 +123,7 @@
  "controllo": {
   "fonte_usata": "TreasuryDirect + Fiscal Data",
   "errori_fonti": {},
-  "righe_scaricate": 543,
+  "righe_scaricate": 542,
   "aste_valide": 252,
   "campi_prima_riga": [
    "accruedInterest",

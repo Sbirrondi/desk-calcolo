@@ -1,0 +1,42 @@
+{
+ "data": "2027-01-01",
+ "creato": "2027-01-01T04:26Z",
+ "errori": {},
+ "ampiezza": {
+  "titoli": 503,
+  "sopra_50_pct": 37.6,
+  "sopra_200_pct": 52.6,
+  "nuovi_massimi": 0,
+  "nuovi_minimi": 6,
+  "con_storia_52s": 500,
+  "avanzate": 59,
+  "discese": 442,
+  "linea_ad_20": -408,
+  "dispersione_20_pct": 7.4
+ },
+ "correlazioni": {
+  "con_spy": {
+   "TLT": -0.28,
+   "GLD": 0.49,
+   "UUP": -0.06,
+   "BTC-USD": 0.22,
+   "HYG": 0.64
+  },
+  "media_settori": 0.44
+ },
+ "semaforo": {
+  "stato": "debole",
+  "punteggio": -1,
+  "motivi": [
+   "nuovi minimi (6) molto più dei massimi (0)"
+  ]
+ },
+ "segnali": [
+  {
+   "ticker": "SPY",
+   "tipo": "ampiezza_debole",
+   "forza": "media",
+   "messaggio": "Ampiezza del mercato passata da neutra a debole: nuovi minimi (6) molto più dei massimi (0)"
+  }
+ ]
+}
