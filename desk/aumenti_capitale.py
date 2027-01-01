@@ -209,11 +209,13 @@ def risultato(elenco: list[dict], P: dict[str, pd.Series], b: pd.Series) -> dict
 def main() -> None:  # pragma: no cover - rete, gira nelle Actions pubbliche
     import yfinance as yf
 
+    from .backtest import cambio_yahoo
+
     def serie(t: str) -> pd.Series:
         for _ in range(3):
             try:
-                x = yf.download(t, start="2007-06-01", auto_adjust=True, progress=False)["Close"]
-                x = (x.iloc[:, 0] if isinstance(x, pd.DataFrame) else x).dropna()
+                x = yf.download(t, start="2007-06-01", auto_adjust=True, progress=False)
+                x = cambio_yahoo(t, x.droplevel(1, axis=1) if isinstance(x.columns, pd.MultiIndex) else x)["Close"].dropna()
                 if len(x):
                     x.index = pd.DatetimeIndex(x.index).tz_localize(None)
                     return x[x > 0]

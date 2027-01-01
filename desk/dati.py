@@ -72,17 +72,21 @@ class YahooFinance:
     def chiusure(self, ticker: str, dal: date) -> dict[date, float]:  # pragma: no cover - rete
         import yfinance as yf
 
-        storia = yf.Ticker(ticker).history(start=dal.isoformat(), auto_adjust=False)
+        from .backtest import cambio_yahoo
+
+        storia = cambio_yahoo(ticker, yf.Ticker(ticker).history(start=dal.isoformat(), auto_adjust=False))
         return {g.date(): float(v) for g, v in storia["Close"].dropna().items()}
 
     def quotazioni(self, tickers: list[str]) -> dict[str, Quotazione]:
         import yfinance as yf
 
+        from .backtest import cambio_yahoo
+
         risultato: dict[str, Quotazione] = {}
         for t in dict.fromkeys(tickers):  # senza duplicati, ordine preservato
             try:
                 tk = yf.Ticker(t)
-                storia = tk.history(period="2mo", auto_adjust=False)
+                storia = cambio_yahoo(t, tk.history(period="2mo", auto_adjust=False))
                 chiusure = storia["Close"].dropna()
                 if chiusure.empty:
                     risultato[t] = Quotazione(ticker=t, errore="nessun dato")

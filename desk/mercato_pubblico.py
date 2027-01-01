@@ -144,6 +144,7 @@ def _storia_yahoo(ticker: str, dal: date) -> dict[str, Any]:  # pragma: no cover
     storia = tk.history(start=dal.isoformat(), auto_adjust=False)
     from . import backtest as bt  # 22/12: Yahoo lascia vuote alcune chiusure europee recenti, le orarie ci sono
 
+    storia = bt.cambio_yahoo(ticker, storia)  # la «chiusura» dei cambi di Yahoo è il prezzo di inizio giornata
     if bt._future(ticker):  # la sera, a New York, la barra di oggi ha già il prezzo della seduta di domani
         storia = storia.loc[bt.senza_seduta_aperta(ticker, storia["Close"], datetime.now(timezone.utc)).index]
     chiusure = {g.date().isoformat(): round(float(v), 6) for g, v in storia["Close"].dropna().items()}

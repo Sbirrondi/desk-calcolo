@@ -73,9 +73,11 @@ def cali(s: pd.DataFrame, regime: pd.Series, colonna: str, soglia: float = CALO)
 def scarica() -> dict[str, pd.Series]:  # pragma: no cover - rete
     import yfinance as yf
 
+    from .backtest import cambio_yahoo
+
     out = {}
     for n in (AZIONI, *BOND, CAMBIO):
-        c = yf.Ticker(n).history(period="max", auto_adjust=True)["Close"].dropna()
+        c = cambio_yahoo(n, yf.Ticker(n).history(period="max", auto_adjust=True))["Close"].dropna()
         if c.empty:
             raise ValueError(f"nessuna chiusura per {n}")
         c.index = pd.to_datetime([g.date() for g in c.index])
