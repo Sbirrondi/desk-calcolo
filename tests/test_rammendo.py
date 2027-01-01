@@ -138,3 +138,8 @@ def test_cambio_yahoo_tocca_solo_i_cambi():
     assert list(stretto["Low"]) == [1.0580, 1.0552]  # il minimo di Yahoo non contiene sempre la fine del giorno
     assert r.index.tz is not None and [g.date().isoformat() for g in r.index] == ["2026-12-30", "2026-12-31"]
     assert list(df["Close"]) == [1.0629, 1.0597, 1.0552]  # l'originale non cambia
+    vivo = cambio_yahoo("EURUSD=X", df, adesso, orarie=lambda t: None, in_corso=True)
+    assert list(vivo["Close"]) == [1.0597, 1.0552, 1.0552] and vivo.index[-1].date().isoformat() == "2027-01-01"
+    sera = cambio_yahoo("EURUSD=X", df, pd.Timestamp("2027-01-02 04:23", tz="UTC"), in_corso=True,
+                        orarie=lambda t: pd.Series([1.0549], [pd.Timestamp("2027-01-01 21:00")]))
+    assert list(sera["Close"]) == [1.0597, 1.0552, 1.0549]  # giorno finito: niente barra doppia

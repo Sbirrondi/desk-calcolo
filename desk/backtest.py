@@ -841,9 +841,11 @@ def orarie_cambio(ticker: str) -> pd.Series | None:  # pragma: no cover - rete
         return None
 
 
-def cambio_yahoo(ticker: str, df: pd.DataFrame, adesso: pd.Timestamp | None = None, orarie=orarie_cambio) -> pd.DataFrame:
+def cambio_yahoo(ticker: str, df: pd.DataFrame, adesso: pd.Timestamp | None = None, orarie=orarie_cambio,
+                 in_corso: bool = False) -> pd.DataFrame:
     """Barre giornaliere di Yahoo con la chiusura vera, se `ticker` è un cambio (`=X`); altrimenti `df` com'è.
-    Va chiamata da chiunque scarichi i cambi da Yahoo. Massimo e minimo si allargano fino a contenere la chiusura."""
+    Va chiamata da chiunque scarichi i cambi da Yahoo. Massimo e minimo si allargano fino a contenere la chiusura.
+    `in_corso` aggiunge in fondo la barra di oggi, che porta il prezzo del momento: per chi converte prezzi di oggi."""
     if not _cambio(ticker) or not len(df):
         return df
     adesso = pd.Timestamp.now(tz="UTC") if adesso is None else pd.Timestamp(adesso)
@@ -852,10 +854,13 @@ def cambio_yahoo(ticker: str, df: pd.DataFrame, adesso: pd.Timestamp | None = No
     out = df.set_axis(giorni)
     out = out[~giorni.duplicated(keep="last")]
     c = chiusure_cambio(out["Open"], orarie(ticker), adesso.tz_convert("UTC").tz_localize(None), out["Close"])
+    oggi = out[out.index >= adesso.tz_convert("UTC").tz_localize(None).normalize()].tail(1)
     out = out.reindex(c.index).assign(Close=c)
     for colonna, limite in (("High", "max"), ("Low", "min")):
         if colonna in out:
             out[colonna] = getattr(out[[colonna, "Close"]], limite)(axis=1, skipna=False)
+    if in_corso and len(oggi):
+        out = pd.concat([out, oggi])
     return out if idx.tz is None else out.set_axis(out.index.tz_localize(idx.tz))
 
 

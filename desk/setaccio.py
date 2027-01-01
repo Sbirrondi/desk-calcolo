@@ -513,9 +513,11 @@ def _cambi(valute: set[str]) -> pd.DataFrame:  # pragma: no cover - rete
     """Euro per unità di valuta, giorno per giorno."""
     import yfinance as yf
 
+    from .backtest import cambio_yahoo
+
     altre = sorted(v for v in valute if v and v != "EUR")
-    c = yf.download([f"{v}EUR=X" for v in altre], period="2y", auto_adjust=True, progress=False)["Close"]
-    c.columns = [x[:3] for x in c.columns]
+    d = yf.download([f"{v}EUR=X" for v in altre], period="2y", auto_adjust=True, progress=False)
+    c = pd.DataFrame({v: cambio_yahoo(f"{v}EUR=X", d.xs(f"{v}EUR=X", axis=1, level=1), in_corso=True)["Close"] for v in altre})
     return c.assign(EUR=1.0).ffill()
 
 

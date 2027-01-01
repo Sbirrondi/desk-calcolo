@@ -289,7 +289,8 @@ def scomposizione_dbpg() -> dict:  # pragma: no cover - rete, gira nelle Actions
         fx = _cambio()
         out["fonte_cambio"] = "BCE"
     except Exception:
-        fx = chiusura["EURUSD=X"].dropna()
+        from .backtest import cambio_yahoo
+        fx = cambio_yahoo("EURUSD=X", raw.xs("EURUSD=X", axis=1, level=1).dropna(subset=["Open"]))["Close"].dropna()
         out["fonte_cambio"] = "Yahoo EURUSD=X"
     usd = (d * fx.reindex(d.index).ffill()).dropna()
     usd = usd.loc[usd.index >= usd.index[0] + pd.Timedelta(days=30)]
