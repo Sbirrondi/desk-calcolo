@@ -51,6 +51,8 @@ def _leggi_fred(testo: str) -> dict[str, float]:
 
 def scarica(chiave: str) -> dict:
     import yfinance as yf  # solo nelle Actions
+
+    from .backtest import cambio_yahoo
     serie, errori = {}, {}
     for s in SERIE_FRED:
         try:
@@ -59,7 +61,7 @@ def scarica(chiave: str) -> dict:
             errori[s] = str(e)
     for nome, simbolo in SERIE_YAHOO.items():
         try:
-            df = yf.Ticker(simbolo).history(period="max", interval="1d", auto_adjust=False)
+            df = cambio_yahoo(simbolo, yf.Ticker(simbolo).history(period="max", interval="1d", auto_adjust=False))
             serie[nome] = {i.strftime("%Y-%m-%d"): round(float(v), 5) for i, v in df["Close"].dropna().items()
                            if i.strftime("%Y-%m-%d") >= DAL and v > 0}
         except Exception as e:  # noqa: BLE001

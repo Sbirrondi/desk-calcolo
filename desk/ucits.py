@@ -260,9 +260,10 @@ def _scarica(simbolo: str, grezza: bool = False) -> pd.Series | None:  # pragma:
     df = yf.download(simbolo, period="max", auto_adjust=True, progress=False)
     if df is None or df.empty:
         return None
-    c = df["Close"]
-    if isinstance(c, pd.DataFrame):
-        c = c.iloc[:, 0]
+    if isinstance(df.columns, pd.MultiIndex):
+        df = df.droplevel(1, axis=1)
+    from .backtest import cambio_yahoo
+    c = cambio_yahoo(simbolo, df)["Close"]
     c.index = pd.to_datetime(c.index).tz_localize(None)
     c = c.dropna()
     if not grezza and "=" not in simbolo:

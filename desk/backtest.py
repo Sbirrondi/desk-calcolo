@@ -798,6 +798,67 @@ def senza_sera(ticker: str, orarie: pd.Series) -> pd.Series:
     return orarie[pd.DatetimeIndex(orarie.index).hour < 17]
 
 
+def _cambio(ticker: str) -> bool:
+    return ticker.endswith("=X")
+
+
+CAMBI_SFASATI_DAL = pd.Timestamp("2010-08-01")  # prima la chiusura di Yahoo è giusta (sei coppie controllate l'1/1/2027)
+
+
+def chiusure_cambio(aperture: pd.Series, orarie: pd.Series | None, oggi: pd.Timestamp,
+                    chiusure: pd.Series | None = None) -> pd.Series:
+    """Chiusure giornaliere vere di un cambio (giorno UTC). Da agosto 2010 Yahoo scrive come «chiusura» di un cambio il
+    prezzo di inizio giornata: il 31/12/2026 l'euro finisce a 1,0540 $ e la barra dice 1,0597. Ogni serie era quindi in ritardo
+    di un giorno: dal 2011 la correlazione fra euro e indice del dollaro nello stesso giorno era −0,08 invece di −0,87.
+    Vale l'ultima barra oraria, se il giorno arriva almeno alle 20; altrimenti l'apertura della barra giornaliera dopo.
+    Prima di agosto 2010 restano le `chiusure` di Yahoo. Il giorno in corso non c'è mai."""
+    a = aperture.dropna().sort_index()
+    if not len(a):
+        return a
+    c = a.shift(-1)
+    if chiusure is not None:
+        v = chiusure.dropna().sort_index()
+        c = v[v.index < CAMBI_SFASATI_DAL].combine_first(c)
+    if orarie is not None and len(orarie.dropna()):
+        o = orarie.dropna().sort_index()
+        o = o[o.index.day_of_week < 5]
+        intere = o[o.index.hour >= 20]
+        c = (intere.groupby(intere.index.normalize()).last().combine_first(c)
+             .combine_first(o.groupby(o.index.normalize()).last()))
+    return c[(c.index >= a.index[0]) & (c.index < pd.Timestamp(oggi).normalize())].dropna()
+
+
+def orarie_cambio(ticker: str) -> pd.Series | None:  # pragma: no cover - rete
+    """Barre orarie degli ultimi 730 giorni in ora UTC: le barre giornaliere dei cambi aprono a mezzanotte UTC tutto l'anno."""
+    import yfinance as yf
+
+    try:
+        h = yf.download(ticker, period="730d", interval="1h", auto_adjust=True, progress=False)
+        o = h["Close"].iloc[:, 0] if isinstance(h["Close"], pd.DataFrame) else h["Close"]
+        o.index = pd.DatetimeIndex(pd.to_datetime(o.index, utc=True)).tz_localize(None)
+        return o
+    except Exception:  # noqa: BLE001 - senza orarie il venerdì prende l'apertura del lunedì
+        return None
+
+
+def cambio_yahoo(ticker: str, df: pd.DataFrame, adesso: pd.Timestamp | None = None, orarie=orarie_cambio) -> pd.DataFrame:
+    """Barre giornaliere di Yahoo con la chiusura vera, se `ticker` è un cambio (`=X`); altrimenti `df` com'è.
+    Va chiamata da chiunque scarichi i cambi da Yahoo. Massimo e minimo si allargano fino a contenere la chiusura."""
+    if not _cambio(ticker) or not len(df):
+        return df
+    adesso = pd.Timestamp.now(tz="UTC") if adesso is None else pd.Timestamp(adesso)
+    idx = pd.DatetimeIndex(df.index)
+    giorni = idx.tz_localize(None).normalize()
+    out = df.set_axis(giorni)
+    out = out[~giorni.duplicated(keep="last")]
+    c = chiusure_cambio(out["Open"], orarie(ticker), adesso.tz_convert("UTC").tz_localize(None), out["Close"])
+    out = out.reindex(c.index).assign(Close=c)
+    for colonna, limite in (("High", "max"), ("Low", "min")):
+        if colonna in out:
+            out[colonna] = getattr(out[[colonna, "Close"]], limite)(axis=1, skipna=False)
+    return out if idx.tz is None else out.set_axis(out.index.tz_localize(idx.tz))
+
+
 def _segna_stimate(ticker: str, c: pd.Series) -> None:
     date = c.attrs.get("rammendate") or []
     if date:
@@ -841,9 +902,11 @@ def storico_yahoo(ticker: str, colonna: str = "Close", barre: str = "giorno") ->
         df = yf.download(ticker, period="max", auto_adjust=True, progress=False)
     if df is None or df.empty:
         raise ValueError(f"Nessuno storico per {ticker}")
+    if isinstance(df.columns, pd.MultiIndex):
+        df = df.droplevel(1, axis=1)
+    if barre == "giorno":
+        df = cambio_yahoo(ticker, df)
     c = df[colonna]
-    if isinstance(c, pd.DataFrame):
-        c = c.iloc[:, 0]
     indice = pd.to_datetime(c.index)
     if indice.tz is not None:
         indice = indice.tz_convert("America/New_York" if barre == "ora" else indice.tz).tz_localize(None)
