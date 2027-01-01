@@ -1,5 +1,5 @@
 {
- "data": "2026-12-31",
+ "data": "2027-01-01",
  "fonte": "feed RSS dei depositi di StockTitan",
  "giorni": 14,
  "letti": [
@@ -39,6 +39,34 @@
  ],
  "errori": {},
  "depositi": [
+  {
+   "ticker": "DFLI",
+   "forma": "8-K",
+   "titolo": "Dragonfly Energy Holdings Corp. Reports Material Event",
+   "depositato_utc": "2026-12-31T21:30:38+00:00",
+   "url": "https://www.stocktitan.net/sec-filings/DFLI/8-k-dragonfly-energy-holdings-corp-reports-material-event-ff4a0ed9d23f.html"
+  },
+  {
+   "ticker": "CREX",
+   "forma": "8-K",
+   "titolo": "Creative Realities, Inc. Reports Material Event",
+   "depositato_utc": "2026-12-31T21:05:23+00:00",
+   "url": "https://www.stocktitan.net/sec-filings/CREX/8-k-creative-realities-inc-reports-material-event-885f8755d239.html"
+  },
+  {
+   "ticker": "PERI",
+   "forma": "6-K",
+   "titolo": "Perion Network Ltd. Current Report (Foreign Issuer)",
+   "depositato_utc": "2026-12-31T16:10:15+00:00",
+   "url": "https://www.stocktitan.net/sec-filings/PERI/6-k-perion-network-ltd-current-report-foreign-issuer-c8824cd048bf.html"
+  },
+  {
+   "ticker": "CRNC",
+   "forma": "8-K",
+   "titolo": "Cerence Inc. Reports Material Event",
+   "depositato_utc": "2026-12-31T13:36:18+00:00",
+   "url": "https://www.stocktitan.net/sec-filings/CRNC/8-k-cerence-inc-reports-material-event-fc80c06e5c69.html"
+  },
   {
    "ticker": "LAES",
    "forma": "6-K",
@@ -164,20 +192,6 @@
    "titolo": "WISeQey Corp. Current Report (Foreign Issuer)",
    "depositato_utc": "2026-12-18T15:04:05+00:00",
    "url": "https://www.stocktitan.net/sec-filings/WQEY/6-k-wi-se-qey-corp-current-report-foreign-issuer-eb85ef6cc81c.html"
-  },
-  {
-   "ticker": "LAES",
-   "forma": "424B5",
-   "titolo": "SEALSQ Corp Prospectus Supplement",
-   "depositato_utc": "2026-12-17T15:01:14+00:00",
-   "url": "https://www.stocktitan.net/sec-filings/LAES/424b5-sealsq-corp-prospectus-supplement-debt-securities-64d719fb0094.html"
-  },
-  {
-   "ticker": "LAES",
-   "forma": "6-K",
-   "titolo": "SEALSQ Corp Current Report (Foreign Issuer)",
-   "depositato_utc": "2026-12-17T14:43:09+00:00",
-   "url": "https://www.stocktitan.net/sec-filings/LAES/6-k-sealsq-corp-current-report-foreign-issuer-b8852f0a70fc.html"
   }
  ]
 }
