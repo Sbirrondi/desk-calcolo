@@ -20,6 +20,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable
+from zoneinfo import ZoneInfo
 
 from . import alternativi as alt
 from . import settori as st
@@ -108,7 +109,8 @@ def raccogli_catene(config: Config, adesso: Callable[[], datetime] | None = None
     from .mercato_pubblico import FILE_SIMBOLI, leggi_simboli
 
     adesso = adesso or (lambda: datetime.now(timezone.utc))
-    if not wall_street_aperta(adesso()):
+    inizio = adesso()
+    if not wall_street_aperta(inizio):
         return {"scritto": False, "motivo": "Wall Street è chiusa"}
     p = {**alt.parametri(config), "scadenze_catene": SCADENZE_CATENE, "solo_quotate": True}
     elenco = simboli if simboli is not None else leggi_simboli(config.radice / FILE_SIMBOLI)
@@ -121,6 +123,12 @@ def raccogli_catene(config: Config, adesso: Callable[[], datetime] | None = None
     if not wall_street_aperta(ora):
         return {**esito, "motivo": "Wall Street ha chiuso durante la raccolta"}
     if quota < QUOTA_MINIMA or len(catene) < len(usa) / 2:
+        # Conta l'ora di avvio della raccolta, anche quando il giro dura diversi minuti.
+        ny = inizio.astimezone(ZoneInfo("America/New_York"))
+        apertura = ny.replace(hour=9, minute=30, second=0, microsecond=0)
+        fonte_guasta = not usa or (lette and all(o.get("errore") for o in lette))
+        if not fonte_guasta and ny - apertura < timedelta(minutes=20):
+            return {**esito, "motivo": "borsa appena aperta, si riprova al prossimo giro", "guasto": False}
         return {**esito, "motivo": "troppe quotazioni vuote", "guasto": True}
     _scrivi(config.cartella_dati / FILE_CATENE, {"data": ora.date().isoformat(), "creato": ora.strftime("%Y-%m-%dT%H:%MZ"),
                                                  "quota_quotate": round(quota, 3), "catene": catene})
