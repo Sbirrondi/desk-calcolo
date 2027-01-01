@@ -2,7 +2,7 @@
  "flusso": "chiusure.yml",
  "nome": "Chiusure del mattino",
  "data": "2027-01-01",
- "quando_utc": "2027-01-01T11:14:27Z",
+ "quando_utc": "2027-01-01T12:55:00Z",
  "esito": "success",
  "file": [
   "dati/mercato/barre.json",
