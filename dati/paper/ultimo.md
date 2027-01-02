@@ -1,4 +1,4 @@
-## Campionato di paper trading (2027-01-01)
+## Campionato di paper trading (2027-01-02)
 
 Regime del cockpit non disponibile alla data del resoconto.
 
@@ -16,7 +16,7 @@ Regime del cockpit non disponibile alla data del resoconto.
 | 4 | 2026-12-20-settori-bassa-volatilita † | -0,7% | +0,0% | -1,2% | +0,0% | -2,0% | n.d. | lungo XLF 33%, lungo XLP 33%, lungo XLU 33% |
 | 5 | 2026-12-13-filtro-200-giorni-nasdaq-leva † ⛔ *non comprabile da un conto UE* (TQQQ: versione comprabile con QQQ3 in gara (-qqq3)) | -0,0% | 0,0% | n.d. | -9,4% | 0,0% | n.d. | liquidità |
 | 6 | 2026-12-13-rsi2-sp500 † (Sharpe del backtest favorevole solo in neutro) | -0,0% | 0,0% | 0,0% | -2,9% | 0,0% | n.d. | liquidità |
-| 7 | 2026-12-13-tendenza-cripto-cinque † | 0,0% | 0,0% | 0,0% | -2,8% | 0,0% | n.d. | liquidità |
+| 7 | 2026-12-13-tendenza-cripto-cinque † | 0,0% | 0,0% | 0,0% | -0,3% | 0,0% | n.d. | liquidità |
 | 8 | 2026-12-21-spy-volume-short-finra † | -0,8% | -0,7% | -1,1% | 0,0% | -2,3% | n.d. | lungo SPY 100% |
 | 9 | 2026-12-13-rsi2-sp500-apertura (sospesa) † (Sharpe del backtest favorevole solo in neutro) | 0,0% | 0,0% | 0,0% | -4,1% | 0,0% | n.d. | liquidità |
 
