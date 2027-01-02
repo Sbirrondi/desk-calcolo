@@ -1,0 +1,74 @@
+{
+ "data": "2027-01-02",
+ "creato": "2027-01-02T11:37Z",
+ "derivati": {
+  "BTC": {
+   "fonte": "OKX",
+   "funding_8h_pct": 0.0013,
+   "funding_annuo_pct": 1.4,
+   "oi_usd": 1629164238
+  },
+  "ETH": {
+   "fonte": "OKX",
+   "funding_8h_pct": -0.0023,
+   "funding_annuo_pct": -2.5,
+   "oi_usd": 1048678412
+  }
+ },
+ "miner": {
+  "prezzo_btc": 47105.0,
+  "hashrate_ehs": 976.1,
+  "hashprice_usd_ph_giorno": 21.8,
+  "commissioni_quota_pct": 0.4,
+  "prossimo_aggiustamento_pct": 6.99,
+  "blocchi_all_aggiustamento": 1051,
+  "hashprice_20g": 20.39,
+  "var_hashprice_20g_pct": 6.9
+ },
+ "fear_greed": {
+  "oggi": 12,
+  "7g_fa": 15,
+  "30g_fa": 13,
+  "etichetta": "Extreme Fear"
+ },
+ "semaforo": {
+  "stato": "capitolazione",
+  "motivi": [
+   "funding ETH negativo (-2% annuo): pagano i corti",
+   "Fear & Greed 12 (Extreme Fear)"
+  ]
+ },
+ "segnali": [
+  {
+   "ticker": "ETH-USD",
+   "tipo": "crypto_capitolazione",
+   "forza": "media",
+   "messaggio": "Crypto in capitolazione: funding negativo e paura estrema; spesso vicino ai minimi"
+  },
+  {
+   "ticker": "CLSK",
+   "tipo": "difficolta_in_salita",
+   "forza": "bassa",
+   "messaggio": "CLSK: prossimo aggiustamento di difficoltà stimato +7.0% tra 1051 blocchi"
+  },
+  {
+   "ticker": "CIFR",
+   "tipo": "difficolta_in_salita",
+   "forza": "bassa",
+   "messaggio": "CIFR: prossimo aggiustamento di difficoltà stimato +7.0% tra 1051 blocchi"
+  },
+  {
+   "ticker": "MARA",
+   "tipo": "difficolta_in_salita",
+   "forza": "bassa",
+   "messaggio": "MARA: prossimo aggiustamento di difficoltà stimato +7.0% tra 1051 blocchi"
+  },
+  {
+   "ticker": "WULF",
+   "tipo": "difficolta_in_salita",
+   "forza": "bassa",
+   "messaggio": "WULF: prossimo aggiustamento di difficoltà stimato +7.0% tra 1051 blocchi"
+  }
+ ],
+ "errori": {}
+}

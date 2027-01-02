@@ -1,5 +1,5 @@
 {
- "data": "2027-01-01",
+ "data": "2027-01-02",
  "fonte": "feed RSS dei depositi di StockTitan",
  "giorni": 14,
  "letti": [
@@ -171,27 +171,6 @@
    "titolo": "Perion Network Ltd. Current Report (Foreign Issuer)",
    "depositato_utc": "2026-12-21T11:01:53+00:00",
    "url": "https://www.stocktitan.net/sec-filings/PERI/6-k-perion-network-ltd-current-report-foreign-issuer-bc7dd8035875.html"
-  },
-  {
-   "ticker": "APP",
-   "forma": "8-K",
-   "titolo": "AppLovin Corp Reports Material Event",
-   "depositato_utc": "2026-12-18T21:06:37+00:00",
-   "url": "https://www.stocktitan.net/sec-filings/APP/8-k-app-lovin-corp-reports-material-event-2f9b8c30b196.html"
-  },
-  {
-   "ticker": "LAES",
-   "forma": "6-K",
-   "titolo": "SEALSQ Corp Current Report (Foreign Issuer)",
-   "depositato_utc": "2026-12-18T17:23:44+00:00",
-   "url": "https://www.stocktitan.net/sec-filings/LAES/6-k-sealsq-corp-current-report-foreign-issuer-18d5b85e6aed.html"
-  },
-  {
-   "ticker": "WQEY",
-   "forma": "6-K",
-   "titolo": "WISeQey Corp. Current Report (Foreign Issuer)",
-   "depositato_utc": "2026-12-18T15:04:05+00:00",
-   "url": "https://www.stocktitan.net/sec-filings/WQEY/6-k-wi-se-qey-corp-current-report-foreign-issuer-eb85ef6cc81c.html"
   }
  ]
 }

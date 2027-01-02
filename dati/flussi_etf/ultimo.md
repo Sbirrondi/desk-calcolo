@@ -1,4 +1,4 @@
-# Flussi degli ETF · 2027-01-01
+# Flussi degli ETF · 2027-01-02
 
 Quote create o rimborsate, fonte State Street. Le settimane di scadenza trimestrale e di fine anno gonfiano i flussi di SPY per ragioni tecniche.
 

@@ -1,4 +1,4 @@
-# Ampiezza e struttura del mercato del 2027-01-01
+# Ampiezza e struttura del mercato del 2027-01-02
 
 S&P 500 (503 titoli, prezzi Yahoo). **Semaforo: debole**
 - nuovi minimi (6) molto più dei massimi (0)
@@ -13,9 +13,6 @@ S&P 500 (503 titoli, prezzi Yahoo). **Semaforo: debole**
 - Treasury lunghi: -0.28
 - oro: +0.49
 - dollaro: -0.06
-- bitcoin: +0.22
+- bitcoin: -0.07
 - high yield: +0.64
 - Correlazione media tra gli 11 settori: 0.44
-
-## Segnali
-- Ampiezza del mercato passata da neutra a debole: nuovi minimi (6) molto più dei massimi (0)

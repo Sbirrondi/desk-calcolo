@@ -1,11 +1,11 @@
-# Cambi, carry e scenari del 2027-01-01
+# Cambi, carry e scenari del 2027-01-02
 
 Numeri dal codice (`desk fx`): cambi di riferimento BCE, tassi €STR (BCE), SOFR (FRED o Fed di New York), tassi ufficiali (BRI), posizionamento CFTC (Traders in Financial Futures), quote Polymarket, book dal pacchetto. Le idee sono regole fisse da vagliare: le probabilità le mette l'analista FX.
 
 ## Per il brief
 
 - **FX** (cambi BCE del 31/12): euro/dollaro 1,0585 (-2,5% in 20 s., carry -1,50 pp); euro/yen 172,11 (-1,8% in 20 s., carry n.d.); euro/franco 0,9209 (-0,1% in 20 s., carry n.d.); euro/sterlina 0,8330 (-0,1% in 20 s., carry n.d.); differenziale 2a USA-euro 1,80 pp (+0,02 pp in 20 g).
-- **Idee e scenari FX** (da vagliare): EURUSD short (tendenza con carry, stop 1,0820); BCE 04/2: prezzato tassi fermi 90%, sorpresa falco → euro su contro tutte.
+- **Idee e scenari FX** (da vagliare): BCE 04/2: prezzato tassi fermi 92%, sorpresa falco → euro su contro tutte.
 
 ## Coppie contro euro
 
@@ -26,15 +26,20 @@ Differenziale a 2 anni USA meno euro AAA: **1,80 pp** al 2026-12-29 (+0,02 pp in
 
 | Valuta | Settimana | Netto (contratti) | % open interest | Variazione | Percentile | Gestori (netto) | Stato |
 |---|---|---:|---:|---:|---:|---:|---|
-| n.d. | | | | | | | |
+| EUR | 2026-12-28 | -84.354 | -9,8% | -0,4 pp | 1° | 238.972 | affollato corto |
+| JPY | 2026-12-28 | -40.599 | -10,9% | -6,0 pp | 58° | -29.329 | normale |
+| GBP | 2026-12-28 | -4.347 | -1,7% | -1,0 pp | 3° | -23.517 | affollato corto |
+| CHF | 2026-12-28 | -15.137 | -15,4% | -2,4 pp | 12° | -26.131 | normale |
+| AUD | 2026-12-28 | 22.614 | 7,6% | 0,5 pp | 66° | -83.602 | normale |
+| CAD | 2026-12-28 | -58.220 | -18,1% | -1,3 pp | 67° | -98.647 | normale |
 
 ## Idee di scenario (regole del codice, da vagliare)
 
-- **EURUSD short** (tendenza con carry): ingresso 1,0585 (2026-12-31), stop 1,0820 (−2,22%), obiettivo 1,0115 (+4,44%), entro il 2027-03-02; perdita allo stop 2,22% del nozionale. Obiettivo toccato entro la scadenza per caso: 3%; chiusa in guadagno 48%. Perché: euro/dollaro -5,3% in 60 sedute; carry -1,50 pp annui a favore (carry/vol -0,29). Invalidazione: chiusura sopra 1,0820 o scadenza senza obiettivo. Prova del caso: chiusa in guadagno 48% per caso, 52% con i costi (commissioni 0,01%, carry +1,50 pp annui); storia della regola: 0 idee chiuse su 20 necessarie, nessun punto; vantaggio +0,04: passa.
+- Nessuna coppia passa le regole oggi.
 
 ## Scenari delle banche centrali
 
-- **BCE** 2027-02-04: prezzato tassi fermi al 90%; sorpresa più probabile rialzo 25 pb al 7% (da falco): euro su contro tutte; mossa tipica ±0,31% (mediana EURUSD nei giorni BCE dal 2022).
+- **BCE** 2027-02-04: prezzato tassi fermi al 92%; sorpresa più probabile rialzo 25 pb al 8% (da falco): euro su contro tutte; mossa tipica ±0,31% (mediana EURUSD nei giorni BCE dal 2022).
 
 ## Il cambio sul book
 
@@ -73,9 +78,3 @@ Margini di mantenimento CME da una tabella di un broker letta il 22/12/2026 (sen
 - CBPOL_CH: assente nella risposta BRI
 - CBPOL_AU: assente nella risposta BRI
 - CBPOL_CA: assente nella risposta BRI
-- CFTC EUR: HTTPError: HTTP Error 500: Server Error
-- CFTC JPY: HTTPError: HTTP Error 500: Server Error
-- CFTC GBP: HTTPError: HTTP Error 500: Server Error
-- CFTC CHF: HTTPError: HTTP Error 500: Server Error
-- CFTC AUD: HTTPError: HTTP Error 500: Server Error
-- CFTC CAD: HTTPError: HTTP Error 500: Server Error

@@ -1,6 +1,6 @@
-# Apertura macro del 2027-01-01
+# Apertura macro del 2027-01-02
 
-Da copiare in testa al brief così com'è. Numeri dal codice: FRED (sensori macro del 2027-01-01), BCE Data Portal, Polymarket (sensori alternativi), calendario ufficiale delle banche centrali (`config/banche_centrali.yaml`) e calendario dei dati (Forex Factory).
+Da copiare in testa al brief così com'è. Numeri dal codice: FRED (sensori macro del 2027-01-02), BCE Data Portal, Polymarket (sensori alternativi), calendario ufficiale delle banche centrali (`config/banche_centrali.yaml`) e calendario dei dati (Forex Factory).
 
 - **Mappa**: crescita in miglioramento; inflazione attesa stabile; condizioni finanziarie larghe; dollaro più forte.
 - **Tassi**: Fed 4,00-4,25%, BCE depositi 2,75%, Treasury 2a 4,83% (-0,03 pp in 20 g), Treasury 10a 5,06% (-0,01 pp in 20 g), euro AAA 2a 3,03% (-0,05 pp in 20 g), euro AAA 10a 3,34% (-0,01 pp in 20 g), differenziale 10a USA-euro 1,72 pp.
@@ -19,9 +19,9 @@ Da copiare in testa al brief così com'è. Numeri dal codice: FRED (sensori macr
 
 | Serie | Fonte | Data | Valore | 5 giorni | 20 giorni |
 |---|---|---|---:|---:|---:|
-| Fed funds, limite basso (%) | FRED | 2026-12-31 | 4,00 | +0,00 pp | +0,25 pp |
-| Fed funds, limite alto (%) | FRED | 2026-12-31 | 4,25 | +0,00 pp | +0,25 pp |
-| BCE, tasso sui depositi (%) | BCE | 2027-01-01 | 2,75 | +0,00 pp | +0,25 pp |
+| Fed funds, limite basso (%) | FRED | 2027-01-01 | 4,00 | +0,00 pp | +0,25 pp |
+| Fed funds, limite alto (%) | FRED | 2027-01-01 | 4,25 | +0,00 pp | +0,25 pp |
+| BCE, tasso sui depositi (%) | BCE | 2027-01-02 | 2,75 | +0,00 pp | +0,25 pp |
 | €STR (%) | BCE | 2026-12-30 | 2,70 | +0,00 pp | +0,26 pp |
 | Treasury 2 anni (%) | FRED | 2026-12-30 | 4,83 | -0,03 pp | -0,03 pp |
 | Treasury 10 anni (%) | FRED | 2026-12-30 | 5,06 | +0,03 pp | -0,01 pp |
@@ -45,7 +45,7 @@ Da copiare in testa al brief così com'è. Numeri dal codice: FRED (sensori macr
 
 ## Prossime decisioni delle banche centrali
 
-- **Banca del Giappone** ven 22/1, mattina (ora non fissa) (tra 21 giorni): nessun mercato Polymarket liquido
-- **Fed** mer 27/1, ore 20:00 (tra 26 giorni): nessun mercato Polymarket liquido
-- **BCE** gio 4/2, ore 14:15 (tra 34 giorni): tassi fermi 90%, rialzo 25 pb 7%, taglio 50+ pb 1%, rialzo 50+ pb 1%
-- **Banca d'Inghilterra** gio 4/2, ore 13:00 (tra 34 giorni): nessun mercato Polymarket liquido
+- **Banca del Giappone** ven 22/1, mattina (ora non fissa) (tra 20 giorni): nessun mercato Polymarket liquido
+- **Fed** mer 27/1, ore 20:00 (tra 25 giorni): nessun mercato Polymarket liquido
+- **BCE** gio 4/2, ore 14:15 (tra 33 giorni): tassi fermi 92%, rialzo 25 pb 8%, taglio 25 pb 0%, rialzo 50+ pb 0%
+- **Banca d'Inghilterra** gio 4/2, ore 13:00 (tra 33 giorni): nessun mercato Polymarket liquido
